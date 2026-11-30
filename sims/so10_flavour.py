@@ -315,7 +315,7 @@ NUMERICS: Dict[str, Any] = {
     "check_survey_tol": "1e-6",
     "symmetry_max_N": 6,              # Z_N searched exhaustively for N = 2 .. this
     "so10_flavour_max_fields": 2,     # Part E: Higgs fields of the minimal theory with Yukawas (a 10 and a 126)
-    "so10_flavour_extra_fields": 3,   # Part E3: one Higgs field more (counted, not fitted)
+    "so10_flavour_extra_fields": 3,   # Part E3: one Higgs field more (fitted in E5, at PS+15's M_I)
     "so10_texture_fit_starts": 64,    # Part E4: seeded Levenberg-Marquardt starts per class
     "so10_texture_fit_iters": 400,    # Part E4: iterations per start
     "so10_texture_fit_polish": 8,     # Part E4: best starts refined by iterated local search
@@ -664,7 +664,10 @@ STAGES: Dict[str, Dict[str, str]] = {
     "so10_flavour_fit": {"part": "E", "level": "numerical", "uv": "SM up to M_I, SO(10)",
                          "assumes": "the predictive Z_N classes fitted to the charged-fermion masses and quark mixing of "
                                     "Part Y's left-right running at M_GUT, every observable within yukawa_fit_mass_rel; "
-                                    "searched from seeded starts (an exclusion means no point was found)"},
+                                    "searched from seeded starts (an exclusion means no point was found); E5: the "
+                                    "classes with up to one Higgs field more, against the SM-run masses and mixing at "
+                                    "the PS+15 chain's M_I (the extra field's doublet mixes into the one light Higgs; its "
+                                    "effect on the gauge running is not included)"},
     "general_texture_closure": {"part": "F", "level": "proved",
                                 "assumes": "equalities only: a rank-10 pattern may still miss the data"},
     "planck_units": {"part": "H1", "level": "exact", "assumes": "none; nothing derives G"},
@@ -2808,8 +2811,11 @@ def so10_flavour_symmetry() -> Dict[str, Any]:
             "extra": so10_symmetry_scan(n_max, int(num("so10_flavour_extra_fields")))}
 
 
-def so10_flavour_fit(symm: Dict[str, Any], s10y: Dict[str, Any]) -> Dict[str, Any]:
-    """Part E4: every predictive minimal class against Part Y's left-right running at M_GUT."""
+def so10_flavour_fit(symm: Dict[str, Any], s10y: Dict[str, Any], flav: Dict[str, Any] | None = None,
+                     s10: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    """Part E4: every predictive minimal class against Part Y's left-right running at M_GUT. Part E5: every
+    predictive class with up to one Higgs field more against the masses and mixing at the PS+15 chain's M_I,
+    the scale where the one hypothesis that fails nothing has its sum rule (Part T15)."""
     run = s10y["running"]
     ms = run["LR"]["masses"]
     v_t = [[complex(a_, b_) for a_, b_ in row] for row in run["LR_V_re_im"]]
@@ -2821,7 +2827,19 @@ def so10_flavour_fit(symm: Dict[str, Any], s10y: Dict[str, Any]) -> Dict[str, An
         rows.append({"fields": c_["fields"], "N": c_["N"], "predictions": c_["predictions"], "zeros": c_["zeros"],
                      "chi2": f_["chi2"], "n_sigma": f_["verdict"]["n_sigma"], "survives": f_["verdict"]["survives"],
                      "worst": f_["worst"], "parameters": f_["parameters"]})
-    return {"rows": rows, "survivors": [r_ for r_ in rows if r_["survives"]]}
+    out = {"rows": rows, "survivors": [r_ for r_ in rows if r_["survives"]]}
+    if flav is not None and s10 is not None and "PS+15" in s10["chains"]:
+        m_i = s10["chains"]["PS+15"]["loop2"]["M_I"]
+        y15 = yukawas_at_scale(flav, m_i)
+        ext = sorted(symm["extra"]["predictive"], key=lambda c_: (c_["predictions"], len(c_["fields"])))
+        fits = _parallel_map(lambda k_: so10_texture_fit(ext[k_], y15["masses"], y15["V"], seed + len(classes) + k_),
+                             len(ext))
+        rows5 = [{"fields": c_["fields"], "N": c_["N"], "predictions": c_["predictions"], "zeros": c_["zeros"],
+                  "chi2": f_["chi2"], "n_sigma": f_["verdict"]["n_sigma"], "survives": f_["verdict"]["survives"],
+                  "worst": f_["worst"], "parameters": f_["parameters"]} for c_, f_ in zip(ext, fits)]
+        out["ps15"] = {"M_I": m_i, "rows": rows5, "survivors": [r_ for r_ in rows5 if r_["survives"]],
+                       "closest": min(rows5, key=lambda r_: r_["n_sigma"]) if rows5 else None}
+    return out
 
 
 # Helpers shared with Part F (unchanged from production v2.2).
@@ -9535,7 +9553,8 @@ def final_ledger(score: Dict[str, Any], s10: Dict[str, Any], s10y: Dict[str, Any
         ("quark mixing (CKM)", "4", "input",
          "Part C's one predictive texture needs Hermitian matrices: SO(10)'s couplings are symmetric, which removes its"
          " prediction (Part D); left-right parity gives parallel textures, all excluded (Part G); the Z_N classes of"
-         " minimal SO(10) that make relations are excluded (Part E); with general matrices no texture predicts (Part F)"),
+         " SO(10) that make relations, with up to one Higgs field more than the minimal 10 + 126, are excluded (Part E);"
+         " with general matrices no texture predicts (Part F)"),
         (("charged-lepton masses", "3", "traded" if s10y[chain]["reaches"] else "open",
           "the 10 + 126 sum rule at M_I reaches them with 8 unknowns (Part T15)") if chain in s10y and chain not in ("PS", "LR")
          else ("charged-lepton masses", "3", "traded" if s10y["LR"]["reaches"] else "open",
@@ -10260,7 +10279,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
     bau = _stage("baryon_asymmetry", lambda: baryon_asymmetry(cosmo, flav, nus, planck))
     s10 = _stage("so10", lambda: so10(flav, alpha_unif, yukawa, scp, bau, pdk, crit))
     s10y = _stage("so10_yukawa", lambda: so10_yukawa_tests(flav, s10))
-    sfit = _stage("so10_flavour_fit", lambda: so10_flavour_fit(symm, s10y))
+    sfit = _stage("so10_flavour_fit", lambda: so10_flavour_fit(symm, s10y, flav, s10))
     ts2 = _stage("so10_two_step", lambda: so10_two_step(s10, s10y, flav, pdk))
     t15b = _stage("so10_ps15_scan", lambda: so10_ps15_scan(s10, s10y, flav, scp, planck, bau, pdk))
     # after T15b, so that the PS+15 chain's axion sits at the working point its neutrino row uses (one scale per chain)
@@ -11021,7 +11040,7 @@ def report(res: Dict[str, Any]) -> str:
         w(f"        Z_{c_['N']}: {fl}: rank {c_['rank']}, {c_['predictions']} relation(s)")
     w("  E2. Hermitian textures are not available (Part D): SO(10)'s couplings are symmetric.")
     w(f"  E3. With one Higgs field more ({int(num('so10_flavour_extra_fields'))} fields): {len(ex['classes'])} classes,"
-      f" {len(ex['viable'])} viable, {len(ex['predictive'])} with relations (counted, not fitted: open).")
+      f" {len(ex['viable'])} viable, {len(ex['predictive'])} with relations (the {len(mn['predictive'])} of E1 among them; fitted in E5).")
     ft = res["so10_flavour_fit"]
     w("  E4. The minimal predictive classes against the data at the left-right chain's M_GUT (Part Y's running:")
     w("      nine masses, |V_us|, |V_cb|, |V_ub|, J, each within the 1 % running tolerance), seeded Levenberg-Marquardt:")
@@ -11030,15 +11049,37 @@ def report(res: Dict[str, Any]) -> str:
         fl = "; ".join(f"{'10' if kp == 1 else '126'}:{','.join(f'{i + 1}{j + 1}' for i, j in sup)}" for sup, kp in r_["fields"])
         wo = f"{r_['worst'][1]} ({r_['worst'][0]:.0f} tol)" if r_["worst"] else "-"
         w(f"        {fl:<46s} {r_['predictions']:5d}  {r_['chi2']:10.3g}  {r_['n_sigma']:7.1f}   {wo}")
-    if ft["survivors"]:
-        w(f"  RESULT: {len(ft['survivors'])} SO(10) flavour class(es) reach the data with relations to spare: candidates.")
+    f5 = ft.get("ps15")
+    if f5:
+        w(f"  E5. Every class with relations, up to {int(num('so10_flavour_extra_fields'))} Higgs fields, at the scale of the one hypothesis that fails")
+        w(f"      nothing (Part T15: PS+15's M_I = {f5['M_I']:.2e} GeV, where its 10 + 126 sum rule holds; SM running of the")
+        w("      masses and mixing to M_I; same 13 observables, tolerance and search as E4). Fewest relations first:")
+        w("        class                                          relations     chi^2    sigma   worst observable")
+        for r_ in f5["rows"]:
+            fl = "; ".join(f"{'10' if kp == 1 else '126'}:{','.join(f'{i + 1}{j + 1}' for i, j in sup)}" for sup, kp in r_["fields"])
+            wo = f"{r_['worst'][1]} ({r_['worst'][0]:.0f} tol)" if r_["worst"] else "-"
+            w(f"        {fl:<46s} {r_['predictions']:5d}  {r_['chi2']:10.3g}  {r_['n_sigma']:7.1f}   {wo}")
+        cz = f5["closest"]
+        w(f"      {len(f5['rows'])} classes fitted, {len(f5['survivors'])} within 3 sigma; the closest misses by {cz['n_sigma']:.1f} sigma"
+          f" ({cz['predictions']} relation(s), worst {cz['worst'][1]}).")
+    surv_all = ft["survivors"] + (f5["survivors"] if f5 else [])
+    if surv_all:
+        w(f"  RESULT: {len(surv_all)} SO(10) flavour class(es) reach the data with relations to spare: candidates.")
+    elif f5:
+        w("  RESULT: no abelian flavour symmetry inside SO(10), with the minimal Higgs content or one field more, gives")
+        w("    a texture that both predicts and fits: PS+15's flavour sector cannot be made predictive this way.")
     else:
         w("  RESULT: no abelian flavour symmetry inside minimal SO(10) gives a texture that both predicts and fits.")
     w("    * SO(10)'s couplings are symmetric, so Hermitian textures (and the Part C survivor's prediction) are lost (D);")
     w("    * with one light Higgs every sector shares one support (parallel textures); the Z_N classes that make")
     w("      relations make too many: each ties M_d to M_u block by block, and the data exclude every one (E4,")
     w("      a search: an exclusion means no point was found);")
-    w("    * with more Higgs fields (E3) or several light doublets the counting changes: open.")
+    if f5:
+        w("    * one more Higgs field (E3) gives classes with a single relation, and those miss too (E5); what is left")
+        w("      open: a non-abelian family symmetry (relations between nonzero entries), four or more Higgs fields,")
+        w("      several light doublets, N above the scanned range.")
+    else:
+        w("    * with more Higgs fields (E3) or several light doublets the counting changes: open.")
     w("")
     w("PART F. DOES ANY TEXTURE OF GENERAL MASS MATRICES PREDICT THE CKM MATRIX?")
     w("-" * 78)
