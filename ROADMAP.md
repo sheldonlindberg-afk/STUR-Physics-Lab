@@ -288,8 +288,14 @@ Still open, in order:
    column; or a stage that embeds it in a unified group. Until then its family number is not credited.
 7. [ ] f_a from a PQ-charged potential instead of f_a = M_I, so the axion (Part V) and the neutrinos (Part Y4) read
    one B - L / PQ scale; at Y4's v_R (~1e13 GeV) the same identification overcloses post-inflation.
-8. [ ] Fold the scorecard's conditions into Part M's chi^2 machinery (with theory errors), so the two judges agree:
+8. [~] Fold the scorecard's conditions into Part M's chi^2 machinery (with theory errors), so the two judges agree:
    Part M with theory errors lets SM criticality survive (2.95 sigma), Part U fails it (3.3 sigma, input errors).
+   Part M2 (in so10_flavour; WIP: expected output next): one chi^2 per hypothesis from Part U's labels. Tests carry
+   Part M's pulls (inputs, inputs + theory); trades are absorbed (a datum and an unknown); Part M's MSSM block enters
+   with its best chi^2 over three unknowns; proton decay where it passes is a one-sided limit with T7's threshold band
+   as +-1 sigma in ln tau; fails with no error model are hard fails, kept apart; M_W and sin^2 theta_eff are shared
+   tests. Reports where the joint chi^2 and Part U disagree. Open: an oblique correction from the inert doublet once
+   its splitting is fixed; the neutrino fits' chi^2 with the (15,2,2) split.
 9. [ ] Part Y's neutrino fits at the LR+D chain's own scales (its neutrino row stays open until then), and the SO(10)
    sim's family bound with "no Landau pole below M_P" in place of asymptotic freedom.
 

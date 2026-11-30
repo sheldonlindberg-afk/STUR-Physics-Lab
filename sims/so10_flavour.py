@@ -708,6 +708,11 @@ STAGES: Dict[str, Dict[str, str]] = {
                   "assumes": "the SM, minimal SUSY SU(5) and four SO(10) chains (two loops), each condition judged "
                              "by the stage that computes it; a condition an unknown absorbs is a trade, one the theory "
                              "does not impose (lambda(M_I) = 0) is open; closest = fewest fails, ties carried"},
+    "global_chi2": {"part": "M2", "level": "conditional",
+                    "assumes": "Part U's labels made terms of one chi^2 per hypothesis: tests with Part M's errors where it "
+                               "has them, trades absorbed (no degree of freedom), fails without an error model kept apart; "
+                               "proton limits with T7's threshold band read as +-1 sigma in ln tau; M_W and sin^2 theta_eff "
+                               "shared by every hypothesis, no oblique corrections from new states"},
     "dark_matter": {"part": "V", "level": "conditional", "uv": "SM up to M_I, SO(10)",
                     "assumes": "QCD axion by misalignment; dilute-instanton m_a(T); string and domain-wall "
                                "production left out; f_a scanned and at each SO(10) chain's M_I (PS+15 at T15b's "
@@ -9867,6 +9872,102 @@ def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any]
 
 
 # =============================================================================
+# 6s2. PART M2: ONE CHI^2 PER HYPOTHESIS, OVER EVERY CONDITION (roadmap round 6, item 8)
+# =============================================================================
+# Part M weighs U, B and H with propagated theory errors; Part U labels every condition pass, fail, trade or open.
+# Here the two are joined: every row of the scorecard becomes a term of one chi^2 per hypothesis, by its label.
+#   test     a pull the stages computed (Part M's, with inputs-only and inputs + theory errors where Part M has
+#            both); one datum, no unknown
+#   limit    proton decay where the chain passes: Super-K's lower limit against the lifetime, with the threshold
+#            band of Part T7 (|delta| <= threshold_band in 1/alpha, every corner) read as +-1 sigma in ln tau
+#            (an assumed reading of an assumed band); zero below the limit's reach, (ln(limit/tau)/sigma)^2 under it
+#   absorbed a trade: an unknown takes the datum, nothing is tested (chi^2 0, no degree of freedom); Part M's
+#            MSSM block U + B + H enters with its best chi^2 over its three unknowns
+#   hard     a fail with no error model (a scale beyond any threshold, an operator 1e5 short): listed, not
+#            converted into a chi^2, and it excludes the hypothesis on its own
+#   open     no mechanism: not counted
+# Two electroweak tests every hypothesis shares (Part W: M_W against the PDG average without CDF, the average being
+# Part L's input; sin^2 theta_eff against LEP + SLC): every new state is heavy, the inert doublet of PS+15 (573 GeV)
+# degenerate at tree level, so no oblique correction is added (an assumption, stated in the report).
+def global_chi2(score: Dict[str, Any], joint: Dict[str, Any], s10: Dict[str, Any], s10y: Dict[str, Any],
+                pdk: Dict[str, Any], mw: Dict[str, Any]) -> Dict[str, Any]:
+    surv = num("survival_sigma")
+    sm_in, sm_th = joint["SM_pulls"], joint["SM_pulls_theory"]
+    mssm = next((r_ for r_ in joint["rows"] if r_["hypothesis"].startswith("MSSM")
+                 and tuple(r_["conditions"]) == JOINT_CONDITIONS), None)
+    # the shared electroweak tests (input errors: Part W's total without its fit accuracy)
+    ew = []
+    for name, src, key in (("M_W", mw, "PDG 2024 average without CDF"), ("sin^2 theta_eff", mw["z_pole"], "sin2_eff_LEP_SLC")):
+        c_ = src["comparisons"][key]
+        s_in = math.sqrt(max(src["sigma"] ** 2 - src["fit_accuracy"] ** 2, 0.0))
+        gap = c_["value"] - (src["M_W"] if name == "M_W" else src["sin2_eff"])
+        ew.append({"condition": name, "kind": "test", "pull": gap / math.hypot(c_["sigma"], s_in),
+                   "pull_th": gap / math.hypot(c_["sigma"], src["sigma"]), "detail": f"Part W, against {key}"})
+    lim = pdk["limit_e_pi0"]
+    out_rows: Dict[str, Any] = {}
+    for h, r_ in score["rows"].items():
+        terms: List[Dict[str, Any]] = []
+        nm = h.replace("SO(10) via ", "") if h.startswith("SO(10) via ") else None
+        own = nm is not None and nm in s10y and nm not in ("PS", "LR")
+        for c, e in r_.items():
+            cond = score["conditions"][c]
+            st_ = e["status"]
+            if h == "SM to M_P" and c in JOINT_CONDITIONS:
+                terms.append({"condition": cond, "kind": "test", "pull": abs(sm_in[c]), "pull_th": abs(sm_th[c]),
+                              "detail": "Part M"})
+            elif h == "minimal SUSY SU(5)" and c in JOINT_CONDITIONS:
+                if c == "U" and mssm:            # one block: U + B + H over M_S, tan(beta), X_t (Part M)
+                    terms.append({"condition": "unification + b-tau + Higgs mass", "kind": "absorbed", "data": 3,
+                                  "unknowns": mssm["unknowns"], "chi2": mssm["chi2"], "chi2_th": mssm["with_theory"]["chi2"],
+                                  "detail": "Part M's best point over its three unknowns"})
+            elif own and c in ("F", "N"):
+                if c == "N":                     # one block: the sum rule's charged leptons and the neutrino fits
+                    t12 = s10y[nm]["type12"]
+                    terms.append({"condition": "charged-lepton and neutrino masses", "kind": "absorbed", "data": 13,
+                                  "unknowns": 17, "chi2": t12["chi2_min"], "chi2_th": t12["chi2_min"],
+                                  "detail": f"the type I + II fits at M_I (Part T15): {t12['fits_found']} fits"})
+            elif c == "P" and nm is not None and st_ == "pass":
+                wp_ = score["working_points"].get(nm)
+                tau = wp_["tau_p_years"] if wp_ else s10["chains"][nm]["loop2"]["tau_p_years"]
+                band = s10["thresholds"].get(nm, {}).get("tau_p")
+                s_ln = math.log(band[1] / band[0]) / 2 if band and band[1] > band[0] else math.inf
+                under = max(math.log(lim / tau), 0.0)
+                pl = under / s_ln if math.isfinite(s_ln) else (math.inf if under else 0.0)
+                terms.append({"condition": cond, "kind": "limit", "pull": pl, "pull_th": pl,
+                              "detail": f"tau = {tau:.1e} yr against {lim:.1e} (90 % CL); thresholds put ln tau within"
+                                        f" +-{s_ln:.1f} (Part T7)", "margin_sigma": math.log(tau / lim) / s_ln})
+            elif st_ in ("pass", "fail") and e["sigma"] is not None:
+                terms.append({"condition": cond, "kind": "test", "pull": e["sigma"], "pull_th": e["sigma"],
+                              "detail": "Part U's pull"})
+            elif st_ == "fail":
+                terms.append({"condition": cond, "kind": "hard", "detail": e["detail"]})
+            elif st_ == "trade":
+                terms.append({"condition": cond, "kind": "absorbed", "data": 1, "unknowns": 1, "chi2": 0.0,
+                              "chi2_th": 0.0, "detail": "an unknown takes it"})
+            elif st_ == "pass":
+                terms.append({"condition": cond, "kind": "pass", "detail": "a pass with no number (not counted)"})
+            else:
+                terms.append({"condition": cond, "kind": "open", "detail": "no mechanism (not counted)"})
+        terms += [dict(t_) for t_ in ew]
+        res_: Dict[str, Any] = {"terms": terms}
+        for tag, pk, ck in (("inputs", "pull", "chi2"), ("theory", "pull_th", "chi2_th")):
+            chi2 = sum(t_[pk] ** 2 for t_ in terms if t_["kind"] in ("test", "limit"))
+            chi2 += sum(t_[ck] for t_ in terms if t_["kind"] == "absorbed")
+            n_dat = sum(1 for t_ in terms if t_["kind"] in ("test", "limit"))
+            n_dat += sum(t_["data"] for t_ in terms if t_["kind"] == "absorbed")
+            n_par = sum(min(t_["unknowns"], t_["data"]) for t_ in terms if t_["kind"] == "absorbed")
+            res_[tag] = _joint_verdict(chi2, n_dat, n_par)
+        res_["hard_fails"] = [t_["condition"] for t_ in terms if t_["kind"] == "hard"]
+        res_["tests"] = [t_["condition"] for t_ in terms if t_["kind"] in ("test", "limit")]
+        res_["survives"] = not res_["hard_fails"] and res_["theory"]["n_sigma"] <= surv
+        res_["scorecard_survives"] = h in score["survivors"]
+        res_["agrees"] = res_["survives"] == res_["scorecard_survives"]
+        out_rows[h] = res_
+    return {"rows": out_rows, "survivors": [h for h, v_ in out_rows.items() if v_["survives"]],
+            "disagreements": [h for h, v_ in out_rows.items() if not v_["agrees"]], "electroweak": ew}
+
+
+# =============================================================================
 # 7. COSMOLOGY (Decimal arithmetic)
 # =============================================================================
 def dec_pi() -> Decimal:
@@ -10286,6 +10387,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
     dm = _stage("dark_matter", lambda: dark_matter(scp, s10, planck, bau, t15b))
     mw = _stage("w_mass", lambda: {**w_mass_test(crit), "z_pole": sin2_eff_test(crit)})
     score = _stage("scorecard", lambda: scorecard(joint, higgs, crit, pdk, nus, bau, s10, scp, dm, s10y, t15b))
+    gchi = _stage("global_chi2", lambda: global_chi2(score, joint, s10, s10y, pdk, mw))
 
     def survivor_chains() -> List[str]:
         """The surviving SO(10) chains; if none survives, every chain with the fewest fails (Part U: ties are carried,
@@ -10754,7 +10856,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
             "symmetry": symm, "closure": closure, "quantum_gravity": qg, "alpha_unification": alpha_unif,
             "alpha_numerology": alpha_num, "yukawa": yukawa, "higgs": higgs, "criticality": crit,
             "joint": joint, "mass_formulas": masses, "strong_cp": scp, "neutrinos": nus, "proton_decay": pdk,
-            "anomalies": anom, "baryon_asymmetry": bau, "so10": s10, "scorecard": score,
+            "anomalies": anom, "baryon_asymmetry": bau, "so10": s10, "scorecard": score, "global_chi2": gchi,
             "dark_matter": dm, "w_mass": mw, "closed_cosmology": closed, "so10_yukawa": s10y, "ledger": ledger,
             "dark_sector": dark,
             "survey_certificates": certs, "checks": checks, "lineage": lin,
@@ -12450,6 +12552,40 @@ def report(res: Dict[str, Any]) -> str:
             + (" The two-step left-right variant (Part T14) fails the neutrinos too." if res["so10_two_step"].get("fails_neutrinos")
                else ""), 2))
     w("")
+    gc_ = res["global_chi2"]
+    w("PART M2. ONE CHI^2 PER HYPOTHESIS, OVER EVERY CONDITION")
+    w("-" * 78)
+    w(_wrap("Part U's labels as terms of one chi^2: a test adds its pull^2 and one datum; a trade adds a datum and an "
+            "unknown (nothing tested); Part M's MSSM block (unification, b-tau, Higgs) enters with its best chi^2 over "
+            "its three unknowns; proton decay where it passes is a one-sided limit with T7's threshold band as +-1 "
+            "sigma in ln tau; a fail with no error model is a hard fail, kept out of the chi^2; open rows are not "
+            "counted. M_W and sin^2 theta_eff (Part W) are shared tests: every new state is heavy or, for PS+15's inert "
+            "doublet, degenerate at tree level, so no oblique correction is added. Errors: inputs only, and inputs + "
+            "theory (Part M's last-order shifts; Part W's fit accuracy).", 2))
+    w(f"    {'hypothesis':<24s} {'tests':>5s} {'chi^2 (in)':>11s} {'dof':>4s} {'sigma':>6s}  {'chi^2 (th)':>10s} {'sigma':>6s}"
+      "  hard fails")
+    for h, v_ in gc_["rows"].items():
+        a_, t_ = v_["inputs"], v_["theory"]
+        w(f"    {h:<24s} {len(v_['tests']):5d} {a_['chi2']:11.3g} {t_['dof']:4d} {a_['n_sigma']:6.1f}  {t_['chi2']:10.3g}"
+          f" {t_['n_sigma']:6.1f}  {', '.join(v_['hard_fails']) or '-'}")
+    w("  The terms that carry the chi^2 (pull with inputs + theory errors; absorbed blocks with their best chi^2):")
+    for h, v_ in gc_["rows"].items():
+        parts_ = [f"{t_['condition']} {t_['pull_th']:.1f}" for t_ in v_["terms"] if t_["kind"] in ("test", "limit")]
+        parts_ += [f"[{t_['condition']}: chi^2 {t_['chi2_th']:.3g}, {t_['data']} data, {t_['unknowns']} unknowns]"
+                   for t_ in v_["terms"] if t_["kind"] == "absorbed" and t_["data"] > 1]
+        w(_wrap(f"{h}: " + "; ".join(parts_), 4, 100))
+    for h, v_ in gc_["rows"].items():
+        pp_ = next((t_ for t_ in v_["terms"] if t_["kind"] == "limit"), None)
+        if pp_ and h.endswith("PS+15"):
+            w(_wrap(f"{h}: proton decay is its one test beyond the shared electroweak pair: {pp_['detail']}, a margin of"
+                    f" {pp_['margin_sigma']:.1f} sigma above the limit.", 2))
+    w(_wrap("RESULT: " + ("surviving the joint chi^2 (no hard fail, within " + f"{num('survival_sigma'):.0f} sigma with theory "
+                          "errors): " + ", ".join(gc_["survivors"]) if gc_["survivors"] else "no hypothesis survives the joint chi^2")
+            + ". " + ("The joint chi^2 and Part U's labels agree on every hypothesis." if not gc_["disagreements"] else
+                      "It disagrees with Part U on: " + ", ".join(gc_["disagreements"]) + ".")
+            + " A small chi^2 with few degrees of freedom is consistency, not prediction: what each survivor predicts is"
+              " counted by its tests.", 2))
+    w("")
     lg_ = res["ledger"]
     w("PART Z. THE LEDGER: EVERY FREE NUMBER AND WHAT THE ALGORITHM DOES WITH IT")
     w("-" * 78)
@@ -12565,7 +12701,7 @@ def to_jsonable(res: Dict[str, Any]) -> Dict[str, Any]:
         "mass_formulas": res["mass_formulas"], "strong_cp": res["strong_cp"], "neutrinos": res["neutrinos"],
         "proton_decay": res["proton_decay"], "anomalies": res["anomalies"],
         "baryon_asymmetry": res["baryon_asymmetry"], "so10": res["so10"],
-        "scorecard": res["scorecard"], "dark_matter": res["dark_matter"],
+        "scorecard": res["scorecard"], "global_chi2": res["global_chi2"], "dark_matter": res["dark_matter"],
         "w_mass": res["w_mass"], "closed_cosmology": res["closed_cosmology"], "so10_yukawa": res["so10_yukawa"],
         "ledger": res["ledger"],
         "survey_certificates": res["survey_certificates"],
