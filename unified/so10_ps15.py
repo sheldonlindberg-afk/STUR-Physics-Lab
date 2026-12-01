@@ -5215,6 +5215,7 @@ STAGES: Dict[str, Dict[str, Any]] = {
     "closed_cosmology": {"part": "X", "level": "conditional",
                          "assumes": "Omega_m from Omega_b, the chain's dark matter and the minimal neutrino masses"},
     "ledger": {"part": "Z", "level": "conditional", "assumes": "every free number given the status its stage computed"},
+    "self_checks": {"part": "-", "level": "validation", "assumes": "tests the calculation, not the physics"},
 }
 CROSS_EDGES: Dict[Tuple[str, str], str] = {}
 
