@@ -1384,16 +1384,38 @@ PART T15. PATI-SALAM WITH THE 126's (15,2,2) NEAR M_I: CAN THE DOUBLETS MIX?
         unfixed quartics: a trade, no prediction, until the potential's
         quartics are fixed by something the sim does not have.
     The working point's price, as cancellations (each assumed, like the doublet-triplet one): doublet 3e-28, (15,2,2) 1e-11, inert doublet 1e-16.
+    T15g. What the potential imposes on the Higgs. Integrating out the B - L
+      breaking field at M_I along the valley leaves lambda_SM(M_I) = lambda_H
+      - lambda_HS^2/(4 lambda_S), and the vacuum with both vevs is a minimum
+      exactly when it is positive (checked on 200 random two-field
+      potentials: the Hessian agrees in 200, the valley's h^4 coefficient to
+      1e-14); every other heavy field only subtracts a further square. So
+      lambda_SM(M_I) > 0 is required, whatever the quartics: one condition,
+      which bounds m_h from below and M_I (hence the (15,2,2) mass) from
+      above.
+      m_h >= 125.15 +/- 0.96 GeV at M_I = 5.66e+10 GeV (M_t +- 1 sigma: 124.63-125.68); measured 125.2 +/- 0.11: +0.05 sigma above (lambda_SM(M_I) = +0.00015)
+      with an unknown one-loop threshold (|delta lambda| <= 1/16 pi^2 = 0.0063): m_h >= 123.20 GeV (+2.1 sigma)
+      at the measured m_h the same condition reads M_t <= 172.595 GeV (173.64 with the threshold); measured 172.57 +/- 0.29: +0.09 sigma inside
+      Part T7's thresholds move M_I over 1.7e+09-1.3e+12 GeV and the bounds with it: m_h >= 122.96-126.43 GeV, M_t <= 173.86-171.91 GeV
+    The (15,2,2) mass: M_I < mu_0 = 6.2e+10 GeV needs M_15 <= 1.38 M_I (mu_0
+      over M_t +- 1 sigma, 2.3e+10-2.0e+11 GeV: none to 387.92); the neutrino
+      window with the vacuum: r = 1.0 on the scan's grid.
+  RESULT (T15g): the Higgs row is no longer open but a one-sided test the
+    data could have failed, and it passes at the edge: the measured mass sits
+    where lambda_SM(M_I) is nearly zero, so the theory's own consistency puts
+    m_h at its lower bound, and the top mass at its upper one. The bound is
+    as sharp as M_I: the GUT-scale thresholds and an unknown one-loop
+    threshold at M_I are its error.
   Window with |lambda| <= 1 (T9's box): r = 1-18 (working point r = 1, M_I =
     5.7e+10 GeV: every row of the PS+15 chain below is read there). With the
     looser |lambda| <= 4 pi (perturbativity alone): r = 1-56, M_I =
     5.7e+10-1.4e+11 GeV.
-  Scorecard (Part U): gauge unification trade; b-tau unification trade; Higgs mass open; neutrino masses trade; proton decay pass; baryon asymmetry trade; strong CP trade; vacuum stability trade; dark matter trade; fermion masses trade.
+  Scorecard (Part U): gauge unification trade; b-tau unification trade; Higgs mass pass; neutrino masses trade; proton decay pass; baryon asymmetry trade; strong CP trade; vacuum stability pass; dark matter trade; fermion masses trade.
   RESULT: the (15,2,2) near M_I lets Pati-Salam's doublets mix, and with it
     the chain fails nothing the scorecard tests: the first complete
-    hypothesis here that does. It predicts nothing new: beyond proton decay
-    every row is a trade or open (Higgs mass), and the (15,2,2) mass and the
-    126 share f are unknowns its potential would have to fix.
+    hypothesis here that does. Its real tests: Higgs mass, proton decay,
+    vacuum stability; every other row is a trade, and the 126 share f and the
+    inert doublet's splitting are unknowns its potential would have to fix.
 
 PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
 ------------------------------------------------------------------------------
@@ -1521,9 +1543,9 @@ PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
       unknowns, no prediction)
     b-tau unification trade : the 10 + 126 sum rule imposes no b-tau equality: c1, c2 absorb it
       ((m_b - m_tau)/m_b = -0.32 at M_I, Part T15)
-    Higgs mass open (0.0 sigma): lambda(M_I) = 0 would give m_h = 125.15 GeV (-0.0 sigma), but the
-      theory does not impose it: the heavy scalar shifts lambda at M_I by an unknown amount (Part
-      T6)
+    Higgs mass pass (0.0 sigma): the vacuum at M_I needs lambda_SM(M_I) > 0 (tree level: lambda_H -
+      lambda_HS^2/4 lambda_S, Part T15g), so m_h >= 125.15 +/- 0.96 GeV (123.2 with a one-loop
+      threshold); measured 125.2: +0.05 sigma; equivalently M_t <= 172.59 GeV at the measured m_h
     neutrino masses trade : type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type
       I (+ II) fits (17 unknowns, 13 data) reach the data, and with M_R = Y126 v_R they fit the
       chain's own v_R = 1e+11 GeV for a light-Higgs 126 share f <= 3.4e-05 (the best fit); the
@@ -1534,8 +1556,8 @@ PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
     strong CP trade : an axion from a PQ singlet (sigma 10 10: f_a = 0.33 v_sigma >= 1e8 GeV, a new
       unknown); PQ quality needs PQ breaking absent below dimension 9 (Part T15d); the minimal PQ
       content's axion has f_a <= 29 GeV (a visible axion, excluded: Part V2)
-    vacuum stability trade : M_I = 5.7e+10 GeV below mu_0 = 6.2e+10 GeV: a scalar threshold of
-      unknown size can stabilize the vacuum (Part T6)
+    vacuum stability pass : required, not a trade: M_I = 5.7e+10 GeV below mu_0 = 6.2e+10 GeV is
+      the Higgs row's condition (Part T15g), counted once there
     dark matter trade : the inert doublet of a scalar 16 (R-odd), gauge interactions only, freezes
       out to all of Omega_c at M = 573 GeV (Part AA3): a predicted mass for an assumed field (its
       quartics neglected; its 16 partners near M_I); its neutral splitting needs k126 k10^2 >=
@@ -1565,7 +1587,7 @@ PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
     asymmetry.
   SO(10) via LR+D: fails proton decay; trades 5, open 4, passes 0. Thresholds
     (Part T7) can flip: proton decay, vacuum stability.
-  SO(10) via PS+15: fails nothing; trades 8, open 1, passes 1. Thresholds
+  SO(10) via PS+15: fails nothing; trades 7, open 0, passes 3. Thresholds
     (Part T7) can flip: proton decay, vacuum stability.
   RESULT: surviving every condition tested so far: SO(10) via PS+15. It
     predicts nothing yet: its scales are solved from the couplings, and its
@@ -1594,7 +1616,7 @@ PART M2. ONE CHI^2 PER HYPOTHESIS, OVER EVERY CONDITION
     SO(10) via PS+D              3    7.77e+03    3   88.1    7.77e+03   88.1  proton decay
     SO(10) via LR                3        1.01    3    0.3        1.01    0.3  neutrino masses
     SO(10) via LR+D              2        1.01    2    0.5        1.01    0.5  proton decay
-    SO(10) via PS+15             3        1.01    3    0.3        1.01    0.3  -
+    SO(10) via PS+15             4        1.01    4    0.1        1.01    0.1  -
   The terms that carry the chi^2 (pull with inputs + theory errors; absorbed blocks with their best chi^2):
     SM to M_P: gauge unification 9.5; b-tau unification 77.9; Higgs mass 3.0; M_W 0.8; sin^2
       theta_eff -0.8
@@ -1604,11 +1626,12 @@ PART M2. ONE CHI^2 PER HYPOTHESIS, OVER EVERY CONDITION
     SO(10) via PS+D: fermion masses 88.1; M_W 0.7; sin^2 theta_eff -0.7
     SO(10) via LR: proton decay 0.0; M_W 0.7; sin^2 theta_eff -0.7
     SO(10) via LR+D: M_W 0.7; sin^2 theta_eff -0.7
-    SO(10) via PS+15: proton decay 0.0; M_W 0.7; sin^2 theta_eff -0.7; [charged-lepton and neutrino
-      masses: chi^2 1.46e-09, 13 data, 17 unknowns]
-  SO(10) via PS+15: proton decay is its one test beyond the shared
-    electroweak pair: tau = 7.6e+35 yr against 2.4e+34 (90 % CL); thresholds
-    put ln tau within +-7.3 (Part T7), a margin of 0.5 sigma above the limit.
+    SO(10) via PS+15: Higgs mass 0.0; proton decay 0.0; M_W 0.7; sin^2 theta_eff -0.7;
+      [charged-lepton and neutrino masses: chi^2 1.46e-09, 13 data, 17 unknowns]
+  SO(10) via PS+15: its own tests beyond the shared electroweak pair: Higgs
+    mass, m_h >= 125.15 GeV (lambda_SM(M_I) > 0, Part T15g), a margin of 0.0
+    sigma; proton decay, tau = 7.6e+35 yr against 2.4e+34 (90 % CL);
+    thresholds put ln tau within +-7.3 (Part T7), a margin of 0.5 sigma.
   RESULT: surviving the joint chi^2 (no hard fail, within 3 sigma with theory
     errors): SO(10) via PS+15. The joint chi^2 and Part U's labels agree on
     every hypothesis. A small chi^2 with few degrees of freedom is
@@ -1630,8 +1653,10 @@ PART Z. THE LEDGER: EVERY FREE NUMBER AND WHAT THE ALGORITHM DOES WITH IT
         PS+15 chain: the three fix M_I = 5.7e+10, M_GUT = 1.5e+16 GeV and alpha_GUT (Part T)
     weak mixing angle at unification   1             calculated
         sin^2 theta_W = 3/8 from the 16 (Part T1, exact)
-    Higgs mass                         1             open
-        lambda(M_P) = 0 misses by 3.3 sigma (Part L); lambda(M_I) = 0 is not required (Part T6)
+    Higgs mass                         1             bounded
+        the vacuum at M_I needs lambda_SM(M_I) > 0 (tree level: lambda_H - lambda_HS^2/4 lambda_S,
+          Part T15g), so m_h >= 125.15 +/- 0.96 GeV (123.2 with a one-loop threshold); measured
+          125.2: +0.05 sigma; equivalently M_t <= 172.59 GeV at the measured m_h
     Higgs vacuum value                 1             input
         from G_F
     quark masses                       6             input
@@ -1668,7 +1693,7 @@ PART Z. THE LEDGER: EVERY FREE NUMBER AND WHAT THE ALGORITHM DOES WITH IT
         Omega_Lambda follows from flatness; rho_Lambda is not calculated
     Newton's constant                  1             input
         M_P is calculated from it (Part H1)
-  Totals: bounded 1, calculated 2, input 4, open 2, traded 6
+  Totals: bounded 2, calculated 2, input 4, open 1, traded 6
   RESULT: the algorithm closes: one pass, every stage run in dependency
     order, and every free number assigned a status. Every assumption of the
     surviving hypothesis is consistent with every condition tested. What it
@@ -1838,10 +1863,11 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
         below; two-loop gauge running, no U(1) kinetic mixing; v_R <=
         M_R/g_R; the needed v_R from Part Y4's fits (left-right running)
   so10_ps15_scan (T15b, conditional)
-      inputs: A_r_Xe, G, G_F, M_Z, T_CMB, V_ud, W_pi0_LL, W_pi0_RL,
-        alpha_em_inv_MZ, alpha_s_MZ, au, c, e_charge, h, k_B, m_b, m_p,
-        m_pi0_MeV, mu_light, s2_hat_Z, u_kg, v_earth_km_s, v_esc_km_s
-      takes: flavour, planck_units, strong_cp, proton_decay,
+      inputs: A_r_Xe, G, G_F, M_W, M_Z, M_t, T_CMB, V_ud, W_pi0_LL, W_pi0_RL,
+        alpha_em, alpha_em_inv_MZ, alpha_s_MZ, au, c, e_charge, h, k_B, m_b,
+        m_c, m_d, m_e, m_mu_MeV, m_p, m_pi0_MeV, m_s, m_tau_MeV, m_u,
+        mu_light, s2_hat_Z, u_kg, v_earth_km_s, v_esc_km_s
+      takes: flavour, planck_units, criticality, strong_cp, proton_decay,
         baryon_asymmetry, so10, so10_yukawa
       assumes: Pati-Salam with the 126's (15,2,2) entering at M_15 >= M_I
         (two-loop running with a step); T15's neutrino fits at its M_I, not
@@ -1967,6 +1993,8 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
       Super-K's limits (measured), not the MSSM lifetimes
     so10_two_step (SM up to M_I, SO(10)) takes proton_decay (MSSM above M_S):
       only Super-K's limit (measured), not the MSSM lifetimes
+    so10_ps15_scan (SM up to M_I, SO(10)) takes criticality (SM up to M_P):
+      NO REASON GIVEN: an open finding
     so10_ps15_scan (SM up to M_I, SO(10)) takes proton_decay (MSSM above
       M_S): NO REASON GIVEN: an open finding
     dark_sector (SM up to M_I, SO(10)) takes criticality (SM up to M_P): SM
@@ -2126,7 +2154,8 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] V2: the orthogonalized PQ current of the minimal content is 4 v sin(b) cos(b); the isocurvature bound from eqs. 187-188 reproduces Di Luzio et al.'s eq. 189 coefficient  (f_PQ 0.0e+00, eq. 189 0.001)
   [PASS] T15c: the two 10* 126bar 126 126bar contractions are Pati-Salam invariant (random group element), PQ-neutral, and mix the doublets at the vev with Clebsch sqrt3/2; the inert doublet's chi chi 10 fixes q_chi = 1, R-parity forbids psi chi 10, the centre forbids (H^dag chi)^2  (invariance 6.1e-15, c = 0.866025)
   [PASS] T15b: the stepped running (and the proton operators' running) at M_15 = M_I equals the PS+15 chain, and with M_15 above M_GUT the Pati-Salam chain  (max rel dev 4.8e-08)
-  [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (33 stages, 111 edges)
-  85/85 checks pass
+  [PASS] T15g: on random two-field potentials the two-vev stationary point is a minimum exactly when lambda_H - lambda_HS^2/(4 lambda_S) > 0, which is the valley's h^4 coefficient; the m_h bound (lambda_SM(M_I) = 0 by bisection) equals Part U's m_h(lambda(M_I) = 0)  (200/200 agree, valley 1e-14, bound 3e-07)
+  [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (33 stages, 112 edges)
+  86/86 checks pass
 ==============================================================================
-Elapsed: 3544.3 s
+Elapsed: 3233.5 s

@@ -1067,7 +1067,7 @@ Pati–Salam with a light (15,2,2).**
   working point, where the vacuum can also be stabilized). Its dark matter is a trade (a predicted mass for an assumed
   field; its quartics neglected, its 16 partners near M_I), and Part X's age is then 13.797 Gyr by construction.
   **The hypothesis SO(10) via Pati–Salam + (15,2,2) + a scalar 16 + a PQ singlet fails nothing; its one real pass is
-  proton decay and its one open row the Higgs mass.** It predicts nothing new yet.
+  proton decay; the Higgs mass, open here, becomes a bound in Part T15g.**
 * *Part T15c, the mixing from the potential.* PQ allows one class of quartic that can mix the doublets through the
   B − L vev, 10*·126bar·126·126bar. Its two Pati–Salam contractions, built as explicit tensors, are invariant under a
   random group element (to 10⁻¹⁵) and mix the 10's doublet with the 126's T₁₅ doublet (the one carrying the sum rule's
@@ -1089,16 +1089,29 @@ Pati–Salam with a light (15,2,2).**
   10⁻⁶ and 0.1, possible with couplings below one. (3) PQ quality: σ is a gauge singlet, so keeping θ̄ < 8.8 × 10⁻¹¹
   needs every Planck-suppressed PQ-breaking operator absent below dimension 9 (f_a = 10⁸ GeV) to 15 (10¹² GeV): a
   discrete gauge symmetry the sim does not contain. (4) The Higgs: the measured mass needs λ_SM(M_I) = +0.0001, since
-  M_I sits just below μ₀ = 6.2 × 10¹⁰ GeV; the tree threshold λ_H − λ_HS²/λ_S has three unfixed quartics, so the Higgs
-  row stays without a prediction. **Nothing fails; every remaining item is a coupling the sim does not fix, a tuning,
+  M_I sits just below μ₀ = 6.2 × 10¹⁰ GeV; the tree threshold λ_H − λ_HS²/λ_S has three unfixed quartics, so no value of λ_SM(M_I)
+  is predicted (but its sign is: Part T15g). **Nothing fails; every remaining item is a coupling the sim does not fix, a tuning,
   or a symmetry it does not contain.**
+* *Part T15g, what the potential imposes on the Higgs.* No measured number fixes the quartics, so none is predicted.
+  The potential imposes a condition all the same. Integrating out the B − L breaking field along the valley leaves
+  λ_SM(M_I) = λ_H − λ_HS²/(4λ_S) at tree level, and the vacuum with both vevs is a minimum exactly when that is
+  positive (checked on 200 random two-field potentials: the Hessian agrees in all 200, the valley's h⁴ coefficient to
+  10⁻¹⁴); any other heavy field coupled to the Higgs only subtracts a further square. So **λ_SM(M_I) > 0 is required,
+  whatever the quartics**, and the Higgs row becomes a one-sided test the data could have failed. At the working point
+  (M_I = 5.66 × 10¹⁰ GeV) it reads **m_h ≥ 125.15 ± 0.96 GeV, against 125.20 measured (+0.05σ)**, or, at the measured
+  m_h, **M_t ≤ 172.60 GeV against 172.57 ± 0.29 (+0.09σ)**: a top mass an e⁺e⁻ threshold scan could put above the
+  bound. An unknown one-loop threshold at M_I (|δλ| ≤ 1/16π²) relaxes it to m_h ≥ 123.2 GeV, M_t ≤ 173.6 GeV; T7's
+  GUT-scale thresholds move M_I over 1.7 × 10⁹–1.3 × 10¹² GeV and the bound over 123.0–126.4 GeV, so thresholds
+  that raise M_I are now disfavoured. The same condition caps the (15,2,2): M_I < μ₀ needs M_15 ≤ 1.38 M_I (over
+  M_t ± 1σ, from no window to 388 M_I), which narrows T15b's window from 1–18 M_I. The vacuum row is the same
+  condition, counted once. Still open in the potential: the 126 share f and the inert doublet's splitting.
 * *Part M2, one χ² per hypothesis.* Part U's labels become terms of one χ²: a test adds its pull² (Part M's errors, inputs
   only and with theory), a trade a datum and an unknown, Part M's MSSM block (unification, b–τ, Higgs) its best χ² over
   three unknowns; proton decay where it passes is a one-sided limit with T7's threshold band as ±1σ in ln τ; a fail with no
   error model (a scale far beyond any threshold) is a hard fail, kept apart; M_W and sin²θ_eff are shared tests, at the
   measured m_h for every hypothesis but the SM to M_P (whose m_h is its own prediction). **The joint χ² and Part U agree on
-  every hypothesis: only PS+15 survives, χ² = 1.0 for 3 degrees of freedom (0.3σ).** Its only test of its own is proton
-  decay, and T7's band (±7.3 in ln τ) leaves a margin of 0.5σ: pinning the GUT-scale thresholds would make it a real
+  every hypothesis: only PS+15 survives, χ² = 1.0 for 4 degrees of freedom (0.1σ).** Its own tests are the Higgs
+  bound (Part T15g, +0.05σ) and proton decay, and for proton decay T7's band (±7.3 in ln τ) leaves a margin of 0.5σ: pinning the GUT-scale thresholds would make it a real
   test. Minimal SUSY SU(5) would pass statistically with theory errors (2.4σ); its hard fails (dimension-five proton
   decay, the fermion masses) exclude it. The LR chain's χ² equals PS+15's; its hard fail is the v_R gap.
 
@@ -1108,9 +1121,9 @@ algorithm streamlined to SO(10) via Pati–Salam with the (15,2,2) near M_I, the
 `sims/so10_flavour.py`, and [`tests/test_unified.py`](tests/test_unified.py) fails if the file is not that build's
 output; only the stages that weighed several hypotheses (the SO(10) chain, the Yukawa tests, the dark matter, the
 scorecard, the ledger, the self-checks, the report) are rewritten for this one, in
-[`tools/unified_layer.py`](tools/unified_layer.py). About 5,900 lines instead of 12,700, nine report sections, 36
+[`tools/unified_layer.py`](tools/unified_layer.py). About 5,900 lines instead of 12,700, nine report sections, 37
 self-checks, and the same numbers as the sim (M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, τ_p = 7.6 × 10³⁵ years,
-62 neutrino fits leaving δ_CP between 114° and 347°, joint χ² 1.0 for 3 degrees of freedom). Why every other route is
+62 neutrino fits leaving δ_CP between 114° and 347°, the Higgs bound m_h ≥ 125.15 GeV, joint χ² 1.0 for 4 degrees of freedom). Why every other route is
 excluded is not repeated: it is computed here and in the main script. Expected output:
 [results/unified/so10_ps15.txt](results/unified/so10_ps15.txt).
 

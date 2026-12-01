@@ -259,7 +259,8 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
            T7's band in every viable draw; proton passes in all, neutrino floor in 83 %. The inert doublet's splitting
            window: k126 k10^2 in 2e-6-0.1. PQ quality: no PQ-breaking operator below dimension 9-15. Higgs: lambda_SM(M_I)
            = +0.0001 needed, from three unfixed quartics.
-       [ ] (g) Toward a prediction (every row is now a trade): a principle that fixes the quartics (e.g. lambda(M_I) = 0
+       [~] (g) Toward a prediction. Done: the vacuum condition lambda_SM(M_I) > 0 bounds m_h, M_t and M_15 (T15g).
+           Open: a principle that fixes the quartics (e.g. lambda(M_I) = 0
            at the scale where it is already ~0, which would predict m_h; T6 says the theory does not impose it), the
            discrete gauge symmetry for PQ quality and whether it also fixes the PQ singlet's coupling, the holomorphic
            Sigma Sigma D* D* terms in T15d, two-loop thresholds, and the neutrino fits redone with the (15,2,2) split.
@@ -270,8 +271,10 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 ## Phase 6: from survival to prediction (PS+15)
 - [x] Abelian flavour symmetries with one more Higgs field (Part E5): excluded. Next: a non-abelian family symmetry.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own test is proton decay, 0.5 sigma inside T7's band.
-- [ ] The PS+15 potential: the quartics that fix lambda_SM(M_I) (the Higgs mass), the (15,2,2) mass, the 126 share f,
-      and the inert doublet's splitting (T15g).
+- [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
+      lambda_HS^2/4 lambda_S > 0. Higgs row now a one-sided test: m_h >= 125.15 +/- 0.96 GeV (+0.05 sigma), M_t <=
+      172.60 GeV (+0.09 sigma), M_15 <= 1.38 M_I. Error: a one-loop threshold (123.2 GeV) and T7's band (123.0-126.4).
+- [ ] Still open in the potential: the 126 share f, and the inert doublet's splitting (k126 k10^2 window only).
 - [ ] The GUT-scale thresholds from the potential, so the proton row becomes a sharp test; two-loop A_L; p -> e+ pi0
       against p -> nubar K+ over the threshold band.
 - [ ] The inert doublet: its quartics in the freeze-out, its charged-neutral splitting, collider signatures; its
