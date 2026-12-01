@@ -1062,8 +1062,8 @@ Pati–Salam with a light (15,2,2).**
   (tree-level, reproducing their table 1 within 3%) fixes each candidate's mass, and each is put into the PS+15
   chain's SM-stage running: a fermion triplet (45, 2.5 TeV) destroys unification, a fermion doublet (10, 1.2 TeV)
   brings M_GUT to 7 × 10¹⁴ GeV, where the proton decays. **The inert scalar doublet of a 16, at 573 GeV, fits**, and
-  it raises M_I: with it the PS+15 chain has M_I = 5.7 × 10¹⁰ GeV, M_GUT = 1.5 × 10¹⁶ GeV and τ_p = 7.6 × 10³⁵ years;
-  62 type I + II fits; the neutrino window becomes M_15 = 1–18 M_I with |λ| ≤ 1 (λ = 0.001 at M_15 = M_I, the
+  it raises M_I: with it the PS+15 chain has M_I = 5.7 × 10¹⁰ GeV, M_GUT = 1.5 × 10¹⁶ GeV and τ_p = 7.8 × 10³⁵ years
+  (two-loop A_L); 62 type I + II fits; the neutrino window becomes M_15 = 1–18 M_I with |λ| ≤ 1 (λ = 0.001 at M_15 = M_I, the
   working point, where the vacuum can also be stabilized). Its dark matter is a trade (a predicted mass for an assumed
   field; its quartics neglected, its 16 partners near M_I), and Part X's age is then 13.797 Gyr by construction.
   **The hypothesis SO(10) via Pati–Salam + (15,2,2) + a scalar 16 + a PQ singlet fails nothing; its one real pass is
@@ -1104,15 +1104,28 @@ Pati–Salam with a light (15,2,2).**
   GUT-scale thresholds move M_I over 1.7 × 10⁹–1.3 × 10¹² GeV and the bound over 123.0–126.4 GeV, so thresholds
   that raise M_I are now disfavoured. The same condition caps the (15,2,2): M_I < μ₀ needs M_15 ≤ 1.38 M_I (over
   M_t ± 1σ, from no window to 388 M_I), which narrows T15b's window from 1–18 M_I. The vacuum row is the same
-  condition, counted once. Still open in the potential: the 126 share f and the inert doublet's splitting.
+  condition, counted once. Over the potential's own GUT spectrum (Part T15h) the bound rises to **125.60 ± 1.29 GeV,
+  and the measured mass sits 0.31σ below it**: still inside, no longer above. Still open in the potential: the 126 share
+  f and the inert doublet's splitting.
+* *Part T15h, the GUT-scale thresholds from the potential.* T9–T11's couplings (the 210's quartics and cubic, the 126's
+  couplings to ⟨210⟩, the 10's splitting), drawn in the same box, with the 126's (15,2,2) tuned light as PS+15 needs
+  (this fixes the 126's cubic coupling); each heavy multiplet's leading-log response is recomputed on the PS+15 chain
+  (linear to 6% against a full two-loop solve). Of 300,000 points, 9,801 give a viable 210 and 384 a viable 126 and 10
+  too. Over those, **τ_p = 2.2 × 10³³, 1.0 × 10³⁵, 2.6 × 10³⁶ years** (1/6, 1/2, 5/6): ±3.5 in ln τ instead of T7's
+  ±7.3, and 65% of potentials pass Super-K (+0.42σ at the median), a test Hyper-K can settle. The same spectrum
+  raises M_I (median 1.5 × 10¹¹ GeV, above μ₀) in most potentials, so the vacuum holds in 33%, and **every potential
+  that keeps the vacuum also passes the proton limit**. The proton's long-distance factor is now two-loop
+  (Nihei–Arafune's γ₁, whose printed exponents −173/825 and −430/2001 the sim reproduces from the script's QCD β):
+  A_L = 1.250 instead of 1.269. Not yet computed: p → ν̄K⁺ over the same band (the lattice matrix elements are in
+  hand; the operator normalisation against e⁺π⁰ is not yet checked).
 * *Part M2, one χ² per hypothesis.* Part U's labels become terms of one χ²: a test adds its pull² (Part M's errors, inputs
   only and with theory), a trade a datum and an unknown, Part M's MSSM block (unification, b–τ, Higgs) its best χ² over
   three unknowns; proton decay where it passes is a one-sided limit with T7's threshold band as ±1σ in ln τ; a fail with no
   error model (a scale far beyond any threshold) is a hard fail, kept apart; M_W and sin²θ_eff are shared tests, at the
   measured m_h for every hypothesis but the SM to M_P (whose m_h is its own prediction). **The joint χ² and Part U agree on
   every hypothesis: only PS+15 survives, χ² = 1.0 for 4 degrees of freedom (0.1σ).** Its own tests are the Higgs
-  bound (Part T15g, +0.05σ) and proton decay, and for proton decay T7's band (±7.3 in ln τ) leaves a margin of 0.5σ: pinning the GUT-scale thresholds would make it a real
-  test. Minimal SUSY SU(5) would pass statistically with theory errors (2.4σ); its hard fails (dimension-five proton
+  bound over the potential's GUT spectrum (Parts T15g–h, 125.60 ± 1.29 GeV, a margin of −0.3σ) and proton decay over
+  the same spectrum (median 1.0 × 10³⁵ years, ±3.5 in ln τ, a margin of 0.4σ). Minimal SUSY SU(5) would pass statistically with theory errors (2.4σ); its hard fails (dimension-five proton
   decay, the fermion masses) exclude it. The LR chain's χ² equals PS+15's; its hard fail is the v_R gap.
 
 **[unified/so10_ps15.py](unified/so10_ps15.py): the unified sim, the one hypothesis that fails nothing.** The same
@@ -1121,9 +1134,9 @@ algorithm streamlined to SO(10) via Pati–Salam with the (15,2,2) near M_I, the
 `sims/so10_flavour.py`, and [`tests/test_unified.py`](tests/test_unified.py) fails if the file is not that build's
 output; only the stages that weighed several hypotheses (the SO(10) chain, the Yukawa tests, the dark matter, the
 scorecard, the ledger, the self-checks, the report) are rewritten for this one, in
-[`tools/unified_layer.py`](tools/unified_layer.py). About 5,900 lines instead of 12,700, nine report sections, 37
-self-checks, and the same numbers as the sim (M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, τ_p = 7.6 × 10³⁵ years,
-62 neutrino fits leaving δ_CP between 114° and 347°, the Higgs bound m_h ≥ 125.15 GeV, joint χ² 1.0 for 4 degrees of freedom). Why every other route is
+[`tools/unified_layer.py`](tools/unified_layer.py). About 6,400 lines instead of 13,100, nine report sections, 39
+self-checks, and the same numbers as the sim (M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, τ_p = 7.8 × 10³⁵ years,
+62 neutrino fits leaving δ_CP between 114° and 347°, the Higgs bound m_h ≥ 125.15 GeV (125.60 over the potential's GUT spectrum), joint χ² 1.0 for 4 degrees of freedom). Why every other route is
 excluded is not repeated: it is computed here and in the main script. Expected output:
 [results/unified/so10_ps15.txt](results/unified/so10_ps15.txt).
 

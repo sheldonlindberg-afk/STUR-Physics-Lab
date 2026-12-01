@@ -248,7 +248,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
            H_I ~ 1.5e13 GeV caps the axion at 9e-7 of the dark matter: it solves strong CP, it is not the dark matter.
        [x] (d) Part AA3: gauge-fixed candidates by freeze-out (CFS eqs. 11-13; table 1 within 3 %). Fermion triplet and
            doublet spoil unification or the proton; the inert scalar doublet of a 16 (573 GeV) fits and is in PS+15's
-           running: M_I = 5.7e10, M_GUT = 1.5e16 GeV, tau_p = 7.6e35 yr, neutrino window M_15 = 1-18 M_I. The chain fails
+           running: M_I = 5.7e10, M_GUT = 1.5e16 GeV, tau_p = 7.8e35 yr (two-loop A_L), neutrino window M_15 = 1-18 M_I. The chain fails
            nothing; open: the Higgs mass. Also fixed: the proton operators' running in T15b (two segments at M_15).
        [x] (e) Part T15c: the mixing from the PQ-allowed quartics 10* 126bar 126 126bar (two Pati-Salam contractions as
            tensors, invariant to 1e-15, Clebsch sqrt3/2): window unchanged (M_15 = 1-18 M_I). The inert doublet's 16: q = 1,
@@ -270,13 +270,19 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 
 ## Phase 6: from survival to prediction (PS+15)
 - [x] Abelian flavour symmetries with one more Higgs field (Part E5): excluded. Next: a non-abelian family symmetry.
-- [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own test is proton decay, 0.5 sigma inside T7's band.
+- [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
+      (over the potential's GUT spectrum since T15h: -0.3 and +0.4 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
       lambda_HS^2/4 lambda_S > 0. Higgs row now a one-sided test: m_h >= 125.15 +/- 0.96 GeV (+0.05 sigma), M_t <=
       172.60 GeV (+0.09 sigma), M_15 <= 1.38 M_I. Error: a one-loop threshold (123.2 GeV) and T7's band (123.0-126.4).
 - [ ] Still open in the potential: the 126 share f, and the inert doublet's splitting (k126 k10^2 window only).
-- [ ] The GUT-scale thresholds from the potential, so the proton row becomes a sharp test; two-loop A_L; p -> e+ pi0
-      against p -> nubar K+ over the threshold band.
+- [x] The GUT-scale thresholds from the potential (T15h): T9-T11's couplings with the (15,2,2) tuned light (fixes the
+      126's cubic); 384 viable of 300000. tau_p 2.2e33 / 1.0e35 / 2.6e36 yr (1/6, 1/2, 5/6), +-3.5 in ln tau (T7: +-7.3),
+      65 % pass Super-K (+0.42 sigma). M_I rises (median 1.5e11 GeV): vacuum in 33 %, all of them also pass the proton;
+      the Higgs bound becomes 125.60 +/- 1.29 GeV (measured -0.31 sigma). Two-loop A_L (Nihei-Arafune): 1.250.
+- [ ] p -> nubar K+ against p -> e+ pi0 over T15h's band. Lattice W0 (Aoki et al. 2017) in hand; with symmetric 10 + 126
+      Yukawas the summed nubar K+ rate looks fit-independent (|V_ud|^2 W(us_R d_L)^2 + |V_us|^2 W(ud_R s_L)^2); the
+      operator normalisation against Part Q's e+ pi0 formula still to be checked against a source.
 - [ ] The inert doublet: its quartics in the freeze-out, its charged-neutral splitting, collider signatures; its
       oblique corrections in Part M2.
 
@@ -313,7 +319,7 @@ Still open, in order:
    as +-1 sigma in ln tau; fails with no error model are hard fails, kept apart; M_W and sin^2 theta_eff are shared
    tests, at the measured m_h except for the SM to M_P. Result: the two judges agree on every hypothesis; only PS+15
    survives (chi^2 1.0, 3 dof, 0.3 sigma; the SM to M_P also fails the baryon asymmetry, so its Higgs row no longer
-   decides it). Its one test of its own, proton decay, has a 0.5 sigma margin inside T7's band. Open: an oblique correction from the inert doublet once
+   decides it). Its own tests (since T15h, over the potential's GUT spectrum): the Higgs bound -0.3 sigma, proton decay +0.4 sigma. Open: an oblique correction from the inert doublet once
    its splitting is fixed; the neutrino fits' chi^2 with the (15,2,2) split.
 9. [ ] Part Y's neutrino fits at the LR+D chain's own scales (its neutrino row stays open until then), and the SO(10)
    sim's family bound with "no Landau pole below M_P" in place of asymptotic freedom.
