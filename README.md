@@ -1022,7 +1022,9 @@ Pati–Salam with a light (15,2,2).**
   ones; both proved). An abelian Z_N (N ≤ 6) on whole 16s with the minimal 10 + 126 makes every sector share one
   support; 15 classes make relations among the 13 charged-fermion observables (the exact Jacobian rank), and a
   fit of each to Part Y's masses and mixing at M_GUT misses by more than 100σ. With one more Higgs field there
-  are 81 such classes, counted but not fitted. The family number is no longer calculated: SO(10) is anomaly-free
+  are 81 such classes, and Part E5 fits every one at PS+15's M_I (5.7 × 10¹⁰ GeV, the SM-run masses and mixing):
+  none reaches the data, the closest (a single relation) by 34σ in the shipped search (extra seeds bring it to ~15σ, still
+  excluded). Abelian Z_N cannot make PS+15's flavour sector predictive; a non-abelian family symmetry is what is left. The family number is no longer calculated: SO(10) is anomaly-free
   for any number, and asymptotic freedom with the chain's scalars plus CP violation leave 3 to 5 (bounded).
 * *Part T14, the two-step left-right chain* SO(10) → 3221 → 3211 → SM, with B − L breaking below SU(2)_R. The
   family in M_BL is solved at two loops; with M_BL = M_R it returns the one-step chain (a self-check). The W_R
@@ -1090,6 +1092,27 @@ Pati–Salam with a light (15,2,2).**
   M_I sits just below μ₀ = 6.2 × 10¹⁰ GeV; the tree threshold λ_H − λ_HS²/λ_S has three unfixed quartics, so the Higgs
   row stays without a prediction. **Nothing fails; every remaining item is a coupling the sim does not fix, a tuning,
   or a symmetry it does not contain.**
+* *Part M2, one χ² per hypothesis.* Part U's labels become terms of one χ²: a test adds its pull² (Part M's errors, inputs
+  only and with theory), a trade a datum and an unknown, Part M's MSSM block (unification, b–τ, Higgs) its best χ² over
+  three unknowns; proton decay where it passes is a one-sided limit with T7's threshold band as ±1σ in ln τ; a fail with no
+  error model (a scale far beyond any threshold) is a hard fail, kept apart; M_W and sin²θ_eff are shared tests, at the
+  measured m_h for every hypothesis but the SM to M_P (whose m_h is its own prediction). **The joint χ² and Part U agree on
+  every hypothesis: only PS+15 survives, χ² = 1.0 for 3 degrees of freedom (0.3σ).** Its only test of its own is proton
+  decay, and T7's band (±7.3 in ln τ) leaves a margin of 0.5σ: pinning the GUT-scale thresholds would make it a real
+  test. Minimal SUSY SU(5) would pass statistically with theory errors (2.4σ); its hard fails (dimension-five proton
+  decay, the fermion masses) exclude it. The LR chain's χ² equals PS+15's; its hard fail is the v_R gap.
+
+**[unified/so10_ps15.py](unified/so10_ps15.py): the unified sim, the one hypothesis that fails nothing.** The same
+algorithm streamlined to SO(10) via Pati–Salam with the (15,2,2) near M_I, the inert doublet of a 16 and a PQ singlet
+(PS+15). [`tools/build_unified.py`](tools/build_unified.py) copies every routine and table it uses unchanged from
+`sims/so10_flavour.py`, and [`tests/test_unified.py`](tests/test_unified.py) fails if the file is not that build's
+output; only the stages that weighed several hypotheses (the SO(10) chain, the Yukawa tests, the dark matter, the
+scorecard, the ledger, the self-checks, the report) are rewritten for this one, in
+[`tools/unified_layer.py`](tools/unified_layer.py). About 5,900 lines instead of 12,700, nine report sections, 36
+self-checks, and the same numbers as the sim (M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, τ_p = 7.6 × 10³⁵ years,
+62 neutrino fits leaving δ_CP between 114° and 347°, joint χ² 1.0 for 3 degrees of freedom). Why every other route is
+excluded is not repeated: it is computed here and in the main script. Expected output:
+[results/unified/so10_ps15.txt](results/unified/so10_ps15.txt).
 
 ## What changed from production v1
 

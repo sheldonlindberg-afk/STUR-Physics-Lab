@@ -223,7 +223,8 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 ## Adjacent sims (sims/, one piece changed at a time)
 1. [x] so10_flavour: SO(10) in place of 3-3-1 (Parts D, E, R). Symmetric Yukawas (exact spinor algebra) remove the
        Part C survivor's prediction; minimal SO(10) x Z_N (N <= 6) gives 15 predictive classes, all excluded by fits
-       (> 100 sigma); family number bounded 3-5. Open: the 81 classes with one more Higgs field; several light doublets.
+       (> 100 sigma); family number bounded 3-5. Part E5: the 81 classes with one more Higgs field, fitted at PS+15's M_I, all excluded (closest 34 sigma).
+       Open: several light doublets; non-abelian family symmetries (A4, S4, Delta(27)) on the three 16s.
 2. [x] Part T14 (in so10_flavour): the two-step left-right chain SO(10) -> 3221 -> 3211 -> SM. M_R stays near 1e9 GeV
        for any M_BL, v_R <= M_R/g_R ~ 2e9 GeV: fails the neutrinos (37x short at the perturbative floor). Open: chains
        with SU(2)_R broken far higher, a 16_H for B - L, a 120 in the Yukawas.
@@ -263,6 +264,19 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
            discrete gauge symmetry for PQ quality and whether it also fixes the PQ singlet's coupling, the holomorphic
            Sigma Sigma D* D* terms in T15d, two-loop thresholds, and the neutrino fits redone with the (15,2,2) split.
 
+4. [x] The unified sim (unified/so10_ps15.py): the same algorithm for PS+15 alone, every routine copied unchanged by
+       tools/build_unified.py (a test checks it); its own CI job and expected output.
+
+## Phase 6: from survival to prediction (PS+15)
+- [x] Abelian flavour symmetries with one more Higgs field (Part E5): excluded. Next: a non-abelian family symmetry.
+- [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own test is proton decay, 0.5 sigma inside T7's band.
+- [ ] The PS+15 potential: the quartics that fix lambda_SM(M_I) (the Higgs mass), the (15,2,2) mass, the 126 share f,
+      and the inert doublet's splitting (T15g).
+- [ ] The GUT-scale thresholds from the potential, so the proton row becomes a sharp test; two-loop A_L; p -> e+ pi0
+      against p -> nubar K+ over the threshold band.
+- [ ] The inert doublet: its quartics in the freeze-out, its charged-neutral splitting, collider signatures; its
+      oblique corrections in Part M2.
+
 ## Round 6: does every stage lock into the next? (a consistency audit)
 The algorithm runs in one pass, but a pass is only meaningful if every stage reads the same physics as the stages it
 takes from. This round checks the handoffs, not the physics inside each Part.
@@ -288,13 +302,15 @@ Still open, in order:
    column; or a stage that embeds it in a unified group. Until then its family number is not credited.
 7. [ ] f_a from a PQ-charged potential instead of f_a = M_I, so the axion (Part V) and the neutrinos (Part Y4) read
    one B - L / PQ scale; at Y4's v_R (~1e13 GeV) the same identification overcloses post-inflation.
-8. [~] Fold the scorecard's conditions into Part M's chi^2 machinery (with theory errors), so the two judges agree:
+8. [x] Fold the scorecard's conditions into Part M's chi^2 machinery (with theory errors), so the two judges agree:
    Part M with theory errors lets SM criticality survive (2.95 sigma), Part U fails it (3.3 sigma, input errors).
-   Part M2 (in so10_flavour; WIP: expected output next): one chi^2 per hypothesis from Part U's labels. Tests carry
+   Part M2 (in so10_flavour): one chi^2 per hypothesis from Part U's labels. Tests carry
    Part M's pulls (inputs, inputs + theory); trades are absorbed (a datum and an unknown); Part M's MSSM block enters
    with its best chi^2 over three unknowns; proton decay where it passes is a one-sided limit with T7's threshold band
    as +-1 sigma in ln tau; fails with no error model are hard fails, kept apart; M_W and sin^2 theta_eff are shared
-   tests. Reports where the joint chi^2 and Part U disagree. Open: an oblique correction from the inert doublet once
+   tests, at the measured m_h except for the SM to M_P. Result: the two judges agree on every hypothesis; only PS+15
+   survives (chi^2 1.0, 3 dof, 0.3 sigma; the SM to M_P also fails the baryon asymmetry, so its Higgs row no longer
+   decides it). Its one test of its own, proton decay, has a 0.5 sigma margin inside T7's band. Open: an oblique correction from the inert doublet once
    its splitting is fixed; the neutrino fits' chi^2 with the (15,2,2) split.
 9. [ ] Part Y's neutrino fits at the LR+D chain's own scales (its neutrino row stays open until then), and the SO(10)
    sim's family bound with "no Landau pole below M_P" in place of asymptotic freedom.

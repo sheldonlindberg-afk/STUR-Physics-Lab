@@ -131,3 +131,14 @@ def test_full_run():
             if not ln.startswith("Elapsed")]
     assert mod.report(res).splitlines() == want
     json.dumps(mod.to_jsonable(res))
+
+
+def test_website_numbers_are_in_the_expected_output():
+    """Every number index.html shows for the unified sim (marked data-unified) appears in its expected output."""
+    expected = open(os.path.join(ROOT, "results", "unified", "so10_ps15.txt"), encoding="utf-8").read()
+    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    assert 'data-src="unified/so10_ps15.py"' in html, "the unified sim has no Copy button on the website"
+    shown = re.findall(r"<span data-unified>([^<]+)</span>", html)
+    assert shown
+    missing = [v for v in shown if v not in expected]
+    assert not missing, missing
