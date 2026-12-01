@@ -123,6 +123,7 @@ def strong_cp_core() -> Dict[str, Any]:
 def proton_core(flav: Dict[str, Any]) -> Dict[str, Any]:
     """Part Q's ingredients this hypothesis uses: the long-distance factor and Super-K's limits."""
     return {"A_L": proton_long_distance(flav["runner"], _float_inputs()),
+            "A_L_one_loop": proton_long_distance(flav["runner"], _float_inputs(), 1),
             "limit_e_pi0": _comparison("tau_p_e_pi0")[0], "limit_K_nu": _comparison("tau_p_K_nu")[0]}
 
 
@@ -284,6 +285,8 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
                    + ("" if sr["reaches"] else f" only within {100 * sr['worst_rel_miss']:.0f} %") + " (8 unknowns, 3 masses)")}
     if t15b.get("t15g"):
         row["H"], row["V"] = vacuum_condition_entries(t15b["t15g"], entry)
+    if t15b.get("t15h") and t15b["t15h"].get("viable"):
+        row["P"] = proton_potential_entry(t15b["t15h"], entry)
     conditions = {"U": "gauge unification", "B": "b-tau unification", "H": "Higgs mass", "N": "neutrino masses",
                   "P": "proton decay", "A": "baryon asymmetry", "T": "strong CP", "V": "vacuum stability",
                   "D": "dark matter", "F": "fermion masses"}
@@ -505,6 +508,17 @@ def self_checks_ps15(res: Dict[str, Any], steps: int) -> List[Tuple[str, bool, s
             " (lambda_SM(M_I) = 0 by bisection) equals Part U's m_h(lambda(M_I) = 0)",
             g15c["hessian_agree"] == g15c["draws"] and g15c["valley_dev"] < tol * 100 and dev_b < num("check_survey_tol") * 10,
             f"{g15c['hessian_agree']}/{g15c['draws']} agree, valley {g15c['valley_dev']:.0e}, bound {dev_b:.0e}")
+    h15c = t15b.get("t15h")
+    if h15c and h15c.get("viable"):
+        add("T15h: the (15,2,2) light condition holds at every kept point, and the leading-log responses the scan"
+            " uses are linear (a full two-loop solve at the opposite sign)",
+            h15c["light15"]["residual"] < tol and h15c["nonlinearity"] < num("t15h_linear_tol"),
+            f"residual {h15c['light15']['residual']:.0e}, nonlinearity {h15c['nonlinearity']:.2f}")
+    pa_ = LITERATURE["proton_decay_AL_two_loop"]["value"]["printed_exponents"]
+    add("A_L at two loops: one gamma_1 (Nihei-Arafune) with the script's QCD beta gives their printed exponents"
+        " for n_f = 4 and 5 exactly, and the leading one is Part Q's 2 c_3/b0",
+        all(proton_al_exponents(int(nf_)) == (Fr(2, 1) / qcd_beta(int(nf_))[0], Fr(v_)) for nf_, v_ in pa_.items()),
+        f"A_L = {res['proton_decay']['A_L']:.4f} (one loop {res['proton_decay']['A_L_one_loop']:.4f})")
     two = s10["chains"][CHAIN]["loop2"]
     add("PS+15 at two loops: the solved M_I, M_GUT and alpha_GUT satisfy the matching conditions", two["consistent"]
         and two["residual"] < num("unif_tol") * 100, f"residual {two['residual']:.1e}")
@@ -602,7 +616,12 @@ def report(res: Dict[str, Any]) -> str:
     w("3. PROTON DECAY (Part Q at the chain's scales)")
     w("-" * 78)
     w(f"  p -> e+ pi0: tau = {t15['tau_p_years']:.1e} years at M_I (working point: {wp.get('tau_p_years', math.nan):.1e}),"
-      f" against Super-K's {pdk['limit_e_pi0']:.1e} (A_L = {pdk['A_L']:.3f}, one loop).")
+      f" against Super-K's {pdk['limit_e_pi0']:.1e} (A_L = {pdk['A_L']:.3f}, two loops).")
+    h15r = (res.get("so10_ps15_scan") or {}).get("t15h")
+    if h15r and h15r.get("viable"):
+        tq_ = h15r["tau_p_quantiles"]
+        w(f"  Over the potential's GUT spectrum (Part T15h, section 5): median {tq_[1]:.1e} years ({tq_[0]:.0e}-{tq_[2]:.0e}),"
+          f" {100 * h15r['frac_proton_ok']:.0f} % of viable potentials above Super-K.")
     w("")
     w("4. THE FERMION MASSES (Part Y at M_I)")
     w("-" * 78)
@@ -652,6 +671,9 @@ def report(res: Dict[str, Any]) -> str:
         if td.get("higgs"):
             hg = td["higgs"]
             w(f"  The Higgs: the measured mass needs lambda_SM(M_I) = {hg['lambda_SM_at_MI']:+.4f} at M_I = {hg['M_I']:.1e} GeV.")
+        if t15b.get("t15h") and t15b["t15h"].get("viable"):
+            for ln_ in report_t15h(t15b["t15h"]):
+                w(ln_)
         if t15b.get("t15g"):
             for ln_ in report_t15g(t15b["t15g"]):
                 w(ln_)

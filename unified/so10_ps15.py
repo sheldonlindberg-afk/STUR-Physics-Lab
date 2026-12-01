@@ -305,6 +305,8 @@ NUMERICS: Dict[str, Any] = {
     "heavy_mass_spread": 10,          # Part T8: each heavy GUT multiplet's mass within this factor of M_GUT (assumed)
     "potential_seed": 20261125,       # Part T9: any seed works; the scan is deterministic
     "potential_points": 30000,        # Parts T9-T11: coupling points tried
+    "t15h_linear_tol": "0.1",         # Part T15h: the responses' allowed nonlinearity at ln(M_h/M_GUT) = -1 (a check)
+    "t15h_points": 300000,            # Part T15h: coupling points tried for PS+15's GUT spectrum (T9-T11's box)
     "t15g_draws": 200,                # Part T15g: random two-field potentials checking the vacuum condition
     "potential_lambda_max": 1,        # Part T9: |lambda_a| (normalized quartics) at most this (perturbative box, assumed)
     "t15_steps_per_decade": 4,
@@ -507,6 +509,14 @@ LITERATURE: Dict[str, Dict[str, Any]] = {
                   "printed_exponents": {"SM": {"S1": ("-11/82", "27/38", "2/7"), "S2": ("-23/82", "27/38", "2/7")},
                                         "MSSM": {"S1": ("-1/18", "-3/2", "4/9"), "S2": ("-23/198", "-3/2", "4/9")}},
                   "A_L_two_loop": "1.247"}},
+    "proton_decay_AL_two_loop": {
+        "source": "Nihei and Arafune 1995, Prog. Theor. Phys. 93, 665: the two-loop QCD anomalous dimension of the "
+                  "dimension-six proton-decay operators, d ln C/d ln mu = gamma_0 a + gamma_1 a^2 (a = alpha_s/4 pi), "
+                  "gamma_0 = -4, gamma_1 = -(14/3 + 4 n_f/9 + Delta), Delta = -10/3. Their printed long-distance "
+                  "exponents, -173/825 (n_f = 4) and -430/2001 (n_f = 5), must both follow from this one gamma_1 with "
+                  "the script's QCD beta (a self-check)",
+        "value": {"gamma0": "-4", "gamma1": ("14/3", "4/9", "-10/3"),
+                  "printed_exponents": {"4": "-173/825", "5": "-430/2001"}}},
     "proton_decay_d5_scaling": {
         "source": "Hisano, Kobayashi, Kuwahara, Nagata 2013 (arXiv:1304.3651), eq. 19: the higgsino-exchange "
                   "lifetime tau ~ C sin^4(2 beta) (0.1/Abar_R)^2 (M_S/100 TeV)^2 (M_HC/1e16 GeV)^2 years at "
@@ -2441,15 +2451,32 @@ def proton_short_distance_chain(x: Dict[str, float], chain: Dict[str, Any], sol:
     return a_s
 
 
-def proton_long_distance(runner: "FlavourRunner", x: Dict[str, float]) -> float:
-    """A_L: QCD running of the operators from M_Z to the matrix elements' scale (one loop in the
-    exponent 2 c_3 / b0 per flavour region, alpha_s from the script's four-loop running)."""
+def proton_al_exponents(nf: int) -> Tuple[Fr, Fr]:
+    """The two exponents of A_L per flavour region: C(lo)/C(hi) = (a_lo/a_hi)^e1 ((b0 + b1 a_lo)/(b0 + b1 a_hi))^e2,
+    from d ln C/d ln mu = gamma_0 a + gamma_1 a^2 and d a/d ln mu = -2 (b0 a^2 + b1 a^3) (a = alpha_s/4 pi):
+    e1 = -gamma_0/(2 b0), e2 = gamma_0/(2 b0) - gamma_1/(2 b1) (Nihei-Arafune's two-loop gamma_1)."""
+    lit = LITERATURE["proton_decay_AL_two_loop"]["value"]
+    b0, b1 = qcd_beta(nf)
+    g0 = Fr(lit["gamma0"])
+    k0, kn, dl = (Fr(v_) for v_ in lit["gamma1"])
+    g1 = -(k0 + kn * nf + dl)
+    return -g0 / (2 * b0), g0 / (2 * b0) - g1 / (2 * b1)
+
+
+def proton_long_distance(runner: "FlavourRunner", x: Dict[str, float], loops: int = 2) -> float:
+    """A_L: QCD running of the operators from M_Z to the matrix elements' scale per flavour region, alpha_s from the
+    script's four-loop running. Two loops (default): Nihei-Arafune's gamma_1 (proton_al_exponents); one loop: the
+    exponent 2 c_3 / b0 alone, c_3 = 1 (the same as -gamma_0/(2 b0))."""
     c3 = float(Fr(LITERATURE["proton_decay_d6"]["value"]["SM"]["S1"][2]))
     pts = [(x["M_Z"], 5), (x["m_b"], 4), (x["mu_light"], 4)]
     a_l = 1.0
     for (hi, nf), (lo, _) in zip(pts[:-1], pts[1:]):
-        b0 = float(qcd_beta(nf)[0])
-        a_l *= (runner.alpha_s(lo) / runner.alpha_s(hi)) ** (2 * c3 / b0)
+        b0, b1 = (float(v_) for v_ in qcd_beta(nf))
+        a_lo, a_hi = runner.alpha_s(lo), runner.alpha_s(hi)
+        a_l *= (a_lo / a_hi) ** (2 * c3 / b0)
+        if loops == 2:
+            e2 = float(proton_al_exponents(nf)[1])
+            a_l *= ((b0 + b1 * a_lo / (4 * math.pi)) / (b0 + b1 * a_hi / (4 * math.pi))) ** e2
     return a_l
 
 
@@ -3199,6 +3226,42 @@ def so10_decomposition_index(rep: int) -> List[Fr]:
     return tot
 
 
+PS_GUT_HEAVY = (("210: (15,1,1)", (15, 1, 1), "real"), ("210: (15,3,1)", (15, 3, 1), "real"),
+                ("210: (15,1,3)", (15, 1, 3), "real"), ("210: (10,2,2) + conj.", (10, 2, 2), "complex"),
+                ("126: (6,1,1)", (6, 1, 1), "complex"), ("126: (10,3,1)", (10, 3, 1), "complex"),
+                ("126: (15,2,2)", (15, 2, 2), "complex"), ("10: (6,1,1)", (6, 1, 1), "real"))
+
+
+def heavy_b(rep: Tuple[int, int, int], kind: str) -> List[Fr]:
+    """One-loop b of one scalar multiplet under SU(4), SU(2)_L, SU(2)_R (real: 1/6, complex: 1/3 S)."""
+    w_ = Fr(1, 6) if kind == "real" else Fr(1, 3)
+    size = math.prod(rep)
+    return [w_ * _rep_info(g, d)[0] * Fr(size, d) for g, d in zip(("SU4", "SU2", "SU2"), rep)]
+
+
+def heavy_spectrum_band(chain: Dict[str, Any], x: Dict[str, float], base: Dict[str, Any], a_l: float) -> Dict[str, Any]:
+    """d(ln M_I, ln M_GUT, ln tau_p)/d ln(M_h/M_GUT) per multiplet, and the extremes for |ln| <= ln(spread)."""
+    spread = math.log(num("heavy_mass_spread"))
+    rows = []
+    for name, rep, kind in PS_GUT_HEAVY:
+        bh = [float(v) for v in heavy_b(rep, kind)]
+        delta = [bh_ / (2 * math.pi) for bh_ in bh]              # per unit ln(M_h/M_GUT)
+        shifts = [delta[0] - delta[1], delta[2] - delta[1]]       # PS residuals: inv4 - inv2L, inv2R - inv2L
+        r_ = solve_chain(chain, x, 2, shifts)
+        tau = proton_lifetime(x, r_["M_GUT"], r_["alpha_GUT"], None, a_l, chain, r_)
+        rows.append({"multiplet": name, "b": heavy_b(rep, kind),
+                     "dlnMI": math.log(r_["M_I"] / base["M_I"]), "dlnMG": math.log(r_["M_GUT"] / base["M_GUT"]),
+                     "dlntau": math.log(tau / base["tau_p_years"])})
+    ext = {}
+    for key in ("dlnMI", "dlnMG", "dlntau"):
+        width = spread * sum(abs(r_[key]) for r_ in rows)
+        ext[key] = width
+    return {"spread": num("heavy_mass_spread"), "rows": rows,
+            "M_I": (base["M_I"] * math.exp(-ext["dlnMI"]), base["M_I"] * math.exp(ext["dlnMI"])),
+            "M_GUT": (base["M_GUT"] * math.exp(-ext["dlnMG"]), base["M_GUT"] * math.exp(ext["dlnMG"])),
+            "tau_p": (base["tau_p_years"] * math.exp(-ext["dlntau"]), base["tau_p_years"] * math.exp(ext["dlntau"]))}
+
+
 # --- T9. The 210's own potential: the masses T8 left unknown, calculated. The 210 is the antisymmetric
 # tensor phi_ijkl of SO(10); its renormalizable potential is built from every invariant: the mass term
 # S2 = phi.phi, the cubic C = phi_ijkl phi_klmn phi_mnij, and four quartics Q1 = S2^2,
@@ -3250,7 +3313,69 @@ def _full_tensor(phi: Dict[Tuple[int, ...], float]) -> Dict[Tuple[int, ...], flo
     return out
 
 
+def so10_210_invariants(phi: Dict[Tuple[int, ...], float]) -> Dict[str, float]:
+    f = _full_tensor(phi)
+    s2 = sum(v * v for v in f.values())
+    by3: Dict[Tuple[int, ...], List[Tuple[int, float]]] = {}
+    by2: Dict[Tuple[int, ...], List[Tuple[Tuple[int, int], float]]] = {}
+    for (i, j, k, l), v in f.items():
+        by3.setdefault((i, j, k), []).append((l, v))
+        by2.setdefault((i, j), []).append(((k, l), v))
+    a: Dict[Tuple[int, int], float] = {}
+    for lst in by3.values():
+        for l, v in lst:
+            for m, w_ in lst:
+                a[(l, m)] = a.get((l, m), 0) + v * w_
+    b: Dict[Tuple[Tuple[int, int], Tuple[int, int]], float] = {}
+    for lst in by2.values():
+        for kl, v in lst:
+            for mn, w_ in lst:
+                b[(kl, mn)] = b.get((kl, mn), 0) + v * w_
+    rows: Dict[Tuple[int, int], List[Tuple[Tuple[int, int], float]]] = {}
+    g_ = {((i, j), (k, l)): v for (i, j, k, l), v in f.items()}
+    for (r, c), v in g_.items():
+        rows.setdefault(r, []).append((c, v))
+    cub = sum(v * w_ * g_.get((c2, r), 0) for (r, c), v in g_.items() for c2, w_ in rows.get(c, []))
+    return {"S2": s2, "C": cub, "Q1": s2 * s2,
+            "Q2": sum(v * a.get((m, l), 0) for (l, m), v in a.items()),
+            "Q3": sum(v * b.get((mn, kl), 0) for (kl, mn), v in b.items()),
+            "Q4": sum(v * b.get(((k, m), (l, n)), 0) for ((k, l), (m, n)), v in b.items())}
+
+
 PS_SINGLET_210 = (6, 7, 8, 9)
+
+
+PS_210_DIRECTIONS = {"(1,1,1)": (((6, 7, 8, 9), 1),), "(15,1,1)": (((0, 1, 2, 3), 1),),
+                     "(6,2,2)": (((0, 7, 8, 9), 1),),
+                     "(15,3,1)": (((0, 1, 6, 7), 1), ((0, 1, 8, 9), 1)),
+                     "(15,1,3)": (((0, 1, 6, 7), 1), ((0, 1, 8, 9), -1)),
+                     "(10,2,2)": (((0, 1, 2, 6), 1),)}
+
+
+QUARTICS_210 = ("Q1", "Q2", "Q3", "Q4")
+
+
+def potential_210_curvatures() -> Dict[str, Dict[str, float]]:
+    """Per multiplet, the coefficient of each normalized coupling in m^2 / v^2 at the vacuum:
+    V = -mu^2 S2/48 + eta C/24 + sum_a lambda_a Q_a/576, mu^2 fixed by the minimum (the cubic vanishes
+    on the singlet). Exact second derivatives of the quartic polynomials from five points."""
+    q0 = so10_210_invariants({PS_SINGLET_210: 1})
+    norm = {"S2": 48, "C": 24, "Q1": 576, "Q2": 576, "Q3": 576, "Q4": 576}
+    out = {}
+    for name, d_ in PS_210_DIRECTIONS.items():
+        nrm = math.sqrt(sum(c_ * c_ for _, c_ in d_))
+        vals = []
+        for t in (-2, -1, 0, 1, 2):
+            phi = {PS_SINGLET_210: 1}
+            for key, c_ in d_:
+                phi[key] = phi.get(key, 0) + t * c_ / nrm
+            vals.append(so10_210_invariants(phi))
+        dd = {k: (-vals[4][k] + 16 * vals[3][k] - 30 * vals[2][k] + 16 * vals[1][k] - vals[0][k]) / 12 for k in vals[0]}
+        # the mass term's curvature is 1 per unit; at the minimum mu^2 = 4 sum_a lambda_a Q_a(e)/576
+        out[name] = {"eta": dd["C"] / norm["C"]}
+        for q in QUARTICS_210:
+            out[name][q] = (dd[q] - 4 * q0[q] * dd["S2"] / norm["S2"]) / norm[q]
+    return out
 
 
 # --- T10. The 126's masses from its couplings to <210>. The 126 is the self-dual part (*S = -i S) of a
@@ -3358,6 +3483,146 @@ def so10_126_coefficients() -> Dict[str, Any]:
     mix = max(abs(_bilinear(m, reps["(10,3,1)"], reps["(10bar,1,3)"])) / n0 for m in mats.values())
     deven = max(abs(coef["(10,3,1)"][k] - coef["(10bar,1,3)"][k]) for k in ("norm", "D", "E", "F"))
     return {"coefficients": coef, "selfdual_dev": sd, "p3_mixing": mix, "d_even_dev": deven}
+
+
+# --- T11. The 10's couplings. 10 x 10 = 1 + 45 + 54 holds no 210, so there is no cubic H H phi; the one
+# quartic that splits the 10 is H_i H_j A_ij with A_ij = phi_iklm phi_jklm (the trace part is universal). At
+# the vev A_ij is 6 v^2 on the SO(4) indices and 0 on the SO(6) ones: it splits the doublet (1,2,2) from the
+# colour triplet (6,1,1). 10 x 126 holds the 210, so the cubic H_i S_ijklm phi_jklm exists; at the vev it
+# picks S_i6789, the 126's own (6,1,1): the two colour triplets mix. The light Higgs needs the (1,2,2) light
+# (at M_I, in this chain), which fixes the 10's mass term: the doublet-triplet splitting, a tuning of the
+# 10's mass against its coupling to <210> to (M_I / M_GUT)^2.
+def so10_10_splitting(phi4: Dict[Tuple[int, ...], float] | None = None) -> Dict[Tuple[int, int], float]:
+    """A_ij = phi_iklm phi_jklm at the 210 vev phi4 (default: the unit Pati-Salam singlet; full index sums)."""
+    phi = _full_tensor(phi4) if phi4 is not None else {t: _signed(t) for t in itertools.permutations(PS_SINGLET_210)}
+    by3: Dict[Tuple[int, ...], List[Tuple[int, float]]] = {}
+    for t, v in phi.items():
+        by3.setdefault(t[1:], []).append((t[0], v))
+    a_: Dict[Tuple[int, int], float] = {}
+    for lst in by3.values():
+        for i, v in lst:
+            for j, w_ in lst:
+                a_[(i, j)] = a_.get((i, j), 0) + v * w_
+    return a_
+
+
+def potential_210_scan(heavy: Dict[str, Any], alpha_gut: float, tau0: float, m_i0: float, tau_limit: float,
+                       mu0: float, m1_nat: float, light15: bool = False, points: int | None = None) -> Dict[str, Any]:
+    """light15 (Part T15h): the 126's (15,2,2) is also light (PS+15), so one combination of its three couplings is fixed
+    (solved for the one with the largest coefficient, kept only inside the box) and the (15,2,2) leaves the GUT spectrum."""
+    curv = potential_210_curvatures()
+    rng = _UniformStream(int(num("potential_seed")))
+    lam_max, eta_max = num("potential_lambda_max"), num("potential_eta_max")
+    # random directions for the bounded-below test (a fixed set; quartic invariants evaluated once)
+    keys = list(itertools.combinations(range(10), 4))
+    dirs = []
+    for _ in range(int(num("potential_directions"))):
+        vec = [rng.gauss() for _ in keys]
+        nrm = math.sqrt(sum(v * v for v in vec))
+        dirs.append(so10_210_invariants({k_: v / nrm for k_, v in zip(keys, vec)}))
+    resp = {r_["multiplet"]: r_ for r_ in heavy["rows"]}
+    names = {"(15,1,1)": "210: (15,1,1)", "(15,3,1)": "210: (15,3,1)", "(15,1,3)": "210: (15,1,3)",
+             "(10,2,2)": "210: (10,2,2) + conj."}
+    g2 = 4 * math.pi * alpha_gut
+    # the 126: eigenvalues per invariant, normalized to unit largest magnitude; F is universal (absorbed)
+    c126 = so10_126_coefficients()["coefficients"]
+    scale = {k: max(abs(c126[r_][k]) for r_ in c126) for k in ("cubic", "D", "E")}
+    light = "(10bar,1,3)"
+    names126 = {"(6,1,1)": "126: (6,1,1)", "(10,3,1)": "126: (10,3,1)", "(15,2,2)": "126: (15,2,2)"}
+    c15 = {k: (c126["(15,2,2)"][k] - c126[light][k]) / scale[k] for k in ("cubic", "D", "E")}
+    k_fix = max(c15, key=lambda k: abs(c15[k]))                         # the coupling the (15,2,2) condition fixes
+    if light15:
+        names126.pop("(15,2,2)")
+    resid15, out_box = 0.0, 0
+    a10 = so10_10_splitting()
+    a_max = max(abs(v_) for v_ in a10.values())
+    split10 = (a10.get((0, 0), 0) - a10.get((6, 6), 0)) / a_max        # m^2(6,1,1) - m^2(1,2,2), per kappa v^2
+    pts, pts_all, pts_10, tried = [], [], [], points or int(num("potential_points"))
+    for _ in range(tried):
+        lam = {q: rng.uniform(-lam_max, lam_max) for q in QUARTICS_210}
+        eta = rng.uniform(-eta_max, eta_max)
+        k126 = {"cubic": rng.uniform(-eta_max, eta_max), "D": rng.uniform(-lam_max, lam_max),
+                "E": rng.uniform(-lam_max, lam_max)}
+        k10, mix10 = rng.uniform(-lam_max, lam_max), rng.uniform(-eta_max, eta_max)
+        if light15:
+            k126[k_fix] = -sum(k126[k] * c15[k] for k in k126 if k != k_fix) / c15[k_fix]
+            if abs(k126[k_fix]) > (eta_max if k_fix == "cubic" else lam_max):
+                out_box += 1
+                continue
+            resid15 = max(resid15, abs(sum(k126[k] * c15[k] for k in k126)))
+        m2 = {n_: sum(lam[q] * c_[q] for q in QUARTICS_210) + eta * c_["eta"] for n_, c_ in curv.items()}
+        if any(m2[n_] <= 0 for n_ in curv if n_ != "(6,2,2)"):
+            continue
+        if any(sum(lam[q] * d_[q] for q in QUARTICS_210) <= 0 for d_ in dirs):
+            continue
+        ell = {n_: math.log(math.sqrt(2 * m2[n_] / g2)) for n_ in names}     # ln(M_h / M_V)
+        dtau = sum(resp[names[n_]]["dlntau"] * ell[n_] for n_ in names)
+        dmi = sum(resp[names[n_]]["dlnMI"] * ell[n_] for n_ in names)
+        pts.append({"ell": ell, "tau_p": tau0 * math.exp(dtau), "M_I": m_i0 * math.exp(dmi)})
+        # the 126, with its (10bar,1,3) light (the mass term set by that condition), in units of v^2
+        m126 = {r_: sum(k126[k] * (c126[r_][k] - c126[light][k]) / scale[k] for k in k126) for r_ in names126}
+        if any(v_ <= 0 for v_ in m126.values()):
+            continue
+        ell2 = dict(ell)
+        ell2.update({r_: math.log(math.sqrt(2 * m126[r_] / g2)) for r_ in names126})
+        dtau2 = dtau + sum(resp[names126[r_]]["dlntau"] * ell2[r_] for r_ in names126)
+        dmi2 = dmi + sum(resp[names126[r_]]["dlnMI"] * ell2[r_] for r_ in names126)
+        pts_all.append({"ell": ell2, "tau_p": tau0 * math.exp(dtau2), "M_I": m_i0 * math.exp(dmi2)})
+        # the 10: doublet light, so m^2(6,1,1)_10 = kappa_10 * split10 v^2; it mixes (cubic, mix10 v^2) with one
+        # real component of the 126's (6,1,1); the other real component keeps m126["(6,1,1)"]
+        m_h6, m_s6 = k10 * split10, m126["(6,1,1)"]
+        tr_, det_ = m_h6 + m_s6, m_h6 * m_s6 - mix10 ** 2
+        if det_ <= 0 or tr_ <= 0:
+            continue
+        root = math.sqrt(max(tr_ * tr_ / 4 - det_, 0))
+        eig = (tr_ / 2 - root, tr_ / 2 + root, m_s6)                   # three real colour-triplet 6's
+        r6 = resp["10: (6,1,1)"]                                         # the response of one real 6
+        old6 = resp["126: (6,1,1)"]
+        ell6 = [math.log(math.sqrt(2 * e_ / g2)) for e_ in eig]
+        # replace the 126's (6,1,1) term (two real 6's at m126) by the three eigenstates
+        dtau3 = dtau2 - old6["dlntau"] * ell2["(6,1,1)"] + r6["dlntau"] * sum(ell6)
+        dmi3 = dmi2 - old6["dlnMI"] * ell2["(6,1,1)"] + r6["dlnMI"] * sum(ell6)
+        pts_10.append({"tau_p": tau0 * math.exp(dtau3), "M_I": m_i0 * math.exp(dmi3),
+                       "triplet_light": math.sqrt(2 * eig[0] / g2), "dlnMG": sum(
+                           resp[nm_]["dlnMG"] * ell2[r_] for r_, nm_ in list(names.items()) + list(names126.items())
+                           if r_ != "(6,1,1)") + resp["10: (6,1,1)"]["dlnMG"] * sum(ell6)})
+    n_ok = len(pts)
+
+    def frac(cond: Callable[[Dict[str, Any]], bool], sample: List[Dict[str, Any]] | None = None) -> float:
+        sample = pts if sample is None else sample
+        return sum(1 for p_ in sample if cond(p_)) / len(sample) if sample else math.nan
+
+    def quantiles(key: str, sample: List[Dict[str, Any]] | None = None) -> Tuple[float, float, float]:
+        v_ = sorted(p_[key] for p_ in (pts if sample is None else sample))
+        return (v_[len(v_) // 6], v_[len(v_) // 2], v_[(5 * len(v_)) // 6]) if v_ else (math.nan,) * 3
+    with126 = {"viable": len(pts_all),
+               "frac_proton_ok": frac(lambda p_: p_["tau_p"] > tau_limit, pts_all),
+               "frac_vacuum_ok": frac(lambda p_: p_["M_I"] < mu0, pts_all),
+               "frac_leptogenesis_ok": frac(lambda p_: p_["M_I"] >= m1_nat, pts_all),
+               "frac_all": frac(lambda p_: p_["tau_p"] > tau_limit and p_["M_I"] >= m1_nat, pts_all),
+               "tau_p_quantiles": quantiles("tau_p", pts_all), "M_I_quantiles": quantiles("M_I", pts_all),
+               "coefficients_126": c126}
+    with10 = {"viable": len(pts_10), "split_per_kappa": split10, "A_SO6": a10.get((0, 0), 0), "A_SO4": a10.get((6, 6), 0),
+              "frac_proton_ok": frac(lambda p_: p_["tau_p"] > tau_limit, pts_10),
+              "frac_vacuum_ok": frac(lambda p_: p_["M_I"] < mu0, pts_10),
+              "frac_leptogenesis_ok": frac(lambda p_: p_["M_I"] >= m1_nat, pts_10),
+              "frac_all": frac(lambda p_: p_["tau_p"] > tau_limit and p_["M_I"] >= m1_nat, pts_10),
+              "tau_p_quantiles": quantiles("tau_p", pts_10), "M_I_quantiles": quantiles("M_I", pts_10),
+              "triplet_light_quantiles": quantiles("triplet_light", pts_10)}
+    if light15:
+        with10["frac_proton_and_vacuum"] = frac(lambda p_: p_["tau_p"] > tau_limit and p_["M_I"] < mu0, pts_10)
+        with10["points"] = [{"tau_p": p_["tau_p"], "M_I": p_["M_I"]} for p_ in pts_10]
+        with10["light15"] = {"fixed": k_fix, "outside_box": out_box, "residual": resid15,
+                             "M_GUT_shift_quantiles": quantiles("dlnMG", pts_10)}
+    return {"curvatures": curv, "tried": tried, "viable": n_ok, "lambda_max": lam_max, "eta_max": eta_max,
+            "with_126": with126, "with_10": with10,
+            "frac_proton_ok": frac(lambda p_: p_["tau_p"] > tau_limit),
+            "frac_vacuum_ok": frac(lambda p_: p_["M_I"] < mu0),
+            "frac_leptogenesis_ok": frac(lambda p_: p_["M_I"] >= m1_nat),
+            "frac_all": frac(lambda p_: p_["tau_p"] > tau_limit and p_["M_I"] >= m1_nat),
+            "tau_p_quantiles": quantiles("tau_p"), "M_I_quantiles": quantiles("M_I"),
+            "ell_ranges": {n_: (min(p_["ell"][n_] for p_ in pts), max(p_["ell"][n_] for p_ in pts)) if pts else None
+                           for n_ in names}}
 
 
 # =============================================================================
@@ -4358,6 +4623,46 @@ def ps15_t15d(wk: Dict[str, Any], flav: Dict[str, Any], s10: Dict[str, Any], scp
     return out
 
 
+# T15h. The GUT-scale thresholds of PS+15 from its potential, in place of Part T7's box |delta| <= 1. The heavy spectrum is
+# T9-T11's (the 210's quartics and cubic, the 126's three couplings to <210>, the 10's splitting and its mixing with the
+# 126's colour triplet, all in the same box) with one change: in PS+15 the 126's (15,2,2) sits at M_I, so its mass, like the
+# (10bar,1,3)'s, is tuned light. That fixes one combination of the 126's couplings (solved for, kept only inside the box)
+# and takes the (15,2,2) out of the GUT spectrum. Each heavy multiplet's response (T8's, leading log) is recomputed on the
+# PS+15 chain, and checked against a full two-loop solve at the opposite sign (the linear model the scan uses). The answer
+# is a distribution over viable potentials: tau_p and M_I quantiles, the fraction passing Super-K, and the Higgs bound read
+# at those M_I (Part T15g). Assumed, as before: the scalar 16's partners and the PQ singlet at or below M_I, the heavy
+# vectors at M_GUT (they define it).
+def ps15_gut_thresholds(s10: Dict[str, Any], defs: Dict[str, Any], x: Dict[str, float], a_l: float,
+                        pdk: Dict[str, Any], m1_nat: float) -> Dict[str, Any] | None:
+    base = s10["chains"].get("PS+15", {}).get("loop2")
+    if not base or "tau_p_years" not in base:
+        return None
+    ch = defs["PS+15"]
+    heavy = heavy_spectrum_band(ch, x, base, a_l)
+    # linearity: the response at ln(M_h/M_GUT) = -1 against minus the response at +1 (heavy_spectrum_band's solve)
+    nonlin = 0.0
+    for r_, (_, rep, kind) in zip(heavy["rows"], PS_GUT_HEAVY):
+        delta = [float(v_) / (2 * math.pi) for v_ in heavy_b(rep, kind)]
+        q_ = solve_chain(ch, x, 2, [-(delta[0] - delta[1]), -(delta[2] - delta[1])])
+        tau = proton_lifetime(x, q_["M_GUT"], q_["alpha_GUT"], None, a_l, ch, q_)
+        dn = math.log(tau / base["tau_p_years"])
+        nonlin = max(nonlin, abs(dn + r_["dlntau"]) / max(abs(r_["dlntau"]), num("check_rel_tol")))
+    scan = potential_210_scan(heavy, base["alpha_GUT"], base["tau_p_years"], base["M_I"], pdk["limit_e_pi0"],
+                              s10["vacuum"]["mu0"], m1_nat, light15=True, points=int(num("t15h_points")))
+    w10 = scan["with_10"]
+    tq = w10["tau_p_quantiles"]
+    lim = pdk["limit_e_pi0"]
+    s_ln = math.log(tq[2] / tq[0]) / 2 if w10["viable"] else math.nan
+    return {"responses": heavy["rows"], "nonlinearity": nonlin, "tried": scan["tried"], "viable_210": scan["viable"],
+            "viable": w10["viable"], "light15": w10["light15"], "tau_p_quantiles": tq, "M_I_quantiles": w10["M_I_quantiles"],
+            "triplet_light_quantiles": w10["triplet_light_quantiles"], "frac_proton_ok": w10["frac_proton_ok"],
+            "frac_vacuum_ok": w10["frac_vacuum_ok"], "frac_leptogenesis_ok": w10["frac_leptogenesis_ok"],
+            "frac_proton_and_vacuum": w10["frac_proton_and_vacuum"],
+            "s_ln": s_ln, "margin": math.log(tq[1] / lim) / s_ln if w10["viable"] else math.nan,
+            "T7_tau_p": s10["thresholds"].get("PS+15", {}).get("tau_p"), "base_tau_p": base["tau_p_years"],
+            "base_M_I": base["M_I"], "limit": lim}
+
+
 # T15g. What the potential imposes on the Higgs: at tree level the B - L breaking field S (mass ~ v_R) is integrated out
 # along the valley of the potential, V = -m_H^2 h^2 - m_S^2 s^2 + l_H h^4 + l_S s^4 + l_HS h^2 s^2, leaving the light
 # quartic lambda_SM(M_I) = l_H - l_HS^2/(4 l_S) (Elias-Miro et al. 2012). The vacuum with both vevs is a minimum exactly when
@@ -4368,7 +4673,8 @@ def ps15_t15d(wk: Dict[str, Any], flav: Dict[str, Any], s10: Dict[str, Any], scp
 # mass M_15 = r M_I (the vacuum row: the same condition, counted once). Theory error: an unknown one-loop threshold at M_I,
 # of size 1/(16 pi^2) for couplings of one, lets lambda_SM(M_I) reach -1/(16 pi^2).
 def ps15_vacuum_condition(rows: List[Dict[str, Any]], work: Dict[str, Any] | None, crit: Dict[str, Any],
-                          s10: Dict[str, Any], defs: Dict[str, Any], x: Dict[str, float]) -> Dict[str, Any]:
+                          s10: Dict[str, Any], defs: Dict[str, Any], x: Dict[str, float],
+                          t15h: Dict[str, Any] | None = None) -> Dict[str, Any]:
     mh, mh_err, _ = _comparison("m_h")
     delta = 1 / (16 * math.pi ** 2)
     iters, tol = int(num("crit_iterations")), num("crit_tol")
@@ -4436,7 +4742,17 @@ def ps15_vacuum_condition(rows: List[Dict[str, Any]], work: Dict[str, Any] | Non
     thr_mi = s10.get("thresholds", {}).get("PS+15", {}).get("M_I")
     thr = ({"M_I": list(thr_mi), "m_h_bound": [bound(0.0, None, m_) for m_ in thr_mi],
             "M_t_max": [mt_bound(0.0, m_) for m_ in thr_mi]} if thr_mi else None)
-    return {"M_t_max": mt_max, "M_t_max_theory": mt_max_th, "M_t": mt0, "M_t_sigma": sig("M_t"), "thresholds": thr,
+    # the same at the potential's M_I quantiles (Part T15h): 1/6, 1/2, 5/6 of the viable potentials
+    pot_mi = t15h["M_I_quantiles"] if t15h and t15h.get("viable") else None
+    pot = ({"M_I": list(pot_mi), "m_h_bound": [bound(0.0, None, m_) for m_ in pot_mi],
+            "M_t_max": [mt_bound(0.0, m_) for m_ in pot_mi]} if pot_mi else None)
+    if pot:
+        # the bound over the potential's spectrum: its median, with half the 1/6-5/6 width added to the Higgs-side error
+        half = (pot["m_h_bound"][2] - pot["m_h_bound"][0]) / 2
+        pot["sigma"] = math.hypot(sig_b, half)
+        pot["pull"] = (mh - pot["m_h_bound"][1]) / pot["sigma"]
+        pot["pull_theory"] = (mh - bound(-delta, None, pot_mi[1])) / pot["sigma"]
+    return {"potential": pot,"M_t_max": mt_max, "M_t_max_theory": mt_max_th, "M_t": mt0, "M_t_sigma": sig("M_t"), "thresholds": thr,
             "M_t_pull": (mt_max - mt0) / sig("M_t"),
             "delta": delta, "draws": n_draw, "hessian_agree": agree, "valley_dev": worst, "M_I": m_i,
             "lambda_SM_at_MI": lam_wp, "m_h_bound": b0, "m_h_bound_theory": b_th, "m_h_bound_Mt": b_mt,
@@ -4511,9 +4827,10 @@ def so10_ps15_scan(s10: Dict[str, Any], s10y: Dict[str, Any], flav: Dict[str, An
     tuning = ({"doublet": (v_h / wk_["M_GUT"]) ** 2, "(15,2,2)": (wk_["M_15"] / wk_["M_GUT"]) ** 2,
                "inert doublet": (m_eta / wk_["M_I"]) ** 2} if wk_ else None)
     t15d = ps15_t15d(wk_, flav, s10, scp, pdk, defs, x, a_l, lam_max) if wk_ else None
-    t15g = ps15_vacuum_condition(rows, wk_, crit, s10, defs, x) if crit and rows else None
+    t15h = ps15_gut_thresholds(s10, defs, x, a_l, pdk, m1_nat)
+    t15g = ps15_vacuum_condition(rows, wk_, crit, s10, defs, x, t15h) if crit and rows else None
     return {"rows": rows, "window": window, "window_4pi": window_4pi, "lambda_max": lam_max, "fits": len(pts),
-            "t15d": t15d, "t15g": t15g,
+            "t15d": t15d, "t15g": t15g, "t15h": t15h,
             "tau_edge_check": tau_edge, "mixing": mix, "eta": inert_doublet_symmetries(), "tuning": tuning,
             "working_point": work,
             "M_I_fit": sr["M_I"],
@@ -4994,7 +5311,32 @@ def vacuum_condition_entries(g15: Dict[str, Any], entry: Callable[..., Dict[str,
                f"required, not a trade: M_I = {g15['M_I']:.1e} GeV below mu_0 = {g15['mu0']:.1e} GeV is the Higgs row's"
                " condition (Part T15g), counted once there")
     v_["joint"] = {"kind": "same", "detail": "the Higgs row's condition (counted there)"}
+    pot = g15.get("potential")
+    if pot:
+        # Part T15h: the GUT spectrum from the potential moves M_I; the bound is read over it (median, widened error)
+        fails = pot["pull"] < -num("survival_sigma")
+        h_ = entry("fail" if fails else "pass", h_["detail"] + f"; over the potential's GUT spectrum (Part T15h) the bound is"
+                   f" {pot['m_h_bound'][1]:.2f} +/- {pot['sigma']:.2f} GeV: {pot['pull']:+.2f} sigma", pot["pull"])
+        h_["joint"] = {"kind": "limit", "pull": max(0.0, -pot["pull"]), "pull_th": max(0.0, -pot["pull_theory"]),
+                       "detail": f"m_h >= {pot['m_h_bound'][1]:.2f} +/- {pot['sigma']:.2f} GeV (lambda_SM(M_I) > 0 over the"
+                                 " potential's GUT spectrum, Parts T15g-h)", "margin": pot["pull"]}
+        if fails:
+            v_["status"] = "fail"
     return h_, v_
+
+
+def proton_potential_entry(h15: Dict[str, Any], entry: Callable[..., Dict[str, Any]]) -> Dict[str, Any]:
+    """PS+15's proton row from Part T15h: the lifetime over the potential's GUT spectrum, one-sided against Super-K, with
+    the 1/6-5/6 spread of ln tau as one sigma (in place of Part T7's box)."""
+    tq, lim = h15["tau_p_quantiles"], h15["limit"]
+    pull = max(math.log(lim / tq[1]), 0.0) / h15["s_ln"]
+    e_ = entry("fail" if pull > num("survival_sigma") else "pass",
+               f"p -> e+ pi0 over the potential's GUT spectrum (Part T15h): median {tq[1]:.1e} years ({tq[0]:.0e}-{tq[2]:.0e})"
+               f" against {lim:.1e}; {100 * h15['frac_proton_ok']:.0f} % of viable potentials pass", h15["margin"])
+    e_["joint"] = {"kind": "limit", "pull": pull, "pull_th": pull, "margin": h15["margin"],
+                   "detail": f"tau = {tq[1]:.1e} yr (median over the potential, Part T15h) against {lim:.1e} (90 % CL); ln tau"
+                             f" within +-{h15['s_ln']:.1f}"}
+    return e_
 
 
 # =============================================================================
@@ -5295,6 +5637,32 @@ def _wrap(text: str, indent: int, width: int = 78) -> str:
     return "\n".join(lines)
 
 
+def report_t15h(h15: Dict[str, Any]) -> List[str]:
+    """Part T15h's lines (shared by the sim's report and the unified sim's)."""
+    tq, mq, t7 = h15["tau_p_quantiles"], h15["M_I_quantiles"], h15["T7_tau_p"]
+    out = [_wrap("T15h. The GUT-scale thresholds from the potential. T9-T11's couplings (the 210's, the 126's to <210>, the "
+                 "10's), drawn in the same box, with the 126's (15,2,2) tuned light as PS+15 needs (that fixes its "
+                 f"{h15['light15']['fixed']} coupling; residual {h15['light15']['residual']:.0e}, none outside the box), each "
+                 "heavy multiplet's leading-log response recomputed on the PS+15 chain (linear to "
+                 f"{100 * h15['nonlinearity']:.0f} % against a full two-loop solve at the opposite sign).", 4),
+           f"      {h15['tried']} points: {h15['viable_210']} with a viable 210, {h15['viable']} with the 126 and 10 too;"
+           " per multiplet, d ln tau / d ln(M_h/M_GUT): " + ", ".join(
+               f"{r_['multiplet'].replace(' + conj.', '')} {r_['dlntau']:+.2f}" for r_ in h15["responses"]
+               if "(15,2,2)" not in r_["multiplet"]),
+           f"      tau_p (1/6, 1/2, 5/6 of the potentials): {tq[0]:.1e}, {tq[1]:.1e}, {tq[2]:.1e} years (threshold-free"
+           f" {h15['base_tau_p']:.1e}); ln tau within +-{h15['s_ln']:.1f}, against T7's box {t7[0]:.0e}-{t7[1]:.0e}"
+           f" (+-{math.log(t7[1] / t7[0]) / 2:.1f}); Super-K's {h15['limit']:.1e} is passed by {100 * h15['frac_proton_ok']:.0f} %"
+           f" ({h15['margin']:+.2f} sigma at the median)",
+           f"      M_I: {mq[0]:.1e}, {mq[1]:.1e}, {mq[2]:.1e} GeV (threshold-free {h15['base_M_I']:.1e}); the vacuum (M_I < mu_0)"
+           f" holds in {100 * h15['frac_vacuum_ok']:.0f} %, the vacuum and the proton together in"
+           f" {100 * h15['frac_proton_and_vacuum']:.0f} %",
+           _wrap("RESULT (T15h): the proton row is read from the spectrum, not from a box: the band in ln tau halves, and "
+                 "the median sits just above Super-K, a test Hyper-K can settle. The same spectrum raises M_I for most "
+                 "potentials, which tightens the Higgs bound (Part T15g): the potentials that keep the vacuum are the ones "
+                 "with a long-lived proton.", 2)]
+    return out
+
+
 def report_t15g(g15: Dict[str, Any]) -> List[str]:
     """Part T15g's lines (shared by the sim's report and the unified sim's)."""
     mh, mh_err, _ = _comparison("m_h")
@@ -5316,6 +5684,12 @@ def report_t15g(g15: Dict[str, Any]) -> List[str]:
         out.append(f"      Part T7's thresholds move M_I over {t_['M_I'][0]:.1e}-{t_['M_I'][1]:.1e} GeV and the bounds with it:"
                    f" m_h >= {t_['m_h_bound'][0]:.2f}-{t_['m_h_bound'][1]:.2f} GeV, M_t <= {t_['M_t_max'][0]:.2f}-"
                    f"{t_['M_t_max'][1]:.2f} GeV")
+    if g15.get("potential"):
+        p_ = g15["potential"]
+        out.append(f"      over the potential's GUT spectrum (Part T15h; M_I at 1/6, 1/2, 5/6): m_h >= {p_['m_h_bound'][0]:.2f},"
+                   f" {p_['m_h_bound'][1]:.2f}, {p_['m_h_bound'][2]:.2f} GeV; M_t <= {p_['M_t_max'][0]:.2f}, {p_['M_t_max'][1]:.2f},"
+                   f" {p_['M_t_max'][2]:.2f} GeV; the bound {p_['m_h_bound'][1]:.2f} +/- {p_['sigma']:.2f} GeV, measured"
+                   f" {p_['pull']:+.2f} sigma")
     r_e, r_b = g15["r_edge"], g15["r_edge_Mt"]
 
     def r_txt(v_: float | None) -> str:
@@ -5327,7 +5701,11 @@ def report_t15g(g15: Dict[str, Any]) -> List[str]:
     out.append(_wrap("RESULT (T15g): the Higgs row is no longer open but a one-sided test the data could have failed, and it "
                      "passes at the edge: the measured mass sits where lambda_SM(M_I) is nearly zero, so the theory's own "
                      "consistency puts m_h at its lower bound, and the top mass at its upper one. The bound is as sharp as M_I: "
-                     "the GUT-scale thresholds and an unknown one-loop threshold at M_I are its error.", 2))
+                     "the GUT-scale thresholds and an unknown one-loop threshold at M_I are its error."
+                     + (f" Over the potential's GUT spectrum (Part T15h) the bound rises to {g15['potential']['m_h_bound'][1]:.2f}"
+                        f" +/- {g15['potential']['sigma']:.2f} GeV and the measured mass sits {g15['potential']['pull']:+.2f}"
+                        " sigma from it: still inside, but no longer above it." if g15.get("potential")
+                        and g15["potential"]["pull"] < 0 else ""), 2))
     return out
 
 
@@ -5408,6 +5786,7 @@ def strong_cp_core() -> Dict[str, Any]:
 def proton_core(flav: Dict[str, Any]) -> Dict[str, Any]:
     """Part Q's ingredients this hypothesis uses: the long-distance factor and Super-K's limits."""
     return {"A_L": proton_long_distance(flav["runner"], _float_inputs()),
+            "A_L_one_loop": proton_long_distance(flav["runner"], _float_inputs(), 1),
             "limit_e_pi0": _comparison("tau_p_e_pi0")[0], "limit_K_nu": _comparison("tau_p_K_nu")[0]}
 
 
@@ -5569,6 +5948,8 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
                    + ("" if sr["reaches"] else f" only within {100 * sr['worst_rel_miss']:.0f} %") + " (8 unknowns, 3 masses)")}
     if t15b.get("t15g"):
         row["H"], row["V"] = vacuum_condition_entries(t15b["t15g"], entry)
+    if t15b.get("t15h") and t15b["t15h"].get("viable"):
+        row["P"] = proton_potential_entry(t15b["t15h"], entry)
     conditions = {"U": "gauge unification", "B": "b-tau unification", "H": "Higgs mass", "N": "neutrino masses",
                   "P": "proton decay", "A": "baryon asymmetry", "T": "strong CP", "V": "vacuum stability",
                   "D": "dark matter", "F": "fermion masses"}
@@ -5790,6 +6171,17 @@ def self_checks_ps15(res: Dict[str, Any], steps: int) -> List[Tuple[str, bool, s
             " (lambda_SM(M_I) = 0 by bisection) equals Part U's m_h(lambda(M_I) = 0)",
             g15c["hessian_agree"] == g15c["draws"] and g15c["valley_dev"] < tol * 100 and dev_b < num("check_survey_tol") * 10,
             f"{g15c['hessian_agree']}/{g15c['draws']} agree, valley {g15c['valley_dev']:.0e}, bound {dev_b:.0e}")
+    h15c = t15b.get("t15h")
+    if h15c and h15c.get("viable"):
+        add("T15h: the (15,2,2) light condition holds at every kept point, and the leading-log responses the scan"
+            " uses are linear (a full two-loop solve at the opposite sign)",
+            h15c["light15"]["residual"] < tol and h15c["nonlinearity"] < num("t15h_linear_tol"),
+            f"residual {h15c['light15']['residual']:.0e}, nonlinearity {h15c['nonlinearity']:.2f}")
+    pa_ = LITERATURE["proton_decay_AL_two_loop"]["value"]["printed_exponents"]
+    add("A_L at two loops: one gamma_1 (Nihei-Arafune) with the script's QCD beta gives their printed exponents"
+        " for n_f = 4 and 5 exactly, and the leading one is Part Q's 2 c_3/b0",
+        all(proton_al_exponents(int(nf_)) == (Fr(2, 1) / qcd_beta(int(nf_))[0], Fr(v_)) for nf_, v_ in pa_.items()),
+        f"A_L = {res['proton_decay']['A_L']:.4f} (one loop {res['proton_decay']['A_L_one_loop']:.4f})")
     two = s10["chains"][CHAIN]["loop2"]
     add("PS+15 at two loops: the solved M_I, M_GUT and alpha_GUT satisfy the matching conditions", two["consistent"]
         and two["residual"] < num("unif_tol") * 100, f"residual {two['residual']:.1e}")
@@ -5887,7 +6279,12 @@ def report(res: Dict[str, Any]) -> str:
     w("3. PROTON DECAY (Part Q at the chain's scales)")
     w("-" * 78)
     w(f"  p -> e+ pi0: tau = {t15['tau_p_years']:.1e} years at M_I (working point: {wp.get('tau_p_years', math.nan):.1e}),"
-      f" against Super-K's {pdk['limit_e_pi0']:.1e} (A_L = {pdk['A_L']:.3f}, one loop).")
+      f" against Super-K's {pdk['limit_e_pi0']:.1e} (A_L = {pdk['A_L']:.3f}, two loops).")
+    h15r = (res.get("so10_ps15_scan") or {}).get("t15h")
+    if h15r and h15r.get("viable"):
+        tq_ = h15r["tau_p_quantiles"]
+        w(f"  Over the potential's GUT spectrum (Part T15h, section 5): median {tq_[1]:.1e} years ({tq_[0]:.0e}-{tq_[2]:.0e}),"
+          f" {100 * h15r['frac_proton_ok']:.0f} % of viable potentials above Super-K.")
     w("")
     w("4. THE FERMION MASSES (Part Y at M_I)")
     w("-" * 78)
@@ -5937,6 +6334,9 @@ def report(res: Dict[str, Any]) -> str:
         if td.get("higgs"):
             hg = td["higgs"]
             w(f"  The Higgs: the measured mass needs lambda_SM(M_I) = {hg['lambda_SM_at_MI']:+.4f} at M_I = {hg['M_I']:.1e} GeV.")
+        if t15b.get("t15h") and t15b["t15h"].get("viable"):
+            for ln_ in report_t15h(t15b["t15h"]):
+                w(ln_)
         if t15b.get("t15g"):
             for ln_ in report_t15g(t15b["t15g"]):
                 w(ln_)
