@@ -37,3 +37,15 @@ jobs:
       - run: pip install pytest
       - name: The sim runs, passes its self-checks and reproduces its expected output
         run: STUR_SIM=${{ matrix.sim }} python -m pytest tests/test_sims.py -q
+
+  # The unified sim (unified/so10_ps15.py): the one hypothesis that fails no condition, the same routines, run in full.
+  unified:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: The unified sim runs, passes its self-checks and reproduces its expected output
+        run: STUR_UNIFIED=1 python -m pytest tests/test_unified.py -q

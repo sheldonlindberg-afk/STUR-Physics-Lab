@@ -1121,6 +1121,10 @@ sims/                         adjacent sims (one piece changed each) and their d
 results/sims/                 their expected outputs
 tests/test_sims.py            the same rules for every sim; full runs with STUR_SIM=<name>
 tools/sim_diff.py             writes sims/<name>.diff
+unified/so10_ps15.py          the unified sim: the one hypothesis that fails nothing (PS+15), same routines
+results/unified/              its expected output
+tests/test_unified.py         the same rules; the file must equal the build; full run with STUR_UNIFIED=1
+tools/build_unified.py        writes unified/so10_ps15.py from tools/unified_layer.py and the sim's routines
 index.html                    website: the ladder, the results and their curves
 assets/site-data.js           every number and curve the website shows (generated)
 tools/site_data.py            writes assets/site-data.js from one run of the simulation

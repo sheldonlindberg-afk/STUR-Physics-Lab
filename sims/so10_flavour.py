@@ -9887,22 +9887,31 @@ def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any]
 #            converted into a chi^2, and it excludes the hypothesis on its own
 #   open     no mechanism: not counted
 # Two electroweak tests every hypothesis shares (Part W: M_W against the PDG average without CDF, the average being
-# Part L's input; sin^2 theta_eff against LEP + SLC): every new state is heavy, the inert doublet of PS+15 (573 GeV)
+# Part L's input; sin^2 theta_eff against LEP + SLC), at Part L's m_h for the SM to M_P (its prediction) and at the
+# measured m_h for the others: every new state is heavy, the inert doublet of PS+15 (573 GeV)
 # degenerate at tree level, so no oblique correction is added (an assumption, stated in the report).
-def global_chi2(score: Dict[str, Any], joint: Dict[str, Any], s10: Dict[str, Any], s10y: Dict[str, Any],
+def global_chi2(score: Dict[str, Any], joint: Dict[str, Any] | None, s10: Dict[str, Any], s10y: Dict[str, Any],
                 pdk: Dict[str, Any], mw: Dict[str, Any]) -> Dict[str, Any]:
+    """joint: Part M's result (None where the scorecard has no SM or MSSM row)."""
     surv = num("survival_sigma")
-    sm_in, sm_th = joint["SM_pulls"], joint["SM_pulls_theory"]
+    sm_in, sm_th = (joint["SM_pulls"], joint["SM_pulls_theory"]) if joint else ({}, {})
     mssm = next((r_ for r_ in joint["rows"] if r_["hypothesis"].startswith("MSSM")
-                 and tuple(r_["conditions"]) == JOINT_CONDITIONS), None)
-    # the shared electroweak tests (input errors: Part W's total without its fit accuracy)
-    ew = []
-    for name, src, key in (("M_W", mw, "PDG 2024 average without CDF"), ("sin^2 theta_eff", mw["z_pole"], "sin2_eff_LEP_SLC")):
-        c_ = src["comparisons"][key]
-        s_in = math.sqrt(max(src["sigma"] ** 2 - src["fit_accuracy"] ** 2, 0.0))
-        gap = c_["value"] - (src["M_W"] if name == "M_W" else src["sin2_eff"])
-        ew.append({"condition": name, "kind": "test", "pull": gap / math.hypot(c_["sigma"], s_in),
-                   "pull_th": gap / math.hypot(c_["sigma"], src["sigma"]), "detail": f"Part W, against {key}"})
+                 and tuple(r_["conditions"]) == JOINT_CONDITIONS), None) if joint else None
+    # the shared electroweak tests (input errors: Part W's total without its fit accuracy). Part W runs at Part L's m_h,
+    # which only the SM to M_P predicts; every other hypothesis is judged at the measured m_h (Part W's shift)
+    ew: Dict[bool, List[Dict[str, Any]]] = {}
+    for low in (False, True):
+        ew[low] = []
+        for name, src, key in (("M_W", mw, "PDG 2024 average without CDF"),
+                               ("sin^2 theta_eff", mw["z_pole"], "sin2_eff_LEP_SLC")):
+            c_ = src["comparisons"][key]
+            s_rest = max(src["sigma"] ** 2 - src["sigma_m_h"] ** 2 - src["fit_accuracy"] ** 2, 0.0)
+            s_in = math.sqrt(s_rest + (0 if low else src["sigma_m_h"] ** 2))
+            pred = (src["M_W"] if name == "M_W" else src["sin2_eff"]) + (src["shift_to_measured_m_h"] if low else 0)
+            gap = c_["value"] - pred
+            ew[low].append({"condition": name, "kind": "test", "pull": gap / math.hypot(c_["sigma"], s_in),
+                            "pull_th": gap / math.hypot(c_["sigma"], s_in, src["fit_accuracy"]),
+                            "detail": f"Part W, against {key}, at " + ("the measured m_h" if low else "Part L's m_h")})
     lim = pdk["limit_e_pi0"]
     out_rows: Dict[str, Any] = {}
     for h, r_ in score["rows"].items():
@@ -9948,7 +9957,7 @@ def global_chi2(score: Dict[str, Any], joint: Dict[str, Any], s10: Dict[str, Any
                 terms.append({"condition": cond, "kind": "pass", "detail": "a pass with no number (not counted)"})
             else:
                 terms.append({"condition": cond, "kind": "open", "detail": "no mechanism (not counted)"})
-        terms += [dict(t_) for t_ in ew]
+        terms += [dict(t_) for t_ in ew[h != "SM to M_P"]]
         res_: Dict[str, Any] = {"terms": terms}
         for tag, pk, ck in (("inputs", "pull", "chi2"), ("theory", "pull_th", "chi2_th")):
             chi2 = sum(t_[pk] ** 2 for t_ in terms if t_["kind"] in ("test", "limit"))
@@ -9964,7 +9973,8 @@ def global_chi2(score: Dict[str, Any], joint: Dict[str, Any], s10: Dict[str, Any
         res_["agrees"] = res_["survives"] == res_["scorecard_survives"]
         out_rows[h] = res_
     return {"rows": out_rows, "survivors": [h for h, v_ in out_rows.items() if v_["survives"]],
-            "disagreements": [h for h, v_ in out_rows.items() if not v_["agrees"]], "electroweak": ew}
+            "disagreements": [h for h, v_ in out_rows.items() if not v_["agrees"]],
+            "electroweak": {"at Part L's m_h": ew[False], "at the measured m_h": ew[True]}}
 
 
 # =============================================================================
@@ -12559,7 +12569,8 @@ def report(res: Dict[str, Any]) -> str:
             "unknown (nothing tested); Part M's MSSM block (unification, b-tau, Higgs) enters with its best chi^2 over "
             "its three unknowns; proton decay where it passes is a one-sided limit with T7's threshold band as +-1 "
             "sigma in ln tau; a fail with no error model is a hard fail, kept out of the chi^2; open rows are not "
-            "counted. M_W and sin^2 theta_eff (Part W) are shared tests: every new state is heavy or, for PS+15's inert "
+            "counted. M_W and sin^2 theta_eff (Part W) are shared tests, at Part L's m_h for the SM to M_P (which predicts "
+            "it) and at the measured m_h for every other hypothesis: every new state is heavy or, for PS+15's inert "
             "doublet, degenerate at tree level, so no oblique correction is added. Errors: inputs only, and inputs + "
             "theory (Part M's last-order shifts; Part W's fit accuracy).", 2))
     w(f"    {'hypothesis':<24s} {'tests':>5s} {'chi^2 (in)':>11s} {'dof':>4s} {'sigma':>6s}  {'chi^2 (th)':>10s} {'sigma':>6s}"
