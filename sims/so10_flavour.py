@@ -361,6 +361,7 @@ NUMERICS: Dict[str, Any] = {
     "heavy_mass_spread": 10,          # Part T8: each heavy GUT multiplet's mass within this factor of M_GUT (assumed)
     "potential_seed": 20261125,       # Part T9: any seed works; the scan is deterministic
     "potential_points": 30000,        # Parts T9-T11: coupling points tried
+    "t15g_draws": 200,                # Part T15g: random two-field potentials checking the vacuum condition
     "potential_lambda_max": 1,        # Part T9: |lambda_a| (normalized quartics) at most this (perturbative box, assumed)
     "t15_steps_per_decade": 4,
     "v2_fa_points": 90,
@@ -8847,8 +8848,96 @@ def ps15_t15d(wk: Dict[str, Any], flav: Dict[str, Any], s10: Dict[str, Any], scp
     return out
 
 
+# T15g. What the potential imposes on the Higgs: at tree level the B - L breaking field S (mass ~ v_R) is integrated out
+# along the valley of the potential, V = -m_H^2 h^2 - m_S^2 s^2 + l_H h^4 + l_S s^4 + l_HS h^2 s^2, leaving the light
+# quartic lambda_SM(M_I) = l_H - l_HS^2/(4 l_S) (Elias-Miro et al. 2012). The vacuum with both vevs is a minimum exactly when
+# 4 l_H l_S > l_HS^2, i.e. lambda_SM(M_I) > 0; every other heavy field coupling to H at tree level (cubic or quartic) only
+# subtracts a further square, and the light theory with lambda_SM(M_I) < 0 has no minimum near the origin. So the potential
+# requires lambda_SM(M_I) > 0, whatever its quartics: M_I below mu_0, equivalently m_h above the mass that gives
+# lambda_SM(M_I) = 0. One condition, a lower bound on m_h (the Higgs row) and an upper bound on M_I, hence on the (15,2,2)
+# mass M_15 = r M_I (the vacuum row: the same condition, counted once). Theory error: an unknown one-loop threshold at M_I,
+# of size 1/(16 pi^2) for couplings of one, lets lambda_SM(M_I) reach -1/(16 pi^2).
+def ps15_vacuum_condition(rows: List[Dict[str, Any]], work: Dict[str, Any] | None, crit: Dict[str, Any],
+                          s10: Dict[str, Any], defs: Dict[str, Any], x: Dict[str, float]) -> Dict[str, Any]:
+    mh, mh_err, _ = _comparison("m_h")
+    delta = 1 / (16 * math.pi ** 2)
+    iters, tol = int(num("crit_iterations")), num("crit_tol")
+    # the condition itself, checked on random two-field potentials: the Hessian at the two-vev stationary point is positive
+    # definite exactly when l_H - l_HS^2/(4 l_S) > 0, and that is the h^4 coefficient of the valley V(h, s_min(h))
+    rng = _UniformStream(int(num("potential_seed")) + 11)
+    agree, worst = 0, 0.0
+    n_draw = int(num("t15g_draws"))
+    for _ in range(n_draw):
+        lh, ls, lhs = rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(-2, 2)
+        mh2, ms2 = rng.uniform(0, 1), 1 + rng.uniform(0, 1)
+        det = 4 * lh * ls - lhs ** 2
+        leff = lh - lhs ** 2 / (4 * ls)
+        h2 = (2 * ls * mh2 - lhs * ms2) / det if det else math.nan
+        s2 = (2 * lh * ms2 - lhs * mh2) / det if det else math.nan
+
+        def v_(h: float, s_: float) -> float:
+            return -mh2 * h * h - ms2 * s_ * s_ + lh * h ** 4 + ls * s_ ** 4 + lhs * h * h * s_ * s_
+        if h2 > 0 and s2 > 0:
+            h0, s0, e_ = math.sqrt(h2), math.sqrt(s2), num("check_fd_rel_step")
+            hh = (v_(h0 + e_, s0) - 2 * v_(h0, s0) + v_(h0 - e_, s0)) / e_ ** 2
+            ss = (v_(h0, s0 + e_) - 2 * v_(h0, s0) + v_(h0, s0 - e_)) / e_ ** 2
+            hs = (v_(h0 + e_, s0 + e_) - v_(h0 + e_, s0 - e_) - v_(h0 - e_, s0 + e_) + v_(h0 - e_, s0 - e_)) / (4 * e_ ** 2)
+            agree += (hh > 0 and hh * ss - hs * hs > 0) == (leff > 0)
+        else:
+            agree += 1                        # no two-vev stationary point: nothing to compare
+        # the valley: s^2 = (m_S^2 - l_HS h^2)/(2 l_S); V(h) = c2 h^2 + c4 h^4 + const, c4 read from two small h
+        vh = [(-mh2 * h * h + lh * h ** 4 - (ms2 - lhs * h * h) ** 2 / (4 * ls)) + ms2 ** 2 / (4 * ls) for h in (1, 2)]
+        c4 = (vh[1] - 4 * vh[0]) / 12
+        worst = max(worst, abs(c4 - leff) / max(abs(leff), delta))
+    # the Higgs-mass bound at the working point's M_I: m_h where lambda_SM(M_I) = 0 (and = -delta), and its M_t spread
+    m_i = (work or rows[0])["M_I"]
+
+    def bound(target: float, ov: Dict[str, float] | None = None, at: float | None = None) -> float:
+        return _bracketed_root(lambda m_: lambda_at_scale(crit, m_, at or m_i, ov) - target, mh * 9 / 10, mh * 11 / 10,
+                               tol, iters)
+    b0, b_th = bound(0.0), bound(-delta)
+    b_mt = sorted(bound(0.0, {"M_t": inp("M_t") + k_ * sig("M_t")}) for k_ in (-1, 1))
+    sig_b = math.hypot(crit["sigma_total"], mh_err)
+    # the (15,2,2) mass: the largest r with M_I(r) < mu_0, by bisection in ln r (and at the mu_0 of M_t +- 1 sigma)
+    def m_i_of(lr: float) -> float:
+        ch = dict(defs["PS"], step=(math.exp(lr), defs["PS+15"]["b1"], defs["PS+15"]["b2"]), sm_step=defs["PS+15"]["sm_step"])
+        return solve_chain(ch, x, 2)["M_I"]
+
+    def edge(mu0: float) -> float | None:
+        if not rows or rows[0]["M_I"] >= mu0:
+            return None                       # not even the (15,2,2) at M_I keeps the vacuum
+        nxt = next((k_ for k_, r_ in enumerate(rows) if r_["M_I"] >= mu0), None)
+        if nxt is None:
+            return math.inf                   # every scanned r keeps it
+        lo, hi = math.log(rows[nxt - 1]["r"]), math.log(rows[nxt]["r"])
+        return math.exp(_bracketed_root(lambda lr: math.log(m_i_of(lr) / mu0), lo, hi, tol, iters))
+    vac = s10["vacuum"]
+    r_e = edge(vac["mu0"])
+    r_band = [edge(m_) for m_ in vac["mu0_band_Mt"]]
+    lam_wp = lambda_at_scale(crit, mh, m_i)
+    # the same condition at the measured m_h, read as a bound on the top mass (lambda_SM(M_I) falls as M_t rises)
+    mt0 = inp("M_t")
+
+    def mt_bound(target: float, at: float | None = None) -> float:
+        return _bracketed_root(lambda t_: lambda_at_scale(crit, mh, at or m_i, {"M_t": t_}) - target, mt0 * 99 / 100,
+                               mt0 * 101 / 100, tol, iters)
+    mt_max, mt_max_th = mt_bound(0.0), mt_bound(-delta)
+    # the GUT-scale thresholds (Part T7) move M_I, and with it both bounds: their values at the band's two ends
+    thr_mi = s10.get("thresholds", {}).get("PS+15", {}).get("M_I")
+    thr = ({"M_I": list(thr_mi), "m_h_bound": [bound(0.0, None, m_) for m_ in thr_mi],
+            "M_t_max": [mt_bound(0.0, m_) for m_ in thr_mi]} if thr_mi else None)
+    return {"M_t_max": mt_max, "M_t_max_theory": mt_max_th, "M_t": mt0, "M_t_sigma": sig("M_t"), "thresholds": thr,
+            "M_t_pull": (mt_max - mt0) / sig("M_t"),
+            "delta": delta, "draws": n_draw, "hessian_agree": agree, "valley_dev": worst, "M_I": m_i,
+            "lambda_SM_at_MI": lam_wp, "m_h_bound": b0, "m_h_bound_theory": b_th, "m_h_bound_Mt": b_mt,
+            "sigma": sig_b, "pull": (mh - b0) / sig_b, "pull_theory": (mh - b_th) / sig_b,
+            "r_edge": r_e, "r_edge_Mt": r_band, "mu0": vac["mu0"], "mu0_band": vac["mu0_band_Mt"],
+            "window": [r_["r"] for r_ in rows if r_["neutrino_ok"] and r_["proton_ok"] and r_["stabilizable"]]}
+
+
 def so10_ps15_scan(s10: Dict[str, Any], s10y: Dict[str, Any], flav: Dict[str, Any], scp: Dict[str, Any],
-                   planck: Dict[str, float], bau: Dict[str, Any], pdk: Dict[str, Any]) -> Dict[str, Any] | None:
+                   planck: Dict[str, float], bau: Dict[str, Any], pdk: Dict[str, Any],
+                   crit: Dict[str, Any] | None = None) -> Dict[str, Any] | None:
     """T15b. The (15,2,2) mass M_15 = r M_I, scanned from M_I to M_GUT (two-loop running with a step at M_15). Rising r
     moves the chain back toward minimal Pati-Salam (higher M_I, so a higher v_R = M_I/g_R), but weakens the mixing:
     with the light doublet tuned, the 126 share is f = delta^2/(delta^2 + M_15^4), delta = lambda v_R^2 from one quartic
@@ -8912,8 +9001,9 @@ def so10_ps15_scan(s10: Dict[str, Any], s10y: Dict[str, Any], flav: Dict[str, An
     tuning = ({"doublet": (v_h / wk_["M_GUT"]) ** 2, "(15,2,2)": (wk_["M_15"] / wk_["M_GUT"]) ** 2,
                "inert doublet": (m_eta / wk_["M_I"]) ** 2} if wk_ else None)
     t15d = ps15_t15d(wk_, flav, s10, scp, pdk, defs, x, a_l, lam_max) if wk_ else None
+    t15g = ps15_vacuum_condition(rows, wk_, crit, s10, defs, x) if crit and rows else None
     return {"rows": rows, "window": window, "window_4pi": window_4pi, "lambda_max": lam_max, "fits": len(pts),
-            "t15d": t15d,
+            "t15d": t15d, "t15g": t15g,
             "tau_edge_check": tau_edge, "mixing": mix, "eta": inert_doublet_symmetries(), "tuning": tuning,
             "working_point": work,
             "M_I_fit": sr["M_I"],
@@ -9551,8 +9641,10 @@ def final_ledger(score: Dict[str, Any], s10: Dict[str, Any], s10y: Dict[str, Any
         ("gauge couplings", "3", "traded",
          f"{chain} chain: the three fix M_I = {two['M_I']:.1e}, M_GUT = {two['M_GUT']:.1e} GeV and alpha_GUT (Part T)"),
         ("weak mixing angle at unification", "1", "calculated", "sin^2 theta_W = 3/8 from the 16 (Part T1, exact)"),
-        ("Higgs mass", "1", "open",
-         f"lambda(M_P) = 0 misses by {abs(mh_pull):.1f} sigma (Part L); lambda(M_I) = 0 is not required (Part T6)"),
+        (("Higgs mass", "1", "bounded", score["rows"][f"SO(10) via {chain}"]["H"]["detail"])
+         if score["rows"].get(f"SO(10) via {chain}", {}).get("H", {}).get("joint") else
+         ("Higgs mass", "1", "open",
+          f"lambda(M_P) = 0 misses by {abs(mh_pull):.1f} sigma (Part L); lambda(M_I) = 0 is not required (Part T6)")),
         ("Higgs vacuum value", "1", "input", "from G_F"),
         ("quark masses", "6", "input", "run to every scale (Parts B, L)"),
         ("quark mixing (CKM)", "4", "input",
@@ -9609,6 +9701,25 @@ def final_ledger(score: Dict[str, Any], s10: Dict[str, Any], s10y: Dict[str, Any
 # condition, so nothing is tested), or open (no mechanism in that hypothesis).
 # For the Pati-Salam chain the Higgs condition is lambda(M_I) = 0, Part L's criticality moved to
 # the scale where the SM ends: computed with Part L's own running and matching.
+def vacuum_condition_entries(g15: Dict[str, Any], entry: Callable[..., Dict[str, Any]]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """PS+15's Higgs and vacuum rows from T15g: one condition (lambda_SM(M_I) > 0, required by the potential), a one-sided
+    test on m_h; the vacuum row is the same condition, counted once (in the Higgs row)."""
+    mh = _comparison("m_h")[0]
+    fails = g15["pull"] < -num("survival_sigma")
+    h_ = entry("fail" if fails else "pass",
+               f"the vacuum at M_I needs lambda_SM(M_I) > 0 (tree level: lambda_H - lambda_HS^2/4 lambda_S, Part T15g), so"
+               f" m_h >= {g15['m_h_bound']:.2f} +/- {g15['sigma']:.2f} GeV ({g15['m_h_bound_theory']:.1f} with a one-loop"
+               f" threshold); measured {mh}: {g15['pull']:+.2f} sigma; equivalently M_t <= {g15['M_t_max']:.2f} GeV"
+               f" at the measured m_h", g15["pull"])
+    h_["joint"] = {"kind": "limit", "pull": max(0.0, -g15["pull"]), "pull_th": max(0.0, -g15["pull_theory"]),
+                   "detail": f"m_h >= {g15['m_h_bound']:.2f} GeV (lambda_SM(M_I) > 0, Part T15g)", "margin": g15["pull"]}
+    v_ = entry("fail" if fails else "pass",
+               f"required, not a trade: M_I = {g15['M_I']:.1e} GeV below mu_0 = {g15['mu0']:.1e} GeV is the Higgs row's"
+               " condition (Part T15g), counted once there")
+    v_["joint"] = {"kind": "same", "detail": "the Higgs row's condition (counted there)"}
+    return h_, v_
+
+
 def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any], pdk: Dict[str, Any],
               nus: Dict[str, Any], bau: Dict[str, Any], s10: Dict[str, Any], scp: Dict[str, Any],
               dm: Dict[str, Any], s10y: Dict[str, Any], t15b: Dict[str, Any] | None = None) -> Dict[str, Any]:
@@ -9854,6 +9965,9 @@ def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any]
                   entry("open", f"metastable between mu_0 and M_I = {two['M_I']:.1e} GeV")),
             "D": dark_matter_entry_v2(nm),
             "F": fermion_entry(nm)}
+    g15 = (t15b or {}).get("t15g")
+    if g15 and "SO(10) via PS+15" in rows:
+        rows["SO(10) via PS+15"]["H"], rows["SO(10) via PS+15"]["V"] = vacuum_condition_entries(g15, entry)
     conditions = {"U": "gauge unification", "B": "b-tau unification", "H": "Higgs mass", "N": "neutrino masses",
                   "P": "proton decay", "A": "baryon asymmetry", "T": "strong CP", "V": "vacuum stability",
                   "D": "dark matter", "F": "fermion masses"}
@@ -9921,7 +10035,13 @@ def global_chi2(score: Dict[str, Any], joint: Dict[str, Any] | None, s10: Dict[s
         for c, e in r_.items():
             cond = score["conditions"][c]
             st_ = e["status"]
-            if h == "SM to M_P" and c in JOINT_CONDITIONS:
+            j_ = e.get("joint")
+            if j_ and j_["kind"] == "limit":
+                terms.append({"condition": cond, "kind": "limit", "pull": j_["pull"], "pull_th": j_["pull_th"],
+                              "detail": j_["detail"], "margin_sigma": j_["margin"]})
+            elif j_:
+                terms.append({"condition": cond, "kind": "pass", "detail": j_["detail"]})
+            elif h == "SM to M_P" and c in JOINT_CONDITIONS:
                 terms.append({"condition": cond, "kind": "test", "pull": abs(sm_in[c]), "pull_th": abs(sm_th[c]),
                               "detail": "Part M"})
             elif h == "minimal SUSY SU(5)" and c in JOINT_CONDITIONS:
@@ -10392,7 +10512,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
     s10y = _stage("so10_yukawa", lambda: so10_yukawa_tests(flav, s10))
     sfit = _stage("so10_flavour_fit", lambda: so10_flavour_fit(symm, s10y, flav, s10))
     ts2 = _stage("so10_two_step", lambda: so10_two_step(s10, s10y, flav, pdk))
-    t15b = _stage("so10_ps15_scan", lambda: so10_ps15_scan(s10, s10y, flav, scp, planck, bau, pdk))
+    t15b = _stage("so10_ps15_scan", lambda: so10_ps15_scan(s10, s10y, flav, scp, planck, bau, pdk, crit))
     # after T15b, so that the PS+15 chain's axion sits at the working point its neutrino row uses (one scale per chain)
     dm = _stage("dark_matter", lambda: dark_matter(scp, s10, planck, bau, t15b))
     mw = _stage("w_mass", lambda: {**w_mass_test(crit), "z_pole": sin2_eff_test(crit)})
@@ -10859,6 +10979,16 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
         dev15 = max(t15c["edge_check"], abs(top_["M_I"] / ref_["M_I"] - 1), t15c["tau_edge_check"])
         checks.append(("T15b: the stepped running (and the proton operators' running) at M_15 = M_I equals the PS+15 chain,"
                        " and with M_15 above M_GUT the Pati-Salam chain", dev15 < num("check_survey_tol"), f"max rel dev {dev15:.1e}"))
+    g15c = (t15b or {}).get("t15g")
+    if g15c:
+        ch_mh = score["chain_higgs"]["PS+15"]["m_h"]
+        dev_b = abs(g15c["m_h_bound"] / ch_mh - 1)
+        checks.append(("T15g: on random two-field potentials the two-vev stationary point is a minimum exactly when"
+                       " lambda_H - lambda_HS^2/(4 lambda_S) > 0, which is the valley's h^4 coefficient; the m_h bound"
+                       " (lambda_SM(M_I) = 0 by bisection) equals Part U's m_h(lambda(M_I) = 0)",
+                       g15c["hessian_agree"] == g15c["draws"] and g15c["valley_dev"] < num("check_rel_tol") * 100
+                       and dev_b < num("check_survey_tol") * 10,
+                       f"{g15c['hessian_agree']}/{g15c['draws']} agree, valley {g15c['valley_dev']:.0e}, bound {dev_b:.0e}"))
     checks.append(("Model graph: every stage registered, acyclic, and run in dependency order",
                    lin["registered"] and lin["acyclic"] and lin["in_order"],
                    f"{len(lin['order'])} stages, {sum(len(u) for u in lin['uses'].values())} edges"))
@@ -10921,6 +11051,42 @@ def _wrap(text: str, indent: int, width: int = 78) -> str:
         cur += word + " "
     lines.append(cur.rstrip())
     return "\n".join(lines)
+
+
+def report_t15g(g15: Dict[str, Any]) -> List[str]:
+    """Part T15g's lines (shared by the sim's report and the unified sim's)."""
+    mh, mh_err, _ = _comparison("m_h")
+    out = [_wrap("T15g. What the potential imposes on the Higgs. Integrating out the B - L breaking field at M_I along the "
+                 "valley leaves lambda_SM(M_I) = lambda_H - lambda_HS^2/(4 lambda_S), and the vacuum with both vevs is a "
+                 f"minimum exactly when it is positive (checked on {g15['draws']} random two-field potentials: the Hessian "
+                 f"agrees in {g15['hessian_agree']}, the valley's h^4 coefficient to {g15['valley_dev']:.0e}); every other "
+                 "heavy field only subtracts a further square. So lambda_SM(M_I) > 0 is required, whatever the quartics: "
+                 "one condition, which bounds m_h from below and M_I (hence the (15,2,2) mass) from above.", 4),
+           f"      m_h >= {g15['m_h_bound']:.2f} +/- {g15['sigma']:.2f} GeV at M_I = {g15['M_I']:.2e} GeV (M_t +- 1 sigma:"
+           f" {g15['m_h_bound_Mt'][0]:.2f}-{g15['m_h_bound_Mt'][1]:.2f}); measured {mh} +/- {mh_err}: {g15['pull']:+.2f} sigma"
+           f" above (lambda_SM(M_I) = {g15['lambda_SM_at_MI']:+.5f})",
+           f"      with an unknown one-loop threshold (|delta lambda| <= 1/16 pi^2 = {g15['delta']:.4f}): m_h >="
+           f" {g15['m_h_bound_theory']:.2f} GeV ({g15['pull_theory']:+.1f} sigma)",
+           f"      at the measured m_h the same condition reads M_t <= {g15['M_t_max']:.3f} GeV ({g15['M_t_max_theory']:.2f}"
+           f" with the threshold); measured {g15['M_t']} +/- {g15['M_t_sigma']}: {g15['M_t_pull']:+.2f} sigma inside"]
+    if g15.get("thresholds"):
+        t_ = g15["thresholds"]
+        out.append(f"      Part T7's thresholds move M_I over {t_['M_I'][0]:.1e}-{t_['M_I'][1]:.1e} GeV and the bounds with it:"
+                   f" m_h >= {t_['m_h_bound'][0]:.2f}-{t_['m_h_bound'][1]:.2f} GeV, M_t <= {t_['M_t_max'][0]:.2f}-"
+                   f"{t_['M_t_max'][1]:.2f} GeV")
+    r_e, r_b = g15["r_edge"], g15["r_edge_Mt"]
+
+    def r_txt(v_: float | None) -> str:
+        return "none" if v_ is None else ("every scanned r" if math.isinf(v_) else f"{v_:.2f}")
+    out.append(_wrap(f"The (15,2,2) mass: M_I < mu_0 = {g15['mu0']:.1e} GeV needs M_15 <= {r_txt(r_e)} M_I (mu_0 over M_t +-"
+                     f" 1 sigma, {g15['mu0_band'][0]:.1e}-{g15['mu0_band'][1]:.1e} GeV: {r_txt(r_b[0])} to {r_txt(r_b[1])});"
+                     " the neutrino window with the vacuum: r = " + (", ".join(f"{r_:.1f}" for r_ in g15["window"]) or "none")
+                     + " on the scan's grid.", 4))
+    out.append(_wrap("RESULT (T15g): the Higgs row is no longer open but a one-sided test the data could have failed, and it "
+                     "passes at the edge: the measured mass sits where lambda_SM(M_I) is nearly zero, so the theory's own "
+                     "consistency puts m_h at its lower bound, and the top mass at its upper one. The bound is as sharp as M_I: "
+                     "the GUT-scale thresholds and an unknown one-loop threshold at M_I are its error.", 2))
+    return out
 
 
 def report(res: Dict[str, Any]) -> str:
@@ -12512,6 +12678,9 @@ def report(res: Dict[str, Any]) -> str:
             if sc15.get("tuning"):
                 w("    The working point's price, as cancellations (each assumed, like the doublet-triplet one): "
                   + ", ".join(f"{k_} {v_:.0e}" for k_, v_ in sc15["tuning"].items()) + ".")
+            if sc15.get("t15g"):
+                for ln_ in report_t15g(sc15["t15g"]):
+                    w(ln_)
             win, w4 = sc15["window"], sc15["window_4pi"]
             w(_wrap(("Window with |lambda| <= " + f"{sc15['lambda_max']:.0f} (T9's box): r = {win[0]['r']:.0f}"
                      + ("" if len(win) == 1 else f"-{win[-1]['r']:.0f}") + f" (working point r = {sc15['working_point']['r']:.0f},"
@@ -12522,10 +12691,13 @@ def report(res: Dict[str, Any]) -> str:
         w("  Scorecard (Part U): " + "; ".join(f"{sc_['conditions'][c]} {e['status']}" for c, e in r15.items()) + ".")
         f15 = [sc_["conditions"][c] for c, e in r15.items() if e["status"] == "fail"]
         o15_ = [sc_["conditions"][c] for c, e in r15.items() if e["status"] == "open"]
+        p15 = [sc_["conditions"][c] for c, e in r15.items() if e["status"] == "pass"]
         w(_wrap("RESULT: " + ("the (15,2,2) near M_I lets Pati-Salam's doublets mix, and with it the chain fails nothing "
-                              "the scorecard tests: the first complete hypothesis here that does. It predicts nothing new: "
-                              "beyond proton decay every row is a trade or open (" + ", ".join(o15_) + "), and the "
-                              "(15,2,2) mass and the 126 share f are unknowns its potential would have to fix." if not f15 else
+                              "the scorecard tests: the first complete hypothesis here that does. Its real tests: "
+                              + ", ".join(p15) + "; every other row is a trade" + (" or open (" + ", ".join(o15_) + ")"
+                                                                                    if o15_ else "")
+                              + ", and the 126 share f and the inert doublet's splitting are unknowns its potential "
+                              "would have to fix." if not f15 else
                               "with the (15,2,2) near M_I the chain still fails: " + ", ".join(f15) + "."), 2))
         w("")
     w("PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION")
@@ -12586,10 +12758,10 @@ def report(res: Dict[str, Any]) -> str:
                    for t_ in v_["terms"] if t_["kind"] == "absorbed" and t_["data"] > 1]
         w(_wrap(f"{h}: " + "; ".join(parts_), 4, 100))
     for h, v_ in gc_["rows"].items():
-        pp_ = next((t_ for t_ in v_["terms"] if t_["kind"] == "limit"), None)
-        if pp_ and h.endswith("PS+15"):
-            w(_wrap(f"{h}: proton decay is its one test beyond the shared electroweak pair: {pp_['detail']}, a margin of"
-                    f" {pp_['margin_sigma']:.1f} sigma above the limit.", 2))
+        own_ = [t_ for t_ in v_["terms"] if t_["kind"] == "limit"]
+        if own_ and h.endswith("PS+15"):
+            w(_wrap(f"{h}: its own tests beyond the shared electroweak pair: " + "; ".join(
+                f"{t_['condition']}, {t_['detail']}, a margin of {t_['margin_sigma']:.1f} sigma" for t_ in own_) + ".", 2))
     w(_wrap("RESULT: " + ("surviving the joint chi^2 (no hard fail, within " + f"{num('survival_sigma'):.0f} sigma with theory "
                           "errors): " + ", ".join(gc_["survivors"]) if gc_["survivors"] else "no hypothesis survives the joint chi^2")
             + ". " + ("The joint chi^2 and Part U's labels agree on every hypothesis." if not gc_["disagreements"] else

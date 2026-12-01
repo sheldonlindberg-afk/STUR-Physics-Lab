@@ -282,6 +282,8 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
         "F": entry("trade" if sr["reaches"] else "fail",
                    "M_e = c1 M_d + c2 M_u at M_I (the (15,2,2) lets the doublets mix, Part T15) reaches the lepton masses"
                    + ("" if sr["reaches"] else f" only within {100 * sr['worst_rel_miss']:.0f} %") + " (8 unknowns, 3 masses)")}
+    if t15b.get("t15g"):
+        row["H"], row["V"] = vacuum_condition_entries(t15b["t15g"], entry)
     conditions = {"U": "gauge unification", "B": "b-tau unification", "H": "Higgs mass", "N": "neutrino masses",
                   "P": "proton decay", "A": "baryon asymmetry", "T": "strong CP", "V": "vacuum stability",
                   "D": "dark matter", "F": "fermion masses"}
@@ -310,6 +312,7 @@ def ledger_ps15(score: Dict[str, Any], s10y: Dict[str, Any], scp: Dict[str, Any]
         ("gauge couplings", "3", "traded",
          f"the three fix M_I = {two.get('M_I', math.nan):.1e}, M_GUT = {two.get('M_GUT', math.nan):.1e} GeV and alpha_GUT (Part T)"),
         ("weak mixing angle at unification", "1", "calculated", "sin^2 theta_W = 3/8 from the 16 (Part T1, exact)"),
+        ("Higgs mass", "1", "bounded", row["H"]["detail"]) if row["H"].get("joint") else
         ("Higgs mass", "1", "open",
          (f"the measured mass needs lambda_SM(M_I) = {hg['lambda_SM_at_MI']:+.4f}; the tree threshold lambda_H -"
           " lambda_HS^2/lambda_S has three unfixed quartics (Part T15d)") if hg else "no condition fixes lambda at M_I (Part T6)"),
@@ -494,6 +497,14 @@ def self_checks_ps15(res: Dict[str, Any], steps: int) -> List[Tuple[str, bool, s
         dev15 = max(t15b["edge_check"], t15b["tau_edge_check"])
         add("T15b: the stepped running (and the proton operators' running) at M_15 = M_I equals the chain",
             dev15 < num("check_survey_tol"), f"max rel dev {dev15:.1e}")
+    g15c = t15b.get("t15g")
+    if g15c:
+        dev_b = abs(g15c["m_h_bound"] / res["scorecard"]["chain_higgs"][CHAIN]["m_h"] - 1)
+        add("T15g: on random two-field potentials the two-vev stationary point is a minimum exactly when"
+            " lambda_H - lambda_HS^2/(4 lambda_S) > 0, which is the valley's h^4 coefficient; the m_h bound"
+            " (lambda_SM(M_I) = 0 by bisection) equals Part U's m_h(lambda(M_I) = 0)",
+            g15c["hessian_agree"] == g15c["draws"] and g15c["valley_dev"] < tol * 100 and dev_b < num("check_survey_tol") * 10,
+            f"{g15c['hessian_agree']}/{g15c['draws']} agree, valley {g15c['valley_dev']:.0e}, bound {dev_b:.0e}")
     two = s10["chains"][CHAIN]["loop2"]
     add("PS+15 at two loops: the solved M_I, M_GUT and alpha_GUT satisfy the matching conditions", two["consistent"]
         and two["residual"] < num("unif_tol") * 100, f"residual {two['residual']:.1e}")
@@ -521,7 +532,7 @@ def run(prec: int | None = None) -> Dict[str, Any]:
     bau = _stage("baryon_asymmetry", lambda: baryon_asymmetry(cosmo, flav, nus, planck))
     s10 = _stage("so10", lambda: so10_ps15(flav, scp, bau, pdk, crit))
     s10y = _stage("so10_yukawa", lambda: so10_yukawa_ps15(flav, s10))
-    t15b = _stage("so10_ps15_scan", lambda: so10_ps15_scan(s10, s10y, flav, scp, planck, bau, pdk))
+    t15b = _stage("so10_ps15_scan", lambda: so10_ps15_scan(s10, s10y, flav, scp, planck, bau, pdk, crit))
     dm = _stage("dark_matter", lambda: dark_matter_ps15(scp, s10, planck, bau, t15b))
     mw = _stage("w_mass", lambda: {**w_mass_test(crit), "z_pole": sin2_eff_test(crit)})
     score = _stage("scorecard", lambda: scorecard_ps15(crit, pdk, bau, s10, dm, s10y, t15b))
@@ -641,6 +652,9 @@ def report(res: Dict[str, Any]) -> str:
         if td.get("higgs"):
             hg = td["higgs"]
             w(f"  The Higgs: the measured mass needs lambda_SM(M_I) = {hg['lambda_SM_at_MI']:+.4f} at M_I = {hg['M_I']:.1e} GeV.")
+        if t15b.get("t15g"):
+            for ln_ in report_t15g(t15b["t15g"]):
+                w(ln_)
         if t15b.get("tuning"):
             w("  Cancellations at the working point (assumed): " + ", ".join(f"{k_} {v3:.0e}" for k_, v3 in t15b["tuning"].items()) + ".")
     w("")
@@ -674,13 +688,16 @@ def report(res: Dict[str, Any]) -> str:
     w(f"  Joint chi^2: tests {', '.join(v5['tests'])}; chi^2 = {v5['inputs']['chi2']:.3g} (inputs), {v5['theory']['chi2']:.3g}"
       f" (with theory) for {v5['theory']['dof']} degrees of freedom: {v5['theory']['n_sigma']:.1f} sigma;"
       f" hard fails: {', '.join(v5['hard_fails']) or 'none'}.")
-    pp_ = next((t_ for t_ in v5["terms"] if t_["kind"] == "limit"), None)
-    if pp_:
-        w(_wrap(f"Proton decay is the one test of its own: {pp_['detail']}, a margin of {pp_['margin_sigma']:.1f} sigma.", 2))
+    own_ = [t_ for t_ in v5["terms"] if t_["kind"] == "limit"]
+    if own_:
+        w(_wrap("Its own tests beyond the shared electroweak pair: " + "; ".join(
+            f"{t_['condition']}, {t_['detail']}, a margin of {t_['margin_sigma']:.1f} sigma" for t_ in own_) + ".", 2))
     w(_wrap("RESULT: " + ("the hypothesis fails no condition; " if not sc_["verdict"]["fail"] else "it fails: "
                           + ", ".join(sc_["conditions"][c] for c in sc_["verdict"]["fail"]) + "; ")
             + f"{len(sc_['verdict']['trade'])} conditions are traded for unknowns, {len(sc_['verdict']['open'])} open, "
-            f"{len(sc_['verdict']['pass'])} passed. Consistency, not yet prediction.", 2))
+            f"{len(sc_['verdict']['pass'])} passed (" + ", ".join(sc_["conditions"][c] for c in sc_["verdict"]["pass"])
+            + "). The Higgs and top masses now meet a bound the theory imposes; the rest is consistency, not yet"
+              " prediction.", 2))
     w("")
     w("9. THE LEDGER (Part Z): EVERY FREE NUMBER")
     w("-" * 78)
