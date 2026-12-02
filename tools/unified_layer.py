@@ -124,7 +124,8 @@ def proton_core(flav: Dict[str, Any]) -> Dict[str, Any]:
     """Part Q's ingredients this hypothesis uses: the long-distance factor and Super-K's limits."""
     return {"A_L": proton_long_distance(flav["runner"], _float_inputs()),
             "A_L_one_loop": proton_long_distance(flav["runner"], _float_inputs(), 1),
-            "limit_e_pi0": _comparison("tau_p_e_pi0")[0], "limit_K_nu": _comparison("tau_p_K_nu")[0]}
+            "limit_e_pi0": _comparison("tau_p_e_pi0")[0], "limit_K_nu": _comparison("tau_p_K_nu")[0],
+            "limit_pi_nu": _comparison("tau_p_pi_nu")[0]}
 
 
 def so10_ps15(flav: Dict[str, Any], scp: Dict[str, Any], bau: Dict[str, Any], pdk: Dict[str, Any],
@@ -519,6 +520,10 @@ def self_checks_ps15(res: Dict[str, Any], steps: int) -> List[Tuple[str, bool, s
         " for n_f = 4 and 5 exactly, and the leading one is Part Q's 2 c_3/b0",
         all(proton_al_exponents(int(nf_)) == (Fr(2, 1) / qcd_beta(int(nf_))[0], Fr(v_)) for nf_, v_ in pa_.items()),
         f"A_L = {res['proton_decay']['A_L']:.4f} (one loop {res['proton_decay']['A_L_one_loop']:.4f})")
+    nu_dev = so10_nu_sum_check(_float_inputs(), int(num("potential_seed")) + 13, int(num("nu_sum_check_draws")))
+    add("Part Q1b: Nath-Fileviez Perez's eq. 22 with random symmetric-Yukawa mixings (V_DE, V_EN, five phase matrices,"
+        " k1, k2) gives the closed forms: nubar K+ needs only k1, |V_ud| and |V_us|, no cross term; nubar pi+ is eq. 549",
+        nu_dev < tol, f"max rel dev {nu_dev:.1e}")
     two = s10["chains"][CHAIN]["loop2"]
     add("PS+15 at two loops: the solved M_I, M_GUT and alpha_GUT satisfy the matching conditions", two["consistent"]
         and two["residual"] < num("unif_tol") * 100, f"residual {two['residual']:.1e}")
@@ -617,6 +622,10 @@ def report(res: Dict[str, Any]) -> str:
     w("-" * 78)
     w(f"  p -> e+ pi0: tau = {t15['tau_p_years']:.1e} years at M_I (working point: {wp.get('tau_p_years', math.nan):.1e}),"
       f" against Super-K's {pdk['limit_e_pi0']:.1e} (A_L = {pdk['A_L']:.3f}, two loops).")
+    ch_ = ((res.get("so10_ps15_scan") or {}).get("t15h") or {}).get("channels")
+    if ch_:
+        w(f"  With SO(10)'s (X', Y') vectors (Part Q1b); p -> nubar K+ and nubar pi+ at {ch_['ratio']['nu_K']:.0f} and"
+          f" {ch_['ratio']['nu_pi']:.2f} times tau(e+ pi0), against Super-K's {ch_['limit']['nu_K']:.1e} and {ch_['limit']['nu_pi']:.1e}.")
     h15r = (res.get("so10_ps15_scan") or {}).get("t15h")
     if h15r and h15r.get("viable"):
         tq_ = h15r["tau_p_quantiles"]

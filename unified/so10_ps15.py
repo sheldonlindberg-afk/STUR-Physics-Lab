@@ -45,7 +45,7 @@ from typing import Any, Callable, Dict, List, Sequence, Tuple
 
 VERSION = "unified v1 (SO(10) via Pati-Salam with a light (15,2,2): PS+15; routines from sims/so10_flavour.py)"
 
-# Everything from here to section U is copied unchanged from sims/so10_flavour.py by tools/build_unified.py.
+# Everything from here to the layer's own stages is copied unchanged from sims/so10_flavour.py by tools/build_unified.py.
 
 # =============================================================================
 # 1. MEASURED INPUTS (the only physics numbers that enter a calculation)
@@ -128,6 +128,13 @@ INPUTS: Dict[str, Dict[str, str]] = {
                            "(arXiv:1705.01338), table 4: -0.131(4)(13)"},
     "W_pi0_LL": {"value": "0.134", "sigma": "0.0168", "unit": "GeV^2",
                  "source": "<pi0|(ud)_L u_L|p>, same: 0.134(5)(16)"},
+    "W_K_usR_dL": {"value": "-0.049", "sigma": "0.0054", "unit": "GeV^2",
+                   "source": "<K+|(us)_R d_L|p>, same table: -0.049(2)(5) (the nubar K+ channels, Part Q1b)"},
+    "W_K_udR_sL": {"value": "-0.134", "sigma": "0.0146", "unit": "GeV^2",
+                   "source": "<K+|(ud)_R s_L|p>, same table: -0.134(4)(14)"},
+    "W_pip_duR_dL": {"value": "-0.186", "sigma": "0.0190", "unit": "GeV^2",
+                     "source": "<pi+|(du)_R d_L|p>, same table: -0.186(6)(18) (the nubar pi+ channel)"},
+    "m_pip_MeV": {"value": "139.57039", "sigma": "0.00018", "unit": "MeV", "source": "PDG 2024, charged pion"},
     "V_ud": {"value": "0.97367", "sigma": "0.00032", "unit": "", "source": "PDG 2024, superallowed beta decays"},
     "CKM_lambda": {"value": "0.22501", "sigma": "0.00068", "unit": "", "source": "PDG 2024 CKM fit, Wolfenstein lambda"},
     "CKM_A": {"value": "0.826", "sigma": "0.0155", "unit": "", "source": "PDG 2024 CKM fit: +0.016 -0.015"},
@@ -193,6 +200,13 @@ COMPARISONS: Dict[str, Dict[str, Any]] = {
                                 "GeV (stellar cooling, SN 1987A; sec. 4) (Part V2)"},
     "r_limit": {"value": ("0.036", "0", "0"),
                 "source": "BICEP/Keck 2021 (PRL 127, 151301): tensor-to-scalar ratio r_0.05, 95% upper limit (Part AA)"},
+    "tau_p_e_pi0_HK": {"value": ("7.8e34", "0", "0"),
+                       "source": "Hyper-Kamiokande Design Report (arXiv:1805.04163), Table 1: p -> e+ pi0, 90% CL "
+                                 "sensitivity for one tank, 10 years (1.9 Mton yr); 3 sigma discovery 6.3e34"},
+    "tau_p_K_nu_HK": {"value": ("3.2e34", "0", "0"),
+                      "source": "same, Table 1: p -> nubar K+, 90% CL sensitivity; 3 sigma discovery 2.0e34"},
+    "tau_p_pi_nu": {"value": ("3.9e32", "0", "0"),
+                    "source": "Super-Kamiokande, Abe et al. 2014 (PRL 113, 121802): tau/B(p -> nubar pi+), years, 90% CL"},
     "tau_p_K_nu": {"value": ("5.9e33", "0", "0"),
                    "source": "Super-Kamiokande, Abe et al. 2014 (PRD 90, 072005): tau/B(p -> nubar K+), "
                              "years, 90% CL"},
@@ -307,6 +321,12 @@ NUMERICS: Dict[str, Any] = {
     "potential_points": 30000,        # Parts T9-T11: coupling points tried
     "t15h_linear_tol": "0.1",         # Part T15h: the responses' allowed nonlinearity at ln(M_h/M_GUT) = -1 (a check)
     "t15h_points": 300000,            # Part T15h: coupling points tried for PS+15's GUT spectrum (T9-T11's box)
+    "nu_sum_check_draws": 20,         # Part Q1b: random symmetric-Yukawa mixings for the antineutrino-sum self-check
+    "inverse_seeds": 6,               # inverse sim, I3: scan points (lowest and highest tau) each compass search starts from
+    "inverse_step_div": 8,            # inverse sim, I3: first compass step = box / this
+    "inverse_min_step_div": 4096,     # inverse sim, I3: last compass step = box / this
+    "inverse_cancellations": 3,       # inverse sim, I3: smallest heavy mass^2 >= 10^-n of the box, n = 1 .. this
+    "ratio_stability_tol": "0.05",    # inverse sim, I4: the channel ratios may vary this much over the heavy spectrum (a check)
     "t15g_draws": 200,                # Part T15g: random two-field potentials checking the vacuum condition
     "potential_lambda_max": 1,        # Part T9: |lambda_a| (normalized quartics) at most this (perturbative box, assumed)
     "t15_steps_per_decade": 4,
@@ -509,6 +529,15 @@ LITERATURE: Dict[str, Dict[str, Any]] = {
                   "printed_exponents": {"SM": {"S1": ("-11/82", "27/38", "2/7"), "S2": ("-23/82", "27/38", "2/7")},
                                         "MSSM": {"S1": ("-1/18", "-3/2", "4/9"), "S2": ("-23/198", "-3/2", "4/9")}},
                   "A_L_two_loop": "1.247"}},
+    "proton_decay_so10_vectors": {
+        "source": "Nath and Fileviez Perez 2007, Phys. Rept. 441, 191 (hep-ph/0601023), eqs. 12-22 and 540-552: "
+                  "SO(10) has both SU(5)'s (X, Y) = (3, 2, -5/6) and flipped SU(5)'s (X', Y') = (3, 2, 1/6), "
+                  "k1 = g_GUT/sqrt2 M_(X,Y), k2 = g_GUT/sqrt2 M_(X',Y'); c(e, d^c) = k1^2 V1^11 V3 + k2^2 (V4 V_UD^+)"
+                  "(V1 V_UD V4^+ V3) (eq. 21), c(nu_l, d_a, d^c_b) = k1^2 (V1 V_UD)^1a (V3 V_EN)^bl + k2^2 V4^ba "
+                  "(V1 V_UD V4^+ V3 V_EN)^1l (eq. 22); with symmetric Yukawas V1 = Ku*, V3 = Kd* V_DE, V4 = Kd* "
+                  "(eqs. 540-543), and the nubar K+ sum depends on k1 alone (eq. 545), the nubar pi+ sum is "
+                  "k2^4 + 2 k1^2 k2^2 |V_ud|^2 + k1^4 |V_ud|^2 (eq. 549)",
+        "value": {"k2_over_k1_in_SO10": "1"}},
     "proton_decay_AL_two_loop": {
         "source": "Nihei and Arafune 1995, Prog. Theor. Phys. 93, 665: the two-loop QCD anomalous dimension of the "
                   "dimension-six proton-decay operators, d ln C/d ln mu = gamma_0 a + gamma_1 a^2 (a = alpha_s/4 pi), "
@@ -2349,6 +2378,15 @@ def neutrinos(cosmo: Dict[str, Any], flav: Dict[str, Any], alpha_unif: Dict[str,
 # loop, exponents -2 c_i/b_i with the script's own b_i), A_L = their QCD running from M_Z to 2 GeV.
 # Every scale comes from the algorithm: M_X = M_GUT and alpha_GUT from Part I (MSSM above M_S);
 # for the SM, which does not unify, the point where g1 = g2 (Part J). GUT thresholds unknown.
+# Q1b. SO(10) has more heavy vectors than SU(5): its 45 holds both (X, Y) = (3, 2, -5/6) and flipped SU(5)'s
+# (X', Y') = (3, 2, 1/6), both in Pati-Salam's (6,2,2) and so both at M_GUT (k2 = k1; Nath and Fileviez Perez 2007,
+# eqs. 12-22). (X', Y') add to the lepton-doublet operator: c(e, d^c) = k1^2 + k2^2 |V_ud|^2 (eq. 21, mixings at one as
+# above), so every SO(10) chain's A_S1 term carries (1 + |V_ud|^2)^2, as the A_S2 term already does. The same operator
+# (A_S1 running) gives the antineutrino channels, and with symmetric Yukawas (10 + 126) every unknown mixing drops
+# out of the sum over neutrino flavours (eqs. 540-549; C = 2c, the Fierz factor of the width above):
+#   p -> nubar K+:  (g^2/M_X^2)^2 A_S1^2 [|V_ud|^2 W(K+; (us)_R d_L)^2 + |V_us|^2 W(K+; (ud)_R s_L)^2]   (k1 alone)
+#   p -> nubar pi+: (g^2/M_X^2)^2 A_S1^2 (k2^4 + 2 k1^2 k2^2 |V_ud|^2 + k1^4 |V_ud|^2)/k1^4 W(pi+; (du)_R d_L)^2
+# A self-check builds random symmetric-Yukawa mixings from eq. 22 and recovers both sums and the vanishing cross term.
 def _alpha_one_loop(mu: float, x: Dict[str, float], m_s: float | None) -> List[float]:
     """alpha_1 (GUT-normalized), alpha_2, alpha_3 at mu: one loop from M_Z, MSSM above m_s if given."""
     a, s2 = 1 / x["alpha_em_inv_MZ"], x["s2_hat_Z"]
@@ -2481,20 +2519,75 @@ def proton_long_distance(runner: "FlavourRunner", x: Dict[str, float], loops: in
 
 
 def proton_lifetime(x: Dict[str, float], m_x: float, alpha_gut: float, m_s: float | None, a_l: float,
-                    chain: Dict[str, Any] | None = None, sol: Dict[str, Any] | None = None) -> float:
-    """tau(p -> e+ pi0) in years. With a chain and its solution, the operators run with the chain's group above M_I."""
+                    chain: Dict[str, Any] | None = None, sol: Dict[str, Any] | None = None,
+                    xy_prime: bool | None = None, channel: str = "e_pi0") -> float:
+    """tau(p -> e+ pi0) in years. With a chain and its solution, the operators run with the chain's group above M_I.
+    xy_prime (default: whenever a chain is given) adds SO(10)'s (X', Y') vectors at k2 = k1 (Part Q1b); channel "nu_K" or
+    "nu_pi" gives the antineutrino channels (SO(10) with symmetric Yukawas, summed over neutrino flavours)."""
+    xy_prime = chain is not None if xy_prime is None else xy_prime
     gev = x["e_charge"] * 10 ** 9
     m_p = x["m_p"] * x["c"] ** 2 / gev
-    m_pi = x["m_pi0_MeV"] / 1000
     g2 = 4 * math.pi * alpha_gut
     if chain is not None:
         s1, s2 = proton_short_distance_chain(x, chain, sol, "S1"), proton_short_distance_chain(x, chain, sol, "S2")
     else:
         s1, s2 = proton_short_distance(x, m_x, m_s, "S1"), proton_short_distance(x, m_x, m_s, "S2")
-    amp2 = s1 ** 2 * x["W_pi0_RL"] ** 2 + (1 + x["V_ud"] ** 2) ** 2 * s2 ** 2 * x["W_pi0_LL"] ** 2
-    width = m_p / (32 * math.pi) * (1 - m_pi ** 2 / m_p ** 2) ** 2 * a_l ** 2 * (g2 / m_x ** 2) ** 2 * amp2
+    vud2 = x["V_ud"] ** 2
+    if channel == "e_pi0":
+        m_m = x["m_pi0_MeV"] / 1000
+        amp2 = (1 + vud2 * xy_prime) ** 2 * s1 ** 2 * x["W_pi0_RL"] ** 2 + (1 + vud2) ** 2 * s2 ** 2 * x["W_pi0_LL"] ** 2
+    elif channel == "nu_K":
+        m_m = x["m_K_MeV"] / 1000
+        vus2 = abs(ckm_from_wolfenstein(x)[0][1]) ** 2
+        amp2 = s1 ** 2 * (vud2 * x["W_K_usR_dL"] ** 2 + vus2 * x["W_K_udR_sL"] ** 2)
+    else:
+        m_m = x["m_pip_MeV"] / 1000
+        k2 = float(Fr(LITERATURE["proton_decay_so10_vectors"]["value"]["k2_over_k1_in_SO10"])) if xy_prime else 0
+        amp2 = s1 ** 2 * (k2 ** 4 + 2 * k2 ** 2 * vud2 + vud2) * x["W_pip_duR_dL"] ** 2
+    width = m_p / (32 * math.pi) * (1 - m_m ** 2 / m_p ** 2) ** 2 * a_l ** 2 * (g2 / m_x ** 2) ** 2 * amp2
     hbar_gev_s = x["h"] / (2 * math.pi) / gev
     return hbar_gev_s / width / 31557600                      # Julian year
+
+
+def so10_nu_sums(v_ckm: List[List[complex]], ph: Sequence[Sequence[complex]], v_de: List[List[complex]],
+                 v_en: List[List[complex]], k1: float, k2: float) -> Dict[str, complex]:
+    """Nath-Fileviez Perez eq. 22 with symmetric-Yukawa mixings (eqs. 540-543): V1 = Ku*, V3 = Kd* V_DE, V4 = Kd*,
+    V_UD = K1 V_CKM K2 (ph = Ku, Kd, K1, K2 diagonals); returns sum_l c* c for the nubar K+ and pi+ coefficients."""
+    ku, kd, k1d, k2d = ph
+    diag = lambda d_: [[d_[i] if i == j else 0 for j in range(3)] for i in range(3)]
+    conj = lambda m_: [[m_[i][j].conjugate() for j in range(3)] for i in range(3)]
+    dag = lambda m_: [[m_[j][i].conjugate() for j in range(3)] for i in range(3)]
+    v1, v4 = conj(diag(ku)), conj(diag(kd))
+    v3 = _matmul(v4, v_de)
+    v_ud = _matmul(_matmul(diag(k1d), v_ckm), diag(k2d))
+    a_ = _matmul(v1, v_ud)
+    b_ = _matmul(v3, v_en)
+    c_ = _matmul(_matmul(_matmul(a_, dag(v4)), v3), v_en)
+
+    def c_nu(al: int, be: int, l_: int) -> complex:
+        return k1 ** 2 * a_[0][al] * b_[be][l_] + k2 ** 2 * v4[be][al] * c_[0][l_]
+    return {"K_ds": sum(abs(c_nu(0, 1, l_)) ** 2 for l_ in range(3)),
+            "K_sd": sum(abs(c_nu(1, 0, l_)) ** 2 for l_ in range(3)),
+            "K_cross": sum(c_nu(0, 1, l_).conjugate() * c_nu(1, 0, l_) for l_ in range(3)),
+            "pi": sum(abs(c_nu(0, 0, l_)) ** 2 for l_ in range(3))}
+
+
+def so10_nu_sum_check(x: Dict[str, float], seed: int, draws: int) -> float:
+    """Worst relative deviation of so10_nu_sums from Part Q1b's closed forms over random mixings, phases and k1, k2."""
+    rng = _UniformStream(seed)
+    v_ckm = ckm_from_wolfenstein(x)
+    vud2, vus2 = abs(v_ckm[0][0]) ** 2, abs(v_ckm[0][1]) ** 2
+    worst = 0.0
+    for _ in range(draws):
+        ph = [[cmath.exp(1j * 2 * math.pi * rng.uniform(0, 1)) for _ in range(3)] for _ in range(4)]
+        v_de, v_en = [pmns(rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(0, 1), 2 * math.pi * rng.uniform(0, 1))
+                      for _ in range(2)]
+        k1, k2 = rng.uniform(0, 1) + 1, rng.uniform(0, 1) + 1
+        got = so10_nu_sums(v_ckm, ph, v_de, v_en, k1, k2)
+        want = {"K_ds": k1 ** 4 * vud2, "K_sd": k1 ** 4 * vus2,
+                "pi": k2 ** 4 + 2 * k1 ** 2 * k2 ** 2 * vud2 + k1 ** 4 * vud2}
+        worst = max(worst, abs(got["K_cross"]) / k1 ** 4, *(abs(got[k_] / v_ - 1) for k_, v_ in want.items()))
+    return worst
 
 
 # --- Q2. Dimension five: p -> K+ nubar through the colour-triplet Higgsinos of minimal SUSY SU(5)
@@ -3506,37 +3599,92 @@ def so10_10_splitting(phi4: Dict[Tuple[int, ...], float] | None = None) -> Dict[
     return a_
 
 
-def potential_210_scan(heavy: Dict[str, Any], alpha_gut: float, tau0: float, m_i0: float, tau_limit: float,
-                       mu0: float, m1_nat: float, light15: bool = False, points: int | None = None) -> Dict[str, Any]:
-    """light15 (Part T15h): the 126's (15,2,2) is also light (PS+15), so one combination of its three couplings is fixed
-    (solved for the one with the largest coefficient, kept only inside the box) and the (15,2,2) leaves the GUT spectrum."""
-    curv = potential_210_curvatures()
-    rng = _UniformStream(int(num("potential_seed")))
-    lam_max, eta_max = num("potential_lambda_max"), num("potential_eta_max")
-    # random directions for the bounded-below test (a fixed set; quartic invariants evaluated once)
+def potential_context(heavy: Dict[str, Any], alpha_gut: float, rng: "_UniformStream", light15: bool) -> Dict[str, Any]:
+    """What one point of T9-T11's potential needs: the curvatures, the bounded-below directions (drawn from rng), the
+    heavy multiplets' responses, the 126's coefficients and the 10's splitting (Part T15h: light15 fixes one 126 coupling)."""
     keys = list(itertools.combinations(range(10), 4))
     dirs = []
     for _ in range(int(num("potential_directions"))):
         vec = [rng.gauss() for _ in keys]
         nrm = math.sqrt(sum(v * v for v in vec))
         dirs.append(so10_210_invariants({k_: v / nrm for k_, v in zip(keys, vec)}))
-    resp = {r_["multiplet"]: r_ for r_ in heavy["rows"]}
-    names = {"(15,1,1)": "210: (15,1,1)", "(15,3,1)": "210: (15,3,1)", "(15,1,3)": "210: (15,1,3)",
-             "(10,2,2)": "210: (10,2,2) + conj."}
-    g2 = 4 * math.pi * alpha_gut
-    # the 126: eigenvalues per invariant, normalized to unit largest magnitude; F is universal (absorbed)
     c126 = so10_126_coefficients()["coefficients"]
     scale = {k: max(abs(c126[r_][k]) for r_ in c126) for k in ("cubic", "D", "E")}
     light = "(10bar,1,3)"
     names126 = {"(6,1,1)": "126: (6,1,1)", "(10,3,1)": "126: (10,3,1)", "(15,2,2)": "126: (15,2,2)"}
     c15 = {k: (c126["(15,2,2)"][k] - c126[light][k]) / scale[k] for k in ("cubic", "D", "E")}
-    k_fix = max(c15, key=lambda k: abs(c15[k]))                         # the coupling the (15,2,2) condition fixes
     if light15:
         names126.pop("(15,2,2)")
-    resid15, out_box = 0.0, 0
     a10 = so10_10_splitting()
     a_max = max(abs(v_) for v_ in a10.values())
-    split10 = (a10.get((0, 0), 0) - a10.get((6, 6), 0)) / a_max        # m^2(6,1,1) - m^2(1,2,2), per kappa v^2
+    return {"curv": potential_210_curvatures(), "dirs": dirs, "resp": {r_["multiplet"]: r_ for r_ in heavy["rows"]},
+            "names": {"(15,1,1)": "210: (15,1,1)", "(15,3,1)": "210: (15,3,1)", "(15,1,3)": "210: (15,1,3)",
+                      "(10,2,2)": "210: (10,2,2) + conj."},
+            "g2": 4 * math.pi * alpha_gut, "c126": c126, "scale": scale, "light": light, "names126": names126,
+            "c15": c15, "k_fix": max(c15, key=lambda k: abs(c15[k])), "light15": light15, "a10": a10,
+            "split10": (a10.get((0, 0), 0) - a10.get((6, 6), 0)) / a_max}     # m^2(6,1,1) - m^2(1,2,2), per kappa v^2
+
+
+def potential_point(ctx: Dict[str, Any], lam: Dict[str, float], eta: float, k126: Dict[str, float], k10: float,
+                    mix10: float, tau0: float, m_i0: float) -> Tuple[Dict[str, Any] | None, ...]:
+    """One point of the potential: (the 210 alone, + the 126, + the 10), each None where a mass^2 is negative or the
+    potential unbounded; ln tau and ln M_I from the leading-log responses; m2_min = the smallest heavy mass^2 (v^2 units)."""
+    curv, resp, names, names126, g2 = ctx["curv"], ctx["resp"], ctx["names"], ctx["names126"], ctx["g2"]
+    c126, scale, light = ctx["c126"], ctx["scale"], ctx["light"]
+    m2 = {n_: sum(lam[q] * c_[q] for q in QUARTICS_210) + eta * c_["eta"] for n_, c_ in curv.items()}
+    if any(m2[n_] <= 0 for n_ in curv if n_ != "(6,2,2)"):
+        return None, None, None
+    if any(sum(lam[q] * d_[q] for q in QUARTICS_210) <= 0 for d_ in ctx["dirs"]):
+        return None, None, None
+    ell = {n_: math.log(math.sqrt(2 * m2[n_] / g2)) for n_ in names}     # ln(M_h / M_V)
+    dtau = sum(resp[names[n_]]["dlntau"] * ell[n_] for n_ in names)
+    dmi = sum(resp[names[n_]]["dlnMI"] * ell[n_] for n_ in names)
+    p1 = {"ell": ell, "tau_p": tau0 * math.exp(dtau), "M_I": m_i0 * math.exp(dmi)}
+    # the 126, with its (10bar,1,3) light (the mass term set by that condition), in units of v^2
+    m126 = {r_: sum(k126[k] * (c126[r_][k] - c126[light][k]) / scale[k] for k in k126) for r_ in names126}
+    if any(v_ <= 0 for v_ in m126.values()):
+        return p1, None, None
+    ell2 = dict(ell)
+    ell2.update({r_: math.log(math.sqrt(2 * m126[r_] / g2)) for r_ in names126})
+    dtau2 = dtau + sum(resp[names126[r_]]["dlntau"] * ell2[r_] for r_ in names126)
+    dmi2 = dmi + sum(resp[names126[r_]]["dlnMI"] * ell2[r_] for r_ in names126)
+    p2 = {"ell": ell2, "tau_p": tau0 * math.exp(dtau2), "M_I": m_i0 * math.exp(dmi2)}
+    # the 10: doublet light, so m^2(6,1,1)_10 = kappa_10 * split10 v^2; it mixes (cubic, mix10 v^2) with one
+    # real component of the 126's (6,1,1); the other real component keeps m126["(6,1,1)"]
+    m_h6, m_s6 = k10 * ctx["split10"], m126["(6,1,1)"]
+    tr_, det_ = m_h6 + m_s6, m_h6 * m_s6 - mix10 ** 2
+    if det_ <= 0 or tr_ <= 0:
+        return p1, p2, None
+    root = math.sqrt(max(tr_ * tr_ / 4 - det_, 0))
+    eig = (tr_ / 2 - root, tr_ / 2 + root, m_s6)                   # three real colour-triplet 6's
+    r6 = resp["10: (6,1,1)"]                                         # the response of one real 6
+    old6 = resp["126: (6,1,1)"]
+    ell6 = [math.log(math.sqrt(2 * e_ / g2)) for e_ in eig]
+    # replace the 126's (6,1,1) term (two real 6's at m126) by the three eigenstates
+    dtau3 = dtau2 - old6["dlntau"] * ell2["(6,1,1)"] + r6["dlntau"] * sum(ell6)
+    dmi3 = dmi2 - old6["dlnMI"] * ell2["(6,1,1)"] + r6["dlnMI"] * sum(ell6)
+    p3 = {"tau_p": tau0 * math.exp(dtau3), "M_I": m_i0 * math.exp(dmi3),
+          "triplet_light": math.sqrt(2 * eig[0] / g2), "dlnMG": sum(
+              resp[nm_]["dlnMG"] * ell2[r_] for r_, nm_ in list(names.items()) + list(names126.items())
+              if r_ != "(6,1,1)") + resp["10: (6,1,1)"]["dlnMG"] * sum(ell6),
+          "m2_min": min([m2[n_] for n_ in names] + list(m126.values()) + list(eig))}
+    return p1, p2, p3
+
+
+def potential_210_scan(heavy: Dict[str, Any], alpha_gut: float, tau0: float, m_i0: float, tau_limit: float,
+                       mu0: float, m1_nat: float, light15: bool = False, points: int | None = None,
+                       keep_params: bool = False) -> Dict[str, Any]:
+    """light15 (Part T15h): the 126's (15,2,2) is also light (PS+15), so one combination of its three couplings is fixed
+    (solved for the one with the largest coefficient, kept only inside the box) and the (15,2,2) leaves the GUT spectrum.
+    keep_params: each full point also keeps its couplings (the inverse sim's seeds)."""
+    rng = _UniformStream(int(num("potential_seed")))
+    lam_max, eta_max = num("potential_lambda_max"), num("potential_eta_max")
+    # random directions for the bounded-below test (a fixed set; quartic invariants evaluated once)
+    ctx = potential_context(heavy, alpha_gut, rng, light15)
+    curv, names, names126, c126, c15, k_fix = (ctx["curv"], ctx["names"], ctx["names126"], ctx["c126"], ctx["c15"],
+                                               ctx["k_fix"])
+    split10, a10 = ctx["split10"], ctx["a10"]
+    resid15, out_box = 0.0, 0
     pts, pts_all, pts_10, tried = [], [], [], points or int(num("potential_points"))
     for _ in range(tried):
         lam = {q: rng.uniform(-lam_max, lam_max) for q in QUARTICS_210}
@@ -3550,42 +3698,15 @@ def potential_210_scan(heavy: Dict[str, Any], alpha_gut: float, tau0: float, m_i
                 out_box += 1
                 continue
             resid15 = max(resid15, abs(sum(k126[k] * c15[k] for k in k126)))
-        m2 = {n_: sum(lam[q] * c_[q] for q in QUARTICS_210) + eta * c_["eta"] for n_, c_ in curv.items()}
-        if any(m2[n_] <= 0 for n_ in curv if n_ != "(6,2,2)"):
-            continue
-        if any(sum(lam[q] * d_[q] for q in QUARTICS_210) <= 0 for d_ in dirs):
-            continue
-        ell = {n_: math.log(math.sqrt(2 * m2[n_] / g2)) for n_ in names}     # ln(M_h / M_V)
-        dtau = sum(resp[names[n_]]["dlntau"] * ell[n_] for n_ in names)
-        dmi = sum(resp[names[n_]]["dlnMI"] * ell[n_] for n_ in names)
-        pts.append({"ell": ell, "tau_p": tau0 * math.exp(dtau), "M_I": m_i0 * math.exp(dmi)})
-        # the 126, with its (10bar,1,3) light (the mass term set by that condition), in units of v^2
-        m126 = {r_: sum(k126[k] * (c126[r_][k] - c126[light][k]) / scale[k] for k in k126) for r_ in names126}
-        if any(v_ <= 0 for v_ in m126.values()):
-            continue
-        ell2 = dict(ell)
-        ell2.update({r_: math.log(math.sqrt(2 * m126[r_] / g2)) for r_ in names126})
-        dtau2 = dtau + sum(resp[names126[r_]]["dlntau"] * ell2[r_] for r_ in names126)
-        dmi2 = dmi + sum(resp[names126[r_]]["dlnMI"] * ell2[r_] for r_ in names126)
-        pts_all.append({"ell": ell2, "tau_p": tau0 * math.exp(dtau2), "M_I": m_i0 * math.exp(dmi2)})
-        # the 10: doublet light, so m^2(6,1,1)_10 = kappa_10 * split10 v^2; it mixes (cubic, mix10 v^2) with one
-        # real component of the 126's (6,1,1); the other real component keeps m126["(6,1,1)"]
-        m_h6, m_s6 = k10 * split10, m126["(6,1,1)"]
-        tr_, det_ = m_h6 + m_s6, m_h6 * m_s6 - mix10 ** 2
-        if det_ <= 0 or tr_ <= 0:
-            continue
-        root = math.sqrt(max(tr_ * tr_ / 4 - det_, 0))
-        eig = (tr_ / 2 - root, tr_ / 2 + root, m_s6)                   # three real colour-triplet 6's
-        r6 = resp["10: (6,1,1)"]                                         # the response of one real 6
-        old6 = resp["126: (6,1,1)"]
-        ell6 = [math.log(math.sqrt(2 * e_ / g2)) for e_ in eig]
-        # replace the 126's (6,1,1) term (two real 6's at m126) by the three eigenstates
-        dtau3 = dtau2 - old6["dlntau"] * ell2["(6,1,1)"] + r6["dlntau"] * sum(ell6)
-        dmi3 = dmi2 - old6["dlnMI"] * ell2["(6,1,1)"] + r6["dlnMI"] * sum(ell6)
-        pts_10.append({"tau_p": tau0 * math.exp(dtau3), "M_I": m_i0 * math.exp(dmi3),
-                       "triplet_light": math.sqrt(2 * eig[0] / g2), "dlnMG": sum(
-                           resp[nm_]["dlnMG"] * ell2[r_] for r_, nm_ in list(names.items()) + list(names126.items())
-                           if r_ != "(6,1,1)") + resp["10: (6,1,1)"]["dlnMG"] * sum(ell6)})
+        p1, p2, p3 = potential_point(ctx, lam, eta, k126, k10, mix10, tau0, m_i0)
+        if p1 is not None:
+            pts.append(p1)
+        if p2 is not None:
+            pts_all.append(p2)
+        if p3 is not None:
+            if keep_params:
+                p3["params"] = {"lam": lam, "eta": eta, "k126": dict(k126), "k10": k10, "mix10": mix10}
+            pts_10.append(p3)
     n_ok = len(pts)
 
     def frac(cond: Callable[[Dict[str, Any]], bool], sample: List[Dict[str, Any]] | None = None) -> float:
@@ -3611,7 +3732,8 @@ def potential_210_scan(heavy: Dict[str, Any], alpha_gut: float, tau0: float, m_i
               "triplet_light_quantiles": quantiles("triplet_light", pts_10)}
     if light15:
         with10["frac_proton_and_vacuum"] = frac(lambda p_: p_["tau_p"] > tau_limit and p_["M_I"] < mu0, pts_10)
-        with10["points"] = [{"tau_p": p_["tau_p"], "M_I": p_["M_I"]} for p_ in pts_10]
+        with10["points"] = [{"tau_p": p_["tau_p"], "M_I": p_["M_I"],
+                             **({"params": p_["params"], "m2_min": p_["m2_min"]} if keep_params else {})} for p_ in pts_10]
         with10["light15"] = {"fixed": k_fix, "outside_box": out_box, "residual": resid15,
                              "M_GUT_shift_quantiles": quantiles("dlnMG", pts_10)}
     return {"curvatures": curv, "tried": tried, "viable": n_ok, "lambda_max": lam_max, "eta_max": eta_max,
@@ -4660,7 +4782,17 @@ def ps15_gut_thresholds(s10: Dict[str, Any], defs: Dict[str, Any], x: Dict[str, 
             "frac_proton_and_vacuum": w10["frac_proton_and_vacuum"],
             "s_ln": s_ln, "margin": math.log(tq[1] / lim) / s_ln if w10["viable"] else math.nan,
             "T7_tau_p": s10["thresholds"].get("PS+15", {}).get("tau_p"), "base_tau_p": base["tau_p_years"],
-            "base_M_I": base["M_I"], "limit": lim}
+            "base_M_I": base["M_I"], "limit": lim, "channels": proton_channels(x, base, a_l, ch, pdk)}
+
+
+def proton_channels(x: Dict[str, float], sol: Dict[str, Any], a_l: float, ch: Dict[str, Any],
+                    pdk: Dict[str, Any]) -> Dict[str, Any]:
+    """Part Q1b at a chain's solution: tau for e+ pi0, nubar K+, nubar pi+, the ratios (the scale, alpha_GUT and every
+    threshold cancel in them, the operators' running nearly), and Super-K's limits."""
+    tau = {c_: proton_lifetime(x, sol["M_GUT"], sol["alpha_GUT"], None, a_l, ch, sol, channel=c_)
+           for c_ in ("e_pi0", "nu_K", "nu_pi")}
+    return {"tau": tau, "ratio": {c_: tau[c_] / tau["e_pi0"] for c_ in tau},
+            "limit": {"e_pi0": pdk["limit_e_pi0"], "nu_K": pdk["limit_K_nu"], "nu_pi": pdk["limit_pi_nu"]}}
 
 
 # T15g. What the potential imposes on the Higgs: at tree level the B - L breaking field S (mass ~ v_R) is integrated out
@@ -5656,6 +5788,12 @@ def report_t15h(h15: Dict[str, Any]) -> List[str]:
            f"      M_I: {mq[0]:.1e}, {mq[1]:.1e}, {mq[2]:.1e} GeV (threshold-free {h15['base_M_I']:.1e}); the vacuum (M_I < mu_0)"
            f" holds in {100 * h15['frac_vacuum_ok']:.0f} %, the vacuum and the proton together in"
            f" {100 * h15['frac_proton_and_vacuum']:.0f} %",
+           _wrap("The antineutrino channels (Part Q1b): tau(nubar K+)/tau(e+ pi0) = "
+                 f"{h15['channels']['ratio']['nu_K']:.0f}, tau(nubar pi+)/tau(e+ pi0) = {h15['channels']['ratio']['nu_pi']:.2f}"
+                 " (the scale, alpha_GUT, the thresholds and, with symmetric Yukawas, every unknown mixing cancel), so at the"
+                 f" median {h15['channels']['ratio']['nu_K'] * tq[1]:.0e} and {h15['channels']['ratio']['nu_pi'] * tq[1]:.0e}"
+                 f" years against Super-K's {h15['channels']['limit']['nu_K']:.1e} and {h15['channels']['limit']['nu_pi']:.1e}:"
+                 " e+ pi0 is the channel that decides.", 6),
            _wrap("RESULT (T15h): the proton row is read from the spectrum, not from a box: the band in ln tau halves, and "
                  "the median sits just above Super-K, a test Hyper-K can settle. The same spectrum raises M_I for most "
                  "potentials, which tightens the Higgs bound (Part T15g): the potentials that keep the vacuum are the ones "
@@ -5787,7 +5925,8 @@ def proton_core(flav: Dict[str, Any]) -> Dict[str, Any]:
     """Part Q's ingredients this hypothesis uses: the long-distance factor and Super-K's limits."""
     return {"A_L": proton_long_distance(flav["runner"], _float_inputs()),
             "A_L_one_loop": proton_long_distance(flav["runner"], _float_inputs(), 1),
-            "limit_e_pi0": _comparison("tau_p_e_pi0")[0], "limit_K_nu": _comparison("tau_p_K_nu")[0]}
+            "limit_e_pi0": _comparison("tau_p_e_pi0")[0], "limit_K_nu": _comparison("tau_p_K_nu")[0],
+            "limit_pi_nu": _comparison("tau_p_pi_nu")[0]}
 
 
 def so10_ps15(flav: Dict[str, Any], scp: Dict[str, Any], bau: Dict[str, Any], pdk: Dict[str, Any],
@@ -6182,6 +6321,10 @@ def self_checks_ps15(res: Dict[str, Any], steps: int) -> List[Tuple[str, bool, s
         " for n_f = 4 and 5 exactly, and the leading one is Part Q's 2 c_3/b0",
         all(proton_al_exponents(int(nf_)) == (Fr(2, 1) / qcd_beta(int(nf_))[0], Fr(v_)) for nf_, v_ in pa_.items()),
         f"A_L = {res['proton_decay']['A_L']:.4f} (one loop {res['proton_decay']['A_L_one_loop']:.4f})")
+    nu_dev = so10_nu_sum_check(_float_inputs(), int(num("potential_seed")) + 13, int(num("nu_sum_check_draws")))
+    add("Part Q1b: Nath-Fileviez Perez's eq. 22 with random symmetric-Yukawa mixings (V_DE, V_EN, five phase matrices,"
+        " k1, k2) gives the closed forms: nubar K+ needs only k1, |V_ud| and |V_us|, no cross term; nubar pi+ is eq. 549",
+        nu_dev < tol, f"max rel dev {nu_dev:.1e}")
     two = s10["chains"][CHAIN]["loop2"]
     add("PS+15 at two loops: the solved M_I, M_GUT and alpha_GUT satisfy the matching conditions", two["consistent"]
         and two["residual"] < num("unif_tol") * 100, f"residual {two['residual']:.1e}")
@@ -6280,6 +6423,10 @@ def report(res: Dict[str, Any]) -> str:
     w("-" * 78)
     w(f"  p -> e+ pi0: tau = {t15['tau_p_years']:.1e} years at M_I (working point: {wp.get('tau_p_years', math.nan):.1e}),"
       f" against Super-K's {pdk['limit_e_pi0']:.1e} (A_L = {pdk['A_L']:.3f}, two loops).")
+    ch_ = ((res.get("so10_ps15_scan") or {}).get("t15h") or {}).get("channels")
+    if ch_:
+        w(f"  With SO(10)'s (X', Y') vectors (Part Q1b); p -> nubar K+ and nubar pi+ at {ch_['ratio']['nu_K']:.0f} and"
+          f" {ch_['ratio']['nu_pi']:.2f} times tau(e+ pi0), against Super-K's {ch_['limit']['nu_K']:.1e} and {ch_['limit']['nu_pi']:.1e}.")
     h15r = (res.get("so10_ps15_scan") or {}).get("t15h")
     if h15r and h15r.get("viable"):
         tq_ = h15r["tau_p_quantiles"]

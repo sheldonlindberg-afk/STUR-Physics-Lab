@@ -30,10 +30,10 @@ def _refs(node):
             | {n.attr for n in ast.walk(node) if isinstance(n, ast.Attribute)})
 
 
-def build() -> str:
+def build(layer: str = LAYER, tool: str = "tools/build_unified.py") -> str:
     sim_src = open(SIM, encoding="utf-8").read()
     sim_lines = sim_src.splitlines(keepends=True)
-    layer_src = open(LAYER, encoding="utf-8").read()
+    layer_src = open(layer, encoding="utf-8").read()
     head, tail = layer_src.split(MARKER)
     layer_tree = ast.parse(layer_src)
     own = {n for node in layer_tree.body for n in _top_names(node)}
@@ -62,7 +62,7 @@ def build() -> str:
         while start > 0 and sim_lines[start - 1].lstrip().startswith("#"):
             start -= 1
         chunks.append("".join(sim_lines[start:node.end_lineno]).rstrip("\n") + "\n")
-    shared = ("# Everything from here to section U is copied unchanged from sims/so10_flavour.py by tools/build_unified.py.\n\n"
+    shared = (f"# Everything from here to the layer's own stages is copied unchanged from sims/so10_flavour.py by {tool}.\n\n"
               + "\n\n".join(chunks))
     return head + shared + "\n\n" + tail
 

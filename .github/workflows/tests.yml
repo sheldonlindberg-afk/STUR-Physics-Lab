@@ -49,3 +49,15 @@ jobs:
       - run: pip install pytest
       - name: The unified sim runs, passes its self-checks and reproduces its expected output
         run: STUR_UNIFIED=1 python -m pytest tests/test_unified.py -q
+
+  # The inverse sim (inverse/so10_ps15_inverse.py): PS+15 solved from the data, the same routines, run in full.
+  inverse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: The inverse sim runs, passes its self-checks and reproduces its expected output
+        run: STUR_INVERSE=1 python -m pytest tests/test_inverse.py -q
