@@ -1,0 +1,138 @@
+==============================================================================
+STUR Physics Lab, inverse v1 (SO(10) via Pati-Salam with a light (15,2,2), solved from the data; routines from sims/so10_flavour.py): nothing tuned, nothing fitted
+==============================================================================
+Inputs: 73 measured or defined constants (INPUTS). Comparisons: 27 measured results, never used in a calculation.
+SO(10) -> SU(4) x SU(2)_L x SU(2)_R at M_GUT -> SM at M_I, with the 126's
+  (15,2,2) near M_I, the inert doublet of a 16 as the dark matter and a PQ
+  singlet for strong CP (PS+15: the hypothesis that fails no condition,
+  unified/so10_ps15.py), run backwards: the data are constraints, the
+  unknowns are solved for, and what the data leave free is mapped onto what
+  is still to be measured.
+
+I1. THE GAUGE COUPLINGS -> THE SCALES (three data, three unknowns)
+------------------------------------------------------------------------------
+  M_I = 5.659e+10 GeV, M_GUT = 1.507e+16 GeV, 1/alpha_GUT = 33.47 (two loops; the (15,2,2) at M_I, the inert doublet in the SM stage).
+    ln M_I       +/- 0.100: alpha_em_inv_MZ +0.001, s2_hat_Z -0.022, alpha_s_MZ -0.098
+    ln M_GUT     +/- 0.112: alpha_em_inv_MZ +0.003, s2_hat_Z +0.010, alpha_s_MZ +0.111
+    1/alpha_GUT  +/- 0.152: alpha_em_inv_MZ +0.001, s2_hat_Z -0.021, alpha_s_MZ -0.150
+    ln tau_p     +/- 0.425: alpha_em_inv_MZ +0.013, s2_hat_Z +0.039, alpha_s_MZ +0.423
+  Exactly determined: no prediction here, but the inputs' errors fix how
+    sharply every later number is known (alpha_s dominates).
+
+I2. THE HIGGS, THE TOP AND THE BARYON ASYMMETRY -> A WINDOW FOR M_I
+------------------------------------------------------------------------------
+  At the solution's M_I the measured m_h and M_t need lambda_SM(M_I) = +0.00015: positive, so the vacuum holds (Part T15g).
+  Ceiling: lambda_SM turns negative at mu_0 = 6.20e+10 GeV (M_t +- 1 sigma: 2.3e+10-2.0e+11); the vacuum needs M_I < mu_0.
+  Floor: leptogenesis needs M_1 >= 6.5e+08 GeV (efficiency 1; 1.5e+10 for strong washout) and the chain allows M_1 <= 14.8 M_I, so M_I >= 4.4e+07 GeV (1.0e+09).
+  Window: 4.4e+07 <= M_I <= 6.20e+10 GeV; the threshold-free solution sits 0.09 in ln M_I below the ceiling.
+
+I3. THE WINDOW PULLED BACK THROUGH THE POTENTIAL -> THE PROTON LIFETIME
+------------------------------------------------------------------------------
+  Every heavy multiplet of the potential moves the proton lifetime and M_I in
+    opposite directions: d ln tau = -kappa d ln M_I with 210: (15,1,1) 3.18,
+    210: (15,3,1) 1.84, 210: (15,1,3) 1.56, 210: (10,2,2) 3.18, 126: (6,1,1)
+    3.18, 126: (10,3,1) 1.78, 10: (6,1,1) 3.18 (leading log, linear to 6 %).
+    So the vacuum's ceiling on M_I is a floor on tau, and the leptogenesis
+    floor a ceiling. Along one multiplet alone that is tight; two multiplets
+    tuned light together can trade M_I against tau, so the bound depends on
+    how far a heavy mass may fall below its natural value: the cancellation
+    floor, stated with each row.
+  T9-T11's potential with the (15,2,2) light (the cubic coupling fixed), couplings |lambda| <= 1, |eta| <= 1: 300000 points, 384 viable, 128 inside the data's window.
+    m2_min >=   window   points   tau_p min (yr)   M_I there   tau_p max (yr)   [scan: min, max]
+       1e-01   data         49       2.46e+35    6.20e+10       2.49e+37   [3.0e+35, 5.9e+36]
+       1e-01   M_t-1s       88       3.54e+34    1.98e+11       2.49e+37   [3.9e+34, 5.9e+36]
+       1e-01   none        103       7.95e+32    1.65e+12       2.49e+37   [2.7e+33, 5.9e+36]
+       1e-02   data        115       1.97e+35    6.20e+10       9.07e+38   [2.2e+35, 1.7e+38]
+       1e-02   M_t-1s      198       2.88e+34    1.98e+11       9.07e+38   [3.5e+34, 1.7e+38]
+       1e-02   none        338       6.76e+28    3.01e+14       9.07e+38   [5.7e+30, 1.7e+38]
+       1e-03   data        128       1.97e+35    6.20e+10       1.83e+40   [2.2e+35, 1.2e+39]
+       1e-03   M_t-1s      212       2.88e+34    1.98e+11       1.83e+40   [3.5e+34, 1.2e+39]
+       1e-03   none        377       8.73e+24    4.27e+16       1.83e+40   [2.8e+30, 1.2e+39]
+  Inside the window the scan's tau_p is 4.5e+35, 1.7e+36, 1.1e+37 years at 1/6, 1/2, 5/6 of the points (all viable points: 6.9e+34 at the median); 100 % pass Super-K's 2.4e+34.
+  Hyper-K (one tank, 10 years) reaches 7.8e+34 years in e+ pi0 and 3.2e+34 in nubar K+ (90 % CL): inside the window 100 % of the scan's potentials lie beyond its e+ pi0 reach.
+  RESULT (I3): the measured gauge couplings, Higgs and top masses and baryon
+    asymmetry need tau(p -> e+ pi0) >= 2.0e+35 years at the central M_t
+    (above Hyper-K's reach) and >= 2.9e+34 at M_t - 1 sigma (above Super-K's
+    limit, within Hyper-K's reach), down to a heavy mass^2 of 1e-03 of the
+    box; without the data's window the same potentials reach 9e+24. The
+    prediction is a floor, not a value, and the top mass sets it: the
+    couplings the data leave free span the rest.
+
+I4. THE THREE CHANNELS (dimension six, SO(10)'s (X, Y) and (X', Y'))
+------------------------------------------------------------------------------
+  p -> e+ pi0     tau = 5.12e+35 yr at the solution, 1.7e+36 at the window's median (limit 2.4e+34)
+  p -> nubar K+   tau = 4.09e+37 yr at the solution, 1.3e+38 at the window's median (limit 5.9e+33); ratio 79.7 +/- 19 (lattice, CKM), 79.31-80.01 over the heavy spectrum
+  p -> nubar pi+  tau = 5.35e+35 yr at the solution, 1.7e+36 at the window's median (limit 3.9e+32); ratio 1.04 +/- 0.28 (lattice, CKM), 1.039-1.048 over the heavy spectrum
+  With symmetric Yukawas the nubar K+ rate depends on k1 = g_GUT/sqrt2 M_GUT,
+    |V_ud| and |V_us| alone, the nubar pi+ rate on k1 = k2 and |V_ud| (Nath
+    and Fileviez Perez 2007, eqs. 545, 549): no unknown mixing enters. The
+    ratios to e+ pi0 are therefore fixed by measured numbers and lattice QCD:
+    a discovery in e+ pi0 predicts the other two, and nubar K+ far below e+
+    pi0 is a signature that tells SO(10)'s gauge bosons from SUSY's
+    dimension-five operators (which favour nubar K+).
+
+I5. THE FERMION MASSES -> THE YUKAWAS (Part Y at the solution's M_I)
+------------------------------------------------------------------------------
+  Sum rule M_e = c1 M_d + c2 M_u (8 unknowns, 3 masses): reaches the charged-lepton masses (worst miss 0.00 %).
+    type II       best chi^2    390.9 for 13 data, 15 unknowns; fits within 3 sigma: 0
+    type I        best chi^2    142.0 for 13 data, 15 unknowns; fits within 3 sigma: 0
+    types I + II  best chi^2      0.0 for 13 data, 17 unknowns; fits within 3 sigma: 62
+  The fits leave the Dirac CP phase between 114 and 347 deg: more unknowns than data, so a range.
+
+PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED
+------------------------------------------------------------------------------
+  tau(p -> e+ pi0), M_t central: >= 2.5e+35, >= 2.0e+35, >= 2.0e+35 yr for heavy masses^2 >= 1e-01, 1e-02, 1e-03 of the box
+      fixed by: alpha_i(M_Z), m_h, M_t, eta_B through the window in M_I (I1-I3); still depends on:
+        how far a heavy mass may be tuned below its natural value; |couplings| <= 1; alpha_s moves
+        ln tau by +/- 0.42
+  tau(p -> e+ pi0), M_t - 1 sigma: >= 3.5e+34, >= 2.9e+34, >= 2.9e+34 yr for heavy masses^2 >= 1e-01, 1e-02, 1e-03 of the box
+      fixed by: alpha_i(M_Z), m_h, M_t, eta_B through the window in M_I (I1-I3); still depends on:
+        how far a heavy mass may be tuned below its natural value; |couplings| <= 1; alpha_s moves
+        ln tau by +/- 0.42
+  tau(p -> nubar K+)/tau(e+ pi0): 79.7 +/- 19 (over the heavy spectrum 79.3-80)
+      fixed by: the CKM matrix and the lattice matrix elements (I4); still depends on: nothing of
+        the potential or the fits (symmetric Yukawas); e+ pi0 takes the mixings at one
+  tau(p -> nubar pi+)/tau(e+ pi0): 1.04 +/- 0.28 (over the heavy spectrum 1.04-1.05)
+      fixed by: the CKM matrix and the lattice matrix elements (I4); still depends on: nothing of
+        the potential or the fits (symmetric Yukawas); e+ pi0 takes the mixings at one
+  Dirac CP phase delta (PMNS): 114-347 deg over 62 fits
+      fixed by: the lepton masses and the PMNS angles through the 10 + 126 Yukawas (I5); still
+        depends on: 17 unknowns for 13 data: a range, not a value
+  M_I: 4.4e+07-6.2e+10 GeV (solution 5.66e+10)
+      fixed by: eta_B (floor) and m_h, M_t (ceiling); still depends on: leptogenesis at efficiency
+        <= 1; the tree-level vacuum condition
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] QCD beta coefficients from Casimirs: b0(nf=5) = 23/3, b1(nf=5) = 116/3 (b0 = 23/3, b1 =
+    116/3)
+  [PASS] SM gauge b_i from field content = (41/10, -19/6, -7) (b = ('41/10', '-19/6', '-7'))
+  [PASS] RG running converged (step count doubled) (max rel change 1.1e-12)
+  [PASS] Three-loop RGEs: Buttazzo et al.'s couplings at M_t reproduce their Planck-scale values
+    (two loops must miss) (max dev 6.1e-05 at 3 loops, 7.8e-04 at 2)
+  [PASS] This script's own matching = SMDR's at its reference point, within Buttazzo et al.'s
+    theory errors (lambda +2.3e-04, y_t +1.9e-04)
+  [PASS] Proton decay: operator-running exponents -2 c_i/b_i from the script's b_i = Ellis et al.'s
+    eq. 17 (max abs diff 2.8e-17)
+  [PASS] A_L at two loops: one gamma_1 (Nihei-Arafune) with the script's QCD beta gives their
+    printed exponents for n_f = 4 and 5 exactly (A_L = 1.2498)
+  [PASS] Part Q1b: Nath-Fileviez Perez's eq. 22 with random symmetric-Yukawa mixings gives the
+    closed forms (nubar K+: k1, |V_ud|, |V_us| only, no cross term; nubar pi+: eq. 549) (max rel
+    dev 1.0e-15)
+  [PASS] I1: the two-loop solve is consistent (M_Z < M_I < M_GUT < M_P) and every input's sigma
+    moves it smoothly (sigma(ln M_I) = 0.1, sigma(ln M_GUT) = 0.11, sigma(1/alpha_GUT) = 0.15,
+    sigma(ln tau_p) = 0.42)
+  [PASS] I2: lambda_SM vanishes at the ceiling mu_0 (the bisection's root) (lambda_SM(mu_0) =
+    +1.8e-14)
+  [PASS] I3: the leading-log responses are linear (a two-loop solve at the opposite sign) and the
+    (15,2,2) light condition holds at every scan point (nonlinearity 6 %, residual 0e+00)
+  [PASS] I3: every reported extreme satisfies its constraints when re-evaluated, no feasible scan
+    point lies beyond it, and the data's window only removes points (9 constrained searches)
+  [PASS] I4: the channel ratios do not depend on the GUT-scale thresholds (every heavy multiplet's
+    two-loop solve) (max relative spread 8.8e-03)
+  [PASS] PMNS matrix: angles and delta recovered exactly from the matrix built from them (max rel
+    dev 4.4e-16)
+==============================================================================
+  14/14 checks pass
+==============================================================================
+Elapsed: 1303.4 s

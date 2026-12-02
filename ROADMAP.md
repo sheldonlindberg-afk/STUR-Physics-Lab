@@ -267,22 +267,27 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 
 4. [x] The unified sim (unified/so10_ps15.py): the same algorithm for PS+15 alone, every routine copied unchanged by
        tools/build_unified.py (a test checks it); its own CI job and expected output.
+5. [x] The inverse sim (inverse/so10_ps15_inverse.py): PS+15 run from the data to the unknowns and on to what is left
+       to measure (I1-I5), built the same way by tools/build_inverse.py; its own CI job and expected output.
 
 ## Phase 6: from survival to prediction (PS+15)
 - [x] Abelian flavour symmetries with one more Higgs field (Part E5): excluded. Next: a non-abelian family symmetry.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
-      (over the potential's GUT spectrum since T15h: -0.3 and +0.4 sigma).
+      (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
       lambda_HS^2/4 lambda_S > 0. Higgs row now a one-sided test: m_h >= 125.15 +/- 0.96 GeV (+0.05 sigma), M_t <=
       172.60 GeV (+0.09 sigma), M_15 <= 1.38 M_I. Error: a one-loop threshold (123.2 GeV) and T7's band (123.0-126.4).
 - [ ] Still open in the potential: the 126 share f, and the inert doublet's splitting (k126 k10^2 window only).
 - [x] The GUT-scale thresholds from the potential (T15h): T9-T11's couplings with the (15,2,2) tuned light (fixes the
-      126's cubic); 384 viable of 300000. tau_p 2.2e33 / 1.0e35 / 2.6e36 yr (1/6, 1/2, 5/6), +-3.5 in ln tau (T7: +-7.3),
-      65 % pass Super-K (+0.42 sigma). M_I rises (median 1.5e11 GeV): vacuum in 33 %, all of them also pass the proton;
+      126's cubic); 384 viable of 300000. tau_p 1.5e33 / 6.9e34 / 1.7e36 yr (1/6, 1/2, 5/6), +-3.5 in ln tau (T7: +-7.3),
+      63 % pass Super-K (+0.30 sigma). M_I rises (median 1.5e11 GeV): vacuum in 33 %, all of them also pass the proton;
       the Higgs bound becomes 125.60 +/- 1.29 GeV (measured -0.31 sigma). Two-loop A_L (Nihei-Arafune): 1.250.
-- [ ] p -> nubar K+ against p -> e+ pi0 over T15h's band. Lattice W0 (Aoki et al. 2017) in hand; with symmetric 10 + 126
-      Yukawas the summed nubar K+ rate looks fit-independent (|V_ud|^2 W(us_R d_L)^2 + |V_us|^2 W(ud_R s_L)^2); the
-      operator normalisation against Part Q's e+ pi0 formula still to be checked against a source.
+- [x] p -> nubar K+ and nubar pi+ against p -> e+ pi0 (Part Q1b, Nath and Fileviez Perez 2007). Found on the way: Part
+      Q's e+ pi0 formula lacked SO(10)'s (X', Y'); with them every SO(10) tau_p falls by a third (PS+15 5.1e35 yr).
+      With symmetric Yukawas the ratios are fit-independent: 80 and 1.04, steady to 1 % over T15h's band.
+- [x] The inverse framing (inverse/): the vacuum's ceiling on M_I is a floor on tau(e+ pi0): >= 2.0e35 yr at the
+      central M_t (beyond Hyper-K), >= 2.9e34 at M_t - 1 sigma. Open: the floor rests on the M_t error and on how far a
+      heavy mass may be tuned; a principle for either would turn it into a sharp prediction.
 - [ ] The inert doublet: its quartics in the freeze-out, its charged-neutral splitting, collider signatures; its
       oblique corrections in Part M2.
 

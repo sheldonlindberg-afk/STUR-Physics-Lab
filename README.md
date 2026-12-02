@@ -1062,7 +1062,7 @@ Pati–Salam with a light (15,2,2).**
   (tree-level, reproducing their table 1 within 3%) fixes each candidate's mass, and each is put into the PS+15
   chain's SM-stage running: a fermion triplet (45, 2.5 TeV) destroys unification, a fermion doublet (10, 1.2 TeV)
   brings M_GUT to 7 × 10¹⁴ GeV, where the proton decays. **The inert scalar doublet of a 16, at 573 GeV, fits**, and
-  it raises M_I: with it the PS+15 chain has M_I = 5.7 × 10¹⁰ GeV, M_GUT = 1.5 × 10¹⁶ GeV and τ_p = 7.8 × 10³⁵ years
+  it raises M_I: with it the PS+15 chain has M_I = 5.7 × 10¹⁰ GeV, M_GUT = 1.5 × 10¹⁶ GeV and τ_p = 5.1 × 10³⁵ years (7.8 × 10³⁵ before Part Q1b)
   (two-loop A_L); 62 type I + II fits; the neutrino window becomes M_15 = 1–18 M_I with |λ| ≤ 1 (λ = 0.001 at M_15 = M_I, the
   working point, where the vacuum can also be stabilized). Its dark matter is a trade (a predicted mass for an assumed
   field; its quartics neglected, its 16 partners near M_I), and Part X's age is then 13.797 Gyr by construction.
@@ -1111,13 +1111,18 @@ Pati–Salam with a light (15,2,2).**
   couplings to ⟨210⟩, the 10's splitting), drawn in the same box, with the 126's (15,2,2) tuned light as PS+15 needs
   (this fixes the 126's cubic coupling); each heavy multiplet's leading-log response is recomputed on the PS+15 chain
   (linear to 6% against a full two-loop solve). Of 300,000 points, 9,801 give a viable 210 and 384 a viable 126 and 10
-  too. Over those, **τ_p = 2.2 × 10³³, 1.0 × 10³⁵, 2.6 × 10³⁶ years** (1/6, 1/2, 5/6): ±3.5 in ln τ instead of T7's
-  ±7.3, and 65% of potentials pass Super-K (+0.42σ at the median), a test Hyper-K can settle. The same spectrum
+  too. Over those, **τ_p = 1.5 × 10³³, 6.9 × 10³⁴, 1.7 × 10³⁶ years** (1/6, 1/2, 5/6): ±3.5 in ln τ instead of T7's
+  ±7.3, and 63% of potentials pass Super-K (+0.30σ at the median), a test Hyper-K can settle. The same spectrum
   raises M_I (median 1.5 × 10¹¹ GeV, above μ₀) in most potentials, so the vacuum holds in 33%, and **every potential
   that keeps the vacuum also passes the proton limit**. The proton's long-distance factor is now two-loop
   (Nihei–Arafune's γ₁, whose printed exponents −173/825 and −430/2001 the sim reproduces from the script's QCD β):
-  A_L = 1.250 instead of 1.269. Not yet computed: p → ν̄K⁺ over the same band (the lattice matrix elements are in
-  hand; the operator normalisation against e⁺π⁰ is not yet checked).
+  A_L = 1.250 instead of 1.269.
+* *Part Q1b, SO(10)'s second pair of vector bosons and the antineutrino channels.* Part Q's e⁺π⁰ formula was SU(5)'s:
+  only the (X, Y) with charges (3, 2)₋₅/₆. SO(10) adds (X′, Y′), (3, 2)₁/₆, which feed the e⁺_L operator with k₂ = k₁
+  (Nath and Fileviez Perez 2007, eq. 21: c(e, d^c) = k₁² + k₂²|V_ud|²). Every SO(10) proton lifetime falls by about a
+  third (PS+15: 7.8 → 5.1 × 10³⁵ years). With symmetric Yukawas the ν̄K⁺ and ν̄π⁺ rates need no unknown mixing (their
+  eqs. 545, 549; a self-check rebuilds them from eq. 22 with random mixings), so τ(ν̄K⁺)/τ(e⁺π⁰) = 80 and
+  τ(ν̄π⁺)/τ(e⁺π⁰) = 1.04 over the whole potential: e⁺π⁰ is the channel that decides.
 * *Part M2, one χ² per hypothesis.* Part U's labels become terms of one χ²: a test adds its pull² (Part M's errors, inputs
   only and with theory), a trade a datum and an unknown, Part M's MSSM block (unification, b–τ, Higgs) its best χ² over
   three unknowns; proton decay where it passes is a one-sided limit with T7's threshold band as ±1σ in ln τ; a fail with no
@@ -1125,7 +1130,7 @@ Pati–Salam with a light (15,2,2).**
   measured m_h for every hypothesis but the SM to M_P (whose m_h is its own prediction). **The joint χ² and Part U agree on
   every hypothesis: only PS+15 survives, χ² = 1.0 for 4 degrees of freedom (0.1σ).** Its own tests are the Higgs
   bound over the potential's GUT spectrum (Parts T15g–h, 125.60 ± 1.29 GeV, a margin of −0.3σ) and proton decay over
-  the same spectrum (median 1.0 × 10³⁵ years, ±3.5 in ln τ, a margin of 0.4σ). Minimal SUSY SU(5) would pass statistically with theory errors (2.4σ); its hard fails (dimension-five proton
+  the same spectrum (median 6.9 × 10³⁴ years, ±3.5 in ln τ, a margin of 0.3σ). Minimal SUSY SU(5) would pass statistically with theory errors (2.4σ); its hard fails (dimension-five proton
   decay, the fermion masses) exclude it. The LR chain's χ² equals PS+15's; its hard fail is the v_R gap.
 
 **[unified/so10_ps15.py](unified/so10_ps15.py): the unified sim, the one hypothesis that fails nothing.** The same
@@ -1134,11 +1139,31 @@ algorithm streamlined to SO(10) via Pati–Salam with the (15,2,2) near M_I, the
 `sims/so10_flavour.py`, and [`tests/test_unified.py`](tests/test_unified.py) fails if the file is not that build's
 output; only the stages that weighed several hypotheses (the SO(10) chain, the Yukawa tests, the dark matter, the
 scorecard, the ledger, the self-checks, the report) are rewritten for this one, in
-[`tools/unified_layer.py`](tools/unified_layer.py). About 6,400 lines instead of 13,100, nine report sections, 39
-self-checks, and the same numbers as the sim (M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, τ_p = 7.8 × 10³⁵ years,
+[`tools/unified_layer.py`](tools/unified_layer.py). About 6,400 lines instead of 13,100, nine report sections, 40
+self-checks, and the same numbers as the sim (M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, τ_p = 5.1 × 10³⁵ years,
 62 neutrino fits leaving δ_CP between 114° and 347°, the Higgs bound m_h ≥ 125.15 GeV (125.60 over the potential's GUT spectrum), joint χ² 1.0 for 4 degrees of freedom). Why every other route is
 excluded is not repeated: it is computed here and in the main script. Expected output:
 [results/unified/so10_ps15.txt](results/unified/so10_ps15.txt).
+
+**[inverse/so10_ps15_inverse.py](inverse/so10_ps15_inverse.py): the inverse sim, from the data to the predictions.**
+PS+15 run backwards. The data are constraints and the unknowns are solved for; what the data leave free is mapped onto
+what is still to be measured. Built like the unified sim, by
+[`tools/build_inverse.py`](tools/build_inverse.py) from [`tools/inverse_layer.py`](tools/inverse_layer.py) and the
+sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.py)). Five stages:
+* *I1.* α_i(M_Z) → M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, 1/α_GUT = 33.47 (exactly determined); the inputs'
+  errors give ±0.42 in ln τ_p, almost all from α_s.
+* *I2.* m_h and M_t → λ_SM(M_I) and the vacuum's ceiling M_I < μ₀ = 6.2 × 10¹⁰ GeV (2.3 × 10¹⁰–2.0 × 10¹¹ over
+  M_t ± 1σ); η_B through leptogenesis → M_I ≥ 4.4 × 10⁷ GeV.
+* *I3.* The window pulled back through T9–T11's potential. Every heavy multiplet moves τ_p and M_I oppositely
+  (d ln τ = −κ d ln M_I, κ = 1.6–3.2), so the vacuum's ceiling is a floor on the proton: **τ(p → e⁺π⁰) ≥ 2.0 × 10³⁵
+  years at the central top mass**, beyond Hyper-K's 7.8 × 10³⁴, and ≥ 2.9 × 10³⁴ at M_t − 1σ, within it (heavy
+  masses² down to 10⁻³ of their natural values; the scan's points are the starts of a compass search for the extremes).
+  Without the window the same potentials reach 9 × 10²⁴.
+* *I4.* τ(ν̄K⁺)/τ(e⁺π⁰) = 79.7 ± 19 and τ(ν̄π⁺)/τ(e⁺π⁰) = 1.04 ± 0.28 (lattice, CKM), steady to 1% over the heavy
+  spectrum.
+* *I5.* The 10 + 126 fits at the solution's M_I: 62, δ_CP between 114° and 347°.
+
+14 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 
 ## What changed from production v1
 
@@ -1174,6 +1199,10 @@ unified/so10_ps15.py          the unified sim: the one hypothesis that fails not
 results/unified/              its expected output
 tests/test_unified.py         the same rules; the file must equal the build; full run with STUR_UNIFIED=1
 tools/build_unified.py        writes unified/so10_ps15.py from tools/unified_layer.py and the sim's routines
+inverse/so10_ps15_inverse.py  the inverse sim: the data -> PS+15's unknowns -> what is left to measure
+results/inverse/              its expected output
+tests/test_inverse.py         the same rules; the file must equal the build; full run with STUR_INVERSE=1
+tools/build_inverse.py        writes inverse/so10_ps15_inverse.py from tools/inverse_layer.py and the sim's routines
 index.html                    website: the ladder, the results and their curves
 assets/site-data.js           every number and curve the website shows (generated)
 tools/site_data.py            writes assets/site-data.js from one run of the simulation
