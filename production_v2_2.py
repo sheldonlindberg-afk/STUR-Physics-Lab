@@ -4970,8 +4970,12 @@ def proton_long_distance(runner: "FlavourRunner", x: Dict[str, float]) -> float:
 
 
 def proton_lifetime(x: Dict[str, float], m_x: float, alpha_gut: float, m_s: float | None, a_l: float,
-                    chain: Dict[str, Any] | None = None, sol: Dict[str, Any] | None = None) -> float:
-    """tau(p -> e+ pi0) in years. With a chain and its solution, the operators run with the chain's group above M_I."""
+                    chain: Dict[str, Any] | None = None, sol: Dict[str, Any] | None = None,
+                    xy_prime: bool | None = None) -> float:
+    """tau(p -> e+ pi0) in years. With a chain and its solution, the operators run with the chain's group above M_I.
+    xy_prime (default: whenever a chain is given) adds SO(10)'s (X', Y') vectors at k2 = k1 (Nath and Fileviez Perez
+    2007, eq. 21: c(e, d^c) = k1^2 + k2^2 |V_ud|^2); without them the formula is SU(5)'s."""
+    xy_prime = chain is not None if xy_prime is None else xy_prime
     gev = x["e_charge"] * 10 ** 9
     m_p = x["m_p"] * x["c"] ** 2 / gev
     m_pi = x["m_pi0_MeV"] / 1000
@@ -4980,7 +4984,8 @@ def proton_lifetime(x: Dict[str, float], m_x: float, alpha_gut: float, m_s: floa
         s1, s2 = proton_short_distance_chain(x, chain, sol, "S1"), proton_short_distance_chain(x, chain, sol, "S2")
     else:
         s1, s2 = proton_short_distance(x, m_x, m_s, "S1"), proton_short_distance(x, m_x, m_s, "S2")
-    amp2 = s1 ** 2 * x["W_pi0_RL"] ** 2 + (1 + x["V_ud"] ** 2) ** 2 * s2 ** 2 * x["W_pi0_LL"] ** 2
+    vud2 = x["V_ud"] ** 2
+    amp2 = (1 + vud2 * xy_prime) ** 2 * s1 ** 2 * x["W_pi0_RL"] ** 2 + (1 + vud2) ** 2 * s2 ** 2 * x["W_pi0_LL"] ** 2
     width = m_p / (32 * math.pi) * (1 - m_pi ** 2 / m_p ** 2) ** 2 * a_l ** 2 * (g2 / m_x ** 2) ** 2 * amp2
     hbar_gev_s = x["h"] / (2 * math.pi) / gev
     return hbar_gev_s / width / 31557600                      # Julian year
@@ -6895,7 +6900,7 @@ def so10(flav: Dict[str, Any], alpha_unif: Dict[str, Any], yukawa: Dict[str, Any
     ps = pati_salam_unification(x0)
     runner = flav["runner"]
     a_l = proton_long_distance(runner, x0)
-    ps["tau_p_years"] = proton_lifetime(x0, ps["M_GUT"], ps["alpha_GUT"], None, a_l)
+    ps["tau_p_years"] = proton_lifetime(x0, ps["M_GUT"], ps["alpha_GUT"], None, a_l, xy_prime=True)
     ps["tau_p_limit"] = pdk["limit_e_pi0"]
     ps["tau_p_allowed"] = ps["tau_p_years"] > pdk["limit_e_pi0"]
     lg = bau["leptogenesis"]["rows"]

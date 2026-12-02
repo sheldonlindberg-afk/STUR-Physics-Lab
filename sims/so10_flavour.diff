@@ -1133,7 +1133,7 @@
      for g_, b_, il in zip(gam, chain["b1"], inv_lo):
          a_s *= (1 / (sol["alpha_GUT"] * il)) ** (float(g_) / (2 * float(b_)))   # (alpha(M_I)/alpha(M_GUT))^(G/2b)
      a_hi, a_lo = _alpha_one_loop(sol["M_I"], x, None), _alpha_one_loop(x["M_Z"], x, None)
-@@ -4957,33 +5377,105 @@
+@@ -4957,38 +5377,105 @@
      return a_s
  
  
@@ -1172,14 +1172,15 @@
  
  
  def proton_lifetime(x: Dict[str, float], m_x: float, alpha_gut: float, m_s: float | None, a_l: float,
--                    chain: Dict[str, Any] | None = None, sol: Dict[str, Any] | None = None) -> float:
--    """tau(p -> e+ pi0) in years. With a chain and its solution, the operators run with the chain's group above M_I."""
-+                    chain: Dict[str, Any] | None = None, sol: Dict[str, Any] | None = None,
+                     chain: Dict[str, Any] | None = None, sol: Dict[str, Any] | None = None,
+-                    xy_prime: bool | None = None) -> float:
 +                    xy_prime: bool | None = None, channel: str = "e_pi0") -> float:
-+    """tau(p -> e+ pi0) in years. With a chain and its solution, the operators run with the chain's group above M_I.
+     """tau(p -> e+ pi0) in years. With a chain and its solution, the operators run with the chain's group above M_I.
+-    xy_prime (default: whenever a chain is given) adds SO(10)'s (X', Y') vectors at k2 = k1 (Nath and Fileviez Perez
+-    2007, eq. 21: c(e, d^c) = k1^2 + k2^2 |V_ud|^2); without them the formula is SU(5)'s."""
 +    xy_prime (default: whenever a chain is given) adds SO(10)'s (X', Y') vectors at k2 = k1 (Part Q1b); channel "nu_K" or
 +    "nu_pi" gives the antineutrino channels (SO(10) with symmetric Yukawas, summed over neutrino flavours)."""
-+    xy_prime = chain is not None if xy_prime is None else xy_prime
+     xy_prime = chain is not None if xy_prime is None else xy_prime
      gev = x["e_charge"] * 10 ** 9
      m_p = x["m_p"] * x["c"] ** 2 / gev
 -    m_pi = x["m_pi0_MeV"] / 1000
@@ -1188,9 +1189,9 @@
          s1, s2 = proton_short_distance_chain(x, chain, sol, "S1"), proton_short_distance_chain(x, chain, sol, "S2")
      else:
          s1, s2 = proton_short_distance(x, m_x, m_s, "S1"), proton_short_distance(x, m_x, m_s, "S2")
--    amp2 = s1 ** 2 * x["W_pi0_RL"] ** 2 + (1 + x["V_ud"] ** 2) ** 2 * s2 ** 2 * x["W_pi0_LL"] ** 2
+     vud2 = x["V_ud"] ** 2
+-    amp2 = (1 + vud2 * xy_prime) ** 2 * s1 ** 2 * x["W_pi0_RL"] ** 2 + (1 + vud2) ** 2 * s2 ** 2 * x["W_pi0_LL"] ** 2
 -    width = m_p / (32 * math.pi) * (1 - m_pi ** 2 / m_p ** 2) ** 2 * a_l ** 2 * (g2 / m_x ** 2) ** 2 * amp2
-+    vud2 = x["V_ud"] ** 2
 +    if channel == "e_pi0":
 +        m_m = x["m_pi0_MeV"] / 1000
 +        amp2 = (1 + vud2 * xy_prime) ** 2 * s1 ** 2 * x["W_pi0_RL"] ** 2 + (1 + vud2) ** 2 * s2 ** 2 * x["W_pi0_LL"] ** 2
@@ -1249,7 +1250,7 @@
  
  
  # --- Q2. Dimension five: p -> K+ nubar through the colour-triplet Higgsinos of minimal SUSY SU(5)
-@@ -5157,7 +5649,8 @@
+@@ -5162,7 +5649,8 @@
              r5["M_S_needed_scaling"] = r5["M_S"] * math.sqrt(lim_k / r5["tau_max"])
              d5.append(r5)
      return {"A_L": a_l, "A_L_two_loop_quoted": float(LITERATURE["proton_decay_d6"]["value"]["A_L_two_loop"]),
@@ -1259,7 +1260,7 @@
  
  
  # =============================================================================
-@@ -5172,8 +5665,9 @@
+@@ -5177,8 +5665,9 @@
  #       couplings select the SM. Electric charge is then quantized: q_p + q_e = 0 exactly.
  #       A right-handed neutrino reopens one direction (B - L); a Majorana mass closes it.
  #   R2. Witten's global SU(2) anomaly: an even number of doublets.
@@ -1271,7 +1272,7 @@
  FIELDS_ONE_FAMILY = (("Q", 3, 2), ("u^c", 3, 1), ("d^c", 3, 1), ("L", 1, 2), ("e^c", 1, 1))
  
  
-@@ -5249,32 +5743,16 @@
+@@ -5254,32 +5743,16 @@
      return out
  
  
@@ -1310,7 +1311,7 @@
      return out
  
  
-@@ -5570,6 +6048,83 @@
+@@ -5575,6 +6048,83 @@
      return b1, b2
  
  
@@ -1394,7 +1395,7 @@
  def so10_chains() -> Dict[str, Dict[str, Any]]:
      n_f = sum(copies for name, _, _, _, _, copies in SM_FIELDS if name == "L")
      ps = [((4, 2, 1), "weyl", n_f), ((4, 1, 2), "weyl", n_f), ((1, 2, 2), "scalar", 1), ((10, 1, 3), "scalar", 1)]
-@@ -5579,7 +6134,13 @@
+@@ -5584,7 +6134,13 @@
      out = {"PS": {"groups": ("SU4", "SU2", "SU2"), "fields": ps, "D": False},
             "PS+D": {"groups": ("SU4", "SU2", "SU2"), "fields": ps + [((10, 3, 1), "scalar", 1)], "D": True},
             "LR": {"groups": ("SU3", "SU2", "SU2", "U1"), "fields": lr, "D": False},
@@ -1409,7 +1410,7 @@
      for c in out.values():
          c["b1"], c["b2"] = chain_b(c["groups"], c["fields"])
      return out
-@@ -5641,7 +6202,11 @@
+@@ -5646,7 +6202,11 @@
                  shifts: Sequence[float] | None = None, vector_constants: bool | None = None) -> Dict[str, Any]:
      """Newton's method on the chain's conditions; unknowns u = (t_I, t_G[, inv_2R(M_I)]) in ln mu.
      shifts: a threshold correction added to each matching condition (in 1/alpha). vector_constants: the heavy
@@ -1422,7 +1423,7 @@
      a, s2 = 1 / x["alpha_em_inv_MZ"], x["s2_hat_Z"]
      inv0 = [float(GUT_NORM) * (1 - s2) / a, s2 / a, 1 / x["alpha_s_MZ"]]
      sm1 = [float(v) for v in sm_gauge_b()]
-@@ -5658,17 +6223,37 @@
+@@ -5663,17 +6223,37 @@
      c_mi = [float(t_) / k12 if vector_constants else 0.0 for t_ in vc["M_I"]]
      c_g = [float(t_ - vc["M_GUT"][1]) / k12 if vector_constants else 0.0 for t_ in vc["M_GUT"]]
  
@@ -1462,7 +1463,7 @@
          # unification in MS-bar: 1/alpha_i(M_GUT) = 1/alpha_G - T_i/(12 pi), so top_i - top_2L = -(T_i - T_2L)/(12 pi)
          res = [top[0] - top[1] + c_g[0]] + [top[i] - top[1] + c_g[i] for i in range(2, len(top))]
          if chain["D"] and chain["groups"][0] == "SU4":
-@@ -5701,7 +6286,7 @@
+@@ -5706,7 +6286,7 @@
                      m[r_] = [p - f * q for p, q in zip(m[r_], m[i])]
          u = [u[i] + m[i][n] / m[i][i] for i in range(n)]
      f0 = residuals(u)
@@ -1471,7 +1472,7 @@
      # alpha_G itself: 1/alpha_G = 1/alpha_2L(M_GUT) + T_2L/(12 pi)
      inv_g = top[1] + (float(vc["M_GUT"][1]) / k12 if vector_constants else 0.0)
      return {"M_I": math.exp(u[0]), "M_GUT": math.exp(u[1]), "alpha_GUT": 1 / inv_g, "inv_alpha_MI": at_mi(u),
-@@ -6165,71 +6750,114 @@
+@@ -6170,71 +6750,114 @@
      return a_
  
  
@@ -1633,7 +1634,7 @@
      n_ok = len(pts)
  
      def frac(cond: Callable[[Dict[str, Any]], bool], sample: List[Dict[str, Any]] | None = None) -> float:
-@@ -6253,6 +6881,12 @@
+@@ -6258,6 +6881,12 @@
                "frac_all": frac(lambda p_: p_["tau_p"] > tau_limit and p_["M_I"] >= m1_nat, pts_10),
                "tau_p_quantiles": quantiles("tau_p", pts_10), "M_I_quantiles": quantiles("M_I", pts_10),
                "triplet_light_quantiles": quantiles("triplet_light", pts_10)}
@@ -1646,16 +1647,7 @@
      return {"curvatures": curv, "tried": tried, "viable": n_ok, "lambda_max": lam_max, "eta_max": eta_max,
              "with_126": with126, "with_10": with10,
              "frac_proton_ok": frac(lambda p_: p_["tau_p"] > tau_limit),
-@@ -6895,7 +7529,7 @@
-     ps = pati_salam_unification(x0)
-     runner = flav["runner"]
-     a_l = proton_long_distance(runner, x0)
--    ps["tau_p_years"] = proton_lifetime(x0, ps["M_GUT"], ps["alpha_GUT"], None, a_l)
-+    ps["tau_p_years"] = proton_lifetime(x0, ps["M_GUT"], ps["alpha_GUT"], None, a_l, xy_prime=True)
-     ps["tau_p_limit"] = pdk["limit_e_pi0"]
-     ps["tau_p_allowed"] = ps["tau_p_years"] > pdk["limit_e_pi0"]
-     lg = bau["leptogenesis"]["rows"]
-@@ -6958,6 +7592,179 @@
+@@ -6963,6 +7592,179 @@
  
  
  # =============================================================================
@@ -1835,7 +1827,7 @@
  # 6t. PART V: DARK MATTER FROM THE AXION
  # =============================================================================
  # Part A takes the dark-matter density as an input. The axion of Part O, if it exists, is made in the
-@@ -6972,6 +7779,102 @@
+@@ -6977,6 +7779,102 @@
  # <theta_i^2> = 2.15^2 with anharmonic terms (quoted), and the string and domain-wall contribution,
  # on which no quantitative agreement exists, is left out. f_a is scanned, and set to each SO(10) chain's
  # M_I (where PQ symmetry would break with B - L).
@@ -1938,7 +1930,7 @@
  def axion_relic(f_a: float, theta2: float, maf_mev2: float, m_planck: float, g_s0: float, x: Dict[str, float]) -> Dict[str, float]:
      lit = LITERATURE["axion_misalignment"]["value"]
      beta, gamma, t_c = float(lit["beta"]), float(lit["gamma"]), float(lit["T_C_GeV"])
-@@ -6993,7 +7896,8 @@
+@@ -6998,7 +7896,8 @@
      return {"m_a_eV": m_a * 10 ** 9, "T_osc_GeV": t_osc, "Omega_h2": m_a * n_0 / rho_c100}
  
  
@@ -1948,7 +1940,7 @@
      x = _float_inputs()
      maf = scp["axion"]["ma_fa_MeV2"]
      m_p = planck["E_P_GeV"]
-@@ -7013,14 +7917,42 @@
+@@ -7018,14 +7917,42 @@
      post = axion_relic(f_dm, th_post ** 2, maf, m_p, g_s0, x)
      ref = axion_relic(float(lit["eq170_f_a_GeV"]), th_post ** 2, maf, m_p, g_s0, x)
      chains = {}
@@ -1993,7 +1985,7 @@
              "f_a_all_dm_post": f_dm, "m_a_all_dm_post_eV": post["m_a_eV"], "T_osc_GeV": post["T_osc_GeV"],
              "check_eq170": {"f_a": float(lit["eq170_f_a_GeV"]), "Omega_h2": ref["Omega_h2"],
                              "printed": float(lit["eq170_Omega_h2"])},
-@@ -7171,7 +8103,7 @@
+@@ -7176,7 +8103,7 @@
      sp = [r_ for r_ in rows if r_["field"].startswith("16:")]
      out["scalar_16_odd"] = all(r_["3(B-L)"].numerator % 2 == 1 for r_ in sp)
      out["fermion_10_odd"] = all((3 * bl).numerator % 2 == 0 for bl in (Fr(0), Fr(2, 3), Fr(-2, 3)))
@@ -2002,7 +1994,7 @@
      # AA2. inflation
      a_s = math.exp(inp("ln_1e10_A_s")) / 10 ** 10
      ns, ns_s, _ = _comparison("n_s")
-@@ -7225,7 +8157,7 @@
+@@ -7230,7 +8157,7 @@
          t = age_by_float_quadrature(om_r, om_m, om_l, int(num("friedmann_check_steps")),
                                      num("friedmann_check_lna_min")) / h0 / gyr
          return om_m, om_l, t
@@ -2011,7 +2003,7 @@
      om_m, om_l, t_mis = age(a_mis)
      _, _, t_all = age(om_c_meas)
      t_meas, t_sig, _ = _comparison("age_Gyr")
-@@ -7794,6 +8726,7 @@
+@@ -7799,6 +8726,7 @@
          yukawa_running_lr(flav, chain, two, phases=[rng.uniform(0, 2 * math.pi) for _ in range(6)])
          for _ in range(int(num("lr_running_phase_samples")))]
      running = {"LR": {k: run[k] for k in ("masses", "masses_M_I", "b_tau", "V_abs", "inv_alpha_M_GUT", "matching_dev")},
@@ -2019,7 +2011,7 @@
                 "SM": {"masses": sm_g, "b_tau": (sm_g["d"][2] - sm_g["e"][2]) / sm_g["d"][2]},
                 "b_tau_dirac_like_up": alt[0]["b_tau"], "b_tau_phase_range": (min(a_["b_tau"] for a_ in alt[1:]),
                                                                                max(a_["b_tau"] for a_ in alt[1:]))}
-@@ -7821,10 +8754,509 @@
+@@ -7826,10 +8754,509 @@
      out = {"PS": so10_selection_rule(flav, s10["chains"]["PS"]["loop2"]["M_I"]),
             "LR": so10_sum_rule(flav, two["M_GUT"], two["M_I"], run["masses"], run["V"],
                                 math.sqrt(4 * math.pi / two["inv_alpha_MI"][2])), "running": running}
@@ -2529,7 +2521,7 @@
  
  
  def so10_v_r_prediction(lr: Dict[str, Any], s10: Dict[str, Any], flav: Dict[str, Any]) -> Dict[str, Any] | None:
-@@ -8425,36 +9857,43 @@
+@@ -8430,36 +9857,43 @@
                   mf: Dict[str, Any], closed: Dict[str, Any], joint: Dict[str, Any]) -> Dict[str, Any]:
      surv = score["survivors"]
      chain = closed["chain"]
@@ -2587,7 +2579,7 @@
           "a seesaw at M_I with free Dirac Yukawas (Part P); the 10 + 126 neutrino fits are run only for the LR chain"
           if not chain.startswith("LR") else
           f"type II from the sum rule misses by {t2['n_sigma_worst']:.0f} sigma (Part Y3); with left-right running, best "
-@@ -8462,11 +9901,10 @@
+@@ -8467,11 +9901,10 @@
           + (f"; its {s10y['LR']['type12']['fits_found']} fits need M_R,3 >= {s10y['LR']['type12']['M_R_over_M_I_range'][0]:.0f}"
              f" M_I and leave delta between {s10y['LR']['type12']['delta_deg_range'][0]:.0f} and"
              f" {s10y['LR']['type12']['delta_deg_range'][1]:.0f} deg (Part Y4)" if s10y['LR']['type12']['fits_found'] else " (Part Y4)")),
@@ -2603,7 +2595,7 @@
          ("baryon asymmetry", "1", {"trade": "traded", "pass": "related"}.get(
              score["rows"].get(f"SO(10) via {chain}", {}).get("A", {}).get("status", "open"), "open"),
           f"leptogenesis needs M_1 >= {bau['leptogenesis']['rows'][0]['M1_min']:.0e} GeV (Part S), and the chain allows"
-@@ -8495,9 +9933,53 @@
+@@ -8500,9 +9933,53 @@
  # condition, so nothing is tested), or open (no mechanism in that hypothesis).
  # For the Pati-Salam chain the Higgs condition is lambda(M_I) = 0, Part L's criticality moved to
  # the scale where the SM ends: computed with Part L's own running and matching.
@@ -2658,7 +2650,7 @@
      mh, mh_s, _ = _comparison("m_h")
      surv = num("survival_sigma")
      rows: Dict[str, Dict[str, Dict[str, Any]]] = {}
-@@ -8555,6 +10037,33 @@
+@@ -8560,6 +10037,33 @@
          if m_c < m1_nat:
              return entry("open", cap + f" needs weak washout: the natural range needs M_1 >= {m1_nat:.0e} GeV" + fit_txt)
          return entry("trade", cap + f" covers the natural range (M_1 >= {m1_nat:.0e} GeV); M_1 itself is unknown" + fit_txt)
@@ -2692,7 +2684,7 @@
      def dark_matter_entry(d_: Dict[str, Any]) -> Dict[str, Any]:
          frac = (f"axion at f_a = M_I (an order-of-magnitude identification: f_a = v_PQ/N_DW): {100 * d_['fraction_post']:.2g} %"
                  " of the dark matter by post-inflation misalignment")
-@@ -8564,7 +10073,46 @@
+@@ -8569,7 +10073,46 @@
          return entry("open", frac + ", and no initial angle gives all of it: another candidate is needed")
      yps, ylr = s10y["PS"], s10y["LR"]
  
@@ -2739,7 +2731,7 @@
          t2, t1, t12 = ylr["type2"], ylr["type1"], ylr["type12"]
          if nm.startswith("LR") and not t2["reaches"]:
              lead = (f"type II from the 10 + 126 sum rule misses the PMNS data by {t2['n_sigma_worst']:.0f} sigma"
-@@ -8602,6 +10150,12 @@
+@@ -8607,6 +10150,12 @@
                                " parameter in this chain")
  
      def fermion_entry(nm: str) -> Dict[str, Any]:
@@ -2752,7 +2744,7 @@
          if nm.startswith("PS"):
              return entry("fail" if yps["excluded"] else "pass",
                           "the light doublet sits in one SU(4) irrep (exact selection rule): M_e = M_d or -3 M_d,"
-@@ -8622,15 +10176,29 @@
+@@ -8627,15 +10176,29 @@
      sig_h = math.hypot(crit["sigma_total"], mh_s)
      higgs_rows = {}
      t2_ = ylr["type2"]
@@ -2783,7 +2775,7 @@
                                  f" = {t2_['b_tau_mismatch']:+.2f}, Part Y, at the LR chain's scales)")
                   if nm.startswith("LR") else
                   entry("open", "no b-tau relation is imposed; the selection rule that would give one (m_b = m_tau or 3 m_b"
-@@ -8647,10 +10215,19 @@
+@@ -8652,10 +10215,19 @@
              "P": entry("pass" if two["tau_p_allowed"] else "fail",
                         f"p -> e+ pi0 in {two['tau_p_years']:.0e} years against {pdk['limit_e_pi0']:.1e}"),
              "A": leptogenesis_entry(two, nm),
@@ -2806,7 +2798,7 @@
      conditions = {"U": "gauge unification", "B": "b-tau unification", "H": "Higgs mass", "N": "neutrino masses",
                    "P": "proton decay", "A": "baryon asymmetry", "T": "strong CP", "V": "vacuum stability",
                    "D": "dark matter", "F": "fermion masses"}
-@@ -8665,7 +10242,119 @@
+@@ -8670,7 +10242,119 @@
      n_min = min(len(verdict[h]["fails"]) for h in so_)
      closest = [h.replace("SO(10) via ", "") for h in so_ if len(verdict[h]["fails"]) == n_min]
      return {"rows": rows, "conditions": conditions, "verdict": verdict,
@@ -2927,7 +2919,7 @@
  
  
  # =============================================================================
-@@ -8987,28 +10676,37 @@
+@@ -8992,28 +10676,37 @@
      add("Joint-test chi^2 independent of the starting grids (both doubled)", worst_g < num("check_survey_tol"),
          f"max rel change {worst_g:.1e}")
  
@@ -2987,7 +2979,7 @@
      return checks
  
  
-@@ -9046,7 +10744,6 @@
+@@ -9051,7 +10744,6 @@
      scales = dict.__getitem__(flav, "evaluation_scales")
      survey = _stage("texture_survey", lambda: run_survey(flav, scales))
      certs = _stage("survey_certificates", lambda: certify_survey(survey[scales[0]])) if certify else None
@@ -2995,7 +2987,7 @@
  
      def survivors() -> List[Tuple[Any, Any]]:
          return [(r["zeros_u"], r["zeros_d"]) for r in survey[scales[0]]["classes"]
-@@ -9054,7 +10751,8 @@
+@@ -9059,7 +10751,8 @@
                      next(x for x in survey[mu]["classes"]
                           if (x["zeros_u"], x["zeros_d"]) == (r["zeros_u"], r["zeros_d"]))["survives"]
                      for mu in scales)]
@@ -3005,7 +2997,7 @@
      closure = _stage("general_texture_closure", general_texture_closure)
      planck = _stage("planck_units", planck_units)
      qg = _stage("quantum_gravity", lambda: quantum_gravity(cosmo, flav, planck))
-@@ -9068,13 +10766,18 @@
+@@ -9073,13 +10766,18 @@
      scp = _stage("strong_cp", lambda: strong_cp(flav, survey, scales, alpha_unif, planck))
      nus = _stage("neutrinos", lambda: neutrinos(cosmo, flav, alpha_unif, planck))
      pdk = _stage("proton_decay", lambda: proton_decay(flav, alpha_unif, yukawa))
@@ -3027,7 +3019,7 @@
  
      def survivor_chains() -> List[str]:
          """The surviving SO(10) chains; if none survives, every chain with the fewest fails (Part U: ties are carried,
-@@ -9198,9 +10901,12 @@
+@@ -9203,9 +10901,12 @@
              worst_m = max(worst_m, abs(d_ / want_ - 1))
      checks.append(("One-loop matching of lambda and y_t: d/d ln mu reproduces the one-loop RGE exactly",
                     worst_m < num("check_fd_tol") * 100, f"max rel diff {worst_m:.1e}"))
@@ -3043,7 +3035,7 @@
      full = frozenset((i, a) for i in range(3) for a in range(3))
      diag = frozenset((i, i) for i in range(3))
      draw = _IntStream(int(num("closure_seed")))
-@@ -9330,6 +11036,15 @@
+@@ -9335,6 +11036,15 @@
                    for a_, b_ in zip(proton_exponents(m_, o_), pr_[m_][o_]))
      checks.append(("Proton decay: operator-running exponents -2 c_i/b_i from the script's b_i = Ellis et al.'s eq. 17",
                     worst_q < tol, f"max abs diff {worst_q:.1e}"))
@@ -3059,7 +3051,7 @@
      if pdk["d5"]:
          cs_ = [r_["eq19_constant"] for r_ in pdk["d5"]]
          f19 = float(LITERATURE["proton_decay_d5_scaling"]["value"]) / pdk["d5"][0]["eq19_constant_hisano_alpha_p"]
-@@ -9504,14 +11219,59 @@
+@@ -9509,14 +11219,59 @@
                     and sm_c2 == sm_two_loop_b() and rel_c < num("check_survey_tol") * 10, f"rel diff {rel_c:.1e}"))
      _TRACE["stage"] = None
      lin = model_lineage()
@@ -3121,7 +3113,7 @@
              "dark_matter": dm, "w_mass": mw, "closed_cosmology": closed, "so10_yukawa": s10y, "ledger": ledger,
              "dark_sector": dark,
              "survey_certificates": certs, "checks": checks, "lineage": lin,
-@@ -9566,6 +11326,84 @@
+@@ -9571,6 +11326,84 @@
          cur += word + " "
      lines.append(cur.rstrip())
      return "\n".join(lines)
@@ -3206,7 +3198,7 @@
  
  
  def report(res: Dict[str, Any]) -> str:
-@@ -9747,89 +11585,96 @@
+@@ -9752,89 +11585,96 @@
          w(f"  RESULT: {len(survivors)} of {len(tested)} predictive patterns survive at every scale;"
            f" {len(tested) - len(survivors)} are excluded.")
      w("")
@@ -3381,7 +3373,7 @@
      w("")
      w("PART F. DOES ANY TEXTURE OF GENERAL MASS MATRICES PREDICT THE CKM MATRIX?")
      w("-" * 78)
-@@ -9867,16 +11712,15 @@
+@@ -9872,16 +11712,15 @@
      w("    vevs), so zeros sit in the same places in up and down: parallel textures.")
      w(f"    Part C tested {len(par)} parallel Hermitian classes with a prediction;"
        f" {len(par_surv)} survive at every scale.")
@@ -3404,7 +3396,7 @@
      w("  sector closes with 10 measured inputs: 6 masses and 4 CKM parameters. None of the")
      w("  four CKM numbers can be calculated from zeros. Calculating them needs relations")
      w("  between nonzero entries (non-abelian flavour symmetries or grand unification),")
-@@ -10380,7 +12224,8 @@
+@@ -10385,7 +12224,8 @@
      w("    Gamma = m_p/(32 pi) (1 - m_pi^2/m_p^2)^2 A_L^2 (g_GUT^2/M_X^2)^2 [A_S1^2 W_RL^2 + (1 + |V_ud|^2)^2 A_S2^2 W_LL^2]")
      w("  W: lattice matrix elements at 2 GeV (Aoki et al. 2017). A_S: one-loop running of the two operators")
      w("  from M_X to M_Z, exponents -2 c_i/b_i with this script's b_i. A_L: their QCD running to 2 GeV with")
@@ -3414,7 +3406,7 @@
      w("  M_X and alpha_GUT come from the algorithm; GUT thresholds (M_X against M_GUT) are unknown.")
      w("      hypothesis                            M_X (GeV)   alpha_GUT  A_S1   A_S2   tau (years)")
      for r_ in pq["rows"]:
-@@ -10453,27 +12298,21 @@
+@@ -10458,27 +12298,21 @@
        f" neutron gets charge {hy['nu_R_neutron_charge_per_eps']} x eps.")
      w("      A Majorana mass for nu^c (the seesaw of Part P) needs Y(nu^c) = 0, so eps = 0: quantization returns.")
      w(f"  R2. Witten's SU(2) anomaly: {an['witten_doublets_per_family']} doublets per family (3 colours of Q, plus L): even, consistent.")
@@ -3455,7 +3447,7 @@
      w("")
      ba = res["baryon_asymmetry"]
      w("PART S. THE BARYON ASYMMETRY")
-@@ -10736,7 +12575,7 @@
+@@ -10741,7 +12575,7 @@
        f" {dmr['f_a_all_dm_post']:.2e} GeV,")
      w(f"    m_a = {1e6 * dmr['m_a_all_dm_post_eV']:.1f} micro-eV (oscillation at T = {1000 * dmr['T_osc_GeV']:.0f} MeV)."
        " Larger f_a overcloses, smaller leaves room for strings.")
@@ -3464,7 +3456,7 @@
      for nm, c_ in dmr["chains"].items():
          pre = (f"pre-inflation theta_i = {c_['theta_i_pre_needed']:.2f}" if c_["pre_possible"]
                 else "pre-inflation impossible (theta_i > pi)")
-@@ -10747,6 +12586,32 @@
+@@ -10752,6 +12586,32 @@
              "add more), at m_a near 40 micro-eV: unification, neutrino masses, the strong CP problem and dark matter "
              "would share one scale. At the left-right scale it cannot be the dark matter. Not yet a prediction: the "
              "string yield and m_a(T) near T_C are the open inputs.", 2))
@@ -3497,7 +3489,7 @@
      w("")
      wm = res["w_mass"]
      w("PART W. THE W MASS: A TEST OF THE STANDARD MODEL ITSELF")
-@@ -10775,23 +12640,22 @@
+@@ -10780,23 +12640,22 @@
      cc_ = res["closed_cosmology"]
      w("PART X. CLOSING THE LOOP: COSMOLOGY FROM THE PARTICLE PHYSICS")
      w("-" * 78)
@@ -3532,7 +3524,7 @@
      w("")
      ds = res["dark_sector"]
      w("PART AA. DARK MATTER BEYOND THE AXION, AND INFLATION")
-@@ -10827,6 +12691,17 @@
+@@ -10832,6 +12691,17 @@
              "fits Planck and BICEP/Keck, but for the Higgs it needs lambda > 0 near M_P, which the measured masses "
              "deny. A 210 or 126 direction with its own xi can inflate: allowed, with xi a new unknown, so not a "
              "prediction.", 2))
@@ -3550,7 +3542,7 @@
      w("")
      yy = res["so10_yukawa"]
      yp, yl = yy["PS"], yy["LR"]
-@@ -10990,6 +12865,162 @@
+@@ -10995,6 +12865,162 @@
              "which the chain's own scales do not allow without large thresholds.", 2))
      w("")
      sc_ = res["scorecard"]
@@ -3713,7 +3705,7 @@
      w("PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION")
      w("-" * 78)
      w("  Each hypothesis meets every condition, with the verdict the earlier parts computed:")
-@@ -11005,9 +13036,6 @@
+@@ -11010,9 +13036,6 @@
      for nm, ph in sc_["chain_higgs"].items():
          w(f"    {nm:<6s} M_I = {ph['M_I']:.2e} GeV: m_h = {ph['m_h']:.2f} +/- {ph['sigma']:.2f} GeV, {ph['pull']:+.1f} sigma")
      w("    It only measures how close each chain's M_I lies to the SM instability scale mu_0 (Part T6).")
@@ -3723,7 +3715,7 @@
      thr = res["so10"]["thresholds"]
      for h, v_ in sc_["verdict"].items():
          rob = ""
-@@ -11023,7 +13051,44 @@
+@@ -11028,7 +13051,44 @@
                            + ". It predicts nothing yet: its scales are solved from the couplings, and its passes are "
                              "consistency, not calculation; two-loop running and thresholds come next."
                            if sc_["survivors"] else "no complete hypothesis survives every condition. Closest (fewest fails,"
@@ -3769,7 +3761,7 @@
      w("")
      lg_ = res["ledger"]
      w("PART Z. THE LEDGER: EVERY FREE NUMBER AND WHAT THE ALGORITHM DOES WITH IT")
-@@ -11049,9 +13114,9 @@
+@@ -11054,9 +13114,9 @@
      w(_wrap("RESULT: the algorithm closes: one pass, every stage run in dependency order, and every free number assigned a "
              "status. " + ("Every assumption of the surviving hypothesis is consistent with every condition tested. "
                            if lg_["survivors"] else "No complete hypothesis survives every condition: the closest fails one. ") +
@@ -3782,7 +3774,7 @@
      w("")
      w("THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)")
      w("-" * 78)
-@@ -11128,10 +13193,9 @@
+@@ -11133,10 +13193,9 @@
          "flavour": {"m_t_msbar": flav["runner"].mt_msbar,
                      "ratios": flav["ratios"], "scales": flav["scales"]},
          "texture_survey": {mu: sv["classes"] for mu, sv in res["survey"].items()},
@@ -3796,7 +3788,7 @@
          "general_texture_closure": res["closure"],
          "quantum_gravity": res["quantum_gravity"],
          "alpha_unification": res["alpha_unification"], "alpha_numerology": res["alpha_numerology"],
-@@ -11141,7 +13205,7 @@
+@@ -11146,7 +13205,7 @@
          "mass_formulas": res["mass_formulas"], "strong_cp": res["strong_cp"], "neutrinos": res["neutrinos"],
          "proton_decay": res["proton_decay"], "anomalies": res["anomalies"],
          "baryon_asymmetry": res["baryon_asymmetry"], "so10": res["so10"],

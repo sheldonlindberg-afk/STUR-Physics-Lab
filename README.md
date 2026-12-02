@@ -694,7 +694,7 @@ an assumption), and a point counts only if the vacuum is a local minimum and the
 bounded below along a fixed set of random directions. Over the viable potentials, with the 126's
 and 10's components still at M_GUT:
 
-* proton decay passes for about 77% (median τ_p ≈ 8×10³⁴ years);
+* proton decay passes for about 74% (median τ_p ≈ 6×10³⁴ years, with SO(10)'s (X′, Y′) vectors);
 * M_I has a median near 1.5×10¹¹ GeV, and natural leptogenesis works for nearly all of them;
 * the vacuum can be stabilized for about 20%.
 
@@ -903,7 +903,7 @@ left-right one.
     and a Majorana mass from f νν δ⁰ is M_N = 2 f v_R. With f ≤ √(4π) the heaviest right-handed neutrino is at
     most 2√(4π) M_I/g_R ≈ 12.6 M_I (not √(4π) M_I as earlier). The fits then need M_I ≈ 14 times higher. The heavy
     spectrum (Part T12) can do that with every multiplet within a factor 1.33 of M_GUT, the proton surviving at
-    4.3 × 10³⁴ years; the chain's own potential (Part T13) does it in 4 of 715 viable cases.
+    2.8 × 10³⁴ years; the chain's own potential (Part T13) does it in 2 of 715 viable cases.
   - *SO(10) fixes the coupling.* The Δ_R coupling is Y₁₂₆ itself (M_R = Y₁₂₆ v_R and M_d ⊃ d Y₁₂₆ in the same
     normalization), and the charged-fermion fit fixes Y₁₂₆ = (M_d − M_e)/4d, d the light Higgs's down-type 126
     component. The light Higgs's 126 share f (T13: 4–63%) splits into up- and down-type parts, |b|² + |d|² = κ²f,

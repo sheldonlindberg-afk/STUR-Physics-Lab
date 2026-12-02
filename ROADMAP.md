@@ -174,7 +174,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 ## After the "Next" round (in order)
 5. [x] The left-right chain's neutrino tension (Part Y4 against T12-T13): settled, the chain fails.
    [x] 5a. The scales, sharpened (Part Y4). Perturbativity: M_R,3 <= 2 sqrt(4 pi) M_I/g_R ~ 12.6 M_I (M_WR = g_R v_R,
-       M_N = 2 f v_R); the lift then needs x14, a spread of 1.33, and the potential gives it in 4 of 715. But SO(10)'s
+       M_N = 2 f v_R); the lift then needs x14, a spread of 1.33, and the potential gives it in 2 of 715. But SO(10)'s
        own Y126 (fixed by the charged fermions, ~1e-3) with M_R = Y126 v_R predicts v_R = 1e14-5e14 GeV, 2e4-1e5 times
        the chain's, beyond any threshold (x31): the left-right chain FAILS the neutrinos. No complete hypothesis
        survives; Parts X and Z follow the closest (LR). Open: whether a non-minimal Yukawa sector (a 120, a 16_H
