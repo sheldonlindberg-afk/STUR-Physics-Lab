@@ -345,7 +345,9 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    so the whole band survives; the 6.3 mm charged partner is above ATLAS's 210 GeV disappearing-track reach.*
 2. [x] The SO(10) sim's family bound with "no Landau pole below M_P" in place of asymptotic freedom (Round 6, item 9).
    *Done: 3 to 29 families (asymptotic freedom: 3 to 5).*
-3. [ ] Part Y's neutrino fits at the LR+D chain's own scales (Round 6, item 9).
+3. [x] Part Y's neutrino fits at the LR+D chain's own scales (Round 6, item 9). *Done: at M_I = 3.2e10 GeV the
+   type-I + II fits exist (28, M_R/M_I = 18 to 63), but they need v_R >= 8.3e10 GeV for a perturbative Y126 against the
+   chain's 5.6e10 GeV: LR+D misses by a factor 1.5 (LR: >= 3600), so it fails the neutrinos narrowly.*
 4. [~] The light Higgs's 126 share f and the inert doublet's neutral splitting as computed functions of the potential's
    couplings, with the neutrino fits redone over the (15,2,2) split (T15d's components) instead of at M_15 = M_I.
    *Computed as a trade, not a prediction: f follows from one quartic of the potential, and the fits need f <= 3.4e-5;
@@ -355,7 +357,11 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
 6. [x] f_a from the PQ charges in the main script (the sim's Part V2), retiring f_a = M_I there (Round 6, item 7).
    *Superseded: the SO(10) sim's Part V2 is the reference for PS+15's axion (at most 9e-7 of the dark matter); the
    main script keeps f_a = M_I as its stated baseline rather than duplicating V2.*
-7. [ ] 3-3-1 as a complete hypothesis (Round 6, item 6): its own running, Landau pole, proton, neutrinos, dark matter.
+7. [~] 3-3-1 as a complete hypothesis (Round 6, item 6): its own running, Landau pole, proton, neutrinos, dark matter.
+   *Running done (Part R): for beta = -1/sqrt3 and +1/sqrt3 no U(1)_X Landau pole below M_P at any 3-3-1 scale
+   (+1/sqrt3 by a factor 1.3 at worst); beta = sqrt3 needs M < 3.6 TeV. The proton, neutrino and dark sectors need
+   fields or discrete symmetries 3-3-1 does not contain: kind B (new content) and D (which symmetry), so it stays off
+   the scorecard.*
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*

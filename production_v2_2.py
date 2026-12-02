@@ -660,7 +660,8 @@ STAGES: Dict[str, Dict[str, str]] = {
                                 "operator running; GUT thresholds unknown"},
     "anomalies": {"part": "R", "level": "exact",
                   "assumes": "one family of the SM's representations (and Part D's 3-3-1 families); "
-                             "Yukawa couplings for every charged fermion"},
+                             "Yukawa couplings for every charged fermion; 3-3-1 running at one loop with three "
+                             "scalar triplets"},
     "baryon_asymmetry": {"part": "S", "level": "conditional",
                          "assumes": "lattice endpoint and T_c of the SM transition; leptogenesis: hierarchical "
                                     "right-handed neutrinos, thermal, efficiency kappa <= 1"},
@@ -744,8 +745,9 @@ AUDIT_FINDINGS: Tuple[Tuple[str, str], ...] = (
              "(f_a = v_PQ/N_DW). If B - L broke where SO(10)'s Y126 puts it for the neutrinos (Part Y4, "
              "~1e13 GeV), the same identification would overclose post-inflation: the neutrino and dark-matter "
              "rows rest on different B - L scales until f_a is computed from a PQ-charged potential."),
-    ("open", "3-3-1 (Parts D, E, R) is not a complete hypothesis: no running, breaking scale, proton, "
-             "neutrino or dark sector, and no stage joins it to an SO(10) chain. It is not on the scorecard, "
+    ("open", "3-3-1 (Parts D, E, R) is not a complete hypothesis: its running to M_P is computed (Part R: no "
+             "Landau pole for beta = +-1/sqrt3), but it has no proton, neutrino or dark sector without added "
+             "fields or symmetries, and no stage joins it to an SO(10) chain. It is not on the scorecard, "
              "so its family number is not credited in the ledger."),
     ("resolved", "The scorecard counted 'pass' where an unknown absorbs the condition (unification, the "
                  "seesaw's Dirac Yukawa, a stabilizing threshold) and where the theory imposes nothing "
@@ -2330,6 +2332,63 @@ def anomalies_331(b: int, n_lepton_families: int = 3) -> Dict[str, Fr]:
            "SU3L^2 X": sum((m * dim_c[sc] * x for m, sc, sl, x in weyl if sl), Fr(0)),
            "X^3": sum((m * dim_c[sc] * dim_l[sl] * x ** 3 for m, sc, sl, x in weyl), Fr(0)),
            "grav^2 X": sum((m * dim_c[sc] * dim_l[sl] * x for m, sc, sl, x in weyl), Fr(0))}
+    return out
+
+
+def gauge_b_331(b: int) -> Dict[str, Fr]:
+    """One-loop b of SU(3)_C, SU(3)_L and U(1)_X above the 3-3-1 scale (1/alpha(mu) = 1/alpha - b/2pi ln mu): Part D's
+    quarks with their conjugate singlets, three lepton triplets with the conjugates of their charged components (as in
+    anomalies_331), and one complex scalar triplet per component that can hold a neutral vev (three)."""
+    quarks, _ = model_331(b)
+    lep = leptons_331(b)
+    nc = int(su_n_casimirs(3)[0])
+    t_f = dynkin_fund(3)
+    weyl: List[Tuple[int, int, Fr]] = []                   # (colour dim, SU(3)_L dim, X), left-handed Weyl
+    for q in quarks.values():
+        weyl.append((nc, 3, q["X"]))
+        weyl += [(nc, 1, -c) for c in q["charges"]]
+    for _ in range(3):
+        weyl.append((1, 3, lep["X"]))
+        weyl += [(1, 1, -c) for c in lep["charges"] if c != 0]
+    scal = [-triplet_charges(b, Fr(0))[k] for k in range(3)]
+    gauge = -Fr(11, 3) * nc
+    return {"SU3C": gauge + Fr(2, 3) * sum(t_f * dl for dc, dl, _ in weyl if dc > 1),
+            "SU3L": gauge + Fr(2, 3) * sum(t_f * dc for dc, dl, _ in weyl if dl > 1) + Fr(1, 3) * t_f * len(scal),
+            "X": Fr(2, 3) * sum(dc * dl * x * x for dc, dl, x in weyl) + Fr(1, 3) * sum(3 * x * x for x in scal)}
+
+
+def running_331(m_p: float) -> Dict[str, Any]:
+    """3-3-1 as a gauge theory up to M_P (one loop): at a 3-3-1 scale M the SM couplings match onto alpha_L = alpha_2,
+    1/alpha_X = 1/alpha_Y - beta^2/alpha_L (Y = beta T8 + X), then run with gauge_b_331. A Landau pole of U(1)_X below
+    M_P would end the hypothesis; scanned over every M between M_Z and M_P. For a general beta the matching needs
+    sin^2 theta_W(M) < 1/(1 + beta^2): beta = sqrt3 (the minimal model) bounds M from above at sin^2 = 1/4."""
+    x = _float_inputs()
+    n_grid = 40
+    out: Dict[str, Any] = {}
+    for b in (-1, 1):
+        bb = gauge_b_331(b)
+        b_x = float(bb["X"])
+        worst = None
+        for i in range(n_grid + 1):
+            m = x["M_Z"] * (m_p / x["M_Z"]) ** (i / n_grid)
+            a1, a2, _ = _alpha_one_loop(m, x, None)
+            inv_x = 1 / (float(GUT_NORM) * a1) - float(Fr(b * b, 3)) / a2
+            pole = m * math.exp(2 * math.pi * inv_x / b_x) if b_x > 0 else math.inf
+            if worst is None or pole < worst["pole"]:
+                worst = {"M_331": m, "inv_alpha_X": inv_x, "pole": pole}
+        out[b] = {"b": {k: bb[k] for k in bb}, "worst": worst, "pole_over_M_P": worst["pole"] / m_p,
+                  "free": bb["SU3C"] < 0 and bb["SU3L"] < 0}
+    # beta = sqrt3: highest M with sin^2 theta_W(M) < 1/4 (SM running), by bisection on ln M
+    def s2(m: float) -> float:
+        a1, a2, _ = _alpha_one_loop(m, x, None)
+        a_y = float(GUT_NORM) * a1
+        return a_y / (a_y + a2)
+    lo, hi = math.log(x["M_Z"]), math.log(m_p)
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if s2(math.exp(mid)) < Fr(1, 4) else (lo, mid)
+    out["sqrt3_max_scale"] = math.exp(lo)
+    out["s2_at_M_P"] = s2(m_p)
     return out
 
 
@@ -5310,6 +5369,7 @@ def anomaly_constraints(yuk331: Dict[int, Dict[str, Any]]) -> Dict[str, Any]:
     out["331_full_no_leptons"] = {b_: anomalies_331(b_, 0) for b_ in (-1, 1)}
     out["331_full_ok"] = all(v_ == 0 for d_ in out["331_full"].values() for v_ in d_.values())
     out["331_families_with_af"] = [a["families"] for a in allowed if a["asymptotically_free"]]
+    out["331_running"] = running_331(planck_units()["E_P_GeV"])
     return out
 
 
@@ -10552,6 +10612,21 @@ def report(res: Dict[str, Any]) -> str:
         nl = {k_: v_ for k_, v_ in an["331_full_no_leptons"][b_].items() if v_}
         w(f"        beta = {'+' if b_ > 0 else '-'}1/sqrt3: " + ", ".join(f"{k_} = {v_}" for k_, v_ in d_.items())
           + "; without leptons " + ", ".join(f"{k_} = {v_}" for k_, v_ in nl.items()))
+    r31 = an["331_running"]
+    w("      As a gauge theory up to M_P (one loop; matching 1/alpha_X = 1/alpha_Y - beta^2/alpha_L at the 3-3-1 scale")
+    w("      M, scanned from M_Z to M_P; three scalar triplets):")
+    for b_ in (-1, 1):
+        c_ = r31[b_]
+        w(f"        beta = {'+' if b_ > 0 else '-'}1/sqrt3: b(SU3C, SU3L, X) = {c_['b']['SU3C']}, {c_['b']['SU3L']},"
+          f" {c_['b']['X']}; earliest U(1)_X pole {c_['worst']['pole']:.2e} GeV (at M = {c_['worst']['M_331']:.0f} GeV)"
+          f" = {c_['pole_over_M_P']:.3g} M_P")
+    w(f"        beta = sqrt3 (the minimal model): the matching needs sin^2 theta_W(M) < 1/4, so M <"
+      f" {r31['sqrt3_max_scale'] / 1000:.1f} TeV (the known low Landau pole); sin^2 theta_W(M_P) = {r31['s2_at_M_P']:.3f}")
+    w(_wrap("So both beta = +-1/sqrt3 versions are consistent gauge theories up to M_P at any 3-3-1 scale (+1/sqrt3 "
+            "only just, with the pole above M_P by the factor shown when M is at M_Z). What 3-3-1 does not contain: "
+            "a neutrino mass mechanism, a dark-matter candidate's stability, or a reason for baryon number (its "
+            "exotic quarks allow B-violating couplings unless a discrete symmetry forbids them). Each needs added "
+            "fields or symmetries (kind B or D), so 3-3-1 stays off the scorecard and its family number uncredited.", 6))
     fam = an["331_families_with_af"]
     w(_wrap("RESULT: the SM's hypercharges and the quantization of electric charge follow from anomaly "
             "cancellation and the Yukawa couplings: calculated, not measured. A right-handed neutrino leaves one "
