@@ -142,3 +142,21 @@ def test_website_numbers_are_in_the_expected_output():
     assert shown
     missing = [v for v in shown if v not in expected]
     assert not missing, missing
+
+
+def test_layers_shadow_no_shared_routine():
+    """A layer's own top-level name hides the sim's routine of that name from every copied routine that calls it, so
+    only the entry points (and the stage tables) may share a name with sims/so10_flavour.py."""
+    def names(path):
+        out = set()
+        for node in ast.parse(open(path, encoding="utf-8").read()).body:
+            if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+                out.add(node.name)
+            elif isinstance(node, ast.Assign):
+                out |= {t.id for t in node.targets if isinstance(t, ast.Name)}
+        return out
+    sim = names(os.path.join(ROOT, "sims", "so10_flavour.py"))
+    allowed = {"VERSION", "main", "report", "run", "to_jsonable", "STAGES", "CROSS_EDGES"}
+    for layer in ("inverse_layer.py", "unified_layer.py"):
+        clash = (names(os.path.join(ROOT, "tools", layer)) & sim) - allowed
+        assert not clash, (layer, sorted(clash))

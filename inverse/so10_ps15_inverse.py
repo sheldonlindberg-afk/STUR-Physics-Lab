@@ -3317,6 +3317,10 @@ def _clin(*terms: Tuple[complex, List[List[complex]]]) -> List[List[complex]]:
     return [[sum(c * m[i][j] for c, m in terms) for j in range(3)] for i in range(3)]
 
 
+def _pack(mats: Sequence[List[List[complex]]]) -> List[float]:
+    return [p for m in mats for row in m for z in row for p in (z.real, z.imag)]
+
+
 def _unpack(v: Sequence[float], n: int) -> List[List[List[complex]]]:
     return [[[complex(v[18 * k + 6 * i + 2 * j], v[18 * k + 6 * i + 2 * j + 1]) for j in range(3)] for i in range(3)]
             for k in range(n)]
@@ -4220,7 +4224,7 @@ def inverse_window(crit: Dict[str, Any], bau: Dict[str, Any], gauge: Dict[str, A
             "ceiling": vac["mu0"], "ceiling_band": vac["mu0_band_Mt"]}
 
 
-def _pack(ctx: Dict[str, Any]) -> List[Tuple[str, str]]:
+def _free_couplings(ctx: Dict[str, Any]) -> List[Tuple[str, str]]:
     """The free couplings of one potential point, in a fixed order (the 126's fixed coupling left out)."""
     free126 = [k_ for k_ in ("cubic", "D", "E") if k_ != ctx["k_fix"]]
     return ([("lam", q) for q in QUARTICS_210] + [("eta", "")] + [("k126", k_) for k_ in free126]
@@ -4248,7 +4252,7 @@ def inverse_potential(gauge: Dict[str, Any], window: Dict[str, Any], pdk: Dict[s
     pts = scan["with_10"]["points"]
     ctx = potential_context(heavy, base["alpha_GUT"], _UniformStream(int(num("potential_seed"))), True)
     lam_max, eta_max = num("potential_lambda_max"), num("potential_eta_max")
-    order = _pack(ctx)
+    order = _free_couplings(ctx)
     bound = [eta_max if g_ in ("eta", "mix10") or (g_ == "k126" and k_ == "cubic") else lam_max for g_, k_ in order]
     fix_bound = eta_max if ctx["k_fix"] == "cubic" else lam_max
 
