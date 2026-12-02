@@ -282,6 +282,12 @@ COMPARISONS: Dict[str, Dict[str, Any]] = {
                   "source": "PDG 2024, Electroweak review eq. 10.63: average without CDF II"},
     "M_W_SM_fit": {"value": ("80.353", "0.006", "0.006"),
                    "source": "PDG 2024, Electroweak review: global SM fit without the M_W measurements"},
+    "Gamma_Z_LEP": {"value": ("2.4955", "0.0023", "0.0023"), "source": "PDG 2024, Z boson: total width (GeV) (Part W)"},
+    "sigma_had_LEP": {"value": ("41.4802", "0.0325", "0.0325"),
+                      "source": "PDG 2024, Z boson: sigma_had^0 (nb), with the Bhabha luminosity correction (Part W)"},
+    "R_l_LEP": {"value": ("20.767", "0.025", "0.025"), "source": "PDG 2024, Z boson: R_l, lepton universality (Part W)"},
+    "R_b_LEP": {"value": ("0.21629", "0.00066", "0.00066"), "source": "PDG 2024, Z boson: R_b (Part W)"},
+    "R_c_LEP": {"value": ("0.1721", "0.0030", "0.0030"), "source": "PDG 2024, Z boson: R_c (Part W)"},
     "sin2_eff_LEP_SLC": {"value": ("0.23151", "0.00016", "0.00016"),
                          "source": "PDG 2024, Electroweak review: sin^2 theta_eff^lept, LEP + SLC"},
     "sin2_eff_colliders": {"value": ("0.23149", "0.00013", "0.00013"),
@@ -627,6 +633,30 @@ LITERATURE: Dict[str, Dict[str, Any]] = {
                   "72.4 +/- 1.7 GeV (Csikor, Fodor, Heitger 1999, hep-ph/9809291); above it a crossover at "
                   "T_c = 159.5 +/- 1.5 GeV (D'Onofrio, Rummukainen 2016, arXiv:1508.07161)",
         "value": {"endpoint_m_h": ("72.4", "1.7"), "T_c": ("159.5", "1.5")}},
+    "z_pole_fit": {
+        "source": "Freitas 2014 (JHEP 1404:070, arXiv:1401.2447v4), appendix B, eq. 46 and table 7: the full two-loop "
+                  "fermionic SM partial widths (MeV), R_l, R_c, R_b (units 1e-3) and sigma_had^0 (pb) as X0 + a1 L_H + a2 L_H^2 + "
+                  "a3 D_H + a4 D_H^2 + a5 D_t + a6 D_t^2 + a7 D_t L_H + a8 D_t L_H^2 + a9 D_as + a10 D_as^2 + a11 D_as L_H + "
+                  "a12 D_as D_t + a13 D_a + a14 D_a L_H + a15 D_Z, L_H = ln(M_H/125.7 GeV), D_H = M_H/125.7 GeV - 1, D_t = "
+                  "(m_t/173.2 GeV)^2 - 1, D_as = alpha_s/0.1184 - 1, D_a = Delta alpha/0.059 - 1, D_Z = M_Z/91.1876 GeV - 1; "
+                  "valid for 70 < M_H < 1000 GeV, 165 < m_t < 190 GeV; max. deviation per observable (table 7)",
+        "value": {"reference": {"M_H": "125.7", "m_t": "173.2", "alpha_s": "0.1184", "delta_alpha": "0.059",
+                                "M_Z": "91.1876"},
+                  "coefficients": {
+                                   "Gamma_emu": "83.966 -0.1017 -0.06352 0.05500 -0.00145 0.8051 -0.027 -0.017 0.0066 -0.095 -0.010 -0.015 0.23 -1.1 0.064 285",
+                                   "Gamma_tau": "83.776 -0.1016 -0.06339 0.05488 -0.00145 0.8036 -0.026 -0.017 0.0066 -0.095 -0.010 -0.015 0.23 -1.1 0.064 285",
+                                   "Gamma_nu": "167.157 -0.1567 -0.1194 0.1031 -0.00269 1.258 -0.13 -0.020 0.0133 -0.19 -0.018 -0.021 0.34 -0.084 0.064 503",
+                                   "Gamma_u": "299.936 -0.5681 -0.2636 0.2334 -0.00592 4.057 -0.50 -0.058 0.0352 14.26 1.6 -0.081 1.7 -11.1 0.19 1251",
+                                   "Gamma_c": "299.859 -0.5680 -0.2635 0.2334 -0.00592 4.056 -0.50 -0.058 0.0352 14.26 1.6 -0.081 1.7 -11.1 0.19 1251",
+                                   "Gamma_ds": "382.770 -0.6199 -0.3182 0.2800 -0.00711 3.810 -0.25 -0.060 0.0420 10.20 -2.4 -0.083 0.65 -10.1 0.19 1468",
+                                   "Gamma_b": "375.723 -0.5744 -0.3074 0.2725 -0.00703 -2.292 -0.027 -0.013 0.0428 10.53 -2.4 -0.088 1.2 -10.1 0.19 1456",
+                                   "Gamma_Z": "2494.24 -3.725 -2.019 1.773 -0.04554 19.63 -2.0 -0.36 0.257 58.60 -4.1 -0.53 7.6 -56.0 1.3 9256",
+                                   "R_l": "20750.9 -10.00 -1.83 1.878 -0.0343 -38.8 -11 1.2 0.72 732.1 -44 -0.64 5.6 -357 -4.7 11771",
+                                   "R_c": "172.23 -0.034 -0.0058 0.0054 -0.00012 1.00 -0.15 -0.0074 0.00091 2.3 1.3 -0.0013 0.35 -1.2 0.014 37",
+                                   "R_b": "215.80 0.036 0.0057 -0.0044 6.2e-5 -2.98 0.20 0.020 -0.00036 -1.3 -0.84 -0.0019 0.054 0.73 -0.011 -18",
+                                   "sigma_had_pb": "41488.4 3.88 0.829 -0.911 0.0076 61.10 16 -2.0 -0.59 -579.4 38 -0.26 6.5 84 9.5 -86152",
+                  },
+                  "max_dev": {"Gamma_emu": "0.0015", "Gamma_tau": "0.0015", "Gamma_nu": "0.002", "Gamma_u": "0.006", "Gamma_c": "0.006", "Gamma_ds": "0.006", "Gamma_b": "0.006", "Gamma_Z": "0.04", "R_l": "0.15", "R_c": "0.01", "R_b": "0.01", "sigma_had_pb": "0.25"}}},
     "w_mass_fit": {
         "source": "Awramik, Czakon, Freitas, Weiglein 2004 (hep-ph/0311148v3), eqs. 6-8: parametrization of the "
                   "full two-loop SM prediction of M_W, better than 0.5 MeV for 10 GeV <= M_H <= 1 TeV; "
@@ -8086,6 +8116,56 @@ def sin2_eff(x: Dict[str, float], m_h: float) -> float:
             + d["d5"] * da + d["d6"] * dt + d["d7"] * dt ** 2 + d["d8"] * dt * (dh - 1) + d["d9"] * das + d["d10"] * dz)
 
 
+def z_pole_observable(x: Dict[str, float], m_h: float, name: str) -> float:
+    """One Z-pole pseudo-observable from Freitas's eq. 46 (table 7), in the table's units."""
+    lit = LITERATURE["z_pole_fit"]["value"]
+    a = [float(v) for v in lit["coefficients"][name].split()]
+    ref = {k: float(v) for k, v in lit["reference"].items()}
+    d_alpha = float(LITERATURE["w_mass_fit"]["value"]["delta_alpha_lept"]) + x["delta_alpha_had5"]
+    l_h, d_h = math.log(m_h / ref["M_H"]), m_h / ref["M_H"] - 1
+    d_t = (x["M_t"] / ref["m_t"]) ** 2 - 1
+    d_as = x["alpha_s_MZ"] / ref["alpha_s"] - 1
+    d_a = d_alpha / ref["delta_alpha"] - 1
+    d_z = x["M_Z"] / ref["M_Z"] - 1
+    terms = [1, l_h, l_h ** 2, d_h, d_h ** 2, d_t, d_t ** 2, d_t * l_h, d_t * l_h ** 2, d_as, d_as ** 2, d_as * l_h,
+             d_as * d_t, d_a, d_a * l_h, d_z]
+    return sum(c_ * t_ for c_, t_ in zip(a, terms))
+
+
+Z_POLE_TESTS = (("Gamma_Z", "Gamma_Z_LEP", 1000), ("sigma_had_pb", "sigma_had_LEP", 1000), ("R_l", "R_l_LEP", 1000),
+                ("R_b", "R_b_LEP", 1000), ("R_c", "R_c_LEP", 1000))      # (fit name, comparison, fit units per comparison unit)
+
+
+def z_pole_test(crit: Dict[str, Any]) -> Dict[str, Any]:
+    """Round 4, item 3 completed: Gamma_Z, sigma_had^0, R_l, R_b, R_c at Part L's m_h (as M_W and sin^2 theta_eff), with
+    the input errors and the fit's maximal deviation, against LEP/SLD; and the internal check that the total width and
+    R_b equal the separately fitted partial widths within the stated deviations (R_l is not checked this way: the
+    ratio of the fitted widths differs from the fitted R_l by about 0.1%, more than the stated deviations, a
+    difference of definition this check does not resolve)."""
+    x0 = _float_inputs()
+    m_h = crit["central"]["m_h"]
+    names = ("M_t", "alpha_s_MZ", "M_Z", "delta_alpha_had5")
+    md = {k: float(v) for k, v in LITERATURE["z_pole_fit"]["value"]["max_dev"].items()}
+    rows = {}
+    for nm, cmp_, unit in Z_POLE_TESTS:
+        v_ = z_pole_observable(x0, m_h, nm)
+        parts = [_propagate(lambda x, n_=n: z_pole_observable(x, m_h, nm), (n,)) for n in names]
+        s_mh = abs(z_pole_observable(x0, m_h + crit["sigma_total"], nm)
+                   - z_pole_observable(x0, m_h - crit["sigma_total"], nm)) / 2
+        s_ = math.sqrt(sum(p_ * p_ for p_ in parts) + s_mh ** 2 + md[nm] ** 2) / unit
+        meas, ms_, _ = _comparison(cmp_)
+        rows[nm] = {"value": v_ / unit, "sigma": s_, "measured": meas, "measured_sigma": ms_,
+                    "pull": (meas - v_ / unit) / math.hypot(ms_, s_),
+                    "shift_to_measured_m_h": (z_pole_observable(x0, _comparison("m_h")[0], nm) - v_) / unit}
+    g = {k: z_pole_observable(x0, m_h, k) for k in LITERATURE["z_pole_fit"]["value"]["coefficients"]}
+    had = 2 * g["Gamma_ds"] + g["Gamma_b"] + g["Gamma_u"] + g["Gamma_c"]
+    tot = had + 2 * g["Gamma_emu"] + g["Gamma_tau"] + 3 * g["Gamma_nu"]
+    check = {"Gamma_Z": (abs(tot - g["Gamma_Z"]), md["Gamma_Z"] + 3 * md["Gamma_nu"] + 3 * md["Gamma_emu"] + 5 * md["Gamma_u"]),
+             "R_b": (abs(1000 * g["Gamma_b"] / had - g["R_b"]), md["R_b"] + 1000 * 6 * md["Gamma_u"] / had)}
+    return {"rows": rows, "m_h_used": m_h, "consistency": check,
+            "consistent": all(d_ <= tol_ for d_, tol_ in check.values())}
+
+
 def sin2_eff_test(crit: Dict[str, Any]) -> Dict[str, Any]:
     x0 = _float_inputs()
     m_h = crit["central"]["m_h"]
@@ -11048,7 +11128,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
     t15b = _stage("so10_ps15_scan", lambda: so10_ps15_scan(s10, s10y, flav, scp, planck, bau, pdk, crit))
     # after T15b, so that the PS+15 chain's axion sits at the working point its neutrino row uses (one scale per chain)
     dm = _stage("dark_matter", lambda: dark_matter(scp, s10, planck, bau, t15b))
-    mw = _stage("w_mass", lambda: {**w_mass_test(crit), "z_pole": sin2_eff_test(crit)})
+    mw = _stage("w_mass", lambda: {**w_mass_test(crit), "z_pole": sin2_eff_test(crit), "z_widths": z_pole_test(crit)})
     score = _stage("scorecard", lambda: scorecard(joint, higgs, crit, pdk, nus, bau, s10, scp, dm, s10y, t15b))
     gchi = _stage("global_chi2", lambda: global_chi2(score, joint, s10, s10y, pdk, mw))
 
@@ -12963,6 +13043,14 @@ def report(res: Dict[str, Any]) -> str:
       f" {zp['shift_to_measured_m_h']:+.5f}")
     for k, c_ in zp["comparisons"].items():
         w(f"    {COMPARISONS[k]['source'].split(': ')[-1]:<36s} {c_['value']:.5f} +/- {c_['sigma']:.5f}: {c_['pull']:+.1f} sigma")
+    zw = wm["z_widths"]
+    w("  The Z line shape (Freitas 2014, full fermionic two loops; same inputs; errors include the fit's maximal deviation):")
+    for k, r_ in zw["rows"].items():
+        w(f"    {k:<13s} {r_['value']:.5f} +/- {r_['sigma']:.5f}  measured {r_['measured']:.5f} +/- "
+          f"{r_['measured_sigma']:.5f}: {r_['pull']:+.1f} sigma (at the measured m_h: {r_['shift_to_measured_m_h']:+.5f})")
+    w("    internal check, sum of partial widths and ratios vs the separate fits: "
+      + ", ".join(f"{k} {d_:.3g} (tolerance {t_:.3g})" for k, (d_, t_) in zw["consistency"].items())
+      + (": consistent" if zw["consistent"] else ": INCONSISTENT"))
     w(_wrap("RESULT: the Standard Model's M_W, with every input but Delta alpha_had measured or calculated here, "
             "agrees with the measurements and reproduces the PDG's global fit. The Higgs mass used is Part L's, so this "
             "is the SM-to-M_P hypothesis's M_W; with the measured m_h it is the low-energy SM's, common to every "

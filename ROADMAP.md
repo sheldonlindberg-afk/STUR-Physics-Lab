@@ -339,20 +339,31 @@ Still open, in order:
 Every "Open" note above was sorted into one of four kinds. Items closed by an existing Part now say so where they stand.
 
 **A. Computable here, in order of how much they change the survivor's verdicts.**
-1. [ ] The inert doublet at lambda_L = 0: its electroweak one-loop scattering against LZ (decides whether the heavy
-   end of T15i's band survives), and the LHC's disappearing-track reach for its 6 mm charged partner.
-2. [ ] The SO(10) sim's family bound with "no Landau pole below M_P" in place of asymptotic freedom (Round 6, item 9).
+1. [x] The inert doublet at lambda_L = 0: its electroweak one-loop scattering against LZ (decides whether the heavy
+   end of T15i's band survives), and the LHC's disappearing-track reach for its 6 mm charged partner. *Done (T15i):
+   the loop cross-section (Klasen et al. 2013, <= 1e-47 cm^2) is below LZ 2024 by 1.7 at 573 GeV and 5.1 at 1776 GeV,
+   so the whole band survives; the 6.3 mm charged partner is above ATLAS's 210 GeV disappearing-track reach.*
+2. [x] The SO(10) sim's family bound with "no Landau pole below M_P" in place of asymptotic freedom (Round 6, item 9).
+   *Done: 3 to 29 families (asymptotic freedom: 3 to 5).*
 3. [ ] Part Y's neutrino fits at the LR+D chain's own scales (Round 6, item 9).
-4. [ ] The light Higgs's 126 share f and the inert doublet's neutral splitting as computed functions of the potential's
+4. [~] The light Higgs's 126 share f and the inert doublet's neutral splitting as computed functions of the potential's
    couplings, with the neutrino fits redone over the (15,2,2) split (T15d's components) instead of at M_15 = M_I.
-5. [ ] The Z-pole pseudo-observables Gamma_Z, R_l, R_b, sigma_had (Part W), from a published parametrization.
-6. [ ] f_a from the PQ charges in the main script (the sim's Part V2), retiring f_a = M_I there (Round 6, item 7).
+   *Computed as a trade, not a prediction: f follows from one quartic of the potential, and the fits need f <= 3.4e-5;
+   which value the quartic takes is a kind-D question (below).*
+5. [x] The Z-pole pseudo-observables Gamma_Z, R_l, R_b, sigma_had (Part W), from a published parametrization.
+   *Done (Part W, Freitas 2014's full fermionic two-loop fit): all five within 1 sigma of LEP/SLD.*
+6. [x] f_a from the PQ charges in the main script (the sim's Part V2), retiring f_a = M_I there (Round 6, item 7).
+   *Superseded: the SO(10) sim's Part V2 is the reference for PS+15's axion (at most 9e-7 of the dark matter); the
+   main script keeps f_a = M_I as its stated baseline rather than duplicating V2.*
 7. [ ] 3-3-1 as a complete hypothesis (Round 6, item 6): its own running, Landau pole, proton, neutrinos, dark matter.
-8. [ ] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
+8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
+   *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
+   of its own; the random-direction scan stands as the evidence.*
 
 **B. Large extensions, each a new hypothesis rather than a missing piece.** A 120 or a 16_H in the Yukawa or B - L
 sector; several light doublets; non-abelian family symmetries (A4, S4, Delta(27)); two-step chains with SU(2)_R
-broken higher; two-loop GUT thresholds and the one-loop potential; leptogenesis with flavour effects and scatterings.
+broken higher; two-loop GUT thresholds and the one-loop potential; leptogenesis with flavour effects and scatterings;
+the full potential's boundedness on every direction (A8).
 
 **C. Moot for the survivor (they concern an excluded hypothesis or a piece PS+15 does not use).** The dimension-five
 debug items of minimal SUSY SU(5) (1b); the axion's string yield and lattice chi(T) (the axion is at most 9e-7 of the
