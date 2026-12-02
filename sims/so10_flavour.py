@@ -156,6 +156,8 @@ INPUTS: Dict[str, Dict[str, str]] = {
     "u_kg": {"value": "1.66053906892e-27", "sigma": "0.00000000052e-27", "unit": "kg",
              "source": "CODATA 2022: atomic mass constant (Part T15d)"},
     "A_r_Xe": {"value": "131.293", "sigma": "0.006", "unit": "", "source": "CIAAW 2017: standard atomic weight of Xe (Part T15d)"},
+    "f_N_higgs": {"value": "0.30", "sigma": "0.03", "unit": "",
+                  "source": "Cline, Kainulainen, Scott, Weniger 2013 (PRD 88, 055025): Higgs-nucleon coupling f_N (Part T15i)"},
     "v_esc_km_s": {"value": "544", "sigma": "40", "unit": "km/s",
                    "source": "Smith et al. 2007 (RAVE, MNRAS 379, 755): Galactic escape speed at the Sun (Part T15d)"},
     "v_earth_km_s": {"value": "232", "sigma": "15", "unit": "km/s",
@@ -267,6 +269,11 @@ COMPARISONS: Dict[str, Dict[str, Any]] = {
     "tau_p_K_nu": {"value": ("5.9e33", "0", "0"),
                    "source": "Super-Kamiokande, Abe et al. 2014 (PRD 90, 072005): tau/B(p -> nubar K+), "
                              "years, 90% CL"},
+    "sigma_SI_LZ_508": {"value": ("1.546e-47", "0", "0"),
+                        "source": "LZ 2024 (WS2022 + WS2024, PRL 135, 011802; HEPData ins2841863, table 'SI cross section'): "
+                                  "90 % CL spin-independent WIMP-nucleon limit (cm^2) at 508 GeV (Part T15i)"},
+    "sigma_SI_LZ_1008": {"value": ("3.056e-47", "0", "0"), "source": "LZ 2024, as above, at 1008 GeV (Part T15i)"},
+    "sigma_SI_LZ_2000": {"value": ("5.733e-47", "0", "0"), "source": "LZ 2024, as above, at 2000 GeV (Part T15i)"},
     "M_W_noCDF": {"value": ("80.360", "0.012", "0.012"),
                   "source": "PDG 2024, Electroweak review eq. 10.63: average without CDF II"},
     "M_W_SM_fit": {"value": ("80.353", "0.006", "0.006"),
@@ -389,6 +396,7 @@ NUMERICS: Dict[str, Any] = {
     "v2_fa_points": 90,
     "t15d_points": 4000,              # Part T15d: quartic draws for the (15,2,2) component masses
     "t15d_n_max": 40,                 # Part T15d: largest operator dimension tried for PQ quality               # Part V2: f_a grid for the isocurvature bound, 1e8 GeV to M_P (log-spaced)
+    "t15i_grid": 41,                  # Part T15i: grid points per quartic (lambda_3, lambda_4) of the inert doublet
     "aa3_mass_bisections": 80,        # Part AA3: bisection steps for the relic mass        # Part T15b: grid in M_15/M_I (any density works; the window's edges move by one step)
     "potential_eta_max": 1,           # Part T9: |eta / v| at most this (assumed)
     "potential_directions": 32,       # Part T9: random directions for the bounded-below test
@@ -634,6 +642,37 @@ LITERATURE: Dict[str, Dict[str, Any]] = {
                   "reference": {"M_H": "100", "m_t": "178.0", "M_Z": "91.1876", "delta_alpha": "0.05907",
                                 "alpha_s": "0.117"},
                   "fit_accuracy": "4.5e-6"}},
+    "inert_doublet_quartics": {
+        "source": "Hambye, Ling, Lopez Honorez, Rocher 2009 (JHEP 0907:090, arXiv:0903.4010), sec. 3.2: m_H0^2 = mu2^2 + "
+                  "lambda_H0 v0^2, m_A0^2 = mu2^2 + lambda_A0 v0^2, m_H+^2 = mu2^2 + lambda_Hc v0^2, lambda_Hc = lambda_3/2, "
+                  "lambda_H0,A0 = (lambda_3 + lambda_4 +- lambda_5)/2, v0 = 246 GeV (eqs. 3-6); stability lambda_H0, "
+                  "lambda_A0, lambda_Hc > -sqrt(lambda_1 lambda_2) (eq. 7); sigma_eff over the four states with equal "
+                  "weights (eq. 19); pure gauge A_0 = (3 - 2 s_w^4) pi alpha_2^2/(32 c_w^4 m^2) (eq. 25) from eq. 32's "
+                  "channels; the quartic part sigma_lambda^ij = Lambda^ij/(32 pi m^2) with eq. 34's Lambda (read from the "
+                  "TeX source); eq. 38's unbroken-phase sum omits the lambda_3 lambda_4 cross term that SU(2) requires "
+                  "(not used: the freeze-out here is in the broken phase)",
+        "value": {"A0_gauge": "(3 - 2 s^4) pi alpha2^2/(32 c^4 m^2)",
+                  "A_11=A_22=A_34": "(1 + 2 c^4) g^4/(128 pi c^4 m^2)", "A_13=A_14=A_23=A_24": "s^2 g^4/(64 pi c^2 m^2)",
+                  "Lambda_00=Lambda_11": "2(lH0^2 + lA0^2 + 2 lHc^2)", "Lambda_22=Lambda_33=2 Lambda_01": "2(lH0 - lA0)^2",
+                  "Lambda_02=Lambda_03=Lambda_12=Lambda_13": "(lH0 - lHc)^2 + (lA0 - lHc)^2",
+                  "Lambda_23": "(lH0 + lA0)^2 + 4 lHc^2"}},
+    "inert_doublet_oblique": {
+        "source": "Barbieri, Hall, Rychkov 2006 (PRD 74, 015007, hep-ph/0603188): Delta T = [F(m_H, m_A) + F(m_H, m_S) - "
+                  "F(m_A, m_S)]/(32 pi^2 alpha v^2), F(m1, m2) = (m1^2 + m2^2)/2 - m1^2 m2^2 ln(m1^2/m2^2)/(m1^2 - m2^2), "
+                  "v = 174 GeV (eqs. 27-28); Delta S = (1/2 pi) int_0^1 x(1 - x) ln[(x m_S^2 + (1 - x) m_A^2)/m_H^2] dx "
+                  "(eq. 65); m_H the charged state. M_W from S and T: Peskin and Takeuchi 1992 (PRD 46, 381), "
+                  "Delta M_W^2/M_W^2 = alpha/(c^2 - s^2) (-S/2 + c^2 T) at U = 0",
+        "value": {"T_prefactor": "1/(32 pi^2 alpha v^2)", "v_GeV": "174"}},
+    "minimal_dm_splitting": {
+        "source": "Cirelli, Fornengo, Strumia 2006 (hep-ph/0512090): M_Q - M_0 = Q(Q + 2Y/cos theta_W) Delta M, Delta M = "
+                  "alpha_2 M_W sin^2(theta_W/2) = 166 MeV for M >> M_W (eqs. 8-9; for a scalar the loop constant is "
+                  "absorbed into lambda_4, so the radiative part only moves lambda_4's origin); Gamma_pi = (n^2 - 1) G_F^2 "
+                  "V_ud^2 Delta M^3 f_pi^2 sqrt(1 - m_pi^2/Delta M^2)/(4 pi), Gamma_e = (n^2 - 1) G_F^2 Delta M^5/(60 pi^3) "
+                  "for Y = 0 (eq. 25). The factor n^2 - 1 is 4 |<T->|^2 summed over the neutral states (a self-check); "
+                  "for the Y = 1/2 doublet it is 4 (two real neutral states at |<T->|^2 = 1/2 each). Higgs-portal "
+                  "scattering sigma_SI = lambda_L^2 f_N^2 mu^2 m_N^2/(pi m_h^4 M^2), lambda_L = (lambda_3 + lambda_4 + "
+                  "lambda_5)/2: Lopez Honorez, Nezri, Oliver, Tytgat 2007 (JCAP 0702:028, hep-ph/0612275)",
+        "value": {"Delta_M_MeV": "166", "scalar_doublet_MeV_table1": "350"}},
     "minimal_dm": {
         "source": "Cirelli, Fornengo, Strumia 2006 (hep-ph/0512090): eqs. 11-13 (freeze-out; tree-level s-wave sigma_A v for "
                   "scalar and fermion SU(2)_L n-plets) and table 1 (the masses those give for Omega h^2 = 0.110), quoted only to "
@@ -6081,9 +6120,10 @@ def sm_relativistic_dof() -> Fr:
     return bos + Fr(7, 8) * fer
 
 
-def dm_relic_mass(name: str, omega_h2: float) -> Dict[str, float]:
+def dm_relic_mass(name: str, omega_h2: float, sv_quartic: float = 0) -> Dict[str, float]:
     """The mass at which the candidate's freeze-out gives omega_h2 (CFS eq. 11: n/s = sqrt(180/(pi g)) /(M_Pl T_f
-    <sigma v>), M/T_f = ln[g_X M M_Pl <sigma v>/(240 sqrt g)]; Omega h^2 = M (n/s) s_0/rho_c(h = 1))."""
+    <sigma v>), M/T_f = ln[g_X M M_Pl <sigma v>/(240 sqrt g)]; Omega h^2 = M (n/s) s_0/rho_c(h = 1)). sv_quartic: a
+    quartic-coupling part of <sigma v>, sv_quartic/M^2 in CFS's normalization (Part T15i)."""
     n, y, spin, g_x, _ = DM_CANDIDATES[name]
     x = _float_inputs()
     a_em, s2 = 1 / x["alpha_em_inv_MZ"], x["s2_hat_Z"]
@@ -6098,7 +6138,7 @@ def dm_relic_mass(name: str, omega_h2: float) -> Dict[str, float]:
     rho_c100 = 3 * (100 * 1000 / mpc) ** 2 / (8 * math.pi * x["G"]) * x["c"] ** 2 / gev * hbar_c ** 3
 
     def omega(m: float) -> Tuple[float, float]:
-        sv = dm_sigma_v(n, y, spin, g_x, g2, gy, m)
+        sv = dm_sigma_v(n, y, spin, g_x, g2, gy, m) + sv_quartic / m ** 2
         x_f = math.log(g_x * m * m_pl * sv / (240 * math.sqrt(g_sm)))
         ys = math.sqrt(180 / (math.pi * g_sm)) / (m_pl * (m / x_f) * sv)
         return m * ys * s_0 / rho_c100, x_f
@@ -9018,6 +9058,193 @@ def ps15_t15d(wk: Dict[str, Any], flav: Dict[str, Any], s10: Dict[str, Any], scp
     return out
 
 
+# T15i. The inert doublet's quartics. AA3's 573 GeV is the freeze-out of a doublet with gauge interactions only; its
+# potential also has lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag eta|^2 (both allowed by PS+15's symmetries) and no
+# renormalizable lambda_5 (T15c: the centre forbids (H^dag eta)^2; T15d's chi chi 10 x chi chi 126bar splitting is
+# keV-GeV). The quartics add annihilation (Hambye et al. eq. 34) and split the charged state from the neutral ones, which
+# sets the mass, the charged state's track length, Higgs-portal scattering and the oblique S, T. They are scanned over
+# T9's box |lambda| <= 1 (an assumption), with the doublet's own lambda_2 at most the box's edge for stability.
+def inert_gauge_table(g: float, c2: float, m: float) -> Dict[Tuple[int, int], float]:
+    """Hambye et al. eq. 32: the gauge sigma^ij v over the states 1-4 = H0, A0, H+, H- (zero where not listed)."""
+    s2 = 1 - c2
+    diag = (1 + 2 * c2 ** 2) * g ** 4 / (128 * math.pi * c2 ** 2 * m ** 2)
+    off = s2 * g ** 4 / (64 * math.pi * c2 * m ** 2)
+    out = {(1, 1): diag, (2, 2): diag, (3, 4): diag}
+    out.update({p_: off for p_ in ((1, 3), (1, 4), (2, 3), (2, 4))})
+    return out
+
+
+def inert_quartic_table(l3: float, l4: float, l5: float) -> Dict[Tuple[int, int], float]:
+    """Hambye et al. eq. 34: Lambda^ij over the states 0-3 = H0, A0, H+, H- (sigma_lambda^ij = Lambda^ij/(32 pi m^2))."""
+    h0, a0, hc = (l3 + l4 + l5) / 2, (l3 + l4 - l5) / 2, l3 / 2
+    out = {(0, 0): 2 * (h0 ** 2 + a0 ** 2 + 2 * hc ** 2), (1, 1): 2 * (h0 ** 2 + a0 ** 2 + 2 * hc ** 2),
+           (2, 2): 2 * (h0 - a0) ** 2, (3, 3): 2 * (h0 - a0) ** 2, (0, 1): (h0 - a0) ** 2,
+           (2, 3): (h0 + a0) ** 2 + 4 * hc ** 2}
+    out.update({p_: (h0 - hc) ** 2 + (a0 - hc) ** 2 for p_ in ((0, 2), (0, 3), (1, 2), (1, 3))})
+    return out
+
+
+def _state_average(tab: Dict[Tuple[int, int], float], states: Sequence[int]) -> float:
+    """Hambye et al. eq. 19 for degenerate states: sum over ordered pairs, equal weights 1/n^2."""
+    return sum(tab.get((i, j), tab.get((j, i), 0)) for i in states for j in states) / len(states) ** 2
+
+
+def su2_quartic_contraction(l3: float, l4: float) -> float:
+    """sum |T|^2 over doublet indices for eta_a eta*_b -> H_c H*_d, T = lambda_3 d_ab d_cd + lambda_4 d_ac d_bd (the
+    symmetric-phase amplitude of lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag eta|^2)."""
+    d_ = lambda i, j: 1 if i == j else 0
+    return sum((l3 * d_(a, b) * d_(c, e) + l4 * d_(a, c) * d_(b, e)) ** 2
+               for a in range(2) for b in range(2) for c in range(2) for e in range(2))
+
+
+def su2_lowering_sq(two_j: int, two_m: int) -> Fr:
+    """|<j, m - 1|T-|j, m>|^2 = (j + m)(j - m + 1) for spin j (arguments doubled)."""
+    return Fr(two_j + two_m, 2) * Fr(two_j - two_m + 2, 2)
+
+
+def charged_decay_factor(two_j: int, real_neutral: bool) -> Fr:
+    """The factor CFS write n^2 - 1 in Gamma(chi+ -> chi0 pi+): 4 |<chi0|T-|chi+>|^2 summed over the neutral real states.
+    A real neutral state (Y = 0) takes the whole matrix element; a complex one (Y = 1/2) splits into two real states,
+    each with half of it."""
+    two_m_plus = 2 if two_j % 2 == 0 else 1                        # the charged state: m = 1 (Y = 0) or m = 1/2 (Y = 1/2)
+    me2 = su2_lowering_sq(two_j, two_m_plus)
+    per_state = me2 if real_neutral else me2 / 2
+    return 4 * per_state * (1 if real_neutral else 2)
+
+
+def oblique_f(m1: float, m2: float) -> float:
+    """Barbieri-Hall-Rychkov eq. 28 (zero at m1 = m2)."""
+    if abs(m1 / m2 - 1) < num("check_rel_tol"):
+        return 0.0
+    a_, b_ = m1 ** 2, m2 ** 2
+    return (a_ + b_) / 2 - a_ * b_ / (a_ - b_) * math.log(a_ / b_)
+
+
+def inert_oblique(m_c: float, m_s: float, m_a: float, x: Dict[str, float], v0: float) -> Dict[str, float]:
+    """Delta T (eq. 27, v = v0/sqrt2), Delta S (eq. 65, Simpson in x) and the M_W shift at U = 0."""
+    a_em, s2 = 1 / x["alpha_em_inv_MZ"], x["s2_hat_Z"]
+    c2 = 1 - s2
+    t_ = (oblique_f(m_c, m_a) + oblique_f(m_c, m_s) - oblique_f(m_a, m_s)) / (32 * math.pi ** 2 * a_em * (v0 ** 2 / 2))
+    n_ = 2 * int(num("t15i_grid"))
+    f_ = lambda u: u * (1 - u) * math.log((u * m_s ** 2 + (1 - u) * m_a ** 2) / m_c ** 2)
+    s_ = sum((1 if k_ in (0, n_) else (4 if k_ % 2 else 2)) * f_(k_ / n_) for k_ in range(n_ + 1)) / (3 * n_) / (2 * math.pi)
+    dmw = x["M_W"] * a_em / (2 * (c2 - s2)) * (-s_ / 2 + c2 * t_)
+    return {"T": t_, "S": s_, "dM_W": dmw}
+
+
+def charged_track(delta: float, x: Dict[str, float], factor: float) -> Dict[str, float]:
+    """H+ -> H0 pi+ and H0 e+ nu (CFS eq. 25 with the doublet's factor): width (GeV) and c tau (m)."""
+    gev = x["e_charge"] * 10 ** 9
+    m_pi, f_pi = x["m_pi_MeV"] / 1000, x["f_pi_MeV"] / 1000
+    g_pi = (factor * x["G_F"] ** 2 * x["V_ud"] ** 2 * delta ** 3 * f_pi ** 2 / (4 * math.pi)
+            * math.sqrt(1 - m_pi ** 2 / delta ** 2)) if delta > m_pi else 0.0
+    g_e = factor * x["G_F"] ** 2 * delta ** 5 / (60 * math.pi ** 3)
+    hbar_c = x["h"] / (2 * math.pi) * x["c"] / gev
+    return {"Gamma": g_pi + g_e, "c_tau_m": hbar_c / (g_pi + g_e), "pion_fraction": g_pi / (g_pi + g_e)}
+
+
+def inert_quartic_check(m_t: float) -> Tuple[float, float, bool]:
+    """T15i's self-check: (eq. 32's average against eq. 25 and the CFS sigma v against twice it, eq. 34's average against
+    the SU(2) contraction / 8 at random quartics, the decay factor against CFS's n^2 - 1 and the doublet's 4)."""
+    xs_ = _float_inputs()
+    c2_ = 1 - xs_["s2_hat_Z"]
+    g_ = math.sqrt(4 * math.pi / xs_["alpha_em_inv_MZ"] / xs_["s2_hat_Z"])
+    a0_ = (3 - 2 * (1 - c2_) ** 2) * math.pi * (g_ ** 2 / (4 * math.pi)) ** 2 / (32 * c2_ ** 2 * m_t ** 2)
+    avg_g = _state_average(inert_gauge_table(g_, c2_, m_t), range(1, 5))
+    n_, y_, sp_, gx_, _ = DM_CANDIDATES[PS15_DM]
+    cfs_ = dm_sigma_v(n_, y_, sp_, gx_, g_, math.sqrt(4 * math.pi / xs_["alpha_em_inv_MZ"] / c2_), m_t)
+    rng_i = _UniformStream(int(num("potential_seed")) + 17)
+    su2_dev = 0.0
+    for _ in range(int(num("nu_sum_check_draws"))):
+        l3_, l4_ = rng_i.uniform(-1, 1), rng_i.uniform(-1, 1)
+        su2_dev = max(su2_dev, abs(8 * _state_average(inert_quartic_table(l3_, l4_, 0), range(4))
+                                   / su2_quartic_contraction(l3_, l4_) - 1))
+    fac_ok = (all(charged_decay_factor(k_ - 1, True) == k_ * k_ - 1 for k_ in (3, 5, 7))
+              and charged_decay_factor(1, False) == 4)
+    return max(abs(avg_g / a0_ - 1), abs(cfs_ / (2 * a0_) - 1)), su2_dev, fac_ok
+
+
+def lz_limit(m: float) -> float:
+    """LZ 2024's 90 % CL spin-independent limit (cm^2), log-log through its published points at 508, 1008, 2000 GeV
+    (extended along the end segments)."""
+    pts = [(float(k_), _comparison(f"sigma_SI_LZ_{k_}")[0]) for k_ in (508, 1008, 2000)]
+    (m1, s1), (m2, s2) = pts[:2] if m < pts[1][0] else pts[1:]
+    return math.exp(math.log(s1) + (math.log(m) - math.log(m1)) * (math.log(s2) - math.log(s1)) / (math.log(m2) - math.log(m1)))
+
+
+def ps15_inert_quartics(wk: Dict[str, Any], defs: Dict[str, Any], x: Dict[str, float], flav: Dict[str, Any],
+                        lam_max: float, m_h: float) -> Dict[str, Any]:
+    """T15i over a grid in (lambda_3, lambda_4), lambda_5 = 0: per point the relic mass with the quartics, the charged
+    splitting (tree, lambda_4, plus CFS's radiative part), the charged state's c tau, Higgs-portal scattering and S, T."""
+    v0 = flav["runner"].v
+    a_em, s2 = 1 / x["alpha_em_inv_MZ"], x["s2_hat_Z"]
+    c2 = 1 - s2
+    a2 = a_em / s2
+    cw = math.sqrt(c2)
+    d_rad = a2 * x["M_W"] * (1 - cw) / 2 * (1 + 1 / cw)            # CFS eqs. 8-9: Q = 1, Y = 1/2, sin^2(theta/2) = (1 - c)/2
+    omega = _comparison("Omega_c_h2")[0]
+    m0 = defs["PS+15"]["sm_step"][0]
+    lam1 = m_h ** 2 / (2 * v0 ** 2)                                  # Hambye's lambda_1 (m_h^2 = 2 lambda_1 v0^2)
+    floor = -math.sqrt(lam1 * lam_max)
+    fac = float(charged_decay_factor(1, False))
+    gev = x["e_charge"] * 10 ** 9
+    m_nuc = (x["m_p"] + x["m_n"]) / 2 * x["c"] ** 2 / gev
+    hbar_c_cm = x["h"] / (2 * math.pi) * x["c"] / gev * 100
+    n_ = int(num("t15i_grid"))
+    grid = [lam_max * (2 * k_ / (n_ - 1) - 1) for k_ in range(n_)]
+    pts, n_unstable, n_charged, n_split = [], 0, 0, 0
+    for l3 in grid:
+        for l4 in grid:
+            l_h0, l_hc = (l3 + l4) / 2, l3 / 2
+            if min(l_h0, l_hc) <= floor:
+                n_unstable += 1
+                continue
+            q_ = 2 * _state_average(inert_quartic_table(l3, l4, 0), range(4)) / (32 * math.pi)   # x 2: CFS's normalization
+            rl = dm_relic_mass(PS15_DM, omega, q_)
+            m_ = rl["M_GeV"]
+            m_c = math.sqrt(m_ ** 2 - l4 * v0 ** 2 / 2)                  # m_H+^2 - m_H0^2 = (lambda_Hc - lambda_H0) v0^2
+            delta = m_c - m_ + d_rad
+            if delta <= 0:
+                n_charged += 1
+                continue
+            if delta >= m_ / rl["x_f"]:
+                n_split += 1
+                continue
+            mu = m_ * m_nuc / (m_ + m_nuc)
+            s_si = l_h0 ** 2 * x["f_N_higgs"] ** 2 * mu ** 2 * m_nuc ** 2 / (math.pi * m_h ** 4 * m_ ** 2) * hbar_c_cm ** 2
+            ob = inert_oblique(m_ + delta, m_, m_, x, v0)
+            pts.append({"l3": l3, "l4": l4, "M": m_, "x_f": rl["x_f"], "delta": delta, "sigma_SI_cm2": s_si,
+                        "lambda_L": l_h0, "dd_ok": s_si < lz_limit(m_),
+                        "track": charged_track(delta, x, fac), **ob})
+    out = {"grid": n_, "drawn": n_ * n_, "unstable": n_unstable, "charged_lighter": n_charged, "split": n_split,
+           "kept": len(pts), "M_gauge": m0, "delta_rad": d_rad, "decay_factor": fac, "stability_floor": floor}
+    if not pts:
+        return out
+    rng_ = lambda k_: (min(p_[k_] for p_ in pts), max(p_[k_] for p_ in pts))
+    out.update({"M": rng_("M"), "delta": rng_("delta"), "sigma_SI": rng_("sigma_SI_cm2"),
+                "c_tau_m": (min(p_["track"]["c_tau_m"] for p_ in pts), max(p_["track"]["c_tau_m"] for p_ in pts)),
+                "track_rad": charged_track(d_rad, x, fac), "T_max": max(abs(p_["T"]) for p_ in pts),
+                "S_max": max(abs(p_["S"]) for p_ in pts), "dM_W_max": max(abs(p_["dM_W"]) for p_ in pts),
+                "M_W_sigma": sig("M_W")})
+    ok_ = [p_ for p_ in pts if p_["dd_ok"]]
+    out["dd_kept"] = len(ok_)
+    if ok_:
+        out["M_dd"] = (min(p_["M"] for p_ in ok_), max(p_["M"] for p_ in ok_))
+        unit_si = lambda m_: (x["f_N_higgs"] ** 2 * (m_ * m_nuc / (m_ + m_nuc)) ** 2 * m_nuc ** 2
+                              / (math.pi * m_h ** 4 * m_ ** 2) * hbar_c_cm ** 2)           # sigma_SI at lambda_L = 1
+        out["lambda_L_cap"] = [(m_, math.sqrt(lz_limit(m_) / unit_si(m_))) for m_ in (m0, out["M_dd"][1])]
+        out["delta_dd"] = (min(p_["delta"] for p_ in ok_), max(p_["delta"] for p_ in ok_))
+    # the mass band's effect on the chain: the SM stage's light multiplet at the band's top
+    if wk:
+        b1_, b2_ = defs["PS+15"]["sm_step"][1], defs["PS+15"]["sm_step"][2]
+        mi_ = []
+        for m_ in (m0, out["M"][1]):
+            ch = dict(defs["PS"], step=(wk["r"], defs["PS+15"]["b1"], defs["PS+15"]["b2"]), sm_step=(m_, b1_, b2_))
+            mi_.append(solve_chain(ch, x, 2)["M_I"])
+        out["M_I_shift"] = mi_[1] / mi_[0] - 1
+    return out
+
+
 # T15h. The GUT-scale thresholds of PS+15 from its potential, in place of Part T7's box |delta| <= 1. The heavy spectrum is
 # T9-T11's (the 210's quartics and cubic, the 126's three couplings to <210>, the 10's splitting and its mixing with the
 # 126's colour triplet, all in the same box) with one change: in PS+15 the 126's (15,2,2) sits at M_I, so its mass, like the
@@ -9232,10 +9459,11 @@ def so10_ps15_scan(s10: Dict[str, Any], s10y: Dict[str, Any], flav: Dict[str, An
     tuning = ({"doublet": (v_h / wk_["M_GUT"]) ** 2, "(15,2,2)": (wk_["M_15"] / wk_["M_GUT"]) ** 2,
                "inert doublet": (m_eta / wk_["M_I"]) ** 2} if wk_ else None)
     t15d = ps15_t15d(wk_, flav, s10, scp, pdk, defs, x, a_l, lam_max) if wk_ else None
+    t15i = ps15_inert_quartics(wk_, defs, x, flav, lam_max, _comparison("m_h")[0])
     t15h = ps15_gut_thresholds(s10, defs, x, a_l, pdk, m1_nat)
     t15g = ps15_vacuum_condition(rows, wk_, crit, s10, defs, x, t15h) if crit and rows else None
     return {"rows": rows, "window": window, "window_4pi": window_4pi, "lambda_max": lam_max, "fits": len(pts),
-            "t15d": t15d, "t15g": t15g, "t15h": t15h,
+            "t15d": t15d, "t15g": t15g, "t15h": t15h, "t15i": t15i,
             "tau_edge_check": tau_edge, "mixing": mix, "eta": inert_doublet_symmetries(), "tuning": tuning,
             "working_point": work,
             "M_I_fit": sr["M_I"],
@@ -10057,11 +10285,14 @@ def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any]
         if nm == "PS+15":
             c_ = dm["PS15_candidate"]
             sp_ = ((t15b or {}).get("t15d") or {}).get("splitting")
+            qi_ = (t15b or {}).get("t15i") or {}
+            qi_txt = (f"; with its quartics (Part T15i) {qi_['M_dd'][0]:.0f}-{qi_['M_dd'][1]:.0f} GeV, LZ needing |lambda_L| <"
+                      f" {qi_['lambda_L_cap'][0][1]:.3f}" if qi_.get("M_dd") else "")
             sp_txt = (f"; its neutral splitting needs k126 k10^2 >= {sp_['k_product_min']:.0e} for direct detection"
                       " (Part T15d)" if sp_ else "")
             return entry("trade", f"the inert doublet of a scalar 16 (R-odd), gauge interactions only, freezes out to all of"
                                   f" Omega_c at M = {c_['M_GeV']:.0f} GeV (Part AA3): a predicted mass for an assumed field (its"
-                                  " quartics neglected; its 16 partners near M_I)" + sp_txt + "; " + ax_txt)
+                                  " 16 partners near M_I)" + qi_txt + sp_txt + "; " + ax_txt)
         return entry("open", ax_txt + "; no other candidate in this chain")
 
     def dark_matter_entry(d_: Dict[str, Any]) -> Dict[str, Any]:
@@ -11264,6 +11495,14 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
                        " uses are linear (a full two-loop solve at the opposite sign)",
                        h15c["light15"]["residual"] < tol and h15c["nonlinearity"] < num("t15h_linear_tol"),
                        f"residual {h15c['light15']['residual']:.0e}, nonlinearity {h15c['nonlinearity']:.2f}"))
+    i15c = (t15b or {}).get("t15i")
+    if i15c:
+        dev_g, su2_dev, fac_ok = inert_quartic_check(i15c["M_gauge"])
+        checks.append(("T15i: Hambye et al.'s eq. 32 averaged over H0, A0, H+, H- is their eq. 25, and the sim's CFS sigma v"
+                       " is twice it (the normalization the quartic term takes); eq. 34 averaged equals the SU(2) contraction"
+                       " of lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag eta|^2 / 8; 4 |<T->|^2 gives CFS's n^2 - 1 for n = 3, 5, 7"
+                       " and 4 for the doublet", dev_g < tol and su2_dev < tol and fac_ok,
+                       f"gauge {dev_g:.0e}, quartic {su2_dev:.0e}"))
     checks.append(("Model graph: every stage registered, acyclic, and run in dependency order",
                    lin["registered"] and lin["acyclic"] and lin["in_order"],
                    f"{len(lin['order'])} stages, {sum(len(u) for u in lin['uses'].values())} edges"))
@@ -11326,6 +11565,39 @@ def _wrap(text: str, indent: int, width: int = 78) -> str:
         cur += word + " "
     lines.append(cur.rstrip())
     return "\n".join(lines)
+
+
+def report_t15i(t: Dict[str, Any]) -> List[str]:
+    """Part T15i's lines (shared by the sim's report and the unified sim's)."""
+    out = [_wrap("T15i. The inert doublet's quartics. AA3's mass assumes gauge interactions only; the potential also has "
+                 "lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag eta|^2 (lambda_5 is forbidden at tree level, T15c), which add "
+                 "annihilation (Hambye et al. eq. 34) and split the charged state from the neutral ones. Grid "
+                 f"{t['grid']} x {t['grid']} over |lambda| <= 1; stability with the doublet's own lambda_2 <= 1 needs "
+                 f"lambda_3/2, (lambda_3 + lambda_4)/2 > {t['stability_floor']:.2f}.", 4)]
+    out.append(_wrap(f"{t['drawn']} points: {t['unstable']} unstable, {t['charged_lighter']} with the charged state lightest"
+                     f" (lambda_4 above the radiative {1000 * t['delta_rad']:.0f} MeV), {t['split']} split beyond T_f;"
+                     f" {t['kept']} kept, {t['dd_kept']} also below LZ 2024 (tree-level Higgs exchange; the gauge loops"
+                     " that remain at lambda_L = 0 are not computed).", 6))
+    if not t.get("kept"):
+        return out
+    md, cap = t.get("M_dd"), t.get("lambda_L_cap")
+    out.append(_wrap(f"Mass for all of Omega_c: {t['M'][0]:.0f}-{t['M'][1]:.0f} GeV (gauge only: {t['M_gauge']:.0f}; the "
+                     "quartics only add annihilation, so AA3's mass is the floor)"
+                     + (f"; with LZ 2024 {md[0]:.0f}-{md[1]:.0f} GeV: Higgs-portal scattering needs |lambda_L| = "
+                        f"|lambda_3 + lambda_4|/2 < {cap[0][1]:.3f} at {cap[0][0]:.0f} GeV ({cap[1][1]:.3f} at "
+                        f"{cap[1][0]:.0f} GeV), so the heavy end is lambda_4 ~ -lambda_3, which annihilates without "
+                        "scattering" if md else "; none passes LZ 2024")
+                     + (f". The band's top moves M_I by {100 * t['M_I_shift']:+.1f} %." if "M_I_shift" in t else "."), 6))
+    tr = t["track_rad"]
+    out.append(_wrap(f"Charged-neutral splitting {1000 * t['delta'][0]:.0f} MeV-{t['delta'][1]:.1f} GeV. At the radiative "
+                     f"floor (lambda_4 ~ 0) H+ -> H0 pi+ ({100 * tr['pion_fraction']:.0f} %) and H0 e+ nu with CFS's factor"
+                     f" {t['decay_factor']:.0f} (n^2 - 1 for a Y = 1/2 doublet) give c tau = {1000 * tr['c_tau_m']:.1f} mm: a "
+                     "disappearing track; a GeV splitting decays promptly to soft leptons and pions "
+                     f"(c tau down to {t['c_tau_m'][0]:.0e} m).", 6))
+    out.append(_wrap(f"Oblique: |Delta T| <= {t['T_max']:.1e}, |Delta S| <= {t['S_max']:.1e} (Barbieri-Hall-Rychkov eqs. 27, "
+                     f"65): M_W moves by at most {1000 * t['dM_W_max']:.1f} MeV against its {1000 * t['M_W_sigma']:.0f} MeV "
+                     "error, so Part M2's M_W and sin^2 theta_eff rows do not change.", 6))
+    return out
 
 
 def report_t15h(h15: Dict[str, Any]) -> List[str]:
@@ -12996,6 +13268,9 @@ def report(res: Dict[str, Any]) -> str:
             if sc15.get("tuning"):
                 w("    The working point's price, as cancellations (each assumed, like the doublet-triplet one): "
                   + ", ".join(f"{k_} {v_:.0e}" for k_, v_ in sc15["tuning"].items()) + ".")
+            if sc15.get("t15i"):
+                for ln_ in report_t15i(sc15["t15i"]):
+                    w(ln_)
             if sc15.get("t15h") and sc15["t15h"].get("viable"):
                 for ln_ in report_t15h(sc15["t15h"]):
                     w(ln_)

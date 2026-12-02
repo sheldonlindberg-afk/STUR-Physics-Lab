@@ -261,8 +261,11 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
               f" stable domain walls, before it isocurvature with the plateau (H_I = {pq_['H_I'][0]:.0e} GeV) allows at"
               f" most {pq_['axion_dm_allowed_fraction']:.0e} of Omega_c (Part V2)")
     sp_ = td.get("splitting")
+    qi_ = t15b.get("t15i") or {}
     d_row = entry("trade", f"the inert doublet of a scalar 16 (R-odd), gauge interactions only, freezes out to all of Omega_c"
                            f" at M = {dm['PS15_candidate']['M_GeV']:.0f} GeV (Part AA3): a predicted mass for an assumed field"
+                           + (f"; with its quartics (Part T15i) {qi_['M_dd'][0]:.0f}-{qi_['M_dd'][1]:.0f} GeV, LZ needing"
+                              f" |lambda_L| < {qi_['lambda_L_cap'][0][1]:.3f}" if qi_.get("M_dd") else "")
                            + (f"; its neutral splitting needs k126 k10^2 >= {sp_['k_product_min']:.0e} for direct detection"
                               " (Part T15d)" if sp_ else "") + "; " + ax_txt)
     stab = wp["stabilizable"] if wp else s10["vacuum"]["rows"][CHAIN]["stabilizable"]
@@ -515,6 +518,13 @@ def self_checks_ps15(res: Dict[str, Any], steps: int) -> List[Tuple[str, bool, s
             " uses are linear (a full two-loop solve at the opposite sign)",
             h15c["light15"]["residual"] < tol and h15c["nonlinearity"] < num("t15h_linear_tol"),
             f"residual {h15c['light15']['residual']:.0e}, nonlinearity {h15c['nonlinearity']:.2f}")
+    i15c = t15b.get("t15i")
+    if i15c:
+        dev_g, su2_dev, fac_ok = inert_quartic_check(i15c["M_gauge"])
+        add("T15i: Hambye et al.'s eq. 32 averaged over H0, A0, H+, H- is their eq. 25, and the sim's CFS sigma v is twice"
+            " it (the normalization the quartic term takes); eq. 34 averaged equals the SU(2) contraction of lambda_3"
+            " |H|^2 |eta|^2 + lambda_4 |H^dag eta|^2 / 8; 4 |<T->|^2 gives CFS's n^2 - 1 for n = 3, 5, 7 and 4 for the doublet",
+            dev_g < tol and su2_dev < tol and fac_ok, f"gauge {dev_g:.0e}, quartic {su2_dev:.0e}")
     pa_ = LITERATURE["proton_decay_AL_two_loop"]["value"]["printed_exponents"]
     add("A_L at two loops: one gamma_1 (Nihei-Arafune) with the script's QCD beta gives their printed exponents"
         " for n_f = 4 and 5 exactly, and the leading one is Part Q's 2 c_3/b0",
@@ -701,6 +711,9 @@ def report(res: Dict[str, Any]) -> str:
     rl = dm["relic"]
     w(f"  The inert doublet of a 16 by freeze-out: all of Omega_c h^2 = {dm['Omega_c_h2']} at M = {rl['M_GeV']:.0f} GeV"
       f" (x_f = {rl['x_f']:.1f}); the chain runs with it at {dm['PS15_candidate']['M_GeV']:.0f} GeV.")
+    if t15b.get("t15i"):
+        for ln_ in report_t15i(t15b["t15i"]):
+            w("  " + ln_[2:] if ln_.startswith("    ") else ln_)
     cc_ = res["closed_cosmology"]
     w(f"  Part X: Omega_m = {cc_['Omega_m']:.4f} (Part A's input {cc_['Omega_m_input']:.4f}), age = {cc_['age_Gyr']:.3f} Gyr,"
       f" {cc_['age_pull']:+.1f} sigma against Planck.")
