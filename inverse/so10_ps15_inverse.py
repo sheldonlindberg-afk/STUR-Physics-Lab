@@ -4245,7 +4245,8 @@ def inverse_potential(gauge: Dict[str, Any], window: Dict[str, Any], pdk: Dict[s
         q_ = solve_chain(ch, x0, 2, [-(delta[0] - delta[1]), -(delta[2] - delta[1])])
         dn = math.log(proton_lifetime(x0, q_["M_GUT"], q_["alpha_GUT"], None, a_l, ch, q_) / base["tau_p_years"])
         nonlin = max(nonlin, abs(dn + r_["dlntau"]) / max(abs(r_["dlntau"]), num("check_rel_tol")))
-    kappa = [{"multiplet": r_["multiplet"], "kappa": -r_["dlntau"] / r_["dlnMI"]} for r_ in heavy["rows"]]
+    kappa = [{"multiplet": r_["multiplet"], "kappa": -r_["dlntau"] / r_["dlnMI"]} for r_ in heavy["rows"]
+             if "(15,2,2)" not in r_["multiplet"]]
     scan = potential_210_scan(heavy, base["alpha_GUT"], base["tau_p_years"], base["M_I"], pdk["limit_e_pi0"],
                               window["ceiling"], window["floor"], light15=True, points=int(num("t15h_points")),
                               keep_params=True)
@@ -4284,7 +4285,8 @@ def inverse_potential(gauge: Dict[str, Any], window: Dict[str, Any], pdk: Dict[s
     n_seeds, steps0 = int(num("inverse_seeds")), [b_ / num("inverse_step_div") for b_ in bound]
     min_step = min(bound) / num("inverse_min_step_div")
     rows = []
-    windows = (("data", window["floor"], window["ceiling"]), ("none", 0.0, math.inf))
+    windows = (("data", window["floor"], window["ceiling"]), ("M_t-1s", window["floor"], max(window["ceiling_band"])),
+               ("none", 0.0, math.inf))
     for n_ in range(1, int(num("inverse_cancellations")) + 1):
         eps = 10.0 ** -n_ * lam_max
         for wname, lo, hi in windows:
@@ -4359,14 +4361,15 @@ def predictions(res: Dict[str, Any]) -> List[Dict[str, str]]:
     g, w_, pot, chn, nu = (res["inverse_gauge"], res["inverse_window"], res["inverse_potential"], res["inverse_channels"],
                           res["inverse_neutrinos"])
     out = []
-    data = [r_ for r_ in pot["rows"] if r_["window"] == "data" and "min" in r_]
-    if data:
-        out.append({"quantity": "tau(p -> e+ pi0)",
-                    "value": "; ".join(f">= {r_['min']['tau_p']:.1e} yr (heavy masses^2 >= {r_['eps']:.0e} of the box)"
-                                       for r_ in data),
-                    "fixed_by": "alpha_i(M_Z), m_h, M_t, eta_B through the window in M_I (I1-I3)",
-                    "depends_on": "how far a heavy mass may be tuned below its natural value; |couplings| <= "
-                                  f"{pot['lambda_max']:.0f}"})
+    for wname, lab in (("data", "M_t central"), ("M_t-1s", "M_t - 1 sigma")):
+        data = [r_ for r_ in pot["rows"] if r_["window"] == wname and "min" in r_]
+        if data:
+            out.append({"quantity": f"tau(p -> e+ pi0), {lab}",
+                        "value": ", ".join(f">= {r_['min']['tau_p']:.1e}" for r_ in data) + " yr for heavy masses^2 >= "
+                                 + ", ".join(f"{r_['eps']:.0e}" for r_ in data) + " of the box",
+                        "fixed_by": "alpha_i(M_Z), m_h, M_t, eta_B through the window in M_I (I1-I3)",
+                        "depends_on": "how far a heavy mass may be tuned below its natural value; |couplings| <= "
+                                      f"{pot['lambda_max']:.0f}; alpha_s moves ln tau by +/- {g['sigma']['ln tau_p']:.2f}"})
     for c_, lab in (("nu_K", "tau(p -> nubar K+)/tau(e+ pi0)"), ("nu_pi", "tau(p -> nubar pi+)/tau(e+ pi0)")):
         sp_ = chn["ratio_spread"][c_]
         out.append({"quantity": lab, "value": f"{chn['at_solution']['ratio'][c_]:.3g} +/- {chn['ratio_sigma'][c_]:.2g}"
@@ -4442,7 +4445,7 @@ def self_checks_inverse(res: Dict[str, Any], steps: int) -> List[Tuple[str, bool
     brk_ok = all(r_["min"]["tau_p"] <= r_["scan_min"] and r_["max"]["tau_p"] >= r_["scan_max"]
                  for r_ in pot["rows"] if "min" in r_)
     nest_ok = all(a_["feasible"] <= b_["feasible"] for a_, b_ in zip(pot["rows"], pot["rows"][1:])
-                  if a_["n"] == b_["n"] and a_["window"] == "data" and b_["window"] == "none")
+                  if a_["n"] == b_["n"] and a_["window"] != "none")
     add("I3: every reported extreme satisfies its constraints when re-evaluated, no feasible scan point lies beyond it, and"
         " the data's window only removes points", ext_ok and brk_ok and nest_ok,
         f"{sum(1 for r_ in pot['rows'] if 'min' in r_)} constrained searches")
@@ -4557,14 +4560,19 @@ def report(res: Dict[str, Any]) -> str:
     hk, hk_k = _comparison("tau_p_e_pi0_HK")[0], _comparison("tau_p_K_nu_HK")[0]
     w(f"  Hyper-K (one tank, 10 years) reaches {hk:.1e} years in e+ pi0 and {hk_k:.1e} in nubar K+ (90 % CL): inside the"
       f" window {100 * pot['frac_window_hk']:.0f} % of the scan's potentials lie beyond its e+ pi0 reach.")
-    if data_rows:
-        r1 = data_rows[0]
-        w(_wrap(f"RESULT (I3): with no heavy mass^2 below {r1['eps']:.0e} of the box, the measured gauge couplings, Higgs and top"
-                f" masses and baryon asymmetry need tau(p -> e+ pi0) >= {r1['min']['tau_p']:.1e} years"
-                + (" (above Super-K's limit)" if r1["min"]["tau_p"] > pdk["limit_e_pi0"] else
-                   " (below Super-K's limit: the limit, not the theory, then cuts the potential)")
-                + "; every further decade of tuning lowers that floor (table). The prediction is a floor, not a value: "
-                  "the couplings the data leave free span it.", 2))
+    mt_rows = [r_ for r_ in pot["rows"] if r_["window"] == "M_t-1s" and "min" in r_]
+    if data_rows and mt_rows:
+        lo_c, lo_m = min(r_["min"]["tau_p"] for r_ in data_rows), min(r_["min"]["tau_p"] for r_ in mt_rows)
+        free_ = min(r_["min"]["tau_p"] for r_ in pot["rows"] if r_["window"] == "none" and "min" in r_)
+
+        def vs(t_: float) -> str:
+            return ("above Hyper-K's reach" if t_ > hk else "above Super-K's limit, within Hyper-K's reach"
+                    if t_ > pdk["limit_e_pi0"] else "below Super-K's limit")
+        w(_wrap(f"RESULT (I3): the measured gauge couplings, Higgs and top masses and baryon asymmetry need tau(p -> e+ pi0)"
+                f" >= {lo_c:.1e} years at the central M_t ({vs(lo_c)}) and >= {lo_m:.1e} at M_t - 1 sigma ({vs(lo_m)}), down"
+                f" to a heavy mass^2 of {data_rows[-1]['eps']:.0e} of the box; without the data's window the same"
+                f" potentials reach {free_:.0e}. The prediction is a floor, not a value, and the top mass sets it: the"
+                " couplings the data leave free span the rest.", 2))
     w("")
     w("I4. THE THREE CHANNELS (dimension six, SO(10)'s (X, Y) and (X', Y'))")
     w("-" * 78)
