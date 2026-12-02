@@ -210,6 +210,10 @@ COMPARISONS: Dict[str, Dict[str, Any]] = {
     "tau_p_K_nu": {"value": ("5.9e33", "0", "0"),
                    "source": "Super-Kamiokande, Abe et al. 2014 (PRD 90, 072005): tau/B(p -> nubar K+), "
                              "years, 90% CL"},
+    "disappearing_track_higgsino_GeV": {"value": ("210", "0", "0"),
+                                        "source": "ATLAS 2022 (EPJC 82, 606, arXiv:2201.02472), abstract: pure higgsinos "
+                                                  "excluded up to 210 GeV (95 % CL); sec. 1: higgsino splittings 280-350 MeV, "
+                                                  "c tau 14-7 mm (Part T15i)"},
     "sigma_SI_LZ_508": {"value": ("1.546e-47", "0", "0"),
                         "source": "LZ 2024 (WS2022 + WS2024, PRL 135, 011802; HEPData ins2841863, table 'SI cross section'): "
                                   "90 % CL spin-independent WIMP-nucleon limit (cm^2) at 508 GeV (Part T15i)"},
@@ -603,6 +607,11 @@ LITERATURE: Dict[str, Dict[str, Any]] = {
                   "(eq. 65); m_H the charged state. M_W from S and T: Peskin and Takeuchi 1992 (PRD 46, 381), "
                   "Delta M_W^2/M_W^2 = alpha/(c^2 - s^2) (-S/2 + c^2 T) at U = 0",
         "value": {"T_prefactor": "1/(32 pi^2 alpha v^2)", "v_GeV": "174"}},
+    "inert_doublet_loop_dd": {
+        "source": "Klasen, Yaguna, Ruiz-Alvarez 2013 (PRD 87, 075025, arXiv:1302.1657), sec. 3, fig. 2-3: at lambda = 0 'the "
+                  "electroweak corrections give a cross section of order 10^-11 pb - 10^-12 pb depending slightly on the "
+                  "dark matter mass and on the mass splitting', constant at large M_H0 (Part T15i)",
+        "value": {"sigma_SI_loop_max_pb": "1e-11", "sigma_SI_loop_min_pb": "1e-12", "pb_in_cm2": "1e-36"}},
     "minimal_dm_splitting": {
         "source": "Cirelli, Fornengo, Strumia 2006 (hep-ph/0512090): M_Q - M_0 = Q(Q + 2Y/cos theta_W) Delta M, Delta M = "
                   "alpha_2 M_W sin^2(theta_W/2) = 166 MeV for M >> M_W (eqs. 8-9; for a scalar the loop constant is "

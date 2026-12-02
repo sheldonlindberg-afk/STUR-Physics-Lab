@@ -212,6 +212,10 @@ COMPARISONS: Dict[str, Dict[str, Any]] = {
     "tau_p_K_nu": {"value": ("5.9e33", "0", "0"),
                    "source": "Super-Kamiokande, Abe et al. 2014 (PRD 90, 072005): tau/B(p -> nubar K+), "
                              "years, 90% CL"},
+    "disappearing_track_higgsino_GeV": {"value": ("210", "0", "0"),
+                                        "source": "ATLAS 2022 (EPJC 82, 606, arXiv:2201.02472), abstract: pure higgsinos "
+                                                  "excluded up to 210 GeV (95 % CL); sec. 1: higgsino splittings 280-350 MeV, "
+                                                  "c tau 14-7 mm (Part T15i)"},
     "sigma_SI_LZ_508": {"value": ("1.546e-47", "0", "0"),
                         "source": "LZ 2024 (WS2022 + WS2024, PRL 135, 011802; HEPData ins2841863, table 'SI cross section'): "
                                   "90 % CL spin-independent WIMP-nucleon limit (cm^2) at 508 GeV (Part T15i)"},
@@ -605,6 +609,11 @@ LITERATURE: Dict[str, Dict[str, Any]] = {
                   "(eq. 65); m_H the charged state. M_W from S and T: Peskin and Takeuchi 1992 (PRD 46, 381), "
                   "Delta M_W^2/M_W^2 = alpha/(c^2 - s^2) (-S/2 + c^2 T) at U = 0",
         "value": {"T_prefactor": "1/(32 pi^2 alpha v^2)", "v_GeV": "174"}},
+    "inert_doublet_loop_dd": {
+        "source": "Klasen, Yaguna, Ruiz-Alvarez 2013 (PRD 87, 075025, arXiv:1302.1657), sec. 3, fig. 2-3: at lambda = 0 'the "
+                  "electroweak corrections give a cross section of order 10^-11 pb - 10^-12 pb depending slightly on the "
+                  "dark matter mass and on the mass splitting', constant at large M_H0 (Part T15i)",
+        "value": {"sigma_SI_loop_max_pb": "1e-11", "sigma_SI_loop_min_pb": "1e-12", "pb_in_cm2": "1e-36"}},
     "minimal_dm_splitting": {
         "source": "Cirelli, Fornengo, Strumia 2006 (hep-ph/0512090): M_Q - M_0 = Q(Q + 2Y/cos theta_W) Delta M, Delta M = "
                   "alpha_2 M_W sin^2(theta_W/2) = 166 MeV for M >> M_W (eqs. 8-9; for a scalar the loop constant is "
@@ -1280,7 +1289,7 @@ def so10_family_bound(scalars: Sequence[Tuple[int, str]]) -> Dict[str, Any]:
     t_s = sum(((Fr(1, 3) if kind == "complex" else Fr(1, 6)) * so10_decomposition_index(rep)[0]
                for rep, kind in scalars), Fr(0))
     rows = []
-    for nf in range(1, 13):
+    for nf in range(1, 41):
         b = -Fr(11, 3) * t45 + Fr(2, 3) * t16 * nf + t_s
         phases = (nf - 1) * (nf - 2) // 2
         rows.append({"families": nf, "b_SO10": b, "asymptotically_free": b < 0, "ckm_phases": phases})
@@ -4960,6 +4969,15 @@ def ps15_inert_quartics(wk: Dict[str, Any], defs: Dict[str, Any], x: Dict[str, f
         unit_si = lambda m_: (x["f_N_higgs"] ** 2 * (m_ * m_nuc / (m_ + m_nuc)) ** 2 * m_nuc ** 2
                               / (math.pi * m_h ** 4 * m_ ** 2) * hbar_c_cm ** 2)           # sigma_SI at lambda_L = 1
         out["lambda_L_cap"] = [(m_, math.sqrt(lz_limit(m_) / unit_si(m_))) for m_ in (m0, out["M_dd"][1])]
+    # the electroweak loops left at lambda_L = 0 (Klasen et al.), against LZ at the band's ends
+    lit_ = LITERATURE["inert_doublet_loop_dd"]["value"]
+    loop_max = float(lit_["sigma_SI_loop_max_pb"]) * float(lit_["pb_in_cm2"])
+    out["loop_sigma_SI_max"] = loop_max
+    out["loop_margin"] = [(m_, lz_limit(m_) / loop_max) for m_ in (m0, out["M"][1])]
+    # the LHC: ATLAS's disappearing-track higgsino limit at the same c tau (a higgsino pair is produced more often than
+    # a scalar doublet's at equal mass: spin-0 Drell-Yan is p-wave)
+    out["dt_limit_GeV"] = _comparison("disappearing_track_higgsino_GeV")[0]
+    if ok_:
         out["delta_dd"] = (min(p_["delta"] for p_ in ok_), max(p_["delta"] for p_ in ok_))
     # the mass band's effect on the chain: the SM stage's light multiplet at the band's top
     if wk:
@@ -6019,11 +6037,20 @@ def report_t15i(t: Dict[str, Any]) -> List[str]:
                         "scattering" if md else "; none passes LZ 2024")
                      + (f". The band's top moves M_I by {100 * t['M_I_shift']:+.1f} %." if "M_I_shift" in t else "."), 6))
     tr = t["track_rad"]
+    if "loop_margin" in t:
+        lm = t["loop_margin"]
+        out.append(_wrap(f"At lambda_L = 0 the electroweak loops still scatter, at most {t['loop_sigma_SI_max']:.0e} cm^2 "
+                         f"(Klasen et al. 2013, flat in mass): LZ 2024 is {lm[0][1]:.1f} times above it at {lm[0][0]:.0f} GeV "
+                         f"and {lm[1][1]:.1f} times at {lm[1][0]:.0f} GeV, so the whole band survives at tree-level "
+                         "lambda_L = 0; a detector reaching 1e-48 cm^2 at these masses would test all of it.", 6))
     out.append(_wrap(f"Charged-neutral splitting {1000 * t['delta'][0]:.0f} MeV-{t['delta'][1]:.1f} GeV. At the radiative "
                      f"floor (lambda_4 ~ 0) H+ -> H0 pi+ ({100 * tr['pion_fraction']:.0f} %) and H0 e+ nu with CFS's factor"
                      f" {t['decay_factor']:.0f} (n^2 - 1 for a Y = 1/2 doublet) give c tau = {1000 * tr['c_tau_m']:.1f} mm: a "
                      "disappearing track; a GeV splitting decays promptly to soft leptons and pions "
-                     f"(c tau down to {t['c_tau_m'][0]:.0e} m).", 6))
+                     f"(c tau down to {t['c_tau_m'][0]:.0e} m)."
+                     + (f" ATLAS excludes higgsinos with the same c tau only up to {t['dt_limit_GeV']:.0f} GeV, and a scalar"
+                        f" doublet is produced less often: the band's floor, {t['M'][0]:.0f} GeV, is beyond the LHC's present "
+                        "reach." if "dt_limit_GeV" in t else ""), 6))
     out.append(_wrap(f"Oblique: |Delta T| <= {t['T_max']:.1e}, |Delta S| <= {t['S_max']:.1e} (Barbieri-Hall-Rychkov eqs. 27, "
                      f"65): M_W moves by at most {1000 * t['dM_W_max']:.1f} MeV against its {1000 * t['M_W_sigma']:.0f} MeV "
                      "error, so Part M2's M_W and sin^2 theta_eff rows do not change.", 6))

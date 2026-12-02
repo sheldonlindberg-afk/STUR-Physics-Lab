@@ -269,6 +269,10 @@ COMPARISONS: Dict[str, Dict[str, Any]] = {
     "tau_p_K_nu": {"value": ("5.9e33", "0", "0"),
                    "source": "Super-Kamiokande, Abe et al. 2014 (PRD 90, 072005): tau/B(p -> nubar K+), "
                              "years, 90% CL"},
+    "disappearing_track_higgsino_GeV": {"value": ("210", "0", "0"),
+                                        "source": "ATLAS 2022 (EPJC 82, 606, arXiv:2201.02472), abstract: pure higgsinos "
+                                                  "excluded up to 210 GeV (95 % CL); sec. 1: higgsino splittings 280-350 MeV, "
+                                                  "c tau 14-7 mm (Part T15i)"},
     "sigma_SI_LZ_508": {"value": ("1.546e-47", "0", "0"),
                         "source": "LZ 2024 (WS2022 + WS2024, PRL 135, 011802; HEPData ins2841863, table 'SI cross section'): "
                                   "90 % CL spin-independent WIMP-nucleon limit (cm^2) at 508 GeV (Part T15i)"},
@@ -663,6 +667,11 @@ LITERATURE: Dict[str, Dict[str, Any]] = {
                   "(eq. 65); m_H the charged state. M_W from S and T: Peskin and Takeuchi 1992 (PRD 46, 381), "
                   "Delta M_W^2/M_W^2 = alpha/(c^2 - s^2) (-S/2 + c^2 T) at U = 0",
         "value": {"T_prefactor": "1/(32 pi^2 alpha v^2)", "v_GeV": "174"}},
+    "inert_doublet_loop_dd": {
+        "source": "Klasen, Yaguna, Ruiz-Alvarez 2013 (PRD 87, 075025, arXiv:1302.1657), sec. 3, fig. 2-3: at lambda = 0 'the "
+                  "electroweak corrections give a cross section of order 10^-11 pb - 10^-12 pb depending slightly on the "
+                  "dark matter mass and on the mass splitting', constant at large M_H0 (Part T15i)",
+        "value": {"sigma_SI_loop_max_pb": "1e-11", "sigma_SI_loop_min_pb": "1e-12", "pb_in_cm2": "1e-36"}},
     "minimal_dm_splitting": {
         "source": "Cirelli, Fornengo, Strumia 2006 (hep-ph/0512090): M_Q - M_0 = Q(Q + 2Y/cos theta_W) Delta M, Delta M = "
                   "alpha_2 M_W sin^2(theta_W/2) = 166 MeV for M >> M_W (eqs. 8-9; for a scalar the loop constant is "
@@ -2567,13 +2576,29 @@ def so10_family_bound(scalars: Sequence[Tuple[int, str]]) -> Dict[str, Any]:
     t_s = sum(((Fr(1, 3) if kind == "complex" else Fr(1, 6)) * so10_decomposition_index(rep)[0]
                for rep, kind in scalars), Fr(0))
     rows = []
-    for nf in range(1, 13):
+    for nf in range(1, 41):
         b = -Fr(11, 3) * t45 + Fr(2, 3) * t16 * nf + t_s
         phases = (nf - 1) * (nf - 2) // 2
         rows.append({"families": nf, "b_SO10": b, "asymptotically_free": b < 0, "ckm_phases": phases})
     allowed = [r["families"] for r in rows if r["asymptotically_free"] and r["ckm_phases"] >= 1]
     return {"T16": t16, "T45": t45, "scalar_sum": t_s, "rows": rows, "cubic_anomaly_16": so10_cubic_anomaly("16"),
             "allowed": allowed}
+
+
+def so10_family_landau(fb: Dict[str, Any], alpha_gut: float, m_gut: float, m_planck: float) -> Dict[str, Any]:
+    """Round 6: the family bound with "no Landau pole below M_P" in place of asymptotic freedom. At one loop above M_GUT,
+    1/alpha(mu) = 1/alpha_GUT - b ln(mu/M_GUT)/2 pi, so a non-free coupling (b > 0) diverges at
+    M_GUT exp(2 pi/(alpha_GUT b)); allowed if that is above M_P and the CKM has a phase."""
+    rows = []
+    for r_ in fb["rows"]:
+        b = float(r_["b_SO10"])
+        pole = m_gut * math.exp(2 * math.pi / (alpha_gut * b)) if b > 0 else math.inf
+        rows.append({"families": r_["families"], "b_SO10": r_["b_SO10"], "landau_GeV": pole,
+                     "ok": pole > m_planck and r_["ckm_phases"] >= 1})
+    allowed = [r_["families"] for r_ in rows if r_["ok"]]
+    b_max = 2 * math.pi / (alpha_gut * math.log(m_planck / m_gut))
+    return {"rows": rows, "allowed": allowed, "b_max": b_max, "alpha_GUT": alpha_gut, "M_GUT": m_gut,
+            "complete": bool(allowed) and allowed[-1] < fb["rows"][-1]["families"]}
 
 
 # Texture counting in SO(10). Both quark sectors are built from the same symmetric Yukawa matrices
@@ -8801,6 +8826,13 @@ def so10_yukawa_tests(flav: Dict[str, Any], s10: Dict[str, Any]) -> Dict[str, An
         out["PS+15"] = so10_sum_rule(flav, t15["M_I"], t15["M_I"], y15["masses"], y15["V"],
                                      math.sqrt(4 * math.pi / t15["inv_alpha_MI"][2]))
         out["PS+15"]["v_R"] = own_chain_v_r(out["PS+15"], flav)
+    # Round 6: the LR+D chain's own fits, with the left-right running at its own scales (as the LR chain's, not borrowed)
+    if "LR+D" in s10["chains"]:
+        two_d = s10["chains"]["LR+D"]["loop2"]
+        run_d = yukawa_running_lr(flav, so10_chains()["LR+D"], two_d)
+        out["LR+D"] = so10_sum_rule(flav, two_d["M_GUT"], two_d["M_I"], run_d["masses"], run_d["V"],
+                                    math.sqrt(4 * math.pi / two_d["inv_alpha_MI"][2]))
+        out["LR+D"]["v_R"] = own_chain_v_r(out["LR+D"], flav)
     out["lift"] = heavy_spectrum_lift(out["LR"], s10, chain)
     out["triplet"] = triplet_proton_estimate(out["LR"], s10, flav)
     out["v_R"] = so10_v_r_prediction(out["LR"], s10, flav)
@@ -9233,6 +9265,15 @@ def ps15_inert_quartics(wk: Dict[str, Any], defs: Dict[str, Any], x: Dict[str, f
         unit_si = lambda m_: (x["f_N_higgs"] ** 2 * (m_ * m_nuc / (m_ + m_nuc)) ** 2 * m_nuc ** 2
                               / (math.pi * m_h ** 4 * m_ ** 2) * hbar_c_cm ** 2)           # sigma_SI at lambda_L = 1
         out["lambda_L_cap"] = [(m_, math.sqrt(lz_limit(m_) / unit_si(m_))) for m_ in (m0, out["M_dd"][1])]
+    # the electroweak loops left at lambda_L = 0 (Klasen et al.), against LZ at the band's ends
+    lit_ = LITERATURE["inert_doublet_loop_dd"]["value"]
+    loop_max = float(lit_["sigma_SI_loop_max_pb"]) * float(lit_["pb_in_cm2"])
+    out["loop_sigma_SI_max"] = loop_max
+    out["loop_margin"] = [(m_, lz_limit(m_) / loop_max) for m_ in (m0, out["M"][1])]
+    # the LHC: ATLAS's disappearing-track higgsino limit at the same c tau (a higgsino pair is produced more often than
+    # a scalar doublet's at equal mass: spin-0 Drell-Yan is p-wave)
+    out["dt_limit_GeV"] = _comparison("disappearing_track_higgsino_GeV")[0]
+    if ok_:
         out["delta_dd"] = (min(p_["delta"] for p_ in ok_), max(p_["delta"] for p_ in ok_))
     # the mass band's effect on the chain: the SM stage's light multiplet at the band's top
     if wk:
@@ -10088,16 +10129,17 @@ def final_ledger(score: Dict[str, Any], s10: Dict[str, Any], s10y: Dict[str, Any
     two = {**s10["chains"][chain]["loop2"], **score.get("working_points", {}).get(chain, {})}
     t2 = s10y["LR"]["type2"]
     mh_pull = joint["SM_pulls"]["H"]
+    lp_ = so10_family_landau(anom["so10_families"], two["alpha_GUT"], two["M_GUT"], planck_units()["E_P_GeV"])
     rows = [
         ("hypercharges and electric charge", "5 per family", "calculated",
          "anomaly cancellation plus Yukawas fix them uniquely; charge is quantized (Part R, exact)"),
         ("number of families", "1 integer",
-         "calculated" if len(anom["so10_families"]["allowed"]) == 1 else ("bounded" if anom["so10_families"]["allowed"]
-                                                                           else "open"),
+         "calculated" if len(lp_["allowed"]) == 1 else ("bounded" if lp_["allowed"] else "open"),
          "SO(10): anomaly-free for any number; " + (
-             f"{anom['so10_families']['allowed'][0]} to {anom['so10_families']['allowed'][-1]} families keep the SO(10) "
-             "coupling asymptotically free with the chain's scalars and allow CKM CP violation (Part R)"
-             if anom["so10_families"]["allowed"] else "no number allowed (Part R)")),
+             f"{lp_['allowed'][0]} to {lp_['allowed'][-1]} families keep the SO(10) coupling below its Landau pole up "
+             f"to M_P with the chain's scalars and allow CKM CP violation (Part R; asymptotic freedom, a stronger "
+             f"demand, would give {anom['so10_families']['allowed'][0]} to {anom['so10_families']['allowed'][-1]})"
+             if lp_["allowed"] else "no number allowed (Part R)")),
         ("gauge couplings", "3", "traded",
          f"{chain} chain: the three fix M_I = {two['M_I']:.1e}, M_GUT = {two['M_GUT']:.1e} GeV and alpha_GUT (Part T)"),
         ("weak mixing angle at unification", "1", "calculated", "sin^2 theta_W = 3/8 from the 16 (Part T1, exact)"),
@@ -11589,11 +11631,20 @@ def report_t15i(t: Dict[str, Any]) -> List[str]:
                         "scattering" if md else "; none passes LZ 2024")
                      + (f". The band's top moves M_I by {100 * t['M_I_shift']:+.1f} %." if "M_I_shift" in t else "."), 6))
     tr = t["track_rad"]
+    if "loop_margin" in t:
+        lm = t["loop_margin"]
+        out.append(_wrap(f"At lambda_L = 0 the electroweak loops still scatter, at most {t['loop_sigma_SI_max']:.0e} cm^2 "
+                         f"(Klasen et al. 2013, flat in mass): LZ 2024 is {lm[0][1]:.1f} times above it at {lm[0][0]:.0f} GeV "
+                         f"and {lm[1][1]:.1f} times at {lm[1][0]:.0f} GeV, so the whole band survives at tree-level "
+                         "lambda_L = 0; a detector reaching 1e-48 cm^2 at these masses would test all of it.", 6))
     out.append(_wrap(f"Charged-neutral splitting {1000 * t['delta'][0]:.0f} MeV-{t['delta'][1]:.1f} GeV. At the radiative "
                      f"floor (lambda_4 ~ 0) H+ -> H0 pi+ ({100 * tr['pion_fraction']:.0f} %) and H0 e+ nu with CFS's factor"
                      f" {t['decay_factor']:.0f} (n^2 - 1 for a Y = 1/2 doublet) give c tau = {1000 * tr['c_tau_m']:.1f} mm: a "
                      "disappearing track; a GeV splitting decays promptly to soft leptons and pions "
-                     f"(c tau down to {t['c_tau_m'][0]:.0e} m).", 6))
+                     f"(c tau down to {t['c_tau_m'][0]:.0e} m)."
+                     + (f" ATLAS excludes higgsinos with the same c tau only up to {t['dt_limit_GeV']:.0f} GeV, and a scalar"
+                        f" doublet is produced less often: the band's floor, {t['M'][0]:.0f} GeV, is beyond the LHC's present "
+                        "reach." if "dt_limit_GeV" in t else ""), 6))
     out.append(_wrap(f"Oblique: |Delta T| <= {t['T_max']:.1e}, |Delta S| <= {t['S_max']:.1e} (Barbieri-Hall-Rychkov eqs. 27, "
                      f"65): M_W moves by at most {1000 * t['dM_W_max']:.1f} MeV against its {1000 * t['M_W_sigma']:.0f} MeV "
                      "error, so Part M2's M_W and sin^2 theta_eff rows do not change.", 6))
@@ -12579,6 +12630,15 @@ def report(res: Dict[str, Any]) -> str:
         w(f"        N_f = {r_['families']}: b = {str(r_['b_SO10']):>6}  ({'asymptotically free' if r_['asymptotically_free'] else 'not asymptotically free'}),"
           f" {r_['ckm_phases']} CKM phase(s)")
     al = fb["allowed"]
+    ps15_ = res["so10"]["chains"]["PS+15"]["loop2"]
+    lp_ = so10_family_landau(fb, ps15_["alpha_GUT"], ps15_["M_GUT"], planck_units()["E_P_GeV"])
+    w(_wrap("Asymptotic freedom is stronger than needed: a coupling that grows above M_GUT is harmless if its Landau "
+            f"pole lies beyond M_P. With PS+15's 1/alpha_GUT = {1 / lp_['alpha_GUT']:.1f} at M_GUT = {lp_['M_GUT']:.2e} GeV "
+            f"(one loop above it) that needs b < {lp_['b_max']:.1f}: " + ", ".join(
+                f"N_f = {r_['families']} pole at " + ("none" if r_["landau_GeV"] == math.inf else f"{r_['landau_GeV']:.0e}")
+                for r_ in lp_["rows"] if r_["families"] <= (lp_["allowed"][-1] + 1 if lp_["allowed"] else 4))
+            + ". " + (f"So {lp_['allowed'][0]} to {lp_['allowed'][-1]} families are allowed."
+                      if lp_["complete"] else "The grid's largest N_f is still allowed: the bound is above it."), 6))
     w(_wrap("RESULT: the SM's hypercharges and the quantization of electric charge follow from anomaly "
             "cancellation and the Yukawa couplings: calculated, not measured. A right-handed neutrino leaves one "
             "free direction, closed by a Majorana mass. SO(10) does not fix the number of families: anomalies allow any, "
