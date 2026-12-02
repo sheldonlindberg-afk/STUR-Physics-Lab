@@ -1,7 +1,7 @@
 ==============================================================================
 STUR Physics Lab, unified v1 (SO(10) via Pati-Salam with a light (15,2,2): PS+15; routines from sims/so10_flavour.py): nothing tuned, nothing fitted
 ==============================================================================
-Inputs: 73 measured or defined constants (INPUTS). Comparisons: 27 measured results, never used in a calculation.
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 30 measured results, never used in a calculation.
 The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
   SO(10) -> SU(4) x SU(2)_L x SU(2)_R at M_GUT -> SM at M_I, with the 126's
   (15,2,2) near M_I, an inert scalar doublet of a 16 as the dark matter and a
@@ -114,6 +114,32 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
     sigma^2 10 10  f_a = 0.167 v_sigma, N_DW = 6 after SO(10)'s centre
   Before inflation (plateau H_I = 1.3e+13-1.6e+13 GeV) isocurvature lets the axion be at most 9e-07 of the dark matter.
   The inert doublet of a 16 by freeze-out: all of Omega_c h^2 = 0.12 at M = 573 GeV (x_f = 24.4); the chain runs with it at 573 GeV.
+    T15i. The inert doublet's quartics. AA3's mass assumes gauge interactions
+      only; the potential also has lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag
+      eta|^2 (lambda_5 is forbidden at tree level, T15c), which add
+      annihilation (Hambye et al. eq. 34) and split the charged state from
+      the neutral ones. Grid 41 x 41 over |lambda| <= 1; stability with the
+      doublet's own lambda_2 <= 1 needs lambda_3/2, (lambda_3 + lambda_4)/2 >
+      -0.36.
+      1681 points: 456 unstable, 700 with the charged state lightest
+        (lambda_4 above the radiative 358 MeV), 0 split beyond T_f; 525 kept,
+        53 also below LZ 2024 (tree-level Higgs exchange; the gauge loops
+        that remain at lambda_L = 0 are not computed).
+      Mass for all of Omega_c: 573-1776 GeV (gauge only: 573; the quartics
+        only add annihilation, so AA3's mass is the floor); with LZ 2024
+        573-1776 GeV: Higgs-portal scattering needs |lambda_L| = |lambda_3 +
+        lambda_4|/2 < 0.013 at 573 GeV (0.068 at 1776 GeV), so the heavy end
+        is lambda_4 ~ -lambda_3, which annihilates without scattering. The
+        band's top moves M_I by -6.6 %.
+      Charged-neutral splitting 358 MeV-10.0 GeV. At the radiative floor
+        (lambda_4 ~ 0) H+ -> H0 pi+ (94 %) and H0 e+ nu with CFS's factor 4
+        (n^2 - 1 for a Y = 1/2 doublet) give c tau = 6.3 mm: a disappearing
+        track; a GeV splitting decays promptly to soft leptons and pions (c
+        tau down to 7e-09 m).
+      Oblique: |Delta T| <= 1.8e-03, |Delta S| <= 4.9e-04
+        (Barbieri-Hall-Rychkov eqs. 27, 65): M_W moves by at most 0.9 MeV
+        against its 13 MeV error, so Part M2's M_W and sin^2 theta_eff rows
+        do not change.
   Part X: Omega_m = 0.3151 (Part A's input 0.3153), age = 13.797 Gyr, +0.5 sigma against Planck.
 
 7. ELECTROWEAK PRECISION (Part W)
@@ -145,10 +171,11 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
   vacuum stability pass : required, not a trade: M_I = 5.7e+10 GeV below mu_0 = 6.2e+10 GeV is the
     Higgs row's condition (Part T15g), counted once there
   dark matter trade : the inert doublet of a scalar 16 (R-odd), gauge interactions only, freezes
-    out to all of Omega_c at M = 573 GeV (Part AA3): a predicted mass for an assumed field; its
-    neutral splitting needs k126 k10^2 >= 2e-06 for direct detection (Part T15d); the axion cannot
-    be it: after inflation N_DW = 3 leaves stable domain walls, before it isocurvature with the
-    plateau (H_I = 1e+13 GeV) allows at most 9e-07 of Omega_c (Part V2)
+    out to all of Omega_c at M = 573 GeV (Part AA3): a predicted mass for an assumed field; with
+    its quartics (Part T15i) 573-1776 GeV, LZ needing |lambda_L| < 0.013; its neutral splitting
+    needs k126 k10^2 >= 2e-06 for direct detection (Part T15d); the axion cannot be it: after
+    inflation N_DW = 3 leaves stable domain walls, before it isocurvature with the plateau (H_I =
+    1e+13 GeV) allows at most 9e-07 of Omega_c (Part V2)
   fermion masses trade : M_e = c1 M_d + c2 M_u at M_I (the (15,2,2) lets the doublets mix, Part
     T15) reaches the lepton masses (8 unknowns, 3 masses)
   Joint chi^2: tests Higgs mass, proton decay, M_W, sin^2 theta_eff; chi^2 = 1.11 (inputs), 1.01 (with theory) for 4 degrees of freedom: 0.1 sigma; hard fails: none.
@@ -198,10 +225,11 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
         T15d); the minimal PQ content's axion has f_a <= 29 GeV (visible, excluded: Part V2)
   dark-matter density                1             traded
       the inert doublet of a scalar 16 (R-odd), gauge interactions only, freezes out to all of
-        Omega_c at M = 573 GeV (Part AA3): a predicted mass for an assumed field; its neutral
-        splitting needs k126 k10^2 >= 2e-06 for direct detection (Part T15d); the axion cannot be
-        it: after inflation N_DW = 3 leaves stable domain walls, before it isocurvature with the
-        plateau (H_I = 1e+13 GeV) allows at most 9e-07 of Omega_c (Part V2)
+        Omega_c at M = 573 GeV (Part AA3): a predicted mass for an assumed field; with its quartics
+        (Part T15i) 573-1776 GeV, LZ needing |lambda_L| < 0.013; its neutral splitting needs k126
+        k10^2 >= 2e-06 for direct detection (Part T15d); the axion cannot be it: after inflation
+        N_DW = 3 leaves stable domain walls, before it isocurvature with the plateau (H_I = 1e+13
+        GeV) allows at most 9e-07 of Omega_c (Part V2)
   baryon asymmetry                   1             traded
       leptogenesis needs M_1 >= 6e+08 GeV (Part S); M_1 <= 2 sqrt(4 pi) M_I/g_R = 8e+11 GeV covers
         the natural range (M_1 >= 2e+10 GeV); M_1 itself is unknown
@@ -283,6 +311,10 @@ SELF-CHECKS
   [PASS] T15h: the (15,2,2) light condition holds at every kept point, and the leading-log
     responses the scan uses are linear (a full two-loop solve at the opposite sign) (residual
     0e+00, nonlinearity 0.06)
+  [PASS] T15i: Hambye et al.'s eq. 32 averaged over H0, A0, H+, H- is their eq. 25, and the sim's
+    CFS sigma v is twice it (the normalization the quartic term takes); eq. 34 averaged equals the
+    SU(2) contraction of lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag eta|^2 / 8; 4 |<T->|^2 gives
+    CFS's n^2 - 1 for n = 3, 5, 7 and 4 for the doublet (gauge 2e-16, quartic 2e-16)
   [PASS] A_L at two loops: one gamma_1 (Nihei-Arafune) with the script's QCD beta gives their
     printed exponents for n_f = 4 and 5 exactly, and the leading one is Part Q's 2 c_3/b0 (A_L =
     1.2498 (one loop 1.2694))
@@ -294,6 +326,6 @@ SELF-CHECKS
   [PASS] Model graph: every stage registered, acyclic, and run in dependency order (19 stages, 57
     edges)
 ==============================================================================
-  40/40 checks pass
+  41/41 checks pass
 ==============================================================================
-Elapsed: 1137.6 s
+Elapsed: 1831.7 s

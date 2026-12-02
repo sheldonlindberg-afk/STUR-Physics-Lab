@@ -1123,6 +1123,16 @@ Pati–Salam with a light (15,2,2).**
   third (PS+15: 7.8 → 5.1 × 10³⁵ years). With symmetric Yukawas the ν̄K⁺ and ν̄π⁺ rates need no unknown mixing (their
   eqs. 545, 549; a self-check rebuilds them from eq. 22 with random mixings), so τ(ν̄K⁺)/τ(e⁺π⁰) = 80 and
   τ(ν̄π⁺)/τ(e⁺π⁰) = 1.04 over the whole potential: e⁺π⁰ is the channel that decides.
+* *Part T15i, the inert doublet's quartics.* Part AA3's 573 GeV assumes gauge interactions only. The doublet's potential
+  also has λ₃|H|²|η|² + λ₄|H†η|² (λ₅ is forbidden at tree level, T15c), which add annihilation (Hambye et al. 2009,
+  eq. 34, read from the TeX source; its average over the four states equals the SU(2) contraction, a self-check) and
+  split the charged state from the neutral ones. Over |λ| ≤ 1 with a stable potential and a neutral dark matter, the
+  mass for all of Ω_c is **573–1776 GeV**: the quartics only add annihilation, so 573 GeV is the floor. LZ 2024 keeps
+  the whole band but caps the Higgs-portal coupling, |λ₃ + λ₄|/2 < 0.013 at 573 GeV (0.068 at 1776 GeV), so the heavy
+  end needs λ₄ ≈ −λ₃ (tree-level Higgs exchange; the gauge loops left at λ_L = 0 are not computed). The band's top
+  lowers M_I by 6.6%. The charged partner sits 358 MeV–10 GeV above; at the radiative floor it decays to H⁰π⁺ with
+  cτ = 6.3 mm (CFS's eq. 25 with the doublet's factor 4), a disappearing track. ΔT ≤ 0.002 and ΔS ≤ 0.0005
+  (Barbieri–Hall–Rychkov) move M_W by at most 0.9 MeV, so Part M2's electroweak rows do not change.
 * *Part M2, one χ² per hypothesis.* Part U's labels become terms of one χ²: a test adds its pull² (Part M's errors, inputs
   only and with theory), a trade a datum and an unknown, Part M's MSSM block (unification, b–τ, Higgs) its best χ² over
   three unknowns; proton decay where it passes is a one-sided limit with T7's threshold band as ±1σ in ln τ; a fail with no
@@ -1139,7 +1149,7 @@ algorithm streamlined to SO(10) via Pati–Salam with the (15,2,2) near M_I, the
 `sims/so10_flavour.py`, and [`tests/test_unified.py`](tests/test_unified.py) fails if the file is not that build's
 output; only the stages that weighed several hypotheses (the SO(10) chain, the Yukawa tests, the dark matter, the
 scorecard, the ledger, the self-checks, the report) are rewritten for this one, in
-[`tools/unified_layer.py`](tools/unified_layer.py). About 6,400 lines instead of 13,100, nine report sections, 40
+[`tools/unified_layer.py`](tools/unified_layer.py). About 6,900 lines instead of 13,500, nine report sections, 41
 self-checks, and the same numbers as the sim (M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, τ_p = 5.1 × 10³⁵ years,
 62 neutrino fits leaving δ_CP between 114° and 347°, the Higgs bound m_h ≥ 125.15 GeV (125.60 over the potential's GUT spectrum), joint χ² 1.0 for 4 degrees of freedom). Why every other route is
 excluded is not repeated: it is computed here and in the main script. Expected output:

@@ -1,7 +1,7 @@
 ==============================================================================
 STUR Physics Lab, inverse v1 (SO(10) via Pati-Salam with a light (15,2,2), solved from the data; routines from sims/so10_flavour.py): nothing tuned, nothing fitted
 ==============================================================================
-Inputs: 73 measured or defined constants (INPUTS). Comparisons: 27 measured results, never used in a calculation.
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 30 measured results, never used in a calculation.
 SO(10) -> SU(4) x SU(2)_L x SU(2)_R at M_GUT -> SM at M_I, with the 126's
   (15,2,2) near M_I, the inert doublet of a 16 as the dark matter and a PQ
   singlet for strong CP (PS+15: the hypothesis that fails no condition,
@@ -135,4 +135,4 @@ SELF-CHECKS
 ==============================================================================
   14/14 checks pass
 ==============================================================================
-Elapsed: 1303.4 s
+Elapsed: 1644.5 s

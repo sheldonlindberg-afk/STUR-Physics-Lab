@@ -277,7 +277,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
       lambda_HS^2/4 lambda_S > 0. Higgs row now a one-sided test: m_h >= 125.15 +/- 0.96 GeV (+0.05 sigma), M_t <=
       172.60 GeV (+0.09 sigma), M_15 <= 1.38 M_I. Error: a one-loop threshold (123.2 GeV) and T7's band (123.0-126.4).
-- [ ] Still open in the potential: the 126 share f, and the inert doublet's splitting (k126 k10^2 window only).
+- [ ] Still open in the potential: the 126 share f, and the inert doublet's neutral splitting (k126 k10^2 window only).
 - [x] The GUT-scale thresholds from the potential (T15h): T9-T11's couplings with the (15,2,2) tuned light (fixes the
       126's cubic); 384 viable of 300000. tau_p 1.5e33 / 6.9e34 / 1.7e36 yr (1/6, 1/2, 5/6), +-3.5 in ln tau (T7: +-7.3),
       63 % pass Super-K (+0.30 sigma). M_I rises (median 1.5e11 GeV): vacuum in 33 %, all of them also pass the proton;
@@ -288,8 +288,11 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 - [x] The inverse framing (inverse/): the vacuum's ceiling on M_I is a floor on tau(e+ pi0): >= 2.0e35 yr at the
       central M_t (beyond Hyper-K), >= 2.9e34 at M_t - 1 sigma. Open: the floor rests on the M_t error and on how far a
       heavy mass may be tuned; a principle for either would turn it into a sharp prediction.
-- [ ] The inert doublet: its quartics in the freeze-out, its charged-neutral splitting, collider signatures; its
-      oblique corrections in Part M2.
+- [x] The inert doublet's quartics (T15i, Hambye et al. 2009): mass 573-1776 GeV over |lambda| <= 1; LZ 2024 caps
+      |lambda_L| < 0.013 (573 GeV) to 0.068 (1776 GeV); charged splitting 358 MeV-10 GeV, c tau 6.3 mm at the radiative
+      floor (disappearing track); Delta T <= 0.002, M_W moves <= 0.9 MeV: Part M2 unchanged.
+- [ ] Still open for the inert doublet: its gauge one-loop scattering at lambda_L = 0, the LHC production rate and
+      the disappearing-track reach, and a principle that fixes lambda_3, lambda_4 (a prediction instead of a band).
 
 ## Round 6: does every stage lock into the next? (a consistency audit)
 The algorithm runs in one pass, but a pass is only meaningful if every stage reads the same physics as the stages it

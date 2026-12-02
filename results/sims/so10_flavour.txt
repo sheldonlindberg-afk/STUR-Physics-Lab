@@ -1,7 +1,7 @@
 ==============================================================================
 STUR Physics Lab, production v2.2 / sim so10_flavour (SO(10) in place of 3-3-1; the two-step left-right chain; Pati-Salam with a light (15,2,2)): nothing tuned, nothing fitted
 ==============================================================================
-Inputs: 73 measured or defined constants (INPUTS). Comparisons: 28 measured results, never used in a calculation.
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 31 measured results, never used in a calculation.
 
 PART A. COSMOLOGY (flat Lambda-CDM, Friedmann equation)
 ------------------------------------------------------------------------------
@@ -1384,6 +1384,32 @@ PART T15. PATI-SALAM WITH THE 126's (15,2,2) NEAR M_I: CAN THE DOUBLETS MIX?
         unfixed quartics: a trade, no prediction, until the potential's
         quartics are fixed by something the sim does not have.
     The working point's price, as cancellations (each assumed, like the doublet-triplet one): doublet 3e-28, (15,2,2) 1e-11, inert doublet 1e-16.
+    T15i. The inert doublet's quartics. AA3's mass assumes gauge interactions
+      only; the potential also has lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag
+      eta|^2 (lambda_5 is forbidden at tree level, T15c), which add
+      annihilation (Hambye et al. eq. 34) and split the charged state from
+      the neutral ones. Grid 41 x 41 over |lambda| <= 1; stability with the
+      doublet's own lambda_2 <= 1 needs lambda_3/2, (lambda_3 + lambda_4)/2 >
+      -0.36.
+      1681 points: 456 unstable, 700 with the charged state lightest
+        (lambda_4 above the radiative 358 MeV), 0 split beyond T_f; 525 kept,
+        53 also below LZ 2024 (tree-level Higgs exchange; the gauge loops
+        that remain at lambda_L = 0 are not computed).
+      Mass for all of Omega_c: 573-1776 GeV (gauge only: 573; the quartics
+        only add annihilation, so AA3's mass is the floor); with LZ 2024
+        573-1776 GeV: Higgs-portal scattering needs |lambda_L| = |lambda_3 +
+        lambda_4|/2 < 0.013 at 573 GeV (0.068 at 1776 GeV), so the heavy end
+        is lambda_4 ~ -lambda_3, which annihilates without scattering. The
+        band's top moves M_I by -6.6 %.
+      Charged-neutral splitting 358 MeV-10.0 GeV. At the radiative floor
+        (lambda_4 ~ 0) H+ -> H0 pi+ (94 %) and H0 e+ nu with CFS's factor 4
+        (n^2 - 1 for a Y = 1/2 doublet) give c tau = 6.3 mm: a disappearing
+        track; a GeV splitting decays promptly to soft leptons and pions (c
+        tau down to 7e-09 m).
+      Oblique: |Delta T| <= 1.8e-03, |Delta S| <= 4.9e-04
+        (Barbieri-Hall-Rychkov eqs. 27, 65): M_W moves by at most 0.9 MeV
+        against its 13 MeV error, so Part M2's M_W and sin^2 theta_eff rows
+        do not change.
     T15h. The GUT-scale thresholds from the potential. T9-T11's couplings
       (the 210's, the 126's to <210>, the 10's), drawn in the same box, with
       the 126's (15,2,2) tuned light as PS+15 needs (that fixes its cubic
@@ -1584,10 +1610,11 @@ PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
       the Higgs row's condition (Part T15g), counted once there
     dark matter trade : the inert doublet of a scalar 16 (R-odd), gauge interactions only, freezes
       out to all of Omega_c at M = 573 GeV (Part AA3): a predicted mass for an assumed field (its
-      quartics neglected; its 16 partners near M_I); its neutral splitting needs k126 k10^2 >=
-      2e-06 for direct detection (Part T15d); the axion cannot be it: after inflation N_DW = 3
-      leaves stable domain walls, before it isocurvature with Part AA's plateau (H_I = 1e+13 GeV)
-      allows at most 9e-07 of Omega_c (Part V2)
+      16 partners near M_I); with its quartics (Part T15i) 573-1776 GeV, LZ needing |lambda_L| <
+      0.013; its neutral splitting needs k126 k10^2 >= 2e-06 for direct detection (Part T15d); the
+      axion cannot be it: after inflation N_DW = 3 leaves stable domain walls, before it
+      isocurvature with Part AA's plateau (H_I = 1e+13 GeV) allows at most 9e-07 of Omega_c (Part
+      V2)
     fermion masses trade : M_e = c1 M_d + c2 M_u at M_I (the (15,2,2) lets the doublets mix, Part
       T15) reaches the lepton masses (8 unknowns, 3 masses)
   What lambda(M_I) = 0 would give where each chain's SM ends (Part L's running and matching; not a condition of
@@ -1707,11 +1734,11 @@ PART Z. THE LEDGER: EVERY FREE NUMBER AND WHAT THE ALGORITHM DOES WITH IT
           V2)
     dark-matter density                1             traded
         the inert doublet of a scalar 16 (R-odd), gauge interactions only, freezes out to all of
-          Omega_c at M = 573 GeV (Part AA3): a predicted mass for an assumed field (its quartics
-          neglected; its 16 partners near M_I); its neutral splitting needs k126 k10^2 >= 2e-06 for
-          direct detection (Part T15d); the axion cannot be it: after inflation N_DW = 3 leaves
-          stable domain walls, before it isocurvature with Part AA's plateau (H_I = 1e+13 GeV)
-          allows at most 9e-07 of Omega_c (Part V2)
+          Omega_c at M = 573 GeV (Part AA3): a predicted mass for an assumed field (its 16 partners
+          near M_I); with its quartics (Part T15i) 573-1776 GeV, LZ needing |lambda_L| < 0.013; its
+          neutral splitting needs k126 k10^2 >= 2e-06 for direct detection (Part T15d); the axion
+          cannot be it: after inflation N_DW = 3 leaves stable domain walls, before it isocurvature
+          with Part AA's plateau (H_I = 1e+13 GeV) allows at most 9e-07 of Omega_c (Part V2)
     baryon asymmetry                   1             traded
         leptogenesis needs M_1 >= 6e+08 GeV (Part S), and the chain allows M_1 up to 8e+11 GeV
           (Part U); M_1 is unknown
@@ -1892,9 +1919,9 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
       inputs: A_r_Xe, CKM_A, CKM_etabar, CKM_lambda, CKM_rhobar, G, G_F, M_W,
         M_Z, M_t, T_CMB, V_ud, W_K_udR_sL, W_K_usR_dL, W_pi0_LL, W_pi0_RL,
         W_pip_duR_dL, alpha_em, alpha_em_inv_MZ, alpha_s_MZ, au, c, e_charge,
-        h, k_B, m_K_MeV, m_b, m_c, m_d, m_e, m_mu_MeV, m_p, m_pi0_MeV,
-        m_pip_MeV, m_s, m_tau_MeV, m_u, mu_light, s2_hat_Z, u_kg,
-        v_earth_km_s, v_esc_km_s
+        f_N_higgs, f_pi_MeV, h, k_B, m_K_MeV, m_b, m_c, m_d, m_e, m_mu_MeV,
+        m_n, m_p, m_pi0_MeV, m_pi_MeV, m_pip_MeV, m_s, m_tau_MeV, m_u,
+        mu_light, s2_hat_Z, u_kg, v_earth_km_s, v_esc_km_s
       takes: flavour, planck_units, criticality, strong_cp, proton_decay,
         baryon_asymmetry, so10, so10_yukawa
       assumes: Pati-Salam with the 126's (15,2,2) entering at M_15 >= M_I
@@ -2186,7 +2213,8 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] T15b: the stepped running (and the proton operators' running) at M_15 = M_I equals the PS+15 chain, and with M_15 above M_GUT the Pati-Salam chain  (max rel dev 4.8e-08)
   [PASS] T15g: on random two-field potentials the two-vev stationary point is a minimum exactly when lambda_H - lambda_HS^2/(4 lambda_S) > 0, which is the valley's h^4 coefficient; the m_h bound (lambda_SM(M_I) = 0 by bisection) equals Part U's m_h(lambda(M_I) = 0)  (200/200 agree, valley 1e-14, bound 3e-07)
   [PASS] T15h: the (15,2,2) light condition holds at every kept point, and the leading-log responses the scan uses are linear (a full two-loop solve at the opposite sign)  (residual 0e+00, nonlinearity 0.06)
+  [PASS] T15i: Hambye et al.'s eq. 32 averaged over H0, A0, H+, H- is their eq. 25, and the sim's CFS sigma v is twice it (the normalization the quartic term takes); eq. 34 averaged equals the SU(2) contraction of lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag eta|^2 / 8; 4 |<T->|^2 gives CFS's n^2 - 1 for n = 3, 5, 7 and 4 for the doublet  (gauge 2e-16, quartic 2e-16)
   [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (33 stages, 112 edges)
-  89/89 checks pass
+  90/90 checks pass
 ==============================================================================
-Elapsed: 3214.2 s
+Elapsed: 3266.0 s
