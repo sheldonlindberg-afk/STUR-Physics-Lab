@@ -150,3 +150,18 @@ def test_certified_report_body_is_the_plain_report():
         if tag != "equal":
             odd += [l for l in plain[i1:i2] + cert[j1:j2] if not expected.search(l)]
     assert not odd, odd[:5]
+
+
+def test_left_right_with_d_parity_neutrino_claims_match_the_sim_output():
+    """README and ROADMAP say LR+D has 28 type I + II fits, M_R/M_I 18 to 63, and needs v_R >= 8.3e10 against 5.6e10 GeV
+    (a factor 1.5): the sim's report now prints those numbers (ROADMAP, Audit fixes 2)."""
+    flat = re.sub(r"\s+", " ", SIM)
+    m = re.search(r"Left-right with D-parity, at its own scales .*?types I \+ II: (\d+) fit\(s\) within 3 sigma .*?"
+                  r"M_R,3/M_I ([0-9.]+) to ([0-9.]+), delta .*?needs v_R >= ([0-9.e+]+) GeV against the chain's own "
+                  r"M_I/g_R = ([0-9.e+]+) GeV: a factor ([0-9.]+)", flat)
+    assert m, "the LR+D own-scale lines are missing from results/sims/so10_flavour.txt"
+    fits, lo, hi, floor, chain, ratio = m.groups()
+    road = re.sub(r"\s+", " ", ROADMAP)
+    assert f"({fits}, M_R/M_I = {round(float(lo))} to {round(float(hi))})" in road
+    assert f"v_R >= {float(floor) / 1e10:.1f}e10 GeV" in road and f"chain's {float(chain) / 1e10:.1f}e10 GeV" in road
+    assert f"a factor {ratio[:3]}" in road or f"by a factor {float(ratio):.1f}" in road

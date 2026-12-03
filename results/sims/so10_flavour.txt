@@ -1256,6 +1256,9 @@ PART Y. THE SO(10) YUKAWA SECTOR: CAN IT GIVE THE CHARGED-FERMION MASSES?
       Fits exist, as published fits with full running also find (Joshipura-Patel 2011, Ohlsson-Pernow 2019):
       with 17 unknowns for 13 data they reach the data without predicting it, and delta is not pinned. What
       every fit shares is the right-handed scale, far above the perturbative bound at the chain's M_I.
+      Left-right with D-parity, at its own scales (M_I = 3.2e+10 GeV, g_R = 0.566): type I: 0 fit(s) (best chi^2 140);
+        types I + II: 28 fit(s) within 3 sigma (best chi^2 0.0), M_R,3/M_I 18.4 to 62.6, delta 51 to 354 deg.
+        A perturbative Y126 needs v_R >= 8.3e+10 GeV against the chain's own M_I/g_R = 5.6e+10 GeV: a factor 1.47 (the left-right chain's is thousands).
   Lifting M_I (Part T12): the fits need v_R ~ M_I >= 4.1e+10 GeV, 14 times the chain's M_I. The heavy spectrum
       does it with every GUT multiplet within a factor 1.33 of M_GUT (the smallest such factor that also keeps the
       proton: a linear program in the log-masses, then solved exactly): M_I = 4.15e+10, M_GUT = 6.10e+15 GeV,
@@ -2246,4 +2249,4 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (33 stages, 112 edges)
   90/90 checks pass
 ==============================================================================
-Elapsed: 5407.2 s
+Elapsed: 3316.0 s

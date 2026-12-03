@@ -400,10 +400,10 @@ website number was wrong in the generator. The prose is now corrected; these ite
 1. [x] Pin the documents to the outputs: `tests/test_docs.py` (a second, no simulation) ties the README's Part T5 table and
    scorecard proton row, the bottom-tau mismatch (README, ROADMAP, llms.txt), llms.txt's Part L line, this file's joint chi^2 line and the certified report's header counts to the lines that print them. Each
    case was a real mismatch; it fails when the old mistake is put back.
-2. [ ] Print the LR+D chain's own-scale neutrino fits in the SO(10) sim's report (fits found, M_R/M_I range, the v_R floor
-   against the chain's). README and item A3 quote them (28 fits, 18 to 63, 8.3e10 against 5.6e10 GeV, a factor 1.47: checked by
-   a full run), but no expected output prints them, so nothing would catch a change. Needs a full sim run (~25 min), then
-   the expected output, `sims/so10_flavour.diff`, the unified and inverse builds and README's check count.
+2. [x] The SO(10) sim's report prints the LR+D chain's own-scale neutrino fits (type I: 0 fits, best chi^2 140; types
+   I + II: 28 fits, M_R/M_I 18.4 to 62.6, v_R >= 8.3e10 GeV against the chain's 5.6e10: a factor 1.47). The expected output,
+   `sims/so10_flavour.diff` and the unified and inverse builds are regenerated (the latter two unchanged), and
+   `tests/test_docs.py` ties the README and ROADMAP claims to the new lines.
 3. [x] Tie every number on the sim cards to the output that prints it: `tools/sim_values.py` holds one regular expression per
    number (82: 50 on the so10_flavour card, 16 each on the unified and inverse cards, which had no mark at all before the
    `data-unified` and `data-inverse` spans), each span is `<span data-sim=NAME data-key=KEY>`, and
