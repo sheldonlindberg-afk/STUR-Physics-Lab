@@ -78,7 +78,7 @@ has no stated reason. Part M tests each against every combination of
 the conditions the other parts impose (gauge unification, b-τ unification, the Higgs mass):
 
 * **SM up to M_P** has no unknowns, so every condition is a prediction, and it misses each one:
-  unification by 79σ, b-τ by 79σ, the Higgs mass from λ(M_P) = 0 by 3.3σ.
+  unification by 78.8σ, b-τ by 78.5σ, the Higgs mass from λ(M_P) = 0 by 3.3σ.
 * **MSSM above M_S** has three unknowns (M_S, tan β, the stop mixing X_t). It meets any one or
   two of the conditions, but only because the unknowns absorb them: it never predicts anything.
   All three together exclude it at 24σ: unification fixes M_S, b-τ fixes tan β ≈ 1.33, and
@@ -1005,8 +1005,8 @@ the condition (λ(M_I) = 0, Part T6).
 
 | Condition | SM to M_P | minimal SUSY SU(5) | SO(10) via Pati–Salam | SO(10) via left-right | left-right + D |
 |---|---|---|---|---|---|
-| gauge unification | fail (79σ) | trade (M_S) | trade | trade | trade |
-| b–τ unification | fail (79σ) | trade (tan β) | open | trade (sum rule) | trade |
+| gauge unification | fail (78.8σ) | trade (M_S) | trade | trade | trade |
+| b–τ unification | fail (78.5σ) | trade (tan β) | open | trade (sum rule) | trade |
 | Higgs mass | fail (3.3σ) | fail (m_h ≤ 103 GeV) | open | open | open |
 | neutrino masses | trade (Dirac) | trade | trade (seesaw at M_I) | **fail** (v_R ≥ 800× short) | open |
 | proton decay | pass (no GUT) | **fail** (p → ν̄K⁺) | pass (9×10³⁴ yr) | pass (1×10³⁶ yr) | **fail** (7×10³² yr) |

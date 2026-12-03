@@ -123,3 +123,30 @@ def test_every_number_on_a_sim_card_is_the_one_its_output_prints():
     assert not re.search(r'<span data-sim="\w+">', INDEX)
     counts = {n: len(re.findall(rf'<span data-sim="{n}" data-key=', INDEX)) for n in sim_values.RULES}
     assert counts == {"so10_flavour": 50, "unified": 16, "inverse": 16}, counts
+
+
+def test_unification_sigmas_are_quoted_to_one_decimal():
+    """Part U prints 78.8 and 78.5; the documents once said 79 for both (ROADMAP, Audit fixes 6)."""
+    u = re.search(r"gauge unification fail \(([0-9.]+) sigma\)", PROD).group(1)
+    b = re.search(r"b-tau unification fail \(([0-9.]+) sigma\)", PROD).group(1)
+    assert f"unification by {u}σ, b-τ by {b}σ" in README
+    assert f"| gauge unification | fail ({u}σ)" in README and f"| b–τ unification | fail ({b}σ)" in README
+    assert f'data-v="jt.smU">{u}<' in INDEX and f'data-v="jt.smB">{b}<' in INDEX
+
+
+def test_certified_report_body_is_the_plain_report():
+    """Beyond the header counts: the two reports differ only in the certificate section, the stage lists that now include
+    survey_certificates, the model-graph line and the timing (ROADMAP, Audit fixes 5). A changed number anywhere else
+    means the committed certified report is stale."""
+    import difflib
+    cert = read("results", "production_v2_2_certified.txt").splitlines()
+    plain = PROD.splitlines()
+    expected = re.compile(
+        r"Certificat|exclusions are proved|whole parameter space|interval bounds|matrix entries|^\s+\d+ s\.$|Not proved|"
+        r"survival needs|survey_certificates|inputs: none|takes: texture_survey|assumes: only with|^\s+m_t\(m_t\)$|"
+        r"several minutes|Model graph|^Elapsed|^\s+([A-Za-z_0-9]+: )?[a-z_0-9]+(, [a-z_0-9]+)*,?$")
+    odd = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, plain, cert, autojunk=False).get_opcodes():
+        if tag != "equal":
+            odd += [l for l in plain[i1:i2] + cert[j1:j2] if not expected.search(l)]
+    assert not odd, odd[:5]

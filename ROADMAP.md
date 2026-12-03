@@ -403,9 +403,11 @@ website number was wrong in the generator. The prose is now corrected; these ite
    a regex from an expected output (Part L, T5 chains, PS+15, the inverse floor, eta_B, M_W and so on); the ~150 typed
    numbers (94 lines) are gone, the detail lives in README.md. `python3 tools/build_llms.py` rewrites it, and
    `tests/test_docs.py` fails if the file differs from the build.
-5. [ ] Run `--certify` in CI, or compare its report's body, not only the header counts, with the plain report plus its
-   certificate section. The committed certified report had predated the model by 31 checks.
-6. [ ] Print one decimal for the unification sigmas (78.8 and 78.5): the documents say "79σ" for both, and the page now
-   renders 78 for the second.
+5. [x] The certified report's body is compared, not only its header counts: `tests/test_docs.py` requires that it differ
+   from the plain report only in the certificate section, the stage lists (+ `survey_certificates`), the model-graph
+   line and the timing. Checked: a changed age digit fails it. (Running `--certify` in CI itself takes about 50
+   minutes; regenerate the committed report when the model changes, and the test says when it is stale.)
+6. [x] The unification sigmas are quoted to one decimal where Part U prints them (78.8 and 78.5): README, the scorecard
+   table and the page (`jt.smU`, `jt.smB`); a test ties them to Part U.
 7. [ ] Independent review of Parts T9 to T13 (the SO(10) potentials, tested only by Goldstone checks and limiting cases) against
    published spectra of the 210 + 126 + 10 potential; the code agrees with itself, but nothing outside the repo has checked it.

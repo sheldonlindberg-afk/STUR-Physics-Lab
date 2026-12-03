@@ -222,7 +222,7 @@
   <p>The rungs above assume different things above the weak scale: unification and the supersymmetric Higgs mass assume superpartners, the Planck-scale condition assumes nothing new up to M<sub>P</sub>. They cannot all be true, so the simulation does not choose. It tests each hypothesis against every combination of the conditions (gauge unification, bottom–tau unification, the Higgs mass) and reports which survive.</p>
   <div class="tablewrap"><table>
     <tr><th>Hypothesis</th><th>Unknowns</th><th>What happens</th><th>Verdict</th></tr>
-    <tr><td>Standard Model up to M<sub>P</sub></td><td class="num">0</td><td>Every condition is a prediction, and each misses: unification by <span data-v="jt.smU">79</span>σ, bottom–tau by <span data-v="jt.smB">78</span>σ, the Higgs mass by <span data-v="jt.smH">3.3</span>σ (<span data-v="jt.smHth">2.95</span>σ with theory errors)</td><td><span class="chip warn">Higgs: borderline</span></td></tr>
+    <tr><td>Standard Model up to M<sub>P</sub></td><td class="num">0</td><td>Every condition is a prediction, and each misses: unification by <span data-v="jt.smU">78.8</span>σ, bottom–tau by <span data-v="jt.smB">78.5</span>σ, the Higgs mass by <span data-v="jt.smH">3.3</span>σ (<span data-v="jt.smHth">2.95</span>σ with theory errors)</td><td><span class="chip warn">Higgs: borderline</span></td></tr>
     <tr><td>Supersymmetry above M<sub>S</sub></td><td class="num">3</td><td>Meets any one or two conditions because its unknowns absorb them, so it predicts nothing; all three together exclude it at <span data-v="jt.mssm">24</span>σ (<span data-v="jt.mssmth">2.6</span>σ with theory errors)</td><td><span class="chip bad">predicts nothing</span></td></tr>
   </table></div>
   <p>The theory errors are computed by the simulation itself: for every ingredient, the change from the last order it calculates to the one below. With input errors only, no hypothesis both survives and predicts a number.</p>
@@ -458,7 +458,7 @@ python3 production_v2_2.py --certify            # also prove the texture exclusi
     if (D.scorecard) { vals["sc.mh"] = D.scorecard.m_h.toFixed(1); }
     if (D.joint) {
       var j = D.joint;
-      vals["jt.smU"] = Math.round(j.sm_U); vals["jt.smB"] = Math.round(j.sm_B); vals["jt.smH"] = j.sm_H.toFixed(1);
+      vals["jt.smU"] = j.sm_U.toFixed(1); vals["jt.smB"] = j.sm_B.toFixed(1); vals["jt.smH"] = j.sm_H.toFixed(1);
       vals["jt.smHth"] = j.sm_H_theory.toFixed(2); vals["jt.mssm"] = Math.round(j.mssm_all);
       vals["jt.mssmth"] = j.mssm_all_theory.toFixed(1);
     }
