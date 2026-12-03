@@ -399,8 +399,10 @@ website number was wrong in the generator. The prose is now corrected; these ite
    `tests/test_docs.py` fails if a span differs from what its rule captures (the old test only asked that the text appear
    somewhere, which let a wrong "0.4" pass). `python3 tools/sim_values.py` rewrites the spans after an expected output
    changes. Checked: it fails on a reintroduced 0.4 margin and on a wrong fit count; the rendered page is unchanged.
-4. [ ] Generate `llms.txt`'s numbers from the results (or cut it to links). It had drifted furthest (Part L at 129.0 GeV, the
-   old axion and age figures); item 1 pins only the lines that were wrong.
+4. [x] `llms.txt` is generated: `tools/build_llms.py` holds a short template whose every number is a placeholder read by
+   a regex from an expected output (Part L, T5 chains, PS+15, the inverse floor, eta_B, M_W and so on); the ~150 typed
+   numbers (94 lines) are gone, the detail lives in README.md. `python3 tools/build_llms.py` rewrites it, and
+   `tests/test_docs.py` fails if the file differs from the build.
 5. [ ] Run `--certify` in CI, or compare its report's body, not only the header counts, with the plain report plus its
    certificate section. The committed certified report had predated the model by 31 checks.
 6. [ ] Print one decimal for the unification sigmas (78.8 and 78.5): the documents say "79σ" for both, and the page now

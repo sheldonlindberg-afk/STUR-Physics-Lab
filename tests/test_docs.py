@@ -76,20 +76,19 @@ def test_readme_scorecard_proton_row_matches_part_t5():
 
 
 def test_bottom_tau_mismatch_after_left_right_running():
-    """-0.60 with SM running to -0.42 with left-right running, in the report, README, ROADMAP and llms.txt."""
+    """-0.60 with SM running to -0.42 with left-right running, in the report, README and ROADMAP."""
     want = re.search(r"\(m_b - m_tau\)/m_b: -0\.60 with SM running, (-0\.\d+) with left-right running", PROD).group(1)
     want = want.replace("-", "−")
     assert f"from −0.60 (SM running) to {want}" in README
     assert f"-0.60 -> {want.replace('−', '-')}" in ROADMAP
-    assert f"-0.60 (SM running) -> {want.replace('−', '-')}" in LLMS
 
 
-def test_llms_criticality_line_matches_part_l():
-    m = re.search(r"SMDR-anchored matching, four-loop QCD: M_h = ([0-9.]+) GeV \+/- ([0-9.]+)", PROD)
-    line = re.search(r"^- Part L \(SM criticality\):.*$", LLMS, re.M).group(0)
-    assert f"M_h = {m.group(1)} +/- {m.group(2)} GeV" in line, (m.groups(), line)
-    both = re.search(r"M_h = ([0-9.]+) GeV and M_t = ([0-9.]+) GeV \(measured", PROD)
-    assert f"M_h = {both.group(1)} and M_t = {both.group(2)} GeV" in line
+def test_llms_txt_is_generated_from_the_outputs():
+    """llms.txt holds no typed number: tools/build_llms.py reads each from an expected output (ROADMAP, Audit fixes 4)."""
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import build_llms
+    assert LLMS == build_llms.build(), "run python3 tools/build_llms.py"
 
 
 def test_roadmap_joint_chi2_line_matches_part_m2():
