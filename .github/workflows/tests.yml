@@ -61,3 +61,15 @@ jobs:
       - run: pip install pytest
       - name: The inverse sim runs, passes its self-checks and reproduces its expected output
         run: STUR_INVERSE=1 python -m pytest tests/test_inverse.py -q
+
+  # The theory sim (theory/ps15_inert_theory.py): which principles can fix the inert doublet's quartics.
+  theory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest numpy
+      - name: The theory sim reproduces its expected output; its beta functions follow from the general formula
+        run: STUR_THEORY=1 python -m pytest tests/test_theory.py tests/test_review.py -q

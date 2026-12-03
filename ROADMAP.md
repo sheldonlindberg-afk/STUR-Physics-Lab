@@ -291,7 +291,18 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       |lambda_L| < 0.013 (573 GeV) to 0.068 (1776 GeV); charged splitting 358 MeV-10 GeV, c tau 6.3 mm at the radiative
       floor (disappearing track); Delta T <= 0.002, M_W moves <= 0.9 MeV: Part M2 unchanged.
 - [x] The inert doublet's gauge one-loop scattering at lambda_L = 0 and the disappearing-track reach: done (item A1 below).
-- [ ] Still open for the inert doublet: a principle that fixes lambda_3, lambda_4 (kind D).
+- [x] A principle that fixes the inert doublet's lambda_3, lambda_4: tested, and none of the candidates does (theory sim,
+      `theory/ps15_inert_theory.py`, expected output in `results/theory/`; one-loop betas for the five quartics derived from
+      the general Machacek-Vaughn formula and checked to 1e-12 against the closed forms and, for the SM, its known beta).
+      P0 (bounded below and perturbative from the doublet's mass to M_I): 114 of 359 grid points survive, lambda_2 in
+      0.05-0.2. P1 (criticality lambda_1(M_I) = 0, Part L's principle at PS+15's own scale): the doublet always raises
+      lambda_1(M_I) by at least 0.0094 (the measured mass needs -0.00015), so criticality predicts m_h <= 122.33 GeV, 3.0 sigma
+      below the measured 125.20 at best: excluded with the doublet present. P2 (infrared attraction from M_I to 1 TeV): the
+      spreads of lambda_2, 3, 4 do not shrink (0.90, 1.00, 2.00 -> 0.86, 1.45, 1.67): nothing is forgotten. So lambda_3 and
+      lambda_4 stay a computed region, not a prediction. Found on the way: the doublet lowers T15g's Higgs bound by
+      at least 2.8 GeV (it raises lambda_1 along the flow), which is not yet folded into the PS+15 Higgs row (new item below).
+- [ ] Fold the doublet's running into T15g's Higgs-mass bound (PS+15's row of Part M2 and the unified sim): the bound is
+      lowered, so the one-sided test passes with more room; needs the doublet's lambda_2, lambda_3, lambda_4 as a distribution.
 
 ## Round 6: does every stage lock into the next? (a consistency audit)
 The algorithm runs in one pass, but a pass is only meaningful if every stage reads the same physics as the stages it

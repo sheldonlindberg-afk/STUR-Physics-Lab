@@ -25,3 +25,8 @@ def test_t10_t11_126_and_10_matrices(capsys):
 def test_t13_left_right_210_spectrum(capsys):
     import review_t13
     review_t13.main()
+
+
+def test_inert_doublet_betas_follow_from_the_general_formula(capsys):
+    import review_idm_betas
+    review_idm_betas.main()
