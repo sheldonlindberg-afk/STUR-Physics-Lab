@@ -387,16 +387,18 @@ Found by re-running every sim in full and reading the documents against the expe
 drifted from the outputs (proton lifetimes after Q1b, the bottom-tau mismatch, a stale `--certify` report), and one
 website number was wrong in the generator. The prose is now corrected; these items stop it drifting again.
 1. [x] Pin the documents to the outputs: `tests/test_docs.py` (a second, no simulation) ties the README's Part T5 table and
-   scorecard proton row, the bottom-tau mismatch (README, ROADMAP, llms.txt), llms.txt's Part L line, the website's two
-   PS+15 margins, this file's joint chi^2 line and the certified report's header counts to the lines that print them. Each
+   scorecard proton row, the bottom-tau mismatch (README, ROADMAP, llms.txt), llms.txt's Part L line, this file's joint chi^2 line and the certified report's header counts to the lines that print them. Each
    case was a real mismatch; it fails when the old mistake is put back.
 2. [ ] Print the LR+D chain's own-scale neutrino fits in the SO(10) sim's report (fits found, M_R/M_I range, the v_R floor
    against the chain's). README and item A3 quote them (28 fits, 18 to 63, 8.3e10 against 5.6e10 GeV, a factor 1.47: checked by
    a full run), but no expected output prints them, so nothing would catch a change. Needs a full sim run (~25 min), then
    the expected output, `sims/so10_flavour.diff`, the unified and inverse builds and README's check count.
-3. [ ] Fill the sim cards' numbers from the sims instead of typing them. `test_website_numbers_are_in_the_expected_output`
-   only checks that a `data-sim` value appears somewhere in the expected output, which let a wrong "0.4" pass. Write the
-   values from each sim's JSON in `tools/site_data.py`, as the main script's are, so a typed value cannot go stale.
+3. [x] Tie every number on the sim cards to the output that prints it: `tools/sim_values.py` holds one regular expression per
+   number (82: 50 on the so10_flavour card, 16 each on the unified and inverse cards, which had no mark at all before the
+   `data-unified` and `data-inverse` spans), each span is `<span data-sim=NAME data-key=KEY>`, and
+   `tests/test_docs.py` fails if a span differs from what its rule captures (the old test only asked that the text appear
+   somewhere, which let a wrong "0.4" pass). `python3 tools/sim_values.py` rewrites the spans after an expected output
+   changes. Checked: it fails on a reintroduced 0.4 margin and on a wrong fit count; the rendered page is unchanged.
 4. [ ] Generate `llms.txt`'s numbers from the results (or cut it to links). It had drifted furthest (Part L at 129.0 GeV, the
    old axion and age figures); item 1 pins only the lines that were wrong.
 5. [ ] Run `--certify` in CI, or compare its report's body, not only the header counts, with the plain report plus its

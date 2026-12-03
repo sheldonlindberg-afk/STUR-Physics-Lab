@@ -101,14 +101,10 @@ def test_published_diff_is_current(name):
 
 
 @pytest.mark.parametrize("name", NAMES)
-def test_website_numbers_are_in_the_expected_output(name):
-    """Every number index.html shows for a sim (marked data-sim="<name>") appears in its expected output."""
-    expected = open(os.path.join(ROOT, "results", "sims", f"{name}.txt"), encoding="utf-8").read()
+def test_website_has_the_copy_button(name):
+    """The numbers on the sim's card are checked against its expected output by tests/test_docs.py (tools/sim_values.py)."""
     html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     assert f'data-src="sims/{name}.py"' in html, "the sim has no Copy button on the website"
-    shown = re.findall(rf'<span data-sim="{name}">([^<]+)</span>', html)
-    missing = [v for v in shown if v not in expected]
-    assert not missing, missing
 
 
 FULL = os.environ.get("STUR_SIM")

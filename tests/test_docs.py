@@ -92,16 +92,6 @@ def test_llms_criticality_line_matches_part_l():
     assert f"M_h = {both.group(1)} and M_t = {both.group(2)} GeV" in line
 
 
-def test_website_margins_match_the_report():
-    """The two margins the website quotes for PS+15's own tests (Higgs bound, proton decay)."""
-    para = SIM[SIM.index("SO(10) via PS+15: its own tests beyond the shared electroweak pair"):]
-    margins = re.findall(r"a margin\s+of\s+(-?[0-9.]+)\s+sigma", para)[:2]
-    sentence = re.search(r"their margins are <span data-sim=\"so10_flavour\">([^<]+)</span>σ and\s+"
-                         r"<span data-sim=\"so10_flavour\">([^<]+)</span>σ", INDEX)
-    assert sentence and len(margins) == 2
-    assert [float(x) for x in sentence.groups()] == [float(x) for x in margins], (sentence.groups(), margins)
-
-
 def test_roadmap_joint_chi2_line_matches_part_m2():
     row = re.search(r"SO\(10\) via PS\+15\s+\d+\s+[0-9.e+]+\s+(\d+)\s+([0-9.]+)", SIM)
     doc = re.search(r"only PS\+15\s+survives \(chi\^2 [0-9.]+, (\d+) dof, ([0-9.]+) sigma", ROADMAP.replace("\n  ", " "))
@@ -118,3 +108,19 @@ def test_certified_report_is_for_the_current_model():
     stages = lambda s: int(re.search(r"\((\d+) stages, \d+ edges\)", s).group(1))
     assert stages(cert) == stages(PROD) + 1
     assert re.search(r"Certificates \(at m_t\(m_t\)\): 80 of 82", cert)
+
+
+def test_every_number_on_a_sim_card_is_the_one_its_output_prints():
+    """tools/sim_values.py: each span on the three sim cards equals what its rule captures from the expected output
+    (the old test only asked that the text appear somewhere, which let a wrong 0.4 pass). After the expected outputs change:
+    python3 tools/sim_values.py"""
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import sim_values
+    bad = sim_values.mismatches(INDEX)
+    assert not bad, bad
+    # every number on the cards is marked: none of the old unchecked forms is left
+    assert "<span data-unified>" not in INDEX and "<span data-inverse>" not in INDEX
+    assert not re.search(r'<span data-sim="\w+">', INDEX)
+    counts = {n: len(re.findall(rf'<span data-sim="{n}" data-key=', INDEX)) for n in sim_values.RULES}
+    assert counts == {"so10_flavour": 50, "unified": 16, "inverse": 16}, counts
