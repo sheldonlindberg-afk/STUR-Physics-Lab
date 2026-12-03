@@ -3791,7 +3791,7 @@
      w("  M_X and alpha_GUT come from the algorithm; GUT thresholds (M_X against M_GUT) are unknown.")
      w("      hypothesis                            M_X (GeV)   alpha_GUT  A_S1   A_S2   tau (years)")
      for r_ in pq["rows"]:
-@@ -10598,42 +12701,30 @@
+@@ -10598,44 +12701,30 @@
        f" neutron gets charge {hy['nu_R_neutron_charge_per_eps']} x eps.")
      w("      A Majorana mass for nu^c (the seesaw of Part P) needs Y(nu^c) = 0, so eps = 0: quantization returns.")
      w(f"  R2. Witten's SU(2) anomaly: {an['witten_doublets_per_family']} doublets per family (3 colours of Q, plus L): even, consistent.")
@@ -3815,10 +3815,12 @@
 -    for b_ in (-1, 1):
 -        c_ = r31[b_]
 -        w(f"        beta = {'+' if b_ > 0 else '-'}1/sqrt3: b(SU3C, SU3L, X) = {c_['b']['SU3C']}, {c_['b']['SU3L']},"
--          f" {c_['b']['X']}; earliest U(1)_X pole {c_['worst']['pole']:.2e} GeV (at M = {c_['worst']['M_331']:.0f} GeV)"
+-          f" {c_['b']['X']};")
+-        w(f"          earliest U(1)_X pole {c_['worst']['pole']:.2e} GeV (at M = {c_['worst']['M_331']:.0f} GeV)"
 -          f" = {c_['pole_over_M_P']:.3g} M_P")
--    w(f"        beta = sqrt3 (the minimal model): the matching needs sin^2 theta_W(M) < 1/4, so M <"
--      f" {r31['sqrt3_max_scale'] / 1000:.1f} TeV (the known low Landau pole); sin^2 theta_W(M_P) = {r31['s2_at_M_P']:.3f}")
+-    w("        beta = sqrt3 (the minimal model): the matching needs sin^2 theta_W(M) < 1/4, so")
+-    w(f"          M < {r31['sqrt3_max_scale'] / 1000:.1f} TeV (the known low Landau pole); sin^2 theta_W(M_P) ="
+-      f" {r31['s2_at_M_P']:.3f}")
 -    w(_wrap("So both beta = +-1/sqrt3 versions are consistent gauge theories up to M_P at any 3-3-1 scale (+1/sqrt3 "
 -            "only just, with the pole above M_P by the factor shown when M is at M_Z). What 3-3-1 does not contain: "
 -            "a neutrino mass mechanism, a dark-matter candidate's stability, or a reason for baryon number (its "
@@ -3856,7 +3858,7 @@
      w("")
      ba = res["baryon_asymmetry"]
      w("PART S. THE BARYON ASYMMETRY")
-@@ -10896,7 +12987,7 @@
+@@ -10898,7 +12987,7 @@
        f" {dmr['f_a_all_dm_post']:.2e} GeV,")
      w(f"    m_a = {1e6 * dmr['m_a_all_dm_post_eV']:.1f} micro-eV (oscillation at T = {1000 * dmr['T_osc_GeV']:.0f} MeV)."
        " Larger f_a overcloses, smaller leaves room for strings.")
@@ -3865,7 +3867,7 @@
      for nm, c_ in dmr["chains"].items():
          pre = (f"pre-inflation theta_i = {c_['theta_i_pre_needed']:.2f}" if c_["pre_possible"]
                 else "pre-inflation impossible (theta_i > pi)")
-@@ -10907,6 +12998,32 @@
+@@ -10909,6 +12998,32 @@
              "add more), at m_a near 40 micro-eV: unification, neutrino masses, the strong CP problem and dark matter "
              "would share one scale. At the left-right scale it cannot be the dark matter. Not yet a prediction: the "
              "string yield and m_a(T) near T_C are the open inputs.", 2))
@@ -3898,7 +3900,7 @@
      w("")
      wm = res["w_mass"]
      w("PART W. THE W MASS: A TEST OF THE STANDARD MODEL ITSELF")
-@@ -10943,23 +13060,22 @@
+@@ -10947,23 +13062,22 @@
      cc_ = res["closed_cosmology"]
      w("PART X. CLOSING THE LOOP: COSMOLOGY FROM THE PARTICLE PHYSICS")
      w("-" * 78)
@@ -3933,7 +3935,7 @@
      w("")
      ds = res["dark_sector"]
      w("PART AA. DARK MATTER BEYOND THE AXION, AND INFLATION")
-@@ -10995,6 +13111,17 @@
+@@ -10999,6 +13113,17 @@
              "fits Planck and BICEP/Keck, but for the Higgs it needs lambda > 0 near M_P, which the measured masses "
              "deny. A 210 or 126 direction with its own xi can inflate: allowed, with xi a new unknown, so not a "
              "prediction.", 2))
@@ -3951,7 +3953,7 @@
      w("")
      yy = res["so10_yukawa"]
      yp, yl = yy["PS"], yy["LR"]
-@@ -11158,6 +13285,165 @@
+@@ -11162,6 +13287,165 @@
              "which the chain's own scales do not allow without large thresholds.", 2))
      w("")
      sc_ = res["scorecard"]
@@ -4117,7 +4119,7 @@
      w("PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION")
      w("-" * 78)
      w("  Each hypothesis meets every condition, with the verdict the earlier parts computed:")
-@@ -11173,9 +13459,6 @@
+@@ -11177,9 +13461,6 @@
      for nm, ph in sc_["chain_higgs"].items():
          w(f"    {nm:<6s} M_I = {ph['M_I']:.2e} GeV: m_h = {ph['m_h']:.2f} +/- {ph['sigma']:.2f} GeV, {ph['pull']:+.1f} sigma")
      w("    It only measures how close each chain's M_I lies to the SM instability scale mu_0 (Part T6).")
@@ -4127,7 +4129,7 @@
      thr = res["so10"]["thresholds"]
      for h, v_ in sc_["verdict"].items():
          rob = ""
-@@ -11191,7 +13474,44 @@
+@@ -11195,7 +13476,44 @@
                            + ". It predicts nothing yet: its scales are solved from the couplings, and its passes are "
                              "consistency, not calculation; two-loop running and thresholds come next."
                            if sc_["survivors"] else "no complete hypothesis survives every condition. Closest (fewest fails,"
@@ -4173,7 +4175,7 @@
      w("")
      lg_ = res["ledger"]
      w("PART Z. THE LEDGER: EVERY FREE NUMBER AND WHAT THE ALGORITHM DOES WITH IT")
-@@ -11217,9 +13537,9 @@
+@@ -11221,9 +13539,9 @@
      w(_wrap("RESULT: the algorithm closes: one pass, every stage run in dependency order, and every free number assigned a "
              "status. " + ("Every assumption of the surviving hypothesis is consistent with every condition tested. "
                            if lg_["survivors"] else "No complete hypothesis survives every condition: the closest fails one. ") +
@@ -4186,7 +4188,7 @@
      w("")
      w("THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)")
      w("-" * 78)
-@@ -11296,10 +13616,9 @@
+@@ -11300,10 +13618,9 @@
          "flavour": {"m_t_msbar": flav["runner"].mt_msbar,
                      "ratios": flav["ratios"], "scales": flav["scales"]},
          "texture_survey": {mu: sv["classes"] for mu, sv in res["survey"].items()},
@@ -4200,7 +4202,7 @@
          "general_texture_closure": res["closure"],
          "quantum_gravity": res["quantum_gravity"],
          "alpha_unification": res["alpha_unification"], "alpha_numerology": res["alpha_numerology"],
-@@ -11309,7 +13628,7 @@
+@@ -11313,7 +13630,7 @@
          "mass_formulas": res["mass_formulas"], "strong_cp": res["strong_cp"], "neutrinos": res["neutrinos"],
          "proton_decay": res["proton_decay"], "anomalies": res["anomalies"],
          "baryon_asymmetry": res["baryon_asymmetry"], "so10": res["so10"],

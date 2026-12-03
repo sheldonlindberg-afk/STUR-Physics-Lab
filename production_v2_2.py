@@ -10618,10 +10618,12 @@ def report(res: Dict[str, Any]) -> str:
     for b_ in (-1, 1):
         c_ = r31[b_]
         w(f"        beta = {'+' if b_ > 0 else '-'}1/sqrt3: b(SU3C, SU3L, X) = {c_['b']['SU3C']}, {c_['b']['SU3L']},"
-          f" {c_['b']['X']}; earliest U(1)_X pole {c_['worst']['pole']:.2e} GeV (at M = {c_['worst']['M_331']:.0f} GeV)"
+          f" {c_['b']['X']};")
+        w(f"          earliest U(1)_X pole {c_['worst']['pole']:.2e} GeV (at M = {c_['worst']['M_331']:.0f} GeV)"
           f" = {c_['pole_over_M_P']:.3g} M_P")
-    w(f"        beta = sqrt3 (the minimal model): the matching needs sin^2 theta_W(M) < 1/4, so M <"
-      f" {r31['sqrt3_max_scale'] / 1000:.1f} TeV (the known low Landau pole); sin^2 theta_W(M_P) = {r31['s2_at_M_P']:.3f}")
+    w("        beta = sqrt3 (the minimal model): the matching needs sin^2 theta_W(M) < 1/4, so")
+    w(f"          M < {r31['sqrt3_max_scale'] / 1000:.1f} TeV (the known low Landau pole); sin^2 theta_W(M_P) ="
+      f" {r31['s2_at_M_P']:.3f}")
     w(_wrap("So both beta = +-1/sqrt3 versions are consistent gauge theories up to M_P at any 3-3-1 scale (+1/sqrt3 "
             "only just, with the pole above M_P by the factor shown when M is at M_Z). What 3-3-1 does not contain: "
             "a neutrino mass mechanism, a dark-matter candidate's stability, or a reason for baryon number (its "
@@ -10927,11 +10929,13 @@ def report(res: Dict[str, Any]) -> str:
     for k, c_ in zp["comparisons"].items():
         w(f"    {COMPARISONS[k]['source'].split(': ')[-1]:<36s} {c_['value']:.5f} +/- {c_['sigma']:.5f}: {c_['pull']:+.1f} sigma")
     zw = wm["z_widths"]
-    w("  The Z line shape (Freitas 2014, full fermionic two loops; same inputs; errors include the fit's maximal deviation):")
+    w("  The Z line shape (Freitas 2014, full fermionic two loops; same inputs; the errors include the fit's")
+    w("  maximal deviation):")
     for k, r_ in zw["rows"].items():
         w(f"    {k:<13s} {r_['value']:.5f} +/- {r_['sigma']:.5f}  measured {r_['measured']:.5f} +/- "
-          f"{r_['measured_sigma']:.5f}: {r_['pull']:+.1f} sigma (at the measured m_h: {r_['shift_to_measured_m_h']:+.5f})")
-    w("    internal check, sum of partial widths and ratios vs the separate fits: "
+          f"{r_['measured_sigma']:.5f}: {r_['pull']:+.1f} sigma")
+    w("    at the measured m_h: " + ", ".join(f"{k} {r_['shift_to_measured_m_h']:+.5f}" for k, r_ in zw["rows"].items()))
+    w("    internal check, summed partial widths vs the separate fits: "
       + ", ".join(f"{k} {d_:.3g} (tolerance {t_:.3g})" for k, (d_, t_) in zw["consistency"].items())
       + (": consistent" if zw["consistent"] else ": INCONSISTENT"))
     w(_wrap("RESULT: the Standard Model's M_W, with every input but Delta alpha_had measured or calculated here, "

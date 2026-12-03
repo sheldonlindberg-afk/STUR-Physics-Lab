@@ -13044,11 +13044,13 @@ def report(res: Dict[str, Any]) -> str:
     for k, c_ in zp["comparisons"].items():
         w(f"    {COMPARISONS[k]['source'].split(': ')[-1]:<36s} {c_['value']:.5f} +/- {c_['sigma']:.5f}: {c_['pull']:+.1f} sigma")
     zw = wm["z_widths"]
-    w("  The Z line shape (Freitas 2014, full fermionic two loops; same inputs; errors include the fit's maximal deviation):")
+    w("  The Z line shape (Freitas 2014, full fermionic two loops; same inputs; the errors include the fit's")
+    w("  maximal deviation):")
     for k, r_ in zw["rows"].items():
         w(f"    {k:<13s} {r_['value']:.5f} +/- {r_['sigma']:.5f}  measured {r_['measured']:.5f} +/- "
-          f"{r_['measured_sigma']:.5f}: {r_['pull']:+.1f} sigma (at the measured m_h: {r_['shift_to_measured_m_h']:+.5f})")
-    w("    internal check, sum of partial widths and ratios vs the separate fits: "
+          f"{r_['measured_sigma']:.5f}: {r_['pull']:+.1f} sigma")
+    w("    at the measured m_h: " + ", ".join(f"{k} {r_['shift_to_measured_m_h']:+.5f}" for k, r_ in zw["rows"].items()))
+    w("    internal check, summed partial widths vs the separate fits: "
       + ", ".join(f"{k} {d_:.3g} (tolerance {t_:.3g})" for k, (d_, t_) in zw["consistency"].items())
       + (": consistent" if zw["consistent"] else ": INCONSISTENT"))
     w(_wrap("RESULT: the Standard Model's M_W, with every input but Delta alpha_had measured or calculated here, "
