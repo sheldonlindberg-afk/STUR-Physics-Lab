@@ -1,0 +1,338 @@
+==============================================================================
+STUR Physics Lab, unified v1 (SO(10) via Pati-Salam with a light (15,2,2): PS+15; routines from sims/so10_flavour.py): nothing tuned, nothing fitted
+==============================================================================
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 36 measured results, never used in a calculation.
+The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
+  SO(10) -> SU(4) x SU(2)_L x SU(2)_R at M_GUT -> SM at M_I, with the 126's
+  (15,2,2) near M_I, an inert scalar doublet of a 16 as the dark matter and a
+  PQ singlet for strong CP. Why every other route is excluded is computed in
+  production_v2_2.py and sims/so10_flavour.py.
+
+1. COSMOLOGY (Part A: flat Lambda-CDM, Friedmann equation)
+------------------------------------------------------------------------------
+  Omega_r = 9.2181e-05, Omega_Lambda = 1 - Omega_m - Omega_r = 0.684608
+  Age t0 = 13.7952 Gyr +/- 0.142 (Planck: 13.787 +/- 0.02 Gyr)
+
+2. THE CHAIN (Part T): SO(10) -> PATI-SALAM -> SM, THE (15,2,2) AT M_I
+------------------------------------------------------------------------------
+  sin^2 theta_W at unification = 3/8 (exact, from the 16); B - L anomaly-free with nu^c: True
+  One-loop b: -7/3, 2, 26/3 (SU(4), SU(2)_L, SU(2)_R), with the inert doublet at 573 GeV in the SM stage.
+  Two loops: M_I = 5.66e+10 GeV, M_GUT = 1.51e+16 GeV, 1/alpha_GUT = 33.47 (one loop: 5.6e+11, 1.1e+16; tree matching: 5.32e+10, 1.45e+16).
+  Thresholds (Part T7, |delta| <= 1 in 1/alpha, 9 corners): M_I 1.7e+09-1.3e+12 GeV, M_GUT 2.4e+15-1.1e+17 GeV, tau_p 5e+32-1e+39 yr; the proton verdict can flip.
+  Vacuum (Part T6): lambda_SM turns negative at mu_0 = 6.2e+10 GeV; at M_I lambda_SM = +0.0001: a positive threshold can stabilize it.
+
+3. PROTON DECAY (Part Q at the chain's scales)
+------------------------------------------------------------------------------
+  p -> e+ pi0: tau = 5.1e+35 years at M_I (working point: 5.1e+35), against Super-K's 2.4e+34 (A_L = 1.250, two loops).
+  With SO(10)'s (X', Y') vectors (Part Q1b); p -> nubar K+ and nubar pi+ at 80 and 1.04 times tau(e+ pi0), against Super-K's 5.9e+33 and 3.9e+32.
+  Over the potential's GUT spectrum (Part T15h, section 5): median 6.9e+34 years (1e+33-2e+36), 63 % of viable potentials above Super-K.
+
+4. THE FERMION MASSES (Part Y at M_I)
+------------------------------------------------------------------------------
+  SM matrix running to M_I = 5.66e+10 GeV: m_u,c,t = 0.000621, 0.314, 93.6; m_d,s,b = 0.00138, 0.0275, 1.34; m_e,mu,tau = 0.000493, 0.104, 1.76 GeV
+  Sum rule M_e = c1 M_d + c2 M_u (8 unknowns): reaches the charged-lepton masses (worst miss 0.00 %).
+    type II       best chi^2    390.9 for 13 data, 15 unknowns; fits within 3 sigma: 0
+    type I        best chi^2    142.0 for 13 data, 15 unknowns; fits within 3 sigma: 0
+    types I + II  best chi^2      0.0 for 13 data, 17 unknowns; fits within 3 sigma: 62; M_R,3/M_I 12-72, M_1 6.2e+09-2.5e+10 GeV
+    the fits leave the Dirac CP phase delta between 114 and 347 deg
+  SO(10)'s v_R (M_R = Y126 v_R): the chain's own v_R = M_I/g_R = 1.2e+11 GeV; a perturbative Y126,3 needs v_R >= 9.3e+10 GeV (0.79 times the chain's).
+
+5. THE (15,2,2) AND THE POTENTIAL (Parts T15b-d)
+------------------------------------------------------------------------------
+    r = M_15/M_I    M_I (GeV)   v_R (GeV)   tau_p (yr)  vacuum   lambda needed
+           1.0    5.66e+10    1.18e+11    5.1e+35   stab.   0.0011
+           1.8    6.65e+10    1.38e+11    3.6e+35   meta.   0.0039
+           3.2    7.71e+10    1.60e+11    2.6e+35   meta.   0.014
+           5.6    8.87e+10    1.84e+11    1.9e+35   meta.   0.046
+          10.0    1.01e+11    2.09e+11    1.4e+35   meta.   0.17
+          17.8    1.14e+11    2.35e+11    1.0e+35   meta.   0.59
+          31.6    1.28e+11    2.64e+11    7.8e+34   meta.   2.1
+          56.2    1.43e+11    2.93e+11    5.9e+34   meta.   7.5
+         100.0    1.58e+11    3.24e+11    4.5e+34   meta.   26
+         177.8    1.75e+11    3.57e+11    3.5e+34   meta.   92
+         316.2    1.91e+11    3.91e+11    2.7e+34   meta.   3.2e+02
+         562.3    2.09e+11    4.27e+11    2.1e+34   meta.   1.1e+03
+        1000.0    2.28e+11    4.64e+11    1.7e+34   meta.   3.8e+03
+        1778.3    2.47e+11    5.02e+11    1.3e+34   meta.   1.3e+04
+        3162.3    2.67e+11    5.41e+11    1.0e+34   meta.   4.5e+04
+        5623.4    2.87e+11    5.82e+11    8.3e+33   meta.   1.5e+05
+       10000.0    3.08e+11    6.24e+11    6.6e+33   meta.   5.2e+05
+  Window with |lambda| <= 1: r = 1-18; working point r = 1, M_I = 5.66e+10 GeV (every row below is read there).
+  T15c: 10* 126bar 126 126bar (PQ charge 0) mixes the doublets with Clebsch 0.866 (sqrt3/2); invariance dev 6e-15.
+  Inert-doublet splitting: direct detection needs k126 k10^2 >= 2e-06 (Part T15d).
+  The Higgs: the measured mass needs lambda_SM(M_I) = +0.0001 at M_I = 5.7e+10 GeV.
+    T15h. The GUT-scale thresholds from the potential. T9-T11's couplings
+      (the 210's, the 126's to <210>, the 10's), drawn in the same box, with
+      the 126's (15,2,2) tuned light as PS+15 needs (that fixes its cubic
+      coupling; residual 0e+00, none outside the box), each heavy multiplet's
+      leading-log response recomputed on the PS+15 chain (linear to 6 %
+      against a full two-loop solve at the opposite sign).
+      300000 points: 9801 with a viable 210, 384 with the 126 and 10 too; per multiplet, d ln tau / d ln(M_h/M_GUT): 210: (15,1,1) -0.74, 210: (15,3,1) +3.61, 210: (15,1,3) -2.36, 210: (10,2,2) -0.74, 126: (6,1,1) -0.37, 126: (10,3,1) +4.48, 10: (6,1,1) -0.18
+      tau_p (1/6, 1/2, 5/6 of the potentials): 1.5e+33, 6.9e+34, 1.7e+36 years (threshold-free 5.1e+35); ln tau within +-3.5, against T7's box 5e+32-1e+39 (+-7.3); Super-K's 2.4e+34 is passed by 63 % (+0.30 sigma at the median)
+      M_I: 2.5e+10, 1.5e+11, 1.3e+12 GeV (threshold-free 5.7e+10); the vacuum (M_I < mu_0) holds in 33 %, the vacuum and the proton together in 33 %
+      The antineutrino channels (Part Q1b): tau(nubar K+)/tau(e+ pi0) = 80,
+        tau(nubar pi+)/tau(e+ pi0) = 1.04 (the scale, alpha_GUT, the
+        thresholds and, with symmetric Yukawas, every unknown mixing cancel),
+        so at the median 5e+36 and 7e+34 years against Super-K's 5.9e+33 and
+        3.9e+32: e+ pi0 is the channel that decides.
+  RESULT (T15h): the proton row is read from the spectrum, not from a box:
+    the band in ln tau halves, and the median sits just above Super-K, a test
+    Hyper-K can settle. The same spectrum raises M_I for most potentials,
+    which tightens the Higgs bound (Part T15g): the potentials that keep the
+    vacuum are the ones with a long-lived proton.
+    T15g. What the potential imposes on the Higgs. Integrating out the B - L
+      breaking field at M_I along the valley leaves lambda_SM(M_I) = lambda_H
+      - lambda_HS^2/(4 lambda_S), and the vacuum with both vevs is a minimum
+      exactly when it is positive (checked on 200 random two-field
+      potentials: the Hessian agrees in 200, the valley's h^4 coefficient to
+      1e-14); every other heavy field only subtracts a further square. So
+      lambda_SM(M_I) > 0 is required, whatever the quartics: one condition,
+      which bounds m_h from below and M_I (hence the (15,2,2) mass) from
+      above.
+      m_h >= 125.15 +/- 0.96 GeV at M_I = 5.66e+10 GeV (M_t +- 1 sigma: 124.63-125.68); measured 125.2 +/- 0.11: +0.05 sigma above (lambda_SM(M_I) = +0.00015)
+      with an unknown one-loop threshold (|delta lambda| <= 1/16 pi^2 = 0.0063): m_h >= 123.20 GeV (+2.1 sigma)
+      at the measured m_h the same condition reads M_t <= 172.595 GeV (173.64 with the threshold); measured 172.57 +/- 0.29: +0.09 sigma inside
+      Part T7's thresholds move M_I over 1.7e+09-1.3e+12 GeV and the bounds with it: m_h >= 122.96-126.43 GeV, M_t <= 173.86-171.91 GeV
+      over the potential's GUT spectrum (Part T15h; M_I at 1/6, 1/2, 5/6): m_h >= 124.72, 125.60, 126.45 GeV; M_t <= 172.84, 172.35, 171.90 GeV; the bound 125.60 +/- 1.29 GeV, measured -0.31 sigma
+    The (15,2,2) mass: M_I < mu_0 = 6.2e+10 GeV needs M_15 <= 1.38 M_I (mu_0
+      over M_t +- 1 sigma, 2.3e+10-2.0e+11 GeV: none to 387.92); the neutrino
+      window with the vacuum: r = 1.0 on the scan's grid.
+  RESULT (T15g): the Higgs row is no longer open but a one-sided test the
+    data could have failed, and it passes at the edge: the measured mass sits
+    where lambda_SM(M_I) is nearly zero, so the theory's own consistency puts
+    m_h at its lower bound, and the top mass at its upper one. The bound is
+    as sharp as M_I: the GUT-scale thresholds and an unknown one-loop
+    threshold at M_I are its error. Over the potential's GUT spectrum (Part
+    T15h) the bound rises to 125.60 +/- 1.29 GeV and the measured mass sits
+    -0.31 sigma from it: still inside, but no longer above it.
+  Cancellations at the working point (assumed): doublet 3e-28, (15,2,2) 1e-11, inert doublet 1e-16.
+
+6. STRONG CP, THE AXION, AND THE DARK MATTER (Parts O, V2, AA3, X)
+------------------------------------------------------------------------------
+  |theta-bar| < 8.8e-11 (Part O). The minimal PQ content's axion: f_a <= 29 GeV, excluded (visible).
+    sigma 10 10    f_a = 0.333 v_sigma, N_DW = 3 after SO(10)'s centre
+    sigma^2 10 10  f_a = 0.167 v_sigma, N_DW = 6 after SO(10)'s centre
+  Before inflation (plateau H_I = 1.3e+13-1.6e+13 GeV) isocurvature lets the axion be at most 9e-07 of the dark matter.
+  The inert doublet of a 16 by freeze-out: all of Omega_c h^2 = 0.12 at M = 573 GeV (x_f = 24.4); the chain runs with it at 573 GeV.
+    T15i. The inert doublet's quartics. AA3's mass assumes gauge interactions
+      only; the potential also has lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag
+      eta|^2 (lambda_5 is forbidden at tree level, T15c), which add
+      annihilation (Hambye et al. eq. 34) and split the charged state from
+      the neutral ones. Grid 41 x 41 over |lambda| <= 1; stability with the
+      doublet's own lambda_2 <= 1 needs lambda_3/2, (lambda_3 + lambda_4)/2 >
+      -0.36.
+      1681 points: 456 unstable, 700 with the charged state lightest
+        (lambda_4 above the radiative 358 MeV), 0 split beyond T_f; 525 kept,
+        53 also below LZ 2024 (tree-level Higgs exchange; the gauge loops
+        that remain at lambda_L = 0 are not computed).
+      Mass for all of Omega_c: 573-1776 GeV (gauge only: 573; the quartics
+        only add annihilation, so AA3's mass is the floor); with LZ 2024
+        573-1776 GeV: Higgs-portal scattering needs |lambda_L| = |lambda_3 +
+        lambda_4|/2 < 0.013 at 573 GeV (0.068 at 1776 GeV), so the heavy end
+        is lambda_4 ~ -lambda_3, which annihilates without scattering. The
+        band's top moves M_I by -6.6 %.
+      At lambda_L = 0 the electroweak loops still scatter, at most 1e-47 cm^2
+        (Klasen et al. 2013, flat in mass): LZ 2024 is 1.7 times above it at
+        573 GeV and 5.1 times at 1776 GeV, so the whole band survives at
+        tree-level lambda_L = 0; a detector reaching 1e-48 cm^2 at these
+        masses would test all of it.
+      Charged-neutral splitting 358 MeV-10.0 GeV. At the radiative floor
+        (lambda_4 ~ 0) H+ -> H0 pi+ (94 %) and H0 e+ nu with CFS's factor 4
+        (n^2 - 1 for a Y = 1/2 doublet) give c tau = 6.3 mm: a disappearing
+        track; a GeV splitting decays promptly to soft leptons and pions (c
+        tau down to 7e-09 m). ATLAS excludes higgsinos with the same c tau
+        only up to 210 GeV, and a scalar doublet is produced less often: the
+        band's floor, 573 GeV, is beyond the LHC's present reach.
+      Oblique: |Delta T| <= 1.8e-03, |Delta S| <= 4.9e-04
+        (Barbieri-Hall-Rychkov eqs. 27, 65): M_W moves by at most 0.9 MeV
+        against its 13 MeV error, so Part M2's M_W and sin^2 theta_eff rows
+        do not change.
+  Part X: Omega_m = 0.3151 (Part A's input 0.3153), age = 13.797 Gyr, +0.5 sigma against Planck.
+
+7. ELECTROWEAK PRECISION (Part W)
+------------------------------------------------------------------------------
+  M_W              pull +0.71 (inputs), +0.71 (with the fit accuracy): Part W, against PDG 2024 average without CDF, at the measured m_h
+  sin^2 theta_eff  pull -0.71 (inputs), -0.71 (with the fit accuracy): Part W, against sin2_eff_LEP_SLC, at the measured m_h
+
+8. THE SCORECARD (Part U) AND THE JOINT CHI^2 (Part M2)
+------------------------------------------------------------------------------
+  gauge unification trade : M_I = 5.7e+10, M_GUT = 1.5e+16 GeV solve the three couplings (three
+    unknowns, no prediction)
+  b-tau unification trade : the 10 + 126 sum rule imposes no b-tau equality: c1, c2 absorb it ((m_b
+    - m_tau)/m_b = -0.32 at M_I, Part T15)
+  Higgs mass pass (-0.3 sigma): the vacuum at M_I needs lambda_SM(M_I) > 0 (tree level: lambda_H -
+    lambda_HS^2/4 lambda_S, Part T15g), so m_h >= 125.15 +/- 0.96 GeV (123.2 with a one-loop
+    threshold); measured 125.2: +0.05 sigma; equivalently M_t <= 172.59 GeV at the measured m_h;
+    over the potential's GUT spectrum (Part T15h) the bound is 125.60 +/- 1.29 GeV: -0.31 sigma
+  neutrino masses trade : type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type I
+    (+ II) fits (17 unknowns, 13 data) reach the data, and with M_R = Y126 v_R they fit the chain's
+    own v_R = 1e+11 GeV for a light-Higgs 126 share f <= 3.4e-05 (the best fit); the potential that
+    would fix f is not computed
+  proton decay pass (0.3 sigma): p -> e+ pi0 over the potential's GUT spectrum (Part T15h): median
+    6.9e+34 years (1e+33-2e+36) against 2.4e+34; 63 % of viable potentials pass
+  baryon asymmetry trade : M_1 <= 2 sqrt(4 pi) M_I/g_R = 8e+11 GeV covers the natural range (M_1 >=
+    2e+10 GeV); M_1 itself is unknown
+  strong CP trade : an axion from a PQ singlet (sigma 10 10: f_a = 0.33 v_sigma >= 1e8 GeV, a new
+    unknown); PQ quality needs PQ breaking absent below dimension 9 (Part T15d); the minimal PQ
+    content's axion has f_a <= 29 GeV (visible, excluded: Part V2)
+  vacuum stability pass : required, not a trade: M_I = 5.7e+10 GeV below mu_0 = 6.2e+10 GeV is the
+    Higgs row's condition (Part T15g), counted once there
+  dark matter trade : the inert doublet of a scalar 16 (R-odd), gauge interactions only, freezes
+    out to all of Omega_c at M = 573 GeV (Part AA3): a predicted mass for an assumed field; with
+    its quartics (Part T15i) 573-1776 GeV, LZ needing |lambda_L| < 0.013; its neutral splitting
+    needs k126 k10^2 >= 2e-06 for direct detection (Part T15d); the axion cannot be it: after
+    inflation N_DW = 3 leaves stable domain walls, before it isocurvature with the plateau (H_I =
+    1e+13 GeV) allows at most 9e-07 of Omega_c (Part V2)
+  fermion masses trade : M_e = c1 M_d + c2 M_u at M_I (the (15,2,2) lets the doublets mix, Part
+    T15) reaches the lepton masses (8 unknowns, 3 masses)
+  Joint chi^2: tests Higgs mass, proton decay, M_W, sin^2 theta_eff; chi^2 = 1.11 (inputs), 1.01 (with theory) for 4 degrees of freedom: 0.1 sigma; hard fails: none.
+  Its own tests beyond the shared electroweak pair: Higgs mass, m_h >= 125.60
+    +/- 1.29 GeV (lambda_SM(M_I) > 0 over the potential's GUT spectrum, Parts
+    T15g-h), a margin of -0.3 sigma; proton decay, tau = 6.9e+34 yr (median
+    over the potential, Part T15h) against 2.4e+34 (90 % CL); ln tau within
+    +-3.5, a margin of 0.3 sigma.
+  RESULT: the hypothesis fails no condition; 7 conditions are traded for
+    unknowns, 0 open, 3 passed (Higgs mass, proton decay, vacuum stability).
+    The Higgs and top masses now meet a bound the theory imposes; the rest is
+    consistency, not yet prediction.
+
+9. THE LEDGER (Part Z): EVERY FREE NUMBER
+------------------------------------------------------------------------------
+  hypercharges and electric charge   5 per family  calculated
+      anomaly cancellation plus Yukawas fix them uniquely; charge is quantized (Part R, exact)
+  number of families                 1 integer     bounded
+      SO(10): anomaly-free for any number; 3 to 5 families keep the SO(10) coupling asymptotically
+        free with the chain's scalars and allow CKM CP violation (Part R)
+  gauge couplings                    3             traded
+      the three fix M_I = 5.7e+10, M_GUT = 1.5e+16 GeV and alpha_GUT (Part T)
+  weak mixing angle at unification   1             calculated
+      sin^2 theta_W = 3/8 from the 16 (Part T1, exact)
+  Higgs mass                         1             bounded
+      the vacuum at M_I needs lambda_SM(M_I) > 0 (tree level: lambda_H - lambda_HS^2/4 lambda_S,
+        Part T15g), so m_h >= 125.15 +/- 0.96 GeV (123.2 with a one-loop threshold); measured
+        125.2: +0.05 sigma; equivalently M_t <= 172.59 GeV at the measured m_h; over the
+        potential's GUT spectrum (Part T15h) the bound is 125.60 +/- 1.29 GeV: -0.31 sigma
+  Higgs vacuum value                 1             input
+      from G_F
+  quark masses                       6             input
+      run to every scale (Part B)
+  quark mixing (CKM)                 4             input
+      no texture of SO(10)'s symmetric couplings predicts it; abelian flavour symmetries with up to
+        three Higgs fields are excluded (sims/so10_flavour.py, Parts D-F)
+  charged-lepton masses              3             traded
+      the 10 + 126 sum rule at M_I reaches them with 8 unknowns (Part T15)
+  neutrino masses and mixing         7-9           traded
+      type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type I (+ II) fits (17
+        unknowns, 13 data) reach the data, and with M_R = Y126 v_R they fit the chain's own v_R =
+        1e+11 GeV for a light-Higgs 126 share f <= 3.4e-05 (the best fit); the potential that would
+        fix f is not computed
+  strong CP angle                    1             traded
+      |theta-bar| < 8.8e-11 (Part O); an axion from a PQ singlet (sigma 10 10: f_a = 0.33 v_sigma
+        >= 1e8 GeV, a new unknown); PQ quality needs PQ breaking absent below dimension 9 (Part
+        T15d); the minimal PQ content's axion has f_a <= 29 GeV (visible, excluded: Part V2)
+  dark-matter density                1             traded
+      the inert doublet of a scalar 16 (R-odd), gauge interactions only, freezes out to all of
+        Omega_c at M = 573 GeV (Part AA3): a predicted mass for an assumed field; with its quartics
+        (Part T15i) 573-1776 GeV, LZ needing |lambda_L| < 0.013; its neutral splitting needs k126
+        k10^2 >= 2e-06 for direct detection (Part T15d); the axion cannot be it: after inflation
+        N_DW = 3 leaves stable domain walls, before it isocurvature with the plateau (H_I = 1e+13
+        GeV) allows at most 9e-07 of Omega_c (Part V2)
+  baryon asymmetry                   1             traded
+      leptogenesis needs M_1 >= 6e+08 GeV (Part S); M_1 <= 2 sqrt(4 pi) M_I/g_R = 8e+11 GeV covers
+        the natural range (M_1 >= 2e+10 GeV); M_1 itself is unknown
+  cosmological constant              1             open
+      Omega_Lambda follows from flatness; rho_Lambda is not calculated
+  Newton's constant                  1             input
+      M_P is calculated from it (Part H1)
+  Totals: bounded 2, calculated 2, input 4, open 1, traded 6
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] QCD beta coefficients from Casimirs: b0(nf=5) = 23/3, b1(nf=5) = 116/3 (b0 = 23/3, b1 =
+    116/3)
+  [PASS] Quark-mass anomalous dimension: g0 = 4, g1(nf=5) = 202/3 - 100/9 (g0 = 4, g1 = 506/9)
+  [PASS] SM gauge b_i from field content = (41/10, -19/6, -7) (b = ('41/10', '-19/6', '-7'))
+  [PASS] Top-Yukawa gauge coefficients from Casimirs = (17/20, 9/4, 8) (c = ('17/20', '9/4', '8'))
+  [PASS] RG running converged (step count doubled) (max rel change 1.1e-12)
+  [PASS] Romberg quadrature of the age converged (16 levels, error 2.2e-33)
+  [PASS] Age agrees with an independent float quadrature in ln a (rel diff 1.7e-14)
+  [PASS] Flatness holds exactly
+  [PASS] SO(10) spinors: Clifford algebra, 32 = 16 + 16bar, and the 16 x 16 bilinears: 10 symmetric
+    (k = 1), 120 antisymmetric (k = 3), 126 symmetric (k = 5): the Yukawa matrices of the 10 and
+    126 are symmetric (exact, mod p) (10: 10, 126: 126, symmetric span 136)
+  [PASS] SO(10) group theory from weights: T(16) = 2, T(45) = 8 = C2(adjoint), T(10) = 1, the 16's
+    cubic anomaly vanishes (T16 = 2, T45 = 8)
+  [PASS] SM beta_lambda coefficients: -12 y_t^4, 12 lambda^2, (9/4) g^4, (3/4) g'^4 (-12.0000,
+    12.0000, 2.2500, 0.7500)
+  [PASS] Two-loop beta_lambda coefficients agree with the hypercharge-normalized literature form
+    (-312 629/24 -379/48 36 21/2)
+  [PASS] Three-loop RGEs: Buttazzo et al.'s couplings at M_t reproduce their Planck-scale values
+    (two loops must miss) (max dev 6.1e-05 at 3 loops, 7.8e-04 at 2)
+  [PASS] Four-loop QCD beta function: RunDec's alpha_s(M_b) (7 digits) and alpha_s(1 GeV) at 3, 4
+    loops (alpha_s(M_b) = 0.2169467, alpha_s(1 GeV) = 0.4065)
+  [PASS] Four-loop mass anomalous dimension = Chetyrkin's numerical form; B4; decoupling inverted
+    exactly (max rel dev 2.0e-06, B4 dev 8.7e-08)
+  [PASS] This script's own matching = SMDR's at its reference point, within Buttazzo et al.'s
+    theory errors (lambda +2.3e-04, y_t +1.9e-04)
+  [PASS] PMNS matrix: angles and delta recovered exactly from the matrix built from them (max rel
+    diff 4.4e-16)
+  [PASS] Proton decay: exponents -2 c_i/b_i from the script's b_i = Ellis et al.'s eq. 17; the
+    derived anomalous dimensions (6 T_i.T_j inside each Lorentz bilinear) = their SM coefficients
+    (max abs diff 2.8e-17)
+  [PASS] Sphaleron conversion: B/(B - L) = 28/79 and L/(B - L) = -51/79 (exact, three families, one
+    Higgs)
+  [PASS] Leptogenesis efficiency: z_B solves its freeze-out equation (max rel residual 1.1e-15)
+  [PASS] M_W parametrization returns M_W^0 at its reference point (transcription check) (80.37790
+    GeV)
+  [PASS] sin^2 theta_eff parametrization returns s0 at its reference point (transcription check)
+    (0.2312527)
+  [PASS] Part X with all of Omega_c reproduces Part A's age (the same Friedmann equation) (13.797
+    against 13.795 Gyr)
+  [PASS] SO(10) -> Pati-Salam decompositions of 10, 126, 210: component indices add up to the
+    SO(10) index under every factor (10: 1, 126: 35, 210: 56)
+  [PASS] 126: the self-dual basis is self-dual, (10,3,1) and (10bar,1,3) do not mix, every D-even
+    invariant is equal on them
+  [PASS] Closed-form 3x3 Hermitian eigenvalues: trace preserved and every eigenvector satisfies A v
+    = lambda v
+  [PASS] Matrix Yukawa RGE of the SM = the general one-loop formula written over every component
+    (max rel dev 4.6e-16)
+  [PASS] MS-bar vector thresholds: the broken generators' Dynkin indices equal C2(SO(10)) - C2(H_i)
+    for every factor
+  [PASS] SO(10) 10 + 126: the sum rule M_e = c1 M_d + c2 M_u and M_D = M_u + (3 + c1)/c2 (M_d -
+    M_e) hold exactly at a random point (max rel dev 3.2e-15)
+  [PASS] SO(10) chains: the general two-loop formula on the SM content = sm_gauge_b, sm_two_loop_b
+  [PASS] AA3: freeze-out from CFS eqs. 11-13 reproduces their table-1 masses at their Omega h^2
+    (max rel dev 0.029)
+  [PASS] V2: the orthogonalized PQ current of the minimal content is 4 v sin(b) cos(b); the
+    isocurvature bound reproduces Di Luzio et al.'s eq. 189 coefficient (f_PQ 0.0e+00, eq. 189
+    0.001)
+  [PASS] T15c: the two 10* 126bar 126 126bar contractions are Pati-Salam invariant, PQ-neutral, and
+    mix the doublets with Clebsch sqrt3/2; chi chi 10 fixes q_chi = 1, R-parity forbids psi chi 10,
+    the centre forbids (H^dag chi)^2 (invariance 6.1e-15, c = 0.866025)
+  [PASS] T15b: the stepped running (and the proton operators' running) at M_15 = M_I equals the
+    chain (max rel dev 5.6e-16)
+  [PASS] T15g: on random two-field potentials the two-vev stationary point is a minimum exactly
+    when lambda_H - lambda_HS^2/(4 lambda_S) > 0, which is the valley's h^4 coefficient; the m_h
+    bound (lambda_SM(M_I) = 0 by bisection) equals Part U's m_h(lambda(M_I) = 0) (200/200 agree,
+    valley 1e-14, bound 3e-07)
+  [PASS] T15h: the (15,2,2) light condition holds at every kept point, and the leading-log
+    responses the scan uses are linear (a full two-loop solve at the opposite sign) (residual
+    0e+00, nonlinearity 0.06)
+  [PASS] T15i: Hambye et al.'s eq. 32 averaged over H0, A0, H+, H- is their eq. 25, and the sim's
+    CFS sigma v is twice it (the normalization the quartic term takes); eq. 34 averaged equals the
+    SU(2) contraction of lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag eta|^2 / 8; 4 |<T->|^2 gives
+    CFS's n^2 - 1 for n = 3, 5, 7 and 4 for the doublet (gauge 2e-16, quartic 2e-16)
+  [PASS] A_L at two loops: one gamma_1 (Nihei-Arafune) with the script's QCD beta gives their
+    printed exponents for n_f = 4 and 5 exactly, and the leading one is Part Q's 2 c_3/b0 (A_L =
+    1.2498 (one loop 1.2694))
+  [PASS] Part Q1b: Nath-Fileviez Perez's eq. 22 with random symmetric-Yukawa mixings (V_DE, V_EN,
+    five phase matrices, k1, k2) gives the closed forms: nubar K+ needs only k1, |V_ud| and |V_us|,
+    no cross term; nubar pi+ is eq. 549 (max rel dev 1.0e-15)
+  [PASS] PS+15 at two loops: the solved M_I, M_GUT and alpha_GUT satisfy the matching conditions
+    (residual 8.7e-10)
+  [PASS] Model graph: every stage registered, acyclic, and run in dependency order (19 stages, 57
+    edges)
+==============================================================================
+  41/41 checks pass
+==============================================================================
+Elapsed: 2695.9 s

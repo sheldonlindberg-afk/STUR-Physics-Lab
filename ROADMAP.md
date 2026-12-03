@@ -18,8 +18,8 @@ Status: [x] done, [~] in progress, [ ] not started.
 - [x] 1a. Dimension-six gauge-boson exchange, p -> e+ pi0, at Part I's M_GUT and alpha_GUT (MSSM)
       and at the SM's g1 = g2 point; short-distance factors from the RGE (exponents from the
       script's own b_i), long-distance factor from the script's QCD running; lattice matrix
-      elements; against Super-K. Open: two-loop A_L (one loop used; 1.247 at two loops is quoted),
-      GUT thresholds (M_X = M_GUT assumed). Result: MSSM 2.4e35 yr (10x the
+      elements; against Super-K. Closed since: two-loop A_L (1.250, Phase 6) and the GUT thresholds from
+      the potential (T15h, for the survivor). Result: MSSM 2.4e35 yr (10x the
       Super-K limit), SM g1 = g2 point 5e23 yr (excluded).
 - [x] 1b. Dimension-five p -> nubar K+ in minimal SUSY SU(5), with M_S (Part I), tan(beta)
       (Part J), M_HC = M_GUT, GUT phases scanned (Hisano et al. 2013, eqs. 15-49). Result:
@@ -27,8 +27,8 @@ Status: [x] done, [~] in progress, [ ] not started.
       than their eq. 19 scaling; wino/higgsino thresholds below M_S; two-loop running; the
       CKM phases in the operator coefficients checked against their conventions; at tan(beta) =
       1.313 y_t(M_HC) = 3.55 is just past sqrt(4 pi), at the edge of perturbation theory.
-- [ ] 1c. Feed proton decay into Part M as a condition. Phase 5 added it to Part U's scorecard instead; Part M's
-      chi^2 machinery still covers only unification, b-tau and the Higgs mass (see Round 6, item 5).
+- [x] 1c. Feed proton decay into Part M as a condition: done by Part M2 (Round 6, item 8), a one-sided limit with the
+      threshold band as its error.
 
 ## Phase 2: anomalies, charge quantization, family number (Part R) -- done
 - [x] Hypercharges from anomaly cancellation (exact): SM unique with Yukawas; charge quantized;
@@ -47,16 +47,15 @@ Status: [x] done, [~] in progress, [ ] not started.
 - [x] Group theory: B - L needs nu^c; sin^2 theta_W = 3/8, normalization 3/5 (exact).
 - [x] Minimal 10_H Yukawa relations: excluded. t-b-tau (MSSM): needs a ~+28% m_b threshold.
 - [x] Non-SUSY SO(10) via Pati-Salam (one loop): M_I = 5.5e11, M_GUT = 1.1e16 GeV, tau_p ~ 6e35 yr;
-      M_I inside the leptogenesis window. Open: two-loop running with thresholds; the other chains
-      (SU(3) x SU(2)_L x SU(2)_R x U(1)_{B-L}, with and without D-parity); operator running above M_I
-      in the proton lifetime; Part L's lambda running only up to M_I (new vacuum-stability test).
+      M_I inside the leptogenesis window. Closed since: two-loop running (Next 1), the other chains (Next 1),
+      thresholds (T7, T15h), operator running above M_I ('Next', item 4), the vacuum test at M_I (T6, T15g).
 
 ## Phase 5: one scorecard (Part U) -- done (first pass)
 - [x] Three complete hypotheses (SM to M_P, minimal SUSY SU(5), SO(10) via Pati-Salam) against
       unification, b-tau, Higgs mass, neutrino masses, proton decay, baryon asymmetry, strong CP.
       Result: only SO(10) via Pati-Salam fails nothing at one loop; lambda(M_I) = 0 gives
-      m_h = 126.1 GeV (~1 sigma). Open: the justification for lambda(M_I) = 0; fold the new
-      conditions into Part M's chi^2 machinery.
+      m_h = 126.1 GeV (~1 sigma). Closed since: lambda(M_I) = 0 is not imposed (T6; the Higgs row is the vacuum
+      bound of T15g instead); the conditions are in Part M's chi^2 (Part M2).
 
 ## Next round (proposed order)
 1. [x] Two-loop running for every minimal chain (PS, PS+D, LR, LR+D; Part T5): b from the field
@@ -88,7 +87,7 @@ Status: [x] done, [~] in progress, [ ] not started.
    LR verdicts can flip. Next: the actual heavy spectrum (scalar potential of 126 + 45/54/210).
 3. [x] Electroweak precision (Part W): M_W = 80.350 +/- 0.004 GeV (two-loop SM, Awramik et al.
    parametrization) against 80.360 (no CDF) and 80.369 (PDG average): within 1.4 sigma; reproduces the
-   PDG fit (80.353). Open: sin^2 theta_eff, the full set of Z-pole observables.
+   PDG fit (80.353). sin^2 theta_eff done in Round 4, item 3; the other Z-pole observables are in the open list below.
 4. [x] (Done in item 4 of 'Next'.) Still deferred: proton-decay operator running above M_I (round 2, item 3), until its
    anomalous-dimension formula is transcribed from a source and checked on the SM exponents.
 
@@ -120,7 +119,7 @@ Status: [x] done, [~] in progress, [ ] not started.
 4. [x] The Yukawa sector (Part Y): PS excluded by an exact selection rule (light Higgs in one SU(4) irrep:
    M_e = M_d or -3 M_d); the LR chain's 10+126 sum rule reaches the charged leptons (8 unknowns).
 5. [x] Type-II neutrinos from the sum rule (Part Y3): excluded at ~21 sigma; b and tau do not converge
-   without SUSY ((m_b - m_tau)/m_b = -0.60 at M_GUT). [ ] Type I (and I + II) still to test.
+   without SUSY ((m_b - m_tau)/m_b = -0.60 at M_GUT). Type I and I + II: done in 'Next', item 1 and T15.
 7. [x] Closing the algorithm: Part X takes the scorecard's survivor; Part Z, the ledger of every free
    number with its computed status. The algorithm runs in one pass and closes; it calculates only
    discrete numbers.
@@ -174,7 +173,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 ## After the "Next" round (in order)
 5. [x] The left-right chain's neutrino tension (Part Y4 against T12-T13): settled, the chain fails.
    [x] 5a. The scales, sharpened (Part Y4). Perturbativity: M_R,3 <= 2 sqrt(4 pi) M_I/g_R ~ 12.6 M_I (M_WR = g_R v_R,
-       M_N = 2 f v_R); the lift then needs x14, a spread of 1.33, and the potential gives it in 4 of 715. But SO(10)'s
+       M_N = 2 f v_R); the lift then needs x14, a spread of 1.33, and the potential gives it in 2 of 715. But SO(10)'s
        own Y126 (fixed by the charged fermions, ~1e-3) with M_R = Y126 v_R predicts v_R = 1e14-5e14 GeV, 2e4-1e5 times
        the chain's, beyond any threshold (x31): the left-right chain FAILS the neutrinos. No complete hypothesis
        survives; Parts X and Z follow the closest (LR). Open: whether a non-minimal Yukawa sector (a 120, a 16_H
@@ -223,7 +222,8 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 ## Adjacent sims (sims/, one piece changed at a time)
 1. [x] so10_flavour: SO(10) in place of 3-3-1 (Parts D, E, R). Symmetric Yukawas (exact spinor algebra) remove the
        Part C survivor's prediction; minimal SO(10) x Z_N (N <= 6) gives 15 predictive classes, all excluded by fits
-       (> 100 sigma); family number bounded 3-5. Open: the 81 classes with one more Higgs field; several light doublets.
+       (> 100 sigma); family number bounded 3-5. Part E5: the 81 classes with one more Higgs field, fitted at PS+15's M_I, all excluded (closest 34 sigma).
+       Open: several light doublets; non-abelian family symmetries (A4, S4, Delta(27)) on the three 16s.
 2. [x] Part T14 (in so10_flavour): the two-step left-right chain SO(10) -> 3221 -> 3211 -> SM. M_R stays near 1e9 GeV
        for any M_BL, v_R <= M_R/g_R ~ 2e9 GeV: fails the neutrinos (37x short at the perturbative floor). Open: chains
        with SU(2)_R broken far higher, a 16_H for B - L, a 120 in the Yukawas.
@@ -239,15 +239,14 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
            quartic) needs lambda = 0.88, inside T9's box |lambda| <= 1: the neutrino row becomes a trade. The window is one
            grid step wide (32-100 with |lambda| <= 4 pi). One scale per chain: the working point (smallest lambda) is
            read by every row (proton 4e36 yr, vacuum stabilizable, axion 18 %, Part X 18.6 Gyr, the ledger).
-       [ ] (b) the PS potential with a light (15,2,2) (T9-T11's machinery): the real mixing (Clebsches, not one quartic),
-           whether the potential puts M_15 near 32 M_I, and its thresholds; and the neutrino fits redone at the working
-           point's M_I (now T15's at 2.0e10).
+       [x] (b) the PS potential with a light (15,2,2): the mixing's Clebsches (T15c), the component masses and thresholds
+           (T15d), the GUT spectrum with it held light (T15h); the working point is M_15 = M_I, where the fits are made.
        [x] (c) Part V2: f_a from the PQ charges. The minimal content's axion is visible (f_a <= 29 GeV): excluded. With a
            PQ singlet: N_DW = 3 or 6 after SO(10)'s centre (walls after inflation), isocurvature before it with Part AA's
            H_I ~ 1.5e13 GeV caps the axion at 9e-7 of the dark matter: it solves strong CP, it is not the dark matter.
        [x] (d) Part AA3: gauge-fixed candidates by freeze-out (CFS eqs. 11-13; table 1 within 3 %). Fermion triplet and
            doublet spoil unification or the proton; the inert scalar doublet of a 16 (573 GeV) fits and is in PS+15's
-           running: M_I = 5.7e10, M_GUT = 1.5e16 GeV, tau_p = 7.6e35 yr, neutrino window M_15 = 1-18 M_I. The chain fails
+           running: M_I = 5.7e10, M_GUT = 1.5e16 GeV, tau_p = 7.8e35 yr (two-loop A_L), neutrino window M_15 = 1-18 M_I. The chain fails
            nothing; open: the Higgs mass. Also fixed: the proton operators' running in T15b (two segments at M_15).
        [x] (e) Part T15c: the mixing from the PQ-allowed quartics 10* 126bar 126 126bar (two Pati-Salam contractions as
            tensors, invariant to 1e-15, Clebsch sqrt3/2): window unchanged (M_15 = 1-18 M_I). The inert doublet's 16: q = 1,
@@ -258,10 +257,41 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
            T7's band in every viable draw; proton passes in all, neutrino floor in 83 %. The inert doublet's splitting
            window: k126 k10^2 in 2e-6-0.1. PQ quality: no PQ-breaking operator below dimension 9-15. Higgs: lambda_SM(M_I)
            = +0.0001 needed, from three unfixed quartics.
-       [ ] (g) Toward a prediction (every row is now a trade): a principle that fixes the quartics (e.g. lambda(M_I) = 0
+       [~] (g) Toward a prediction. Done: the vacuum condition lambda_SM(M_I) > 0 bounds m_h, M_t and M_15 (T15g).
+           Open: a principle that fixes the quartics (e.g. lambda(M_I) = 0
            at the scale where it is already ~0, which would predict m_h; T6 says the theory does not impose it), the
            discrete gauge symmetry for PQ quality and whether it also fixes the PQ singlet's coupling, the holomorphic
            Sigma Sigma D* D* terms in T15d, two-loop thresholds, and the neutrino fits redone with the (15,2,2) split.
+
+4. [x] The unified sim (unified/so10_ps15.py): the same algorithm for PS+15 alone, every routine copied unchanged by
+       tools/build_unified.py (a test checks it); its own CI job and expected output.
+5. [x] The inverse sim (inverse/so10_ps15_inverse.py): PS+15 run from the data to the unknowns and on to what is left
+       to measure (I1-I5), built the same way by tools/build_inverse.py; its own CI job and expected output.
+
+## Phase 6: from survival to prediction (PS+15)
+- [x] Abelian flavour symmetries with one more Higgs field (Part E5): excluded. Next: a non-abelian family symmetry.
+- [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
+      (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
+- [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
+      lambda_HS^2/4 lambda_S > 0. Higgs row now a one-sided test: m_h >= 125.15 +/- 0.96 GeV (+0.05 sigma), M_t <=
+      172.60 GeV (+0.09 sigma), M_15 <= 1.38 M_I. Error: a one-loop threshold (123.2 GeV) and T7's band (123.0-126.4).
+- [ ] Still open in the potential: the 126 share f, and the inert doublet's neutral splitting (k126 k10^2 window only):
+      item A4 of the triage below.
+- [x] The GUT-scale thresholds from the potential (T15h): T9-T11's couplings with the (15,2,2) tuned light (fixes the
+      126's cubic); 384 viable of 300000. tau_p 1.5e33 / 6.9e34 / 1.7e36 yr (1/6, 1/2, 5/6), +-3.5 in ln tau (T7: +-7.3),
+      63 % pass Super-K (+0.30 sigma). M_I rises (median 1.5e11 GeV): vacuum in 33 %, all of them also pass the proton;
+      the Higgs bound becomes 125.60 +/- 1.29 GeV (measured -0.31 sigma). Two-loop A_L (Nihei-Arafune): 1.250.
+- [x] p -> nubar K+ and nubar pi+ against p -> e+ pi0 (Part Q1b, Nath and Fileviez Perez 2007). Found on the way: Part
+      Q's e+ pi0 formula lacked SO(10)'s (X', Y'); with them every SO(10) tau_p falls by a third (PS+15 5.1e35 yr).
+      With symmetric Yukawas the ratios are fit-independent: 80 and 1.04, steady to 1 % over T15h's band.
+- [x] The inverse framing (inverse/): the vacuum's ceiling on M_I is a floor on tau(e+ pi0): >= 2.0e35 yr at the
+      central M_t (beyond Hyper-K), >= 2.9e34 at M_t - 1 sigma. Open: the floor rests on the M_t error and on how far a
+      heavy mass may be tuned; a principle for either would turn it into a sharp prediction.
+- [x] The inert doublet's quartics (T15i, Hambye et al. 2009): mass 573-1776 GeV over |lambda| <= 1; LZ 2024 caps
+      |lambda_L| < 0.013 (573 GeV) to 0.068 (1776 GeV); charged splitting 358 MeV-10 GeV, c tau 6.3 mm at the radiative
+      floor (disappearing track); Delta T <= 0.002, M_W moves <= 0.9 MeV: Part M2 unchanged.
+- [ ] Still open for the inert doublet: its gauge one-loop scattering at lambda_L = 0 and the disappearing-track reach
+      (item A1 below); a principle that fixes lambda_3, lambda_4 (kind D).
 
 ## Round 6: does every stage lock into the next? (a consistency audit)
 The algorithm runs in one pass, but a pass is only meaningful if every stage reads the same physics as the stages it
@@ -288,10 +318,66 @@ Still open, in order:
    column; or a stage that embeds it in a unified group. Until then its family number is not credited.
 7. [ ] f_a from a PQ-charged potential instead of f_a = M_I, so the axion (Part V) and the neutrinos (Part Y4) read
    one B - L / PQ scale; at Y4's v_R (~1e13 GeV) the same identification overcloses post-inflation.
-8. [ ] Fold the scorecard's conditions into Part M's chi^2 machinery (with theory errors), so the two judges agree:
+8. [x] Fold the scorecard's conditions into Part M's chi^2 machinery (with theory errors), so the two judges agree:
    Part M with theory errors lets SM criticality survive (2.95 sigma), Part U fails it (3.3 sigma, input errors).
+   Part M2 (in so10_flavour): one chi^2 per hypothesis from Part U's labels. Tests carry
+   Part M's pulls (inputs, inputs + theory); trades are absorbed (a datum and an unknown); Part M's MSSM block enters
+   with its best chi^2 over three unknowns; proton decay where it passes is a one-sided limit with T7's threshold band
+   as +-1 sigma in ln tau; fails with no error model are hard fails, kept apart; M_W and sin^2 theta_eff are shared
+   tests, at the measured m_h except for the SM to M_P. Result: the two judges agree on every hypothesis; only PS+15
+   survives (chi^2 1.0, 3 dof, 0.3 sigma; the SM to M_P also fails the baryon asymmetry, so its Higgs row no longer
+   decides it). Its own tests (since T15h, over the potential's GUT spectrum): the Higgs bound -0.3 sigma, proton decay +0.3 sigma.
+   The inert doublet's oblique correction: computed in T15i, below M_W's error. The neutrino fits with the (15,2,2)
+   split: in the open list below.
 9. [ ] Part Y's neutrino fits at the LR+D chain's own scales (its neutrino row stays open until then), and the SO(10)
    sim's family bound with "no Landau pole below M_P" in place of asymptotic freedom.
 
 ## Later
 - GUT and superpartner thresholds beyond tree level.
+
+## Open items, triaged (December 2026)
+Every "Open" note above was sorted into one of four kinds. Items closed by an existing Part now say so where they stand.
+
+**A. Computable here, in order of how much they change the survivor's verdicts.**
+1. [x] The inert doublet at lambda_L = 0: its electroweak one-loop scattering against LZ (decides whether the heavy
+   end of T15i's band survives), and the LHC's disappearing-track reach for its 6 mm charged partner. *Done (T15i):
+   the loop cross-section (Klasen et al. 2013, <= 1e-47 cm^2) is below LZ 2024 by 1.7 at 573 GeV and 5.1 at 1776 GeV,
+   so the whole band survives; the 6.3 mm charged partner is above ATLAS's 210 GeV disappearing-track reach.*
+2. [x] The SO(10) sim's family bound with "no Landau pole below M_P" in place of asymptotic freedom (Round 6, item 9).
+   *Done: 3 to 29 families (asymptotic freedom: 3 to 5).*
+3. [x] Part Y's neutrino fits at the LR+D chain's own scales (Round 6, item 9). *Done: at M_I = 3.2e10 GeV the
+   type-I + II fits exist (28, M_R/M_I = 18 to 63), but they need v_R >= 8.3e10 GeV for a perturbative Y126 against the
+   chain's 5.6e10 GeV: LR+D misses by a factor 1.5 (LR: >= 3600), so it fails the neutrinos narrowly.*
+4. [~] The light Higgs's 126 share f and the inert doublet's neutral splitting as computed functions of the potential's
+   couplings, with the neutrino fits redone over the (15,2,2) split (T15d's components) instead of at M_15 = M_I.
+   *Computed as a trade, not a prediction: f follows from one quartic of the potential, and the fits need f <= 3.4e-5;
+   which value the quartic takes is a kind-D question (below).*
+5. [x] The Z-pole pseudo-observables Gamma_Z, R_l, R_b, sigma_had (Part W), from a published parametrization.
+   *Done (Part W, Freitas 2014's full fermionic two-loop fit): all five within 1 sigma of LEP/SLD.*
+6. [x] f_a from the PQ charges in the main script (the sim's Part V2), retiring f_a = M_I there (Round 6, item 7).
+   *Superseded: the SO(10) sim's Part V2 is the reference for PS+15's axion (at most 9e-7 of the dark matter); the
+   main script keeps f_a = M_I as its stated baseline rather than duplicating V2.*
+7. [~] 3-3-1 as a complete hypothesis (Round 6, item 6): its own running, Landau pole, proton, neutrinos, dark matter.
+   *Running done (Part R): for beta = -1/sqrt3 and +1/sqrt3 no U(1)_X Landau pole below M_P at any 3-3-1 scale
+   (+1/sqrt3 by a factor 1.3 at worst); beta = sqrt3 needs M < 3.6 TeV. The proton, neutrino and dark sectors need
+   fields or discrete symmetries 3-3-1 does not contain: kind B (new content) and D (which symmetry), so it stays off
+   the scorecard.*
+8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
+   *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
+   of its own; the random-direction scan stands as the evidence.*
+
+**B. Large extensions, each a new hypothesis rather than a missing piece.** A 120 or a 16_H in the Yukawa or B - L
+sector; several light doublets; non-abelian family symmetries (A4, S4, Delta(27)); two-step chains with SU(2)_R
+broken higher; two-loop GUT thresholds and the one-loop potential; leptogenesis with flavour effects and scatterings;
+the full potential's boundedness on every direction (A8).
+
+**C. Moot for the survivor (they concern an excluded hypothesis or a piece PS+15 does not use).** The dimension-five
+debug items of minimal SUSY SU(5) (1b); the axion's string yield and lattice chi(T) (the axion is at most 9e-7 of the
+dark matter in PS+15, Part V2); the exact colour-triplet Clebsches (the triplets need only M_T > 5e13 GeV, far below
+M_GUT); the LR chain's leftovers (5a-5c: it fails the neutrinos by a factor >= 3600).
+
+**D. Not closable by computation: they need a principle the hypothesis does not contain.** What fixes the scalar
+quartics (the Higgs mass, lambda_3 and lambda_4 of the inert doublet, the heavy spectrum); how far a heavy mass may be
+tuned (the inverse sim's proton floor); the discrete gauge symmetry for PQ quality. Each is stated as an assumption or
+scanned as an unknown, and the predictions are given as bands or floors over it. The top-mass error behind the
+proton floor closes only with a better measurement of M_t.

@@ -233,6 +233,12 @@ COMPARISONS: Dict[str, Dict[str, Any]] = {
                   "source": "PDG 2024, Electroweak review eq. 10.63: average without CDF II"},
     "M_W_SM_fit": {"value": ("80.353", "0.006", "0.006"),
                    "source": "PDG 2024, Electroweak review: global SM fit without the M_W measurements"},
+    "Gamma_Z_LEP": {"value": ("2.4955", "0.0023", "0.0023"), "source": "PDG 2024, Z boson: total width (GeV) (Part W)"},
+    "sigma_had_LEP": {"value": ("41.4802", "0.0325", "0.0325"),
+                      "source": "PDG 2024, Z boson: sigma_had^0 (nb), with the Bhabha luminosity correction (Part W)"},
+    "R_l_LEP": {"value": ("20.767", "0.025", "0.025"), "source": "PDG 2024, Z boson: R_l, lepton universality (Part W)"},
+    "R_b_LEP": {"value": ("0.21629", "0.00066", "0.00066"), "source": "PDG 2024, Z boson: R_b (Part W)"},
+    "R_c_LEP": {"value": ("0.1721", "0.0030", "0.0030"), "source": "PDG 2024, Z boson: R_c (Part W)"},
     "sin2_eff_LEP_SLC": {"value": ("0.23151", "0.00016", "0.00016"),
                          "source": "PDG 2024, Electroweak review: sin^2 theta_eff^lept, LEP + SLC"},
     "sin2_eff_colliders": {"value": ("0.23149", "0.00013", "0.00013"),
@@ -537,6 +543,30 @@ LITERATURE: Dict[str, Dict[str, Any]] = {
                   "72.4 +/- 1.7 GeV (Csikor, Fodor, Heitger 1999, hep-ph/9809291); above it a crossover at "
                   "T_c = 159.5 +/- 1.5 GeV (D'Onofrio, Rummukainen 2016, arXiv:1508.07161)",
         "value": {"endpoint_m_h": ("72.4", "1.7"), "T_c": ("159.5", "1.5")}},
+    "z_pole_fit": {
+        "source": "Freitas 2014 (JHEP 1404:070, arXiv:1401.2447v4), appendix B, eq. 46 and table 7: the full two-loop "
+                  "fermionic SM partial widths (MeV), R_l, R_c, R_b (units 1e-3) and sigma_had^0 (pb) as X0 + a1 L_H + a2 L_H^2 + "
+                  "a3 D_H + a4 D_H^2 + a5 D_t + a6 D_t^2 + a7 D_t L_H + a8 D_t L_H^2 + a9 D_as + a10 D_as^2 + a11 D_as L_H + "
+                  "a12 D_as D_t + a13 D_a + a14 D_a L_H + a15 D_Z, L_H = ln(M_H/125.7 GeV), D_H = M_H/125.7 GeV - 1, D_t = "
+                  "(m_t/173.2 GeV)^2 - 1, D_as = alpha_s/0.1184 - 1, D_a = Delta alpha/0.059 - 1, D_Z = M_Z/91.1876 GeV - 1; "
+                  "valid for 70 < M_H < 1000 GeV, 165 < m_t < 190 GeV; max. deviation per observable (table 7)",
+        "value": {"reference": {"M_H": "125.7", "m_t": "173.2", "alpha_s": "0.1184", "delta_alpha": "0.059",
+                                "M_Z": "91.1876"},
+                  "coefficients": {
+                                   "Gamma_emu": "83.966 -0.1017 -0.06352 0.05500 -0.00145 0.8051 -0.027 -0.017 0.0066 -0.095 -0.010 -0.015 0.23 -1.1 0.064 285",
+                                   "Gamma_tau": "83.776 -0.1016 -0.06339 0.05488 -0.00145 0.8036 -0.026 -0.017 0.0066 -0.095 -0.010 -0.015 0.23 -1.1 0.064 285",
+                                   "Gamma_nu": "167.157 -0.1567 -0.1194 0.1031 -0.00269 1.258 -0.13 -0.020 0.0133 -0.19 -0.018 -0.021 0.34 -0.084 0.064 503",
+                                   "Gamma_u": "299.936 -0.5681 -0.2636 0.2334 -0.00592 4.057 -0.50 -0.058 0.0352 14.26 1.6 -0.081 1.7 -11.1 0.19 1251",
+                                   "Gamma_c": "299.859 -0.5680 -0.2635 0.2334 -0.00592 4.056 -0.50 -0.058 0.0352 14.26 1.6 -0.081 1.7 -11.1 0.19 1251",
+                                   "Gamma_ds": "382.770 -0.6199 -0.3182 0.2800 -0.00711 3.810 -0.25 -0.060 0.0420 10.20 -2.4 -0.083 0.65 -10.1 0.19 1468",
+                                   "Gamma_b": "375.723 -0.5744 -0.3074 0.2725 -0.00703 -2.292 -0.027 -0.013 0.0428 10.53 -2.4 -0.088 1.2 -10.1 0.19 1456",
+                                   "Gamma_Z": "2494.24 -3.725 -2.019 1.773 -0.04554 19.63 -2.0 -0.36 0.257 58.60 -4.1 -0.53 7.6 -56.0 1.3 9256",
+                                   "R_l": "20750.9 -10.00 -1.83 1.878 -0.0343 -38.8 -11 1.2 0.72 732.1 -44 -0.64 5.6 -357 -4.7 11771",
+                                   "R_c": "172.23 -0.034 -0.0058 0.0054 -0.00012 1.00 -0.15 -0.0074 0.00091 2.3 1.3 -0.0013 0.35 -1.2 0.014 37",
+                                   "R_b": "215.80 0.036 0.0057 -0.0044 6.2e-5 -2.98 0.20 0.020 -0.00036 -1.3 -0.84 -0.0019 0.054 0.73 -0.011 -18",
+                                   "sigma_had_pb": "41488.4 3.88 0.829 -0.911 0.0076 61.10 16 -2.0 -0.59 -579.4 38 -0.26 6.5 84 9.5 -86152",
+                  },
+                  "max_dev": {"Gamma_emu": "0.0015", "Gamma_tau": "0.0015", "Gamma_nu": "0.002", "Gamma_u": "0.006", "Gamma_c": "0.006", "Gamma_ds": "0.006", "Gamma_b": "0.006", "Gamma_Z": "0.04", "R_l": "0.15", "R_c": "0.01", "R_b": "0.01", "sigma_had_pb": "0.25"}}},
     "w_mass_fit": {
         "source": "Awramik, Czakon, Freitas, Weiglein 2004 (hep-ph/0311148v3), eqs. 6-8: parametrization of the "
                   "full two-loop SM prediction of M_W, better than 0.5 MeV for 10 GeV <= M_H <= 1 TeV; "
@@ -630,7 +660,8 @@ STAGES: Dict[str, Dict[str, str]] = {
                                 "operator running; GUT thresholds unknown"},
     "anomalies": {"part": "R", "level": "exact",
                   "assumes": "one family of the SM's representations (and Part D's 3-3-1 families); "
-                             "Yukawa couplings for every charged fermion"},
+                             "Yukawa couplings for every charged fermion; 3-3-1 running at one loop with three "
+                             "scalar triplets"},
     "baryon_asymmetry": {"part": "S", "level": "conditional",
                          "assumes": "lattice endpoint and T_c of the SM transition; leptogenesis: hierarchical "
                                     "right-handed neutrinos, thermal, efficiency kappa <= 1"},
@@ -714,8 +745,9 @@ AUDIT_FINDINGS: Tuple[Tuple[str, str], ...] = (
              "(f_a = v_PQ/N_DW). If B - L broke where SO(10)'s Y126 puts it for the neutrinos (Part Y4, "
              "~1e13 GeV), the same identification would overclose post-inflation: the neutrino and dark-matter "
              "rows rest on different B - L scales until f_a is computed from a PQ-charged potential."),
-    ("open", "3-3-1 (Parts D, E, R) is not a complete hypothesis: no running, breaking scale, proton, "
-             "neutrino or dark sector, and no stage joins it to an SO(10) chain. It is not on the scorecard, "
+    ("open", "3-3-1 (Parts D, E, R) is not a complete hypothesis: its running to M_P is computed (Part R: no "
+             "Landau pole for beta = +-1/sqrt3), but it has no proton, neutrino or dark sector without added "
+             "fields or symmetries, and no stage joins it to an SO(10) chain. It is not on the scorecard, "
              "so its family number is not credited in the ledger."),
     ("resolved", "The scorecard counted 'pass' where an unknown absorbs the condition (unification, the "
                  "seesaw's Dirac Yukawa, a stabilizing threshold) and where the theory imposes nothing "
@@ -2300,6 +2332,63 @@ def anomalies_331(b: int, n_lepton_families: int = 3) -> Dict[str, Fr]:
            "SU3L^2 X": sum((m * dim_c[sc] * x for m, sc, sl, x in weyl if sl), Fr(0)),
            "X^3": sum((m * dim_c[sc] * dim_l[sl] * x ** 3 for m, sc, sl, x in weyl), Fr(0)),
            "grav^2 X": sum((m * dim_c[sc] * dim_l[sl] * x for m, sc, sl, x in weyl), Fr(0))}
+    return out
+
+
+def gauge_b_331(b: int) -> Dict[str, Fr]:
+    """One-loop b of SU(3)_C, SU(3)_L and U(1)_X above the 3-3-1 scale (1/alpha(mu) = 1/alpha - b/2pi ln mu): Part D's
+    quarks with their conjugate singlets, three lepton triplets with the conjugates of their charged components (as in
+    anomalies_331), and one complex scalar triplet per component that can hold a neutral vev (three)."""
+    quarks, _ = model_331(b)
+    lep = leptons_331(b)
+    nc = int(su_n_casimirs(3)[0])
+    t_f = dynkin_fund(3)
+    weyl: List[Tuple[int, int, Fr]] = []                   # (colour dim, SU(3)_L dim, X), left-handed Weyl
+    for q in quarks.values():
+        weyl.append((nc, 3, q["X"]))
+        weyl += [(nc, 1, -c) for c in q["charges"]]
+    for _ in range(3):
+        weyl.append((1, 3, lep["X"]))
+        weyl += [(1, 1, -c) for c in lep["charges"] if c != 0]
+    scal = [-triplet_charges(b, Fr(0))[k] for k in range(3)]
+    gauge = -Fr(11, 3) * nc
+    return {"SU3C": gauge + Fr(2, 3) * sum(t_f * dl for dc, dl, _ in weyl if dc > 1),
+            "SU3L": gauge + Fr(2, 3) * sum(t_f * dc for dc, dl, _ in weyl if dl > 1) + Fr(1, 3) * t_f * len(scal),
+            "X": Fr(2, 3) * sum(dc * dl * x * x for dc, dl, x in weyl) + Fr(1, 3) * sum(3 * x * x for x in scal)}
+
+
+def running_331(m_p: float) -> Dict[str, Any]:
+    """3-3-1 as a gauge theory up to M_P (one loop): at a 3-3-1 scale M the SM couplings match onto alpha_L = alpha_2,
+    1/alpha_X = 1/alpha_Y - beta^2/alpha_L (Y = beta T8 + X), then run with gauge_b_331. A Landau pole of U(1)_X below
+    M_P would end the hypothesis; scanned over every M between M_Z and M_P. For a general beta the matching needs
+    sin^2 theta_W(M) < 1/(1 + beta^2): beta = sqrt3 (the minimal model) bounds M from above at sin^2 = 1/4."""
+    x = _float_inputs()
+    n_grid = 40
+    out: Dict[str, Any] = {}
+    for b in (-1, 1):
+        bb = gauge_b_331(b)
+        b_x = float(bb["X"])
+        worst = None
+        for i in range(n_grid + 1):
+            m = x["M_Z"] * (m_p / x["M_Z"]) ** (i / n_grid)
+            a1, a2, _ = _alpha_one_loop(m, x, None)
+            inv_x = 1 / (float(GUT_NORM) * a1) - float(Fr(b * b, 3)) / a2
+            pole = m * math.exp(2 * math.pi * inv_x / b_x) if b_x > 0 else math.inf
+            if worst is None or pole < worst["pole"]:
+                worst = {"M_331": m, "inv_alpha_X": inv_x, "pole": pole}
+        out[b] = {"b": {k: bb[k] for k in bb}, "worst": worst, "pole_over_M_P": worst["pole"] / m_p,
+                  "free": bb["SU3C"] < 0 and bb["SU3L"] < 0}
+    # beta = sqrt3: highest M with sin^2 theta_W(M) < 1/4 (SM running), by bisection on ln M
+    def s2(m: float) -> float:
+        a1, a2, _ = _alpha_one_loop(m, x, None)
+        a_y = float(GUT_NORM) * a1
+        return a_y / (a_y + a2)
+    lo, hi = math.log(x["M_Z"]), math.log(m_p)
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if s2(math.exp(mid)) < Fr(1, 4) else (lo, mid)
+    out["sqrt3_max_scale"] = math.exp(lo)
+    out["s2_at_M_P"] = s2(m_p)
     return out
 
 
@@ -4970,8 +5059,12 @@ def proton_long_distance(runner: "FlavourRunner", x: Dict[str, float]) -> float:
 
 
 def proton_lifetime(x: Dict[str, float], m_x: float, alpha_gut: float, m_s: float | None, a_l: float,
-                    chain: Dict[str, Any] | None = None, sol: Dict[str, Any] | None = None) -> float:
-    """tau(p -> e+ pi0) in years. With a chain and its solution, the operators run with the chain's group above M_I."""
+                    chain: Dict[str, Any] | None = None, sol: Dict[str, Any] | None = None,
+                    xy_prime: bool | None = None) -> float:
+    """tau(p -> e+ pi0) in years. With a chain and its solution, the operators run with the chain's group above M_I.
+    xy_prime (default: whenever a chain is given) adds SO(10)'s (X', Y') vectors at k2 = k1 (Nath and Fileviez Perez
+    2007, eq. 21: c(e, d^c) = k1^2 + k2^2 |V_ud|^2); without them the formula is SU(5)'s."""
+    xy_prime = chain is not None if xy_prime is None else xy_prime
     gev = x["e_charge"] * 10 ** 9
     m_p = x["m_p"] * x["c"] ** 2 / gev
     m_pi = x["m_pi0_MeV"] / 1000
@@ -4980,7 +5073,8 @@ def proton_lifetime(x: Dict[str, float], m_x: float, alpha_gut: float, m_s: floa
         s1, s2 = proton_short_distance_chain(x, chain, sol, "S1"), proton_short_distance_chain(x, chain, sol, "S2")
     else:
         s1, s2 = proton_short_distance(x, m_x, m_s, "S1"), proton_short_distance(x, m_x, m_s, "S2")
-    amp2 = s1 ** 2 * x["W_pi0_RL"] ** 2 + (1 + x["V_ud"] ** 2) ** 2 * s2 ** 2 * x["W_pi0_LL"] ** 2
+    vud2 = x["V_ud"] ** 2
+    amp2 = (1 + vud2 * xy_prime) ** 2 * s1 ** 2 * x["W_pi0_RL"] ** 2 + (1 + vud2) ** 2 * s2 ** 2 * x["W_pi0_LL"] ** 2
     width = m_p / (32 * math.pi) * (1 - m_pi ** 2 / m_p ** 2) ** 2 * a_l ** 2 * (g2 / m_x ** 2) ** 2 * amp2
     hbar_gev_s = x["h"] / (2 * math.pi) / gev
     return hbar_gev_s / width / 31557600                      # Julian year
@@ -5275,6 +5369,7 @@ def anomaly_constraints(yuk331: Dict[int, Dict[str, Any]]) -> Dict[str, Any]:
     out["331_full_no_leptons"] = {b_: anomalies_331(b_, 0) for b_ in (-1, 1)}
     out["331_full_ok"] = all(v_ == 0 for d_ in out["331_full"].values() for v_ in d_.values())
     out["331_families_with_af"] = [a["families"] for a in allowed if a["asymptotically_free"]]
+    out["331_running"] = running_331(planck_units()["E_P_GeV"])
     return out
 
 
@@ -6895,7 +6990,7 @@ def so10(flav: Dict[str, Any], alpha_unif: Dict[str, Any], yukawa: Dict[str, Any
     ps = pati_salam_unification(x0)
     runner = flav["runner"]
     a_l = proton_long_distance(runner, x0)
-    ps["tau_p_years"] = proton_lifetime(x0, ps["M_GUT"], ps["alpha_GUT"], None, a_l)
+    ps["tau_p_years"] = proton_lifetime(x0, ps["M_GUT"], ps["alpha_GUT"], None, a_l, xy_prime=True)
     ps["tau_p_limit"] = pdk["limit_e_pi0"]
     ps["tau_p_allowed"] = ps["tau_p_years"] > pdk["limit_e_pi0"]
     lg = bau["leptogenesis"]["rows"]
@@ -7087,6 +7182,56 @@ def sin2_eff(x: Dict[str, float], m_h: float) -> float:
     dz = x["M_Z"] / ref["M_Z"] - 1
     return (d["s0"] + d["d1"] * l_h + d["d2"] * l_h ** 2 + d["d3"] * l_h ** 4 + d["d4"] * (dh ** 2 - 1)
             + d["d5"] * da + d["d6"] * dt + d["d7"] * dt ** 2 + d["d8"] * dt * (dh - 1) + d["d9"] * das + d["d10"] * dz)
+
+
+def z_pole_observable(x: Dict[str, float], m_h: float, name: str) -> float:
+    """One Z-pole pseudo-observable from Freitas's eq. 46 (table 7), in the table's units."""
+    lit = LITERATURE["z_pole_fit"]["value"]
+    a = [float(v) for v in lit["coefficients"][name].split()]
+    ref = {k: float(v) for k, v in lit["reference"].items()}
+    d_alpha = float(LITERATURE["w_mass_fit"]["value"]["delta_alpha_lept"]) + x["delta_alpha_had5"]
+    l_h, d_h = math.log(m_h / ref["M_H"]), m_h / ref["M_H"] - 1
+    d_t = (x["M_t"] / ref["m_t"]) ** 2 - 1
+    d_as = x["alpha_s_MZ"] / ref["alpha_s"] - 1
+    d_a = d_alpha / ref["delta_alpha"] - 1
+    d_z = x["M_Z"] / ref["M_Z"] - 1
+    terms = [1, l_h, l_h ** 2, d_h, d_h ** 2, d_t, d_t ** 2, d_t * l_h, d_t * l_h ** 2, d_as, d_as ** 2, d_as * l_h,
+             d_as * d_t, d_a, d_a * l_h, d_z]
+    return sum(c_ * t_ for c_, t_ in zip(a, terms))
+
+
+Z_POLE_TESTS = (("Gamma_Z", "Gamma_Z_LEP", 1000), ("sigma_had_pb", "sigma_had_LEP", 1000), ("R_l", "R_l_LEP", 1000),
+                ("R_b", "R_b_LEP", 1000), ("R_c", "R_c_LEP", 1000))      # (fit name, comparison, fit units per comparison unit)
+
+
+def z_pole_test(crit: Dict[str, Any]) -> Dict[str, Any]:
+    """Round 4, item 3 completed: Gamma_Z, sigma_had^0, R_l, R_b, R_c at Part L's m_h (as M_W and sin^2 theta_eff), with
+    the input errors and the fit's maximal deviation, against LEP/SLD; and the internal check that the total width and
+    R_b equal the separately fitted partial widths within the stated deviations (R_l is not checked this way: the
+    ratio of the fitted widths differs from the fitted R_l by about 0.1%, more than the stated deviations, a
+    difference of definition this check does not resolve)."""
+    x0 = _float_inputs()
+    m_h = crit["central"]["m_h"]
+    names = ("M_t", "alpha_s_MZ", "M_Z", "delta_alpha_had5")
+    md = {k: float(v) for k, v in LITERATURE["z_pole_fit"]["value"]["max_dev"].items()}
+    rows = {}
+    for nm, cmp_, unit in Z_POLE_TESTS:
+        v_ = z_pole_observable(x0, m_h, nm)
+        parts = [_propagate(lambda x, n_=n: z_pole_observable(x, m_h, nm), (n,)) for n in names]
+        s_mh = abs(z_pole_observable(x0, m_h + crit["sigma_total"], nm)
+                   - z_pole_observable(x0, m_h - crit["sigma_total"], nm)) / 2
+        s_ = math.sqrt(sum(p_ * p_ for p_ in parts) + s_mh ** 2 + md[nm] ** 2) / unit
+        meas, ms_, _ = _comparison(cmp_)
+        rows[nm] = {"value": v_ / unit, "sigma": s_, "measured": meas, "measured_sigma": ms_,
+                    "pull": (meas - v_ / unit) / math.hypot(ms_, s_),
+                    "shift_to_measured_m_h": (z_pole_observable(x0, _comparison("m_h")[0], nm) - v_) / unit}
+    g = {k: z_pole_observable(x0, m_h, k) for k in LITERATURE["z_pole_fit"]["value"]["coefficients"]}
+    had = 2 * g["Gamma_ds"] + g["Gamma_b"] + g["Gamma_u"] + g["Gamma_c"]
+    tot = had + 2 * g["Gamma_emu"] + g["Gamma_tau"] + 3 * g["Gamma_nu"]
+    check = {"Gamma_Z": (abs(tot - g["Gamma_Z"]), md["Gamma_Z"] + 3 * md["Gamma_nu"] + 3 * md["Gamma_emu"] + 5 * md["Gamma_u"]),
+             "R_b": (abs(1000 * g["Gamma_b"] / had - g["R_b"]), md["R_b"] + 1000 * 6 * md["Gamma_u"] / had)}
+    return {"rows": rows, "m_h_used": m_h, "consistency": check,
+            "consistent": all(d_ <= tol_ for d_, tol_ in check.values())}
 
 
 def sin2_eff_test(crit: Dict[str, Any]) -> Dict[str, Any]:
@@ -9073,7 +9218,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
     s10 = _stage("so10", lambda: so10(flav, alpha_unif, yukawa, scp, bau, pdk, crit))
     dm = _stage("dark_matter", lambda: dark_matter(scp, s10, planck, bau))
     s10y = _stage("so10_yukawa", lambda: so10_yukawa_tests(flav, s10))
-    mw = _stage("w_mass", lambda: {**w_mass_test(crit), "z_pole": sin2_eff_test(crit)})
+    mw = _stage("w_mass", lambda: {**w_mass_test(crit), "z_pole": sin2_eff_test(crit), "z_widths": z_pole_test(crit)})
     score = _stage("scorecard", lambda: scorecard(joint, higgs, crit, pdk, nus, bau, s10, scp, dm, s10y))
 
     def survivor_chains() -> List[str]:
@@ -10467,6 +10612,23 @@ def report(res: Dict[str, Any]) -> str:
         nl = {k_: v_ for k_, v_ in an["331_full_no_leptons"][b_].items() if v_}
         w(f"        beta = {'+' if b_ > 0 else '-'}1/sqrt3: " + ", ".join(f"{k_} = {v_}" for k_, v_ in d_.items())
           + "; without leptons " + ", ".join(f"{k_} = {v_}" for k_, v_ in nl.items()))
+    r31 = an["331_running"]
+    w("      As a gauge theory up to M_P (one loop; matching 1/alpha_X = 1/alpha_Y - beta^2/alpha_L at the 3-3-1 scale")
+    w("      M, scanned from M_Z to M_P; three scalar triplets):")
+    for b_ in (-1, 1):
+        c_ = r31[b_]
+        w(f"        beta = {'+' if b_ > 0 else '-'}1/sqrt3: b(SU3C, SU3L, X) = {c_['b']['SU3C']}, {c_['b']['SU3L']},"
+          f" {c_['b']['X']};")
+        w(f"          earliest U(1)_X pole {c_['worst']['pole']:.2e} GeV (at M = {c_['worst']['M_331']:.0f} GeV)"
+          f" = {c_['pole_over_M_P']:.3g} M_P")
+    w("        beta = sqrt3 (the minimal model): the matching needs sin^2 theta_W(M) < 1/4, so")
+    w(f"          M < {r31['sqrt3_max_scale'] / 1000:.1f} TeV (the known low Landau pole); sin^2 theta_W(M_P) ="
+      f" {r31['s2_at_M_P']:.3f}")
+    w(_wrap("So both beta = +-1/sqrt3 versions are consistent gauge theories up to M_P at any 3-3-1 scale (+1/sqrt3 "
+            "only just, with the pole above M_P by the factor shown when M is at M_Z). What 3-3-1 does not contain: "
+            "a neutrino mass mechanism, a dark-matter candidate's stability, or a reason for baryon number (its "
+            "exotic quarks allow B-violating couplings unless a discrete symmetry forbids them). Each needs added "
+            "fields or symmetries (kind B or D), so 3-3-1 stays off the scorecard and its family number uncredited.", 6))
     fam = an["331_families_with_af"]
     w(_wrap("RESULT: the SM's hypercharges and the quantization of electric charge follow from anomaly "
             "cancellation and the Yukawa couplings: calculated, not measured. A right-handed neutrino leaves one "
@@ -10766,6 +10928,16 @@ def report(res: Dict[str, Any]) -> str:
       f" {zp['shift_to_measured_m_h']:+.5f}")
     for k, c_ in zp["comparisons"].items():
         w(f"    {COMPARISONS[k]['source'].split(': ')[-1]:<36s} {c_['value']:.5f} +/- {c_['sigma']:.5f}: {c_['pull']:+.1f} sigma")
+    zw = wm["z_widths"]
+    w("  The Z line shape (Freitas 2014, full fermionic two loops; same inputs; the errors include the fit's")
+    w("  maximal deviation):")
+    for k, r_ in zw["rows"].items():
+        w(f"    {k:<13s} {r_['value']:.5f} +/- {r_['sigma']:.5f}  measured {r_['measured']:.5f} +/- "
+          f"{r_['measured_sigma']:.5f}: {r_['pull']:+.1f} sigma")
+    w("    at the measured m_h: " + ", ".join(f"{k} {r_['shift_to_measured_m_h']:+.5f}" for k, r_ in zw["rows"].items()))
+    w("    internal check, summed partial widths vs the separate fits: "
+      + ", ".join(f"{k} {d_:.3g} (tolerance {t_:.3g})" for k, (d_, t_) in zw["consistency"].items())
+      + (": consistent" if zw["consistent"] else ": INCONSISTENT"))
     w(_wrap("RESULT: the Standard Model's M_W, with every input but Delta alpha_had measured or calculated here, "
             "agrees with the measurements and reproduces the PDG's global fit. The Higgs mass used is Part L's, so this "
             "is the SM-to-M_P hypothesis's M_W; with the measured m_h it is the low-energy SM's, common to every "

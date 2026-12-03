@@ -574,6 +574,11 @@ on the charges, and the one place where the Standard Model's quantum numbers are
   heavy charged lepton for +1/√3) and the conjugate singlet of every charged component, all six anomalies vanish
   exactly for both embeddings: SU(3)_C³, SU(3)_L³, SU(3)_C²U(1)_X, SU(3)_L²U(1)_X, U(1)_X³ and gravity²U(1)_X.
   Without the leptons SU(3)_L³, SU(3)_L²X and X³ fail.
+* **3-3-1 as a gauge theory up to M_P.** Matching 1/α_X = 1/α_Y − β²/α_L at the 3-3-1 scale and running at one
+  loop with three scalar triplets, U(1)_X has no Landau pole below M_P for β = −1/√3 (b_X = 26/3) or +1/√3
+  (b_X = 14, the pole 1.3 M_P at worst) at any scale. The minimal β = √3 model needs its scale below 3.6 TeV.
+  The proton, neutrino and dark sectors need fields or symmetries 3-3-1 does not contain, so it stays off the
+  scorecard.
 
 **Part S: the baryon asymmetry**
 
@@ -694,7 +699,7 @@ an assumption), and a point counts only if the vacuum is a local minimum and the
 bounded below along a fixed set of random directions. Over the viable potentials, with the 126's
 and 10's components still at M_GUT:
 
-* proton decay passes for about 77% (median τ_p ≈ 8×10³⁴ years);
+* proton decay passes for about 74% (median τ_p ≈ 6×10³⁴ years, with SO(10)'s (X′, Y′) vectors);
 * M_I has a median near 1.5×10¹¹ GeV, and natural leptogenesis works for nearly all of them;
 * the vacuum can be stabilized for about 20%.
 
@@ -786,6 +791,19 @@ calculates; using the measured one instead moves M_W by +1.4 MeV.
 The effective weak mixing angle of the Z couplings, from the same authors' two-loop parametrization
 (2006), comes out at sin²θ_eff = 0.23164 ± 0.00003, against 0.23151 ± 0.00016 (LEP + SLC) and
 0.23149 ± 0.00013 (hadron colliders).
+
+The Z line shape, from Freitas's full fermionic two-loop parametrization (2014), with the same inputs and the
+fit's maximal deviation in the error:
+
+| | this script (SM) | LEP/SLD (PDG 2024) | pull |
+|---|---|---|---|
+| Γ_Z (GeV) | 2.49355 ± 0.00050 | 2.4955 ± 0.0023 | +0.8σ |
+| σ⁰_had (nb) | 41.4905 ± 0.0048 | 41.4802 ± 0.0325 | −0.3σ |
+| R_ℓ | 20.7466 ± 0.0056 | 20.767 ± 0.025 | +0.8σ |
+| R_b | 0.21583 ± 0.00002 | 0.21629 ± 0.00066 | +0.7σ |
+| R_c | 0.17221 ± 0.00002 | 0.1721 ± 0.0030 | −0.0σ |
+
+The summed partial widths reproduce the separately fitted Γ_Z and R_b within the fit's stated deviations.
 
 The SM prediction agrees with the measurements and reproduces the PDG fit. Because it uses Part L's
 Higgs mass, it is the M_W of the SM-to-M_P hypothesis (and the stage is tagged with it); with the measured
@@ -903,7 +921,7 @@ left-right one.
     and a Majorana mass from f νν δ⁰ is M_N = 2 f v_R. With f ≤ √(4π) the heaviest right-handed neutrino is at
     most 2√(4π) M_I/g_R ≈ 12.6 M_I (not √(4π) M_I as earlier). The fits then need M_I ≈ 14 times higher. The heavy
     spectrum (Part T12) can do that with every multiplet within a factor 1.33 of M_GUT, the proton surviving at
-    4.3 × 10³⁴ years; the chain's own potential (Part T13) does it in 4 of 715 viable cases.
+    2.8 × 10³⁴ years; the chain's own potential (Part T13) does it in 2 of 715 viable cases.
   - *SO(10) fixes the coupling.* The Δ_R coupling is Y₁₂₆ itself (M_R = Y₁₂₆ v_R and M_d ⊃ d Y₁₂₆ in the same
     normalization), and the charged-fermion fit fixes Y₁₂₆ = (M_d − M_e)/4d, d the light Higgs's down-type 126
     component. The light Higgs's 126 share f (T13: 4–63%) splits into up- and down-type parts, |b|² + |d|² = κ²f,
@@ -915,6 +933,10 @@ left-right one.
     thresholds move M_I by at most 31 (Part T7), so that floor alone would not decide; the verdict rests on T13's
     126 share (f ≥ 4%), which puts v_R 800 times above, 25 times beyond any threshold. So within the minimal
     10 + 126 theory **the left-right chain fails the neutrinos**, with a margin 30 times smaller than before 5b.
+  - *Left-right with D-parity, at its own scales.* The same fits at that chain's M_I = 3.2 × 10¹⁰ GeV and M_GUT =
+    2.4 × 10¹⁵ GeV find 28 type I + II solutions (M_R/M_I = 18 to 63), but a perturbative Y₁₂₆ needs
+    v_R ≥ 8.3 × 10¹⁰ GeV against the chain's 5.6 × 10¹⁰: it misses by a factor 1.5, within what thresholds could
+    supply. (It is excluded by proton decay in any case.)
   - *A real 10 is excluded.* Its bidoublet is self-conjugate, so its doublet's up- and down-type vevs are complex
     conjugates and |a| = |c|, i.e. |c₂| = |1 − c₁|. The same charged-lepton search with that imposed (7 unknowns)
     reaches only χ² = 6×10³ (m_μ = 0.022 GeV against 0.093): the 10 must be complex, as the fits assume.
@@ -1022,8 +1044,11 @@ Pati–Salam with a light (15,2,2).**
   ones; both proved). An abelian Z_N (N ≤ 6) on whole 16s with the minimal 10 + 126 makes every sector share one
   support; 15 classes make relations among the 13 charged-fermion observables (the exact Jacobian rank), and a
   fit of each to Part Y's masses and mixing at M_GUT misses by more than 100σ. With one more Higgs field there
-  are 81 such classes, counted but not fitted. The family number is no longer calculated: SO(10) is anomaly-free
-  for any number, and asymptotic freedom with the chain's scalars plus CP violation leave 3 to 5 (bounded).
+  are 81 such classes, and Part E5 fits every one at PS+15's M_I (5.7 × 10¹⁰ GeV, the SM-run masses and mixing):
+  none reaches the data, the closest (a single relation) by 34σ in the shipped search (extra seeds bring it to ~15σ, still
+  excluded). Abelian Z_N cannot make PS+15's flavour sector predictive; a non-abelian family symmetry is what is left. The family number is no longer calculated: SO(10) is anomaly-free
+  for any number; asymptotic freedom with the chain's scalars plus CP violation leave 3 to 5, and the weaker
+  condition that the SO(10) coupling's Landau pole lie beyond M_P leaves 3 to 29 (bounded).
 * *Part T14, the two-step left-right chain* SO(10) → 3221 → 3211 → SM, with B − L breaking below SU(2)_R. The
   family in M_BL is solved at two loops; with M_BL = M_R it returns the one-step chain (a self-check). The W_R
   scale stays near 10⁹ GeV whatever M_BL is, and since M_WR ≥ g_R v_R the B − L vev stays below about 2 × 10⁹
@@ -1060,12 +1085,12 @@ Pati–Salam with a light (15,2,2).**
   (tree-level, reproducing their table 1 within 3%) fixes each candidate's mass, and each is put into the PS+15
   chain's SM-stage running: a fermion triplet (45, 2.5 TeV) destroys unification, a fermion doublet (10, 1.2 TeV)
   brings M_GUT to 7 × 10¹⁴ GeV, where the proton decays. **The inert scalar doublet of a 16, at 573 GeV, fits**, and
-  it raises M_I: with it the PS+15 chain has M_I = 5.7 × 10¹⁰ GeV, M_GUT = 1.5 × 10¹⁶ GeV and τ_p = 7.6 × 10³⁵ years;
-  62 type I + II fits; the neutrino window becomes M_15 = 1–18 M_I with |λ| ≤ 1 (λ = 0.001 at M_15 = M_I, the
+  it raises M_I: with it the PS+15 chain has M_I = 5.7 × 10¹⁰ GeV, M_GUT = 1.5 × 10¹⁶ GeV and τ_p = 5.1 × 10³⁵ years (7.8 × 10³⁵ before Part Q1b)
+  (two-loop A_L); 62 type I + II fits; the neutrino window becomes M_15 = 1–18 M_I with |λ| ≤ 1 (λ = 0.001 at M_15 = M_I, the
   working point, where the vacuum can also be stabilized). Its dark matter is a trade (a predicted mass for an assumed
   field; its quartics neglected, its 16 partners near M_I), and Part X's age is then 13.797 Gyr by construction.
   **The hypothesis SO(10) via Pati–Salam + (15,2,2) + a scalar 16 + a PQ singlet fails nothing; its one real pass is
-  proton decay and its one open row the Higgs mass.** It predicts nothing new yet.
+  proton decay; the Higgs mass, open here, becomes a bound in Part T15g.**
 * *Part T15c, the mixing from the potential.* PQ allows one class of quartic that can mix the doublets through the
   B − L vev, 10*·126bar·126·126bar. Its two Pati–Salam contractions, built as explicit tensors, are invariant under a
   random group element (to 10⁻¹⁵) and mix the 10's doublet with the 126's T₁₅ doublet (the one carrying the sum rule's
@@ -1087,9 +1112,91 @@ Pati–Salam with a light (15,2,2).**
   10⁻⁶ and 0.1, possible with couplings below one. (3) PQ quality: σ is a gauge singlet, so keeping θ̄ < 8.8 × 10⁻¹¹
   needs every Planck-suppressed PQ-breaking operator absent below dimension 9 (f_a = 10⁸ GeV) to 15 (10¹² GeV): a
   discrete gauge symmetry the sim does not contain. (4) The Higgs: the measured mass needs λ_SM(M_I) = +0.0001, since
-  M_I sits just below μ₀ = 6.2 × 10¹⁰ GeV; the tree threshold λ_H − λ_HS²/λ_S has three unfixed quartics, so the Higgs
-  row stays without a prediction. **Nothing fails; every remaining item is a coupling the sim does not fix, a tuning,
+  M_I sits just below μ₀ = 6.2 × 10¹⁰ GeV; the tree threshold λ_H − λ_HS²/λ_S has three unfixed quartics, so no value of λ_SM(M_I)
+  is predicted (but its sign is: Part T15g). **Nothing fails; every remaining item is a coupling the sim does not fix, a tuning,
   or a symmetry it does not contain.**
+* *Part T15g, what the potential imposes on the Higgs.* No measured number fixes the quartics, so none is predicted.
+  The potential imposes a condition all the same. Integrating out the B − L breaking field along the valley leaves
+  λ_SM(M_I) = λ_H − λ_HS²/(4λ_S) at tree level, and the vacuum with both vevs is a minimum exactly when that is
+  positive (checked on 200 random two-field potentials: the Hessian agrees in all 200, the valley's h⁴ coefficient to
+  10⁻¹⁴); any other heavy field coupled to the Higgs only subtracts a further square. So **λ_SM(M_I) > 0 is required,
+  whatever the quartics**, and the Higgs row becomes a one-sided test the data could have failed. At the working point
+  (M_I = 5.66 × 10¹⁰ GeV) it reads **m_h ≥ 125.15 ± 0.96 GeV, against 125.20 measured (+0.05σ)**, or, at the measured
+  m_h, **M_t ≤ 172.60 GeV against 172.57 ± 0.29 (+0.09σ)**: a top mass an e⁺e⁻ threshold scan could put above the
+  bound. An unknown one-loop threshold at M_I (|δλ| ≤ 1/16π²) relaxes it to m_h ≥ 123.2 GeV, M_t ≤ 173.6 GeV; T7's
+  GUT-scale thresholds move M_I over 1.7 × 10⁹–1.3 × 10¹² GeV and the bound over 123.0–126.4 GeV, so thresholds
+  that raise M_I are now disfavoured. The same condition caps the (15,2,2): M_I < μ₀ needs M_15 ≤ 1.38 M_I (over
+  M_t ± 1σ, from no window to 388 M_I), which narrows T15b's window from 1–18 M_I. The vacuum row is the same
+  condition, counted once. Over the potential's own GUT spectrum (Part T15h) the bound rises to **125.60 ± 1.29 GeV,
+  and the measured mass sits 0.31σ below it**: still inside, no longer above. Still open in the potential: the 126 share
+  f and the inert doublet's splitting.
+* *Part T15h, the GUT-scale thresholds from the potential.* T9–T11's couplings (the 210's quartics and cubic, the 126's
+  couplings to ⟨210⟩, the 10's splitting), drawn in the same box, with the 126's (15,2,2) tuned light as PS+15 needs
+  (this fixes the 126's cubic coupling); each heavy multiplet's leading-log response is recomputed on the PS+15 chain
+  (linear to 6% against a full two-loop solve). Of 300,000 points, 9,801 give a viable 210 and 384 a viable 126 and 10
+  too. Over those, **τ_p = 1.5 × 10³³, 6.9 × 10³⁴, 1.7 × 10³⁶ years** (1/6, 1/2, 5/6): ±3.5 in ln τ instead of T7's
+  ±7.3, and 63% of potentials pass Super-K (+0.30σ at the median), a test Hyper-K can settle. The same spectrum
+  raises M_I (median 1.5 × 10¹¹ GeV, above μ₀) in most potentials, so the vacuum holds in 33%, and **every potential
+  that keeps the vacuum also passes the proton limit**. The proton's long-distance factor is now two-loop
+  (Nihei–Arafune's γ₁, whose printed exponents −173/825 and −430/2001 the sim reproduces from the script's QCD β):
+  A_L = 1.250 instead of 1.269.
+* *Part Q1b, SO(10)'s second pair of vector bosons and the antineutrino channels.* Part Q's e⁺π⁰ formula was SU(5)'s:
+  only the (X, Y) with charges (3, 2)₋₅/₆. SO(10) adds (X′, Y′), (3, 2)₁/₆, which feed the e⁺_L operator with k₂ = k₁
+  (Nath and Fileviez Perez 2007, eq. 21: c(e, d^c) = k₁² + k₂²|V_ud|²). Every SO(10) proton lifetime falls by about a
+  third (PS+15: 7.8 → 5.1 × 10³⁵ years). With symmetric Yukawas the ν̄K⁺ and ν̄π⁺ rates need no unknown mixing (their
+  eqs. 545, 549; a self-check rebuilds them from eq. 22 with random mixings), so τ(ν̄K⁺)/τ(e⁺π⁰) = 80 and
+  τ(ν̄π⁺)/τ(e⁺π⁰) = 1.04 over the whole potential: e⁺π⁰ is the channel that decides.
+* *Part T15i, the inert doublet's quartics.* Part AA3's 573 GeV assumes gauge interactions only. The doublet's potential
+  also has λ₃|H|²|η|² + λ₄|H†η|² (λ₅ is forbidden at tree level, T15c), which add annihilation (Hambye et al. 2009,
+  eq. 34, read from the TeX source; its average over the four states equals the SU(2) contraction, a self-check) and
+  split the charged state from the neutral ones. Over |λ| ≤ 1 with a stable potential and a neutral dark matter, the
+  mass for all of Ω_c is **573–1776 GeV**: the quartics only add annihilation, so 573 GeV is the floor. LZ 2024 keeps
+  the whole band but caps the Higgs-portal coupling, |λ₃ + λ₄|/2 < 0.013 at 573 GeV (0.068 at 1776 GeV), so the heavy
+  end needs λ₄ ≈ −λ₃ (tree-level Higgs exchange; the gauge loops left at λ_L = 0 are not computed). The band's top
+  lowers M_I by 6.6%. The charged partner sits 358 MeV–10 GeV above; at the radiative floor it decays to H⁰π⁺ with
+  cτ = 6.3 mm (CFS's eq. 25 with the doublet's factor 4), a disappearing track. ΔT ≤ 0.002 and ΔS ≤ 0.0005
+  (Barbieri–Hall–Rychkov) move M_W by at most 0.9 MeV, so Part M2's electroweak rows do not change.
+* *Part M2, one χ² per hypothesis.* Part U's labels become terms of one χ²: a test adds its pull² (Part M's errors, inputs
+  only and with theory), a trade a datum and an unknown, Part M's MSSM block (unification, b–τ, Higgs) its best χ² over
+  three unknowns; proton decay where it passes is a one-sided limit with T7's threshold band as ±1σ in ln τ; a fail with no
+  error model (a scale far beyond any threshold) is a hard fail, kept apart; M_W and sin²θ_eff are shared tests, at the
+  measured m_h for every hypothesis but the SM to M_P (whose m_h is its own prediction). **The joint χ² and Part U agree on
+  every hypothesis: only PS+15 survives, χ² = 1.0 for 4 degrees of freedom (0.1σ).** Its own tests are the Higgs
+  bound over the potential's GUT spectrum (Parts T15g–h, 125.60 ± 1.29 GeV, a margin of −0.3σ) and proton decay over
+  the same spectrum (median 6.9 × 10³⁴ years, ±3.5 in ln τ, a margin of 0.3σ). Minimal SUSY SU(5) would pass statistically with theory errors (2.4σ); its hard fails (dimension-five proton
+  decay, the fermion masses) exclude it. The LR chain's χ² equals PS+15's; its hard fail is the v_R gap.
+
+**[unified/so10_ps15.py](unified/so10_ps15.py): the unified sim, the one hypothesis that fails nothing.** The same
+algorithm streamlined to SO(10) via Pati–Salam with the (15,2,2) near M_I, the inert doublet of a 16 and a PQ singlet
+(PS+15). [`tools/build_unified.py`](tools/build_unified.py) copies every routine and table it uses unchanged from
+`sims/so10_flavour.py`, and [`tests/test_unified.py`](tests/test_unified.py) fails if the file is not that build's
+output; only the stages that weighed several hypotheses (the SO(10) chain, the Yukawa tests, the dark matter, the
+scorecard, the ledger, the self-checks, the report) are rewritten for this one, in
+[`tools/unified_layer.py`](tools/unified_layer.py). About 6,900 lines instead of 13,500, nine report sections, 41
+self-checks, and the same numbers as the sim (M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, τ_p = 5.1 × 10³⁵ years,
+62 neutrino fits leaving δ_CP between 114° and 347°, the Higgs bound m_h ≥ 125.15 GeV (125.60 over the potential's GUT spectrum), joint χ² 1.0 for 4 degrees of freedom). Why every other route is
+excluded is not repeated: it is computed here and in the main script. Expected output:
+[results/unified/so10_ps15.txt](results/unified/so10_ps15.txt).
+
+**[inverse/so10_ps15_inverse.py](inverse/so10_ps15_inverse.py): the inverse sim, from the data to the predictions.**
+PS+15 run backwards. The data are constraints and the unknowns are solved for; what the data leave free is mapped onto
+what is still to be measured. Built like the unified sim, by
+[`tools/build_inverse.py`](tools/build_inverse.py) from [`tools/inverse_layer.py`](tools/inverse_layer.py) and the
+sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.py)). Five stages:
+* *I1.* α_i(M_Z) → M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, 1/α_GUT = 33.47 (exactly determined); the inputs'
+  errors give ±0.42 in ln τ_p, almost all from α_s.
+* *I2.* m_h and M_t → λ_SM(M_I) and the vacuum's ceiling M_I < μ₀ = 6.2 × 10¹⁰ GeV (2.3 × 10¹⁰–2.0 × 10¹¹ over
+  M_t ± 1σ); η_B through leptogenesis → M_I ≥ 4.4 × 10⁷ GeV.
+* *I3.* The window pulled back through T9–T11's potential. Every heavy multiplet moves τ_p and M_I oppositely
+  (d ln τ = −κ d ln M_I, κ = 1.6–3.2), so the vacuum's ceiling is a floor on the proton: **τ(p → e⁺π⁰) ≥ 2.0 × 10³⁵
+  years at the central top mass**, beyond Hyper-K's 7.8 × 10³⁴, and ≥ 2.9 × 10³⁴ at M_t − 1σ, within it (heavy
+  masses² down to 10⁻³ of their natural values; the scan's points are the starts of a compass search for the extremes).
+  Without the window the same potentials reach 9 × 10²⁴.
+* *I4.* τ(ν̄K⁺)/τ(e⁺π⁰) = 79.7 ± 19 and τ(ν̄π⁺)/τ(e⁺π⁰) = 1.04 ± 0.28 (lattice, CKM), steady to 1% over the heavy
+  spectrum.
+* *I5.* The 10 + 126 fits at the solution's M_I: 62, δ_CP between 114° and 347°.
+
+14 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 
 ## What changed from production v1
 
@@ -1121,6 +1228,14 @@ sims/                         adjacent sims (one piece changed each) and their d
 results/sims/                 their expected outputs
 tests/test_sims.py            the same rules for every sim; full runs with STUR_SIM=<name>
 tools/sim_diff.py             writes sims/<name>.diff
+unified/so10_ps15.py          the unified sim: the one hypothesis that fails nothing (PS+15), same routines
+results/unified/              its expected output
+tests/test_unified.py         the same rules; the file must equal the build; full run with STUR_UNIFIED=1
+tools/build_unified.py        writes unified/so10_ps15.py from tools/unified_layer.py and the sim's routines
+inverse/so10_ps15_inverse.py  the inverse sim: the data -> PS+15's unknowns -> what is left to measure
+results/inverse/              its expected output
+tests/test_inverse.py         the same rules; the file must equal the build; full run with STUR_INVERSE=1
+tools/build_inverse.py        writes inverse/so10_ps15_inverse.py from tools/inverse_layer.py and the sim's routines
 index.html                    website: the ladder, the results and their curves
 assets/site-data.js           every number and curve the website shows (generated)
 tools/site_data.py            writes assets/site-data.js from one run of the simulation
