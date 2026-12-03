@@ -1,7 +1,7 @@
 ==============================================================================
 STUR Physics Lab, production v2.2 / sim so10_flavour (SO(10) in place of 3-3-1; the two-step left-right chain; Pati-Salam with a light (15,2,2)): nothing tuned, nothing fitted
 ==============================================================================
-Inputs: 74 measured or defined constants (INPUTS). Comparisons: 31 measured results, never used in a calculation.
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 37 measured results, never used in a calculation.
 
 PART A. COSMOLOGY (flat Lambda-CDM, Friedmann equation)
 ------------------------------------------------------------------------------
@@ -840,6 +840,21 @@ PART R. WHAT ANOMALY CANCELLATION FIXES (exact)
         N_f = 6: b =      0  (not asymptotically free), 10 CKM phase(s)
         N_f = 7: b =    4/3  (not asymptotically free), 15 CKM phase(s)
         N_f = 8: b =    8/3  (not asymptotically free), 21 CKM phase(s)
+      Asymptotic freedom is stronger than needed: a coupling that grows above
+        M_GUT is harmless if its Landau pole lies beyond M_P. With PS+15's
+        1/alpha_GUT = 33.5 at M_GUT = 1.51e+16 GeV (one loop above it) that
+        needs b < 31.4: N_f = 1 pole at none, N_f = 2 pole at none, N_f = 3
+        pole at none, N_f = 4 pole at none, N_f = 5 pole at none, N_f = 6
+        pole at none, N_f = 7 pole at 5e+84, N_f = 8 pole at 3e+50, N_f = 9
+        pole at 1e+39, N_f = 10 pole at 2e+33, N_f = 11 pole at 8e+29, N_f =
+        12 pole at 4e+27, N_f = 13 pole at 9e+25, N_f = 14 pole at 6e+24, N_f
+        = 15 pole at 6e+23, N_f = 16 pole at 1e+23, N_f = 17 pole at 3e+22,
+        N_f = 18 pole at 8e+21, N_f = 19 pole at 3e+21, N_f = 20 pole at
+        1e+21, N_f = 21 pole at 6e+20, N_f = 22 pole at 3e+20, N_f = 23 pole
+        at 2e+20, N_f = 24 pole at 1e+20, N_f = 25 pole at 6e+19, N_f = 26
+        pole at 4e+19, N_f = 27 pole at 3e+19, N_f = 28 pole at 2e+19, N_f =
+        29 pole at 1e+19, N_f = 30 pole at 1e+19. So 3 to 29 families are
+        allowed.
   RESULT: the SM's hypercharges and the quantization of electric charge
     follow from anomaly cancellation and the Yukawa couplings: calculated,
     not measured. A right-handed neutrino leaves one free direction, closed
@@ -1113,6 +1128,15 @@ PART W. THE W MASS: A TEST OF THE STANDARD MODEL ITSELF
     sin^2 theta_eff = 0.23164 +/- 0.00003; at the measured m_h: -0.00001
     sin^2 theta_eff^lept, LEP + SLC      0.23151 +/- 0.00016: -0.8 sigma
     sin^2 theta_eff^lept, hadron-collider average 0.23149 +/- 0.00013: -1.1 sigma
+  The Z line shape (Freitas 2014, full fermionic two loops; same inputs; the errors include the fit's
+  maximal deviation):
+    Gamma_Z       2.49355 +/- 0.00050  measured 2.49550 +/- 0.00230: +0.8 sigma
+    sigma_had_pb  41.49045 +/- 0.00484  measured 41.48020 +/- 0.03250: -0.3 sigma
+    R_l           20.74655 +/- 0.00559  measured 20.76700 +/- 0.02500: +0.8 sigma
+    R_b           0.21583 +/- 0.00002  measured 0.21629 +/- 0.00066: +0.7 sigma
+    R_c           0.17221 +/- 0.00002  measured 0.17210 +/- 0.00300: -0.0 sigma
+    at the measured m_h: Gamma_Z +0.00005, sigma_had_pb -0.00008, R_l +0.00020, R_b -0.00000, R_c +0.00000
+    internal check, summed partial widths vs the separate fits: Gamma_Z 0.00326 (tolerance 0.0805), R_b 0.0015 (tolerance 0.0307): consistent
   RESULT: the Standard Model's M_W, with every input but Delta alpha_had
     measured or calculated here, agrees with the measurements and reproduces
     the PDG's global fit. The Higgs mass used is Part L's, so this is the
@@ -1401,11 +1425,18 @@ PART T15. PATI-SALAM WITH THE 126's (15,2,2) NEAR M_I: CAN THE DOUBLETS MIX?
         lambda_4|/2 < 0.013 at 573 GeV (0.068 at 1776 GeV), so the heavy end
         is lambda_4 ~ -lambda_3, which annihilates without scattering. The
         band's top moves M_I by -6.6 %.
+      At lambda_L = 0 the electroweak loops still scatter, at most 1e-47 cm^2
+        (Klasen et al. 2013, flat in mass): LZ 2024 is 1.7 times above it at
+        573 GeV and 5.1 times at 1776 GeV, so the whole band survives at
+        tree-level lambda_L = 0; a detector reaching 1e-48 cm^2 at these
+        masses would test all of it.
       Charged-neutral splitting 358 MeV-10.0 GeV. At the radiative floor
         (lambda_4 ~ 0) H+ -> H0 pi+ (94 %) and H0 e+ nu with CFS's factor 4
         (n^2 - 1 for a Y = 1/2 doublet) give c tau = 6.3 mm: a disappearing
         track; a GeV splitting decays promptly to soft leptons and pions (c
-        tau down to 7e-09 m).
+        tau down to 7e-09 m). ATLAS excludes higgsinos with the same c tau
+        only up to 210 GeV, and a scalar doublet is produced less often: the
+        band's floor, 573 GeV, is beyond the LHC's present reach.
       Oblique: |Delta T| <= 1.8e-03, |Delta S| <= 4.9e-04
         (Barbieri-Hall-Rychkov eqs. 27, 65): M_W moves by at most 0.9 MeV
         against its 13 MeV error, so Part M2's M_W and sin^2 theta_eff rows
@@ -1562,18 +1593,14 @@ PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
   SO(10) via LR+D
     gauge unification trade : M_I = 3.2e+10, M_GUT = 2.4e+15 GeV solve the three couplings (three
       unknowns, no prediction)
-    b-tau unification trade : the 10 + 126 sum rule imposes no b-tau equality: c1, c2 absorb it (at
-      M_GUT (m_b - m_tau)/m_b = -0.42, Part Y, at the LR chain's scales)
+    b-tau unification trade : the 10 + 126 sum rule imposes no b-tau equality: c1, c2 absorb it
+      ((m_b - m_tau)/m_b = -0.43 at M_I, Part T15)
     Higgs mass open (0.4 sigma): lambda(M_I) = 0 would give m_h = 124.86 GeV (-0.4 sigma), but the
       theory does not impose it: the heavy scalar shifts lambda at M_I by an unknown amount (Part
       T6)
-    neutrino masses open : type II from the 10 + 126 sum rule misses the PMNS data by 19 sigma (b
-      and tau do not converge: (m_b - m_tau)/m_b = -0.42); 11 type I (+ II) fits, every one needing
-      M_R,3 >= 180 M_I, above the perturbative 12.6 M_I: B - L would break far above the chain's
-      M_I; a heavy spectrum within a factor 1.33 of M_GUT would lift M_I there (Part T12), but the
-      chain's potential gives it in 2 of 715 viable cases (Part T13); and SO(10)'s own Y126 puts
-      v_R at 8e+02-4e+03 times the chain's (Part Y4); not judged: Part Y's fits and v_R are run at
-      the LR chain's scales, not this chain's
+    neutrino masses open : type II from the sum rule at M_I misses by 19 sigma (Part T15); 28 type
+      I (+ II) fits need v_R >= 8e+10 GeV, 1.5 times the chain's: only thresholds (up to x6) could
+      supply it
     proton decay fail : p -> e+ pi0 in 7e+32 years against 2.4e+34
     baryon asymmetry trade : M_1 <= 2 sqrt(4 pi) M_I/g_R = 4e+11 GeV covers the natural range (M_1
       >= 2e+10 GeV); M_1 itself is unknown
@@ -1584,8 +1611,8 @@ PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
     dark matter open : the axion cannot be it: after inflation N_DW = 3 leaves stable domain walls,
       before it isocurvature with Part AA's plateau (H_I = 1e+13 GeV) allows at most 9e-07 of
       Omega_c (Part V2); no other candidate in this chain
-    fermion masses trade : M_e = c1 M_d + c2 M_u reaches the lepton masses (8 unknowns, 3 masses:
-      predictive only with neutrinos)
+    fermion masses trade : M_e = c1 M_d + c2 M_u at M_I (the (15,2,2) lets the doublets mix, Part
+      T15) reaches the lepton masses (8 unknowns, 3 masses)
   SO(10) via PS+15
     gauge unification trade : M_I = 5.7e+10, M_GUT = 1.5e+16 GeV solve the three couplings (three
       unknowns, no prediction)
@@ -1676,7 +1703,8 @@ PART M2. ONE CHI^2 PER HYPOTHESIS, OVER EVERY CONDITION
     SO(10) via PS: proton decay 0.0; fermion masses 88.1; M_W 0.7; sin^2 theta_eff -0.7
     SO(10) via PS+D: fermion masses 88.1; M_W 0.7; sin^2 theta_eff -0.7
     SO(10) via LR: proton decay 0.0; M_W 0.7; sin^2 theta_eff -0.7
-    SO(10) via LR+D: M_W 0.7; sin^2 theta_eff -0.7
+    SO(10) via LR+D: M_W 0.7; sin^2 theta_eff -0.7; [charged-lepton and neutrino masses: chi^2
+      8.14e-08, 13 data, 17 unknowns]
     SO(10) via PS+15: Higgs mass 0.0; proton decay 0.0; M_W 0.7; sin^2 theta_eff -0.7;
       [charged-lepton and neutrino masses: chi^2 1.46e-09, 13 data, 17 unknowns]
   SO(10) via PS+15: its own tests beyond the shared electroweak pair: Higgs
@@ -1699,8 +1727,9 @@ PART Z. THE LEDGER: EVERY FREE NUMBER AND WHAT THE ALGORITHM DOES WITH IT
     hypercharges and electric charge   5 per family  calculated
         anomaly cancellation plus Yukawas fix them uniquely; charge is quantized (Part R, exact)
     number of families                 1 integer     bounded
-        SO(10): anomaly-free for any number; 3 to 5 families keep the SO(10) coupling
-          asymptotically free with the chain's scalars and allow CKM CP violation (Part R)
+        SO(10): anomaly-free for any number; 3 to 29 families keep the SO(10) coupling below its
+          Landau pole up to M_P with the chain's scalars and allow CKM CP violation (Part R;
+          asymptotic freedom, a stronger demand, would give 3 to 5)
     gauge couplings                    3             traded
         PS+15 chain: the three fix M_I = 5.7e+10, M_GUT = 1.5e+16 GeV and alpha_GUT (Part T)
     weak mixing angle at unification   1             calculated
@@ -1981,7 +2010,7 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
         210 scalars); single-field slow roll with N = 50-60 e-folds; the
         inflaton's couplings unknown
   ledger (Z, conditional)
-      inputs: none
+      inputs: G, c, e_charge, h, k_B
       takes: uv_joint_test, strong_cp, anomalies, baryon_asymmetry, so10,
         so10_yukawa, scorecard, closed_cosmology
       assumes: every free number of the SM plus cosmology, with the status
@@ -2217,4 +2246,4 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (33 stages, 112 edges)
   90/90 checks pass
 ==============================================================================
-Elapsed: 3266.0 s
+Elapsed: 5407.2 s

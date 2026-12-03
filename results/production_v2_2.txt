@@ -1,7 +1,7 @@
 ==============================================================================
 STUR Physics Lab, production v2.2: nothing tuned, nothing fitted
 ==============================================================================
-Inputs: 65 measured or defined constants (INPUTS). Comparisons: 23 measured results, never used in a calculation.
+Inputs: 65 measured or defined constants (INPUTS). Comparisons: 28 measured results, never used in a calculation.
 
 PART A. COSMOLOGY (flat Lambda-CDM, Friedmann equation)
 ------------------------------------------------------------------------------
@@ -757,6 +757,22 @@ PART R. WHAT ANOMALY CANCELLATION FIXES (exact)
       singlets X = -Q for each charged component); without the leptons, the nonzero ones:
         beta = -1/sqrt3: SU3C^3 = 0, SU3L^3 = 0, SU3C^2 X = 0, SU3L^2 X = 0, X^3 = 0, grav^2 X = 0; without leptons SU3L^3 = -3, SU3L^2 X = 1, X^3 = -8/3
         beta = +1/sqrt3: SU3C^3 = 0, SU3L^3 = 0, SU3C^2 X = 0, SU3L^2 X = 0, X^3 = 0, grav^2 X = 0; without leptons SU3L^3 = -3, SU3L^2 X = 2, X^3 = -10/3
+      As a gauge theory up to M_P (one loop; matching 1/alpha_X = 1/alpha_Y - beta^2/alpha_L at the 3-3-1 scale
+      M, scanned from M_Z to M_P; three scalar triplets):
+        beta = -1/sqrt3: b(SU3C, SU3L, X) = -5, -13/2, 26/3;
+          earliest U(1)_X pole 6.64e+29 GeV (at M = 91 GeV) = 5.44e+10 M_P
+        beta = +1/sqrt3: b(SU3C, SU3L, X) = -5, -13/2, 14;
+          earliest U(1)_X pole 1.61e+19 GeV (at M = 91 GeV) = 1.32 M_P
+        beta = sqrt3 (the minimal model): the matching needs sin^2 theta_W(M) < 1/4, so
+          M < 3.6 TeV (the known low Landau pole); sin^2 theta_W(M_P) = 0.471
+      So both beta = +-1/sqrt3 versions are consistent gauge theories up to
+        M_P at any 3-3-1 scale (+1/sqrt3 only just, with the pole above M_P
+        by the factor shown when M is at M_Z). What 3-3-1 does not contain: a
+        neutrino mass mechanism, a dark-matter candidate's stability, or a
+        reason for baryon number (its exotic quarks allow B-violating
+        couplings unless a discrete symmetry forbids them). Each needs added
+        fields or symmetries (kind B or D), so 3-3-1 stays off the scorecard
+        and its family number uncredited.
   RESULT: the SM's hypercharges and the quantization of electric charge
     follow from anomaly cancellation and the Yukawa couplings: calculated,
     not measured. A right-handed neutrino leaves one free direction, closed
@@ -1002,6 +1018,15 @@ PART W. THE W MASS: A TEST OF THE STANDARD MODEL ITSELF
     sin^2 theta_eff = 0.23164 +/- 0.00003; at the measured m_h: -0.00001
     sin^2 theta_eff^lept, LEP + SLC      0.23151 +/- 0.00016: -0.8 sigma
     sin^2 theta_eff^lept, hadron-collider average 0.23149 +/- 0.00013: -1.1 sigma
+  The Z line shape (Freitas 2014, full fermionic two loops; same inputs; the errors include the fit's
+  maximal deviation):
+    Gamma_Z       2.49355 +/- 0.00050  measured 2.49550 +/- 0.00230: +0.8 sigma
+    sigma_had_pb  41.49045 +/- 0.00484  measured 41.48020 +/- 0.03250: -0.3 sigma
+    R_l           20.74655 +/- 0.00559  measured 20.76700 +/- 0.02500: +0.8 sigma
+    R_b           0.21583 +/- 0.00002  measured 0.21629 +/- 0.00066: +0.7 sigma
+    R_c           0.17221 +/- 0.00002  measured 0.17210 +/- 0.00300: -0.0 sigma
+    at the measured m_h: Gamma_Z +0.00005, sigma_had_pb -0.00008, R_l +0.00020, R_b -0.00000, R_c +0.00000
+    internal check, summed partial widths vs the separate fits: Gamma_Z 0.00326 (tolerance 0.0805), R_b 0.0015 (tolerance 0.0307): consistent
   RESULT: the Standard Model's M_W, with every input but Delta alpha_had
     measured or calculated here, agrees with the measurements and reproduces
     the PDG's global fit. The Higgs mass used is Part L's, so this is the
@@ -1472,10 +1497,12 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
         J; GUT phases scanned; one-loop operator running; GUT thresholds
         unknown
   anomalies (R, exact)
-      inputs: none
+      inputs: G, M_Z, alpha_em_inv_MZ, alpha_s_MZ, c, e_charge, h, k_B,
+        s2_hat_Z
       takes: gauge_331
       assumes: one family of the SM's representations (and Part D's 3-3-1
-        families); Yukawa couplings for every charged fermion
+        families); Yukawa couplings for every charged fermion; 3-3-1 running
+        at one loop with three scalar triplets
   baryon_asymmetry (S, conditional)
       inputs: G, G_F, Omega_b_h2, T_CMB, au, c, h, k_B, m_p
       takes: flavour, planck_units, neutrinos
@@ -1577,12 +1604,12 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
     alpha_s_MZ: gauge_unification, flavour, texture_survey,
       flavour_symmetry_331, quantum_gravity, yukawa_relations, higgs_mssm,
       criticality, uv_joint_test, mass_formulas, strong_cp, neutrinos,
-      proton_decay, baryon_asymmetry, so10, dark_matter, so10_yukawa, w_mass,
-      scorecard, closed_cosmology, dark_sector, ledger
+      proton_decay, anomalies, baryon_asymmetry, so10, dark_matter,
+      so10_yukawa, w_mass, scorecard, closed_cosmology, dark_sector, ledger
     G: cosmology, planck_units, quantum_gravity, yukawa_relations,
       higgs_mssm, criticality, uv_joint_test, strong_cp, neutrinos,
-      proton_decay, baryon_asymmetry, so10, dark_matter, so10_yukawa, w_mass,
-      scorecard, closed_cosmology, dark_sector, ledger
+      proton_decay, anomalies, baryon_asymmetry, so10, dark_matter,
+      so10_yukawa, w_mass, scorecard, closed_cosmology, dark_sector, ledger
     H0: cosmology, quantum_gravity, neutrinos, baryon_asymmetry, so10,
       dark_matter, so10_yukawa, scorecard, closed_cosmology, dark_sector,
       ledger
@@ -1656,10 +1683,11 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
       identification would overclose post-inflation: the neutrino and
       dark-matter rows rest on different B - L scales until f_a is computed
       from a PQ-charged potential.
-    [open] 3-3-1 (Parts D, E, R) is not a complete hypothesis: no running,
-      breaking scale, proton, neutrino or dark sector, and no stage joins it
-      to an SO(10) chain. It is not on the scorecard, so its family number is
-      not credited in the ledger.
+    [open] 3-3-1 (Parts D, E, R) is not a complete hypothesis: its running to
+      M_P is computed (Part R: no Landau pole for beta = +-1/sqrt3), but it
+      has no proton, neutrino or dark sector without added fields or
+      symmetries, and no stage joins it to an SO(10) chain. It is not on the
+      scorecard, so its family number is not credited in the ledger.
     [resolved] The scorecard counted 'pass' where an unknown absorbs the
       condition (unification, the seesaw's Dirac Yukawa, a stabilizing
       threshold) and where the theory imposes nothing (lambda(M_I) = 0):
@@ -1760,4 +1788,4 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (29 stages, 93 edges)
   80/80 checks pass
 ==============================================================================
-Elapsed: 2195.1 s
+Elapsed: 2471.4 s
