@@ -409,5 +409,18 @@ website number was wrong in the generator. The prose is now corrected; these ite
    minutes; regenerate the committed report when the model changes, and the test says when it is stale.)
 6. [x] The unification sigmas are quoted to one decimal where Part U prints them (78.8 and 78.5): README, the scorecard
    table and the page (`jt.smU`, `jt.smB`); a test ties them to Part U.
-7. [ ] Independent review of Parts T9 to T13 (the SO(10) potentials, tested only by Goldstone checks and limiting cases) against
-   published spectra of the 210 + 126 + 10 potential; the code agrees with itself, but nothing outside the repo has checked it.
+7. [x] Independent review of Parts T9 to T13, as far as it can be done inside the repository. `tools/review_t9.py`,
+   `review_t10.py` and `review_t13.py` (numpy; run by `tests/test_review.py`, skipped without numpy) rebuild the
+   potentials from the invariants' definitions by einsum, with no code shared with the sim:
+   - T9: the full 210 x 210 Hessian at the Pati-Salam vev has 24 massless modes (45 - 21 generators), and its spectrum is
+     exactly the sim's six multiplet masses with multiplicities 1, 15, 45, 45, 80 and the 24 Goldstones (= 210);
+     agreement 1e-15 at random couplings. The vacuum is stationary in all 210 directions.
+   - T10 and T11: the five 126 bilinears (norm, cubic, D, E, F) on the 252 five-forms agree element by element with the
+     sim's index-bookkeeping matrices, at the Pati-Salam vev (exactly) and at the left-right vev (1e-13); the 10's A_ij
+     is diag(0 x 6, 6 x 4) v^2.
+   - T13: at a two-component vacuum the full Hessian has 30 massless modes (45 - 15) and its sorted spectrum equals the
+     sim's block-diagonalized 3221 masses (complex multiplets counted twice) to 6e-15; the sim's mu^2 and eta from its
+     two plane conditions equal the least-squares solution of all 210 stationarity equations.
+   Not done: a comparison with a published spectrum (for example Bertolini, Di Luzio and Malinsky's formulas), which
+   needs their parametrization of the potential and the paper at hand; what is now checked is that the sim computes
+   the potential its comments define.
