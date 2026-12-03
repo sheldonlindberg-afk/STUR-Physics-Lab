@@ -381,3 +381,27 @@ quartics (the Higgs mass, lambda_3 and lambda_4 of the inert doublet, the heavy 
 tuned (the inverse sim's proton floor); the discrete gauge symmetry for PQ quality. Each is stated as an assumption or
 scanned as an unknown, and the predictions are given as bands or floors over it. The top-mass error behind the
 proton floor closes only with a better measurement of M_t.
+
+## Audit fixes (December 2026)
+Found by re-running every sim in full and reading the documents against the expected outputs. The numbers they quote had
+drifted from the outputs (proton lifetimes after Q1b, the bottom-tau mismatch, a stale `--certify` report), and one
+website number was wrong in the generator. The prose is now corrected; these items stop it drifting again.
+1. [x] Pin the documents to the outputs: `tests/test_docs.py` (a second, no simulation) ties the README's Part T5 table and
+   scorecard proton row, the bottom-tau mismatch (README, ROADMAP, llms.txt), llms.txt's Part L line, the website's two
+   PS+15 margins, this file's joint chi^2 line and the certified report's header counts to the lines that print them. Each
+   case was a real mismatch; it fails when the old mistake is put back.
+2. [ ] Print the LR+D chain's own-scale neutrino fits in the SO(10) sim's report (fits found, M_R/M_I range, the v_R floor
+   against the chain's). README and item A3 quote them (28 fits, 18 to 63, 8.3e10 against 5.6e10 GeV, a factor 1.47: checked by
+   a full run), but no expected output prints them, so nothing would catch a change. Needs a full sim run (~25 min), then
+   the expected output, `sims/so10_flavour.diff`, the unified and inverse builds and README's check count.
+3. [ ] Fill the sim cards' numbers from the sims instead of typing them. `test_website_numbers_are_in_the_expected_output`
+   only checks that a `data-sim` value appears somewhere in the expected output, which let a wrong "0.4" pass. Write the
+   values from each sim's JSON in `tools/site_data.py`, as the main script's are, so a typed value cannot go stale.
+4. [ ] Generate `llms.txt`'s numbers from the results (or cut it to links). It had drifted furthest (Part L at 129.0 GeV, the
+   old axion and age figures); item 1 pins only the lines that were wrong.
+5. [ ] Run `--certify` in CI, or compare its report's body, not only the header counts, with the plain report plus its
+   certificate section. The committed certified report had predated the model by 31 checks.
+6. [ ] Print one decimal for the unification sigmas (78.8 and 78.5): the documents say "79σ" for both, and the page now
+   renders 78 for the second.
+7. [ ] Independent review of Parts T9 to T13 (the SO(10) potentials, tested only by Goldstone checks and limiting cases) against
+   published spectra of the 210 + 126 + 10 potential; the code agrees with itself, but nothing outside the repo has checked it.
