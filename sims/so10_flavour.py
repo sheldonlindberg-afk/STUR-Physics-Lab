@@ -13219,6 +13219,20 @@ def report(res: Dict[str, Any]) -> str:
         w("      Fits exist, as published fits with full running also find (Joshipura-Patel 2011, Ohlsson-Pernow 2019):")
         w("      with 17 unknowns for 13 data they reach the data without predicting it, and delta is not pinned. What")
         w("      every fit shares is the right-handed scale, far above the perturbative bound at the chain's M_I.")
+    ld_ = yy.get("LR+D")
+    if ld_:
+        # the left-right chain with D-parity, fitted at its own two-loop scales (Round 6, item 9); excluded by proton decay anyway
+        t1_, t12_ = ld_["type1"], ld_["type12"]
+        w(f"      Left-right with D-parity, at its own scales (M_I = {ld_['M_I']:.1e} GeV, g_R = {ld_['g_R']:.3f}):"
+          f" type I: {t1_['fits_found']} fit(s) (best chi^2 {t1_['chi2_min']:.0f});")
+        if t12_["fits_found"]:
+            w(f"        types I + II: {t12_['fits_found']} fit(s) within 3 sigma (best chi^2 {t12_['chi2_min']:.1f}),"
+              f" M_R,3/M_I {t12_['M_R_over_M_I_range'][0]:.1f} to {t12_['M_R_over_M_I_range'][1]:.1f},"
+              f" delta {t12_['delta_deg_range'][0]:.0f} to {t12_['delta_deg_range'][1]:.0f} deg.")
+        vr_d = ld_.get("v_R")
+        if vr_d:
+            w(f"        A perturbative Y126 needs v_R >= {vr_d['floor']:.1e} GeV against the chain's own M_I/g_R ="
+              f" {vr_d['v_R_chain']:.1e} GeV: a factor {vr_d['floor_ratio']:.2f} (the left-right chain's is thousands).")
     lf = yy.get("lift")
     if lf:
         w(f"  Lifting M_I (Part T12): the fits need v_R ~ M_I >= {lf['target_M_I']:.1e} GeV, {lf['factor']:.0f} times the chain's"
