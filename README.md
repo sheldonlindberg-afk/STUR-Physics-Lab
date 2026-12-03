@@ -574,6 +574,11 @@ on the charges, and the one place where the Standard Model's quantum numbers are
   heavy charged lepton for +1/√3) and the conjugate singlet of every charged component, all six anomalies vanish
   exactly for both embeddings: SU(3)_C³, SU(3)_L³, SU(3)_C²U(1)_X, SU(3)_L²U(1)_X, U(1)_X³ and gravity²U(1)_X.
   Without the leptons SU(3)_L³, SU(3)_L²X and X³ fail.
+* **3-3-1 as a gauge theory up to M_P.** Matching 1/α_X = 1/α_Y − β²/α_L at the 3-3-1 scale and running at one
+  loop with three scalar triplets, U(1)_X has no Landau pole below M_P for β = −1/√3 (b_X = 26/3) or +1/√3
+  (b_X = 14, the pole 1.3 M_P at worst) at any scale. The minimal β = √3 model needs its scale below 3.6 TeV.
+  The proton, neutrino and dark sectors need fields or symmetries 3-3-1 does not contain, so it stays off the
+  scorecard.
 
 **Part S: the baryon asymmetry**
 
@@ -787,6 +792,19 @@ The effective weak mixing angle of the Z couplings, from the same authors' two-l
 (2006), comes out at sin²θ_eff = 0.23164 ± 0.00003, against 0.23151 ± 0.00016 (LEP + SLC) and
 0.23149 ± 0.00013 (hadron colliders).
 
+The Z line shape, from Freitas's full fermionic two-loop parametrization (2014), with the same inputs and the
+fit's maximal deviation in the error:
+
+| | this script (SM) | LEP/SLD (PDG 2024) | pull |
+|---|---|---|---|
+| Γ_Z (GeV) | 2.49355 ± 0.00050 | 2.4955 ± 0.0023 | +0.8σ |
+| σ⁰_had (nb) | 41.4905 ± 0.0048 | 41.4802 ± 0.0325 | −0.3σ |
+| R_ℓ | 20.7466 ± 0.0056 | 20.767 ± 0.025 | +0.8σ |
+| R_b | 0.21583 ± 0.00002 | 0.21629 ± 0.00066 | +0.7σ |
+| R_c | 0.17221 ± 0.00002 | 0.1721 ± 0.0030 | −0.0σ |
+
+The summed partial widths reproduce the separately fitted Γ_Z and R_b within the fit's stated deviations.
+
 The SM prediction agrees with the measurements and reproduces the PDG fit. Because it uses Part L's
 Higgs mass, it is the M_W of the SM-to-M_P hypothesis (and the stage is tagged with it); with the measured
 m_h it is the low-energy SM's, common to every hypothesis, since the SO(10) chains' heavy states decouple.
@@ -915,6 +933,10 @@ left-right one.
     thresholds move M_I by at most 31 (Part T7), so that floor alone would not decide; the verdict rests on T13's
     126 share (f ≥ 4%), which puts v_R 800 times above, 25 times beyond any threshold. So within the minimal
     10 + 126 theory **the left-right chain fails the neutrinos**, with a margin 30 times smaller than before 5b.
+  - *Left-right with D-parity, at its own scales.* The same fits at that chain's M_I = 3.2 × 10¹⁰ GeV and M_GUT =
+    2.4 × 10¹⁵ GeV find 28 type I + II solutions (M_R/M_I = 18 to 63), but a perturbative Y₁₂₆ needs
+    v_R ≥ 8.3 × 10¹⁰ GeV against the chain's 5.6 × 10¹⁰: it misses by a factor 1.5, within what thresholds could
+    supply. (It is excluded by proton decay in any case.)
   - *A real 10 is excluded.* Its bidoublet is self-conjugate, so its doublet's up- and down-type vevs are complex
     conjugates and |a| = |c|, i.e. |c₂| = |1 − c₁|. The same charged-lepton search with that imposed (7 unknowns)
     reaches only χ² = 6×10³ (m_μ = 0.022 GeV against 0.093): the 10 must be complex, as the fits assume.
@@ -1025,7 +1047,8 @@ Pati–Salam with a light (15,2,2).**
   are 81 such classes, and Part E5 fits every one at PS+15's M_I (5.7 × 10¹⁰ GeV, the SM-run masses and mixing):
   none reaches the data, the closest (a single relation) by 34σ in the shipped search (extra seeds bring it to ~15σ, still
   excluded). Abelian Z_N cannot make PS+15's flavour sector predictive; a non-abelian family symmetry is what is left. The family number is no longer calculated: SO(10) is anomaly-free
-  for any number, and asymptotic freedom with the chain's scalars plus CP violation leave 3 to 5 (bounded).
+  for any number; asymptotic freedom with the chain's scalars plus CP violation leave 3 to 5, and the weaker
+  condition that the SO(10) coupling's Landau pole lie beyond M_P leaves 3 to 29 (bounded).
 * *Part T14, the two-step left-right chain* SO(10) → 3221 → 3211 → SM, with B − L breaking below SU(2)_R. The
   family in M_BL is solved at two loops; with M_BL = M_R it returns the one-step chain (a self-check). The W_R
   scale stays near 10⁹ GeV whatever M_BL is, and since M_WR ≥ g_R v_R the B − L vev stays below about 2 × 10⁹

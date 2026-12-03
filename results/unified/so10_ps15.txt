@@ -1,7 +1,7 @@
 ==============================================================================
 STUR Physics Lab, unified v1 (SO(10) via Pati-Salam with a light (15,2,2): PS+15; routines from sims/so10_flavour.py): nothing tuned, nothing fitted
 ==============================================================================
-Inputs: 74 measured or defined constants (INPUTS). Comparisons: 30 measured results, never used in a calculation.
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 36 measured results, never used in a calculation.
 The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
   SO(10) -> SU(4) x SU(2)_L x SU(2)_R at M_GUT -> SM at M_I, with the 126's
   (15,2,2) near M_I, an inert scalar doublet of a 16 as the dark matter and a
@@ -131,11 +131,18 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
         lambda_4|/2 < 0.013 at 573 GeV (0.068 at 1776 GeV), so the heavy end
         is lambda_4 ~ -lambda_3, which annihilates without scattering. The
         band's top moves M_I by -6.6 %.
+      At lambda_L = 0 the electroweak loops still scatter, at most 1e-47 cm^2
+        (Klasen et al. 2013, flat in mass): LZ 2024 is 1.7 times above it at
+        573 GeV and 5.1 times at 1776 GeV, so the whole band survives at
+        tree-level lambda_L = 0; a detector reaching 1e-48 cm^2 at these
+        masses would test all of it.
       Charged-neutral splitting 358 MeV-10.0 GeV. At the radiative floor
         (lambda_4 ~ 0) H+ -> H0 pi+ (94 %) and H0 e+ nu with CFS's factor 4
         (n^2 - 1 for a Y = 1/2 doublet) give c tau = 6.3 mm: a disappearing
         track; a GeV splitting decays promptly to soft leptons and pions (c
-        tau down to 7e-09 m).
+        tau down to 7e-09 m). ATLAS excludes higgsinos with the same c tau
+        only up to 210 GeV, and a scalar doublet is produced less often: the
+        band's floor, 573 GeV, is beyond the LHC's present reach.
       Oblique: |Delta T| <= 1.8e-03, |Delta S| <= 4.9e-04
         (Barbieri-Hall-Rychkov eqs. 27, 65): M_W moves by at most 0.9 MeV
         against its 13 MeV error, so Part M2's M_W and sin^2 theta_eff rows
@@ -328,4 +335,4 @@ SELF-CHECKS
 ==============================================================================
   41/41 checks pass
 ==============================================================================
-Elapsed: 1831.7 s
+Elapsed: 2695.9 s
