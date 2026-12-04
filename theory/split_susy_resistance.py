@@ -178,7 +178,7 @@ def report():
 
     base = low()
     out = ["R applied to split SUSY: tan beta = 1, M_S where lambda = 0; wino + Higgsinos at M_DM = %.0f GeV (freeze-out)" % m_dm]
-    lo_g, hi_g = SC.M_G_LHC / 2, 2e4
+    lo_g, hi_g = SC.M_G_LHC / 2, 1e4
     x = S._float_inputs()
     cases = [("central", None, 1.0)] + [(n, {n: x[n] + s_ * S.sig(n)}, s_) for n in ("M_t", "alpha_s_MZ") for s_ in (1, -1)]
     cases += [("M_DM", None, f_) for f_ in (0.9, 1.1)]
