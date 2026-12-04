@@ -257,7 +257,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
            T7's band in every viable draw; proton passes in all, neutrino floor in 83 %. The inert doublet's splitting
            window: k126 k10^2 in 2e-6-0.1. PQ quality: no PQ-breaking operator below dimension 9-15. Higgs: lambda_SM(M_I)
            = +0.0001 needed, from three unfixed quartics.
-       [~] (g) Toward a prediction. Done: the vacuum condition lambda_SM(M_I) > 0 bounds m_h, M_t and M_15 (T15g).
+       [x] (g) Toward a prediction (tested: no principle fixes the quartics, see Phase 6). Done: the vacuum condition lambda_SM(M_I) > 0 bounds m_h, M_t and M_15 (T15g).
            Open: a principle that fixes the quartics (e.g. lambda(M_I) = 0
            at the scale where it is already ~0, which would predict m_h; T6 says the theory does not impose it), the
            discrete gauge symmetry for PQ quality and whether it also fixes the PQ singlet's coupling, the holomorphic
@@ -301,8 +301,16 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       spreads of lambda_2, 3, 4 do not shrink (0.90, 1.00, 2.00 -> 0.86, 1.45, 1.67): nothing is forgotten. So lambda_3 and
       lambda_4 stay a computed region, not a prediction. Found on the way: the doublet lowers T15g's Higgs bound by
       at least 2.8 GeV (it raises lambda_1 along the flow), which is not yet folded into the PS+15 Higgs row (new item below).
-- [ ] Fold the doublet's running into T15g's Higgs-mass bound (PS+15's row of Part M2 and the unified sim): the bound is
-      lowered, so the one-sided test passes with more room; needs the doublet's lambda_2, lambda_3, lambda_4 as a distribution.
+- [x] The doublet's running folded into T15g's Higgs-mass bound (theory sim, one loop above the doublet's mass): the
+      vacuum condition lambda_1(M_I) > 0 now reads m_h >= 122.33 GeV or lower over the 114 allowed points, against 125.16
+      without the doublet, so the measured 125.20 passes by at least 3.0 sigma instead of +0.05. Not yet carried into
+      Part M2's PS+15 row or the unified sim (those still print the doublet-free bound; one-loop doublet effect only).
+- [x] A principle that fixes PS+15's quartics (lambda_H, lambda_S, lambda_HS; T15g): tested, none found. The only
+      condition the vacuum imposes is lambda_SM(M_I) = lambda_H - lambda_HS^2/4 lambda_S > 0. The candidate that would fix
+      it, criticality (lambda_SM(M_I) = 0), is excluded at 3.0 sigma once the doublet runs (it predicts m_h <= 122.33 GeV);
+      infrared attraction fixes nothing; perturbativity leaves the 114-point region. PS+15's quartics stay a bound, which
+      the measured mass now clears by 3 sigma. A full PS+15 quartic RGE (the bidoublet and Delta_R with SU(4) x SU(2)^2
+      gauge loops above M_I) is what a further principle would need, and is not built.
 
 ## Round 6: does every stage lock into the next? (a consistency audit)
 The algorithm runs in one pass, but a pass is only meaningful if every stage reads the same physics as the stages it

@@ -184,6 +184,11 @@ def report(o):
     n1 = sum(abs((o["m_h"] - b_) / o["sigma"]) <= 1 for b_ in bd)
     n2 = sum(abs((o["m_h"] - b_) / o["sigma"]) <= 2 for b_ in bd)
     w.append(f"      Within 1 sigma ({o['sigma']:.2f} GeV) of the measured mass: {n1} of {len(good)} points; within 2 sigma: {n2}; the closest is {(o['m_h'] - max(bd)) / o['sigma']:.1f} sigma away.")
+    mh_ = o["m_h"]
+    w.append(f"  PS+15's Higgs row with the doublet: the vacuum needs lambda_1(M_I) > 0 (T15g's one-sided test, now with the doublet's running).")
+    w.append(f"      Without it: m_h >= {o['b_sm']:.2f} GeV, the measured {mh_:.2f} passing by {(mh_ - o['b_sm']) / o['sigma']:+.2f} sigma.")
+    w.append(f"      With it: m_h >= {max(bd):.2f} GeV or lower over the {len(good)} allowed points (the bound moves down by at least {o['b_sm'] - max(bd):.1f} GeV): the measured mass passes by at least {(mh_ - max(bd)) / o['sigma']:.1f} sigma.")
+    w.append(f"      The other {o['n'] - len(good)} grid points fail already: the flow leaves the stable, perturbative region before M_I.")
     w.append("  P2. Flow from M_I down to 1 TeV from the stable starting points (lambda_2, lambda_3, lambda_4):")
     for s_, e_ in zip(o["p2_start"], o["p2_end"]):
         w.append("      " + ", ".join(f"{v:+.2f}" for v in s_) + "  ->  " + ", ".join(f"{v:+.3f}" for v in e_))

@@ -14,6 +14,10 @@ THEORY SIM: PRINCIPLES FOR THE INERT DOUBLET'S QUARTICS (PS+15)
       beta_lambda_1 squared, and the gauge loops drive lambda_3 up even from zero).
       Criticality then predicts m_h <= 122.33 GeV (the best case, the smallest shift; the SM's 125.16 without the doublet); measured 125.20.
       Within 1 sigma (0.96 GeV) of the measured mass: 0 of 114 points; within 2 sigma: 0; the closest is 3.0 sigma away.
+  PS+15's Higgs row with the doublet: the vacuum needs lambda_1(M_I) > 0 (T15g's one-sided test, now with the doublet's running).
+      Without it: m_h >= 125.16 GeV, the measured 125.20 passing by +0.05 sigma.
+      With it: m_h >= 122.33 GeV or lower over the 114 allowed points (the bound moves down by at least 2.8 GeV): the measured mass passes by at least 3.0 sigma.
+      The other 245 grid points fail already: the flow leaves the stable, perturbative region before M_I.
   P2. Flow from M_I down to 1 TeV from the stable starting points (lambda_2, lambda_3, lambda_4):
       +0.10, +0.00, +0.00  ->  +0.093, -0.024, -0.018
       +0.10, +0.00, +0.50  ->  +0.073, -0.098, +0.442
@@ -59,4 +63,4 @@ THEORY SIM: PRINCIPLES FOR THE INERT DOUBLET'S QUARTICS (PS+15)
   [PASS] the doublet only raises lambda_1(M_I)
   [PASS] the grid keeps a non-empty allowed region
   3/3 checks pass
-Elapsed: 108.7 s
+Elapsed: 110.9 s
