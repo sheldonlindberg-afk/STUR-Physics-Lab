@@ -442,6 +442,18 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    which move the Higgsino mass), the gauginos are taken degenerate with the Higgsinos, the Higgs mass (needs tan beta, a new
    unknown), neutrino masses, axion/PQ and the d = 5 operators are not tested, and the gluino at 1.2 TeV against the LHC
    limit is not checked. Not yet in the sim, so not on the scorecard.
+   *Tested next (theory/split_susy_checks.py, results/theory/split_susy_checks.txt; STUR_THEORY=1, about four minutes):
+   (1) The degenerate gluino fails: at 1.2 TeV it is excluded by ATLAS's long-lived R-hadron search (m > 2.2 TeV,
+   arXiv:2502.06694). With wino and Higgsinos at the dark-matter mass 1183 GeV and the gluino free, unification still
+   closes: M_g = 2.2 TeV gives M_S = 1.7e7 GeV, M_GUT = 1.9e16 GeV; 3 TeV: 2.5e8, 1.7e16; 5 TeV: 2.1e10, 1.5e16.
+   (2) The Higgs mass: lambda_SM(M_S) from the measured m_h and the SM running fixes cos^2(2 beta) and so tan beta
+   (2.0 at 2.2 TeV, 1.6 at 3 TeV, 1.2 at 5 TeV); at M_g = 10 TeV lambda(M_S) is negative and no tan beta reaches it, so
+   the gluino window is 2.2 TeV to about 6 TeV, a prediction. The light gauginos' effect on lambda between M_h and M_S
+   is neglected (their couplings depend on tan beta; Giudice-Romanino's split-SUSY RGEs not implemented). (3) Dimension
+   five: p -> K+ nubar at M_S >= 1.7e7 GeV is 2e38 years or more (limit 5.9e33), no triplet shift needed (k = 1); only
+   the degenerate case needs k = 1.5. (4) Sensitivity: a 10% shift in the Higgsino mass moves M_S by a factor 3-4 and M_GUT
+   by 1%. Still open: neutrino masses (SU(5) has none: a seesaw adds unknown right-handed masses), the axion and PQ sector,
+   Sommerfeld/mixing in the freeze-out, and wino/Higgsino disappearing-track limits at 1.2 TeV (not checked).*
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*

@@ -1,0 +1,12 @@
+Split SUSY, the untested conditions: wino and Higgsinos at the dark-matter mass M_h = 1183 GeV;
+gluino M_g (LHC: M_g > 2.2 TeV, ATLAS 13 TeV 140 fb^-1 long-lived R-hadrons, arXiv:2502.06694); colour-triplet Higgs at k M_GUT, k from p -> K+ nubar
+M_g (GeV)   M_S (GeV) M_GUT (GeV)    1/aG  cos^2 2b  tan b      k d5 tau (yr)
+ 1.18e+03   5.097e+05   2.200e+16    26.8      0.61    2.9    1.5     3.7e+35 LHC-excluded 
+ 2.20e+03   1.717e+07   1.876e+16    28.2      0.35    2.0    1.0     2.4e+38 
+ 3.00e+03   2.539e+08   1.715e+16    29.2      0.20    1.6    1.0     5.6e+40 
+ 5.00e+03   2.110e+10   1.499e+16    30.9      0.03    1.2    1.0     3.5e+44 
+ 1.00e+04   2.258e+15   1.211e+16    35.2     -0.16   none    3.0         n/a d5/Higgs FAIL
+sensitivity to the Higgsino mass (Sommerfeld enhancement and gaugino mixing shift it), M_g = 3 TeV:
+  M_h = 1065 GeV: M_S = 9.53e+08 GeV, M_GUT = 1.70e+16 GeV
+  M_h = 1183 GeV: M_S = 2.54e+08 GeV, M_GUT = 1.71e+16 GeV
+  M_h = 1301 GeV: M_S = 7.67e+07 GeV, M_GUT = 1.73e+16 GeV

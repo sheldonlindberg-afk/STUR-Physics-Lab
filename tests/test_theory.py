@@ -123,3 +123,12 @@ def test_split_susy_expected_output():
     import subprocess, sys, pathlib
     out = subprocess.run([sys.executable, "theory/split_susy.py"], capture_output=True, text=True, check=True).stdout
     assert out.strip() == pathlib.Path("results/theory/split_susy.txt").read_text().strip()
+
+
+def test_split_susy_checks_expected_output():
+    """Needs the flavour stage and the dimension-five proton decay (about four minutes): STUR_THEORY=1."""
+    import os, subprocess, sys, pathlib
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (about four minutes)")
+    out = subprocess.run([sys.executable, "theory/split_susy_checks.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/split_susy_checks.txt").read_text().strip()
