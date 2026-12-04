@@ -1,0 +1,15 @@
+R applied to split SUSY: tan beta = 1, M_S where lambda = 0; wino + Higgsinos at M_DM = 1183 GeV (freeze-out)
+  central: M_g = 2.46 TeV, M_S = 4.519e+07 GeV (R: 4.530e+07), M_GUT = 1.815e+16 GeV, 1/alpha_GUT = 28.5
+  at M_S: lambda = 1.3e-05, y_t = 0.6054, gu = gd = 0.4390, gpu = gpd = 0.2753
+  the SM alone: lambda = 0 at 6.202e+10 GeV; the light states move R's scale down by a factor 1369
+  sensitivity (M_g in TeV):
+    M_t        +1 sigma 2.389
+    M_t        -1 sigma 2.533
+    alpha_s_MZ +1 sigma 2.535
+    alpha_s_MZ -1 sigma 2.387
+    M_DM       x 0.9    2.111
+    M_DM       x 1.1    2.825
+  PREDICTION: M_g = 2.46 +- 0.37 TeV (M_t, alpha_s and the dark-matter mass; the theory error is not included)
+  MSSM top Yukawa at tan beta = 1, M_S -> M_GUT: largest 0.871 (perturbative limit 3.545): ok
+  LHC: M_g > 2.2 TeV: ok
+  p -> K+ nubar (dimension five, M_HC = M_GUT, tan beta = 1): tau = 1.8e+39 yr (limit 5.9e+33): ok

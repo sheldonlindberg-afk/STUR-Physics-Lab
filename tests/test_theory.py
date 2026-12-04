@@ -134,3 +134,23 @@ def test_split_susy_checks_expected_output():
     out = subprocess.run([sys.executable, "theory/split_susy_checks.py"], capture_output=True, text=True, check=True).stdout
     assert out.strip() == pathlib.Path("results/theory/split_susy_checks.txt").read_text().strip()
 
+
+
+def test_split_susy_betas_match_the_general_formula():
+    """The closed-form split-SUSY betas in theory/split_susy_resistance.py equal the Machacek-Vaughn derivation."""
+    import subprocess, sys
+    import pytest
+    pytest.importorskip("numpy")
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "review_split_susy_betas.py")], check=True, cwd=ROOT)
+
+
+def test_split_susy_resistance_expected_output():
+    """R applied to split SUSY (the gluino-mass prediction), about twenty minutes: STUR_THEORY=1."""
+    import subprocess, sys, pathlib
+    import pytest
+    text = _read(os.path.join(ROOT, "results", "theory", "split_susy_resistance.txt"))
+    assert "PREDICTION: M_g" in text and "FAIL" not in text
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (about twenty minutes)")
+    out = subprocess.run([sys.executable, "theory/split_susy_resistance.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/split_susy_resistance.txt").read_text().strip()
