@@ -111,3 +111,9 @@ def test_sim_t331_b_values_match_production():
     b = P.gauge_b_331(-1)
     from fractions import Fraction as Fr
     assert (b["SU3C"], b["SU3L"], b["X"]) == (Fr(-5), Fr(-13, 2), Fr(26, 3))
+
+
+def test_su5_24f_expected_output():
+    import subprocess, sys, pathlib
+    out = subprocess.run([sys.executable, "theory/su5_24f.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/su5_24f.txt").read_text().strip()

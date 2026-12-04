@@ -422,6 +422,13 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    1/alpha_X = (4/3)/alpha_G is a prediction, and M_331 and M_GUT are both solved (one loop, nothing fitted).
    A solution exists only for n >= 22 extra light colourless L-triplet Weyl fermions, and then M_GUT = 6e12-1e13 GeV,
    three orders below the proton-decay bound for gauge-mediated decay. Negative: no SU(6) completion with sane content.*
+9. [x] SU(5) with an adjoint fermion 24_F (Bajc-Senjanovic), tried as a replacement for the failed 3-3-1 completions
+   (theory/su5_24f.py, results/theory/su5_24f.txt; two loops, gauge terms only, nothing fitted). With the colour octet
+   and weak triplet at a common mass the unification conditions have no solution (best residual 5.4 in 1/alpha). With
+   M_8 free there is a one-parameter family: M_3 = 50 GeV to 1e7 GeV fixes M_8 = 1.7e8 to 2e13 GeV and
+   M_GUT = 4.4e15 down to 2.8e14 GeV. The proton rules every point out: tau_p(e+ pi0) is 9.8e33 years at best (M_3 = 50 GeV)
+   against 2.4e34, falling as M_3 rises. Negative but close: a factor 2.5, inside what a threshold constant at M_GUT could
+   move, which the run does not include. Not yet in the sim.
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*
