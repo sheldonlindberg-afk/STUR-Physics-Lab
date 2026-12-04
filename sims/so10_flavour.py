@@ -773,7 +773,7 @@ STAGES: Dict[str, Dict[str, str]] = {
     "completions_331": {"part": "T16", "level": "conditional", "uv": "3-3-1, SU(3)^3, SU(6)",
                         "assumes": "one-loop C = L unification with M_GUT from the PS+15 chain; the extra content is a "
                                    "discrete menu (colour-neutral multiplets, pieces of the 27, light SU(3)_L triplets "
-                                   "for SU(6)); b_X = 26/3 from Part R; no threshold or coupling is fitted"},
+                                   "for SU(6)); b_X from the field count; no threshold or coupling is fitted"},
     "so10_two_step": {"part": "T14", "level": "conditional", "uv": "SM up to M_I, SO(10)",
                       "assumes": "SO(10) -> 3221 -> 3211 -> SM; the left-right chain's fields plus a real (1,1,3,0) above "
                                  "M_R, the SM's with nu^c and Delta_R^0 below; two-loop gauge running, no U(1) kinetic "
@@ -10100,18 +10100,118 @@ def so10_dirac_identity(seed: int) -> float:
     return dev
 
 
+_G331 = ("SU3", "SU3", "U1")
+
+
+def fields_331(n_extra: Any) -> List[Any]:
+    """The 3-3-1's (beta = -1/sqrt3) Weyl and scalar content for chain_b over SU(3)_C x SU(3)_L x U(1)_X (X unnormalized):
+    Part D's quarks (two 3bar with X = 0, one 3 with X = 1/3) with their conjugate singlets, three lepton triplets
+    (X = -1/3) with the conjugate charged leptons, three complex scalar triplets, and n_extra further colourless
+    SU(3)_L-triplet Weyl fermions (X = -1/3)."""
+    f: List[Any] = []
+    for x_, ch in ((Fr(0), (Fr(-1, 3), Fr(2, 3), Fr(-1, 3))), (Fr(0), (Fr(-1, 3), Fr(2, 3), Fr(-1, 3))),
+                   (Fr(1, 3), (Fr(2, 3), Fr(-1, 3), Fr(2, 3)))):
+        f.append(((3, 3, x_), "weyl", 1))
+        f += [((3, 1, -c), "weyl", 1) for c in ch]
+    f += [((1, 3, Fr(-1, 3)), "weyl", 3), ((1, 1, Fr(1)), "weyl", 3)]
+    f += [((1, 3, x_), "scalar", 1) for x_ in (Fr(-1, 3), Fr(2, 3), Fr(-1, 3))]
+    if n_extra:
+        f.append(((1, 3, Fr(-1, 3)), "weyl", n_extra))
+    return f
+
+
+def _inv_331_at(m: float, x: Dict[str, float], loops: int) -> List[float]:
+    """(1/alpha_C, 1/alpha_L, 1/alpha_X) at the 3-3-1 scale m: SM running to m, alpha_L = alpha_2, alpha_C = alpha_3,
+    1/alpha_X = 1/alpha_Y - beta^2/alpha_L with Y/2 = beta T8 + X, beta^2 = 1/3."""
+    a, s2 = 1 / x["alpha_em_inv_MZ"], x["s2_hat_Z"]
+    inv0 = [float(GUT_NORM) * (1 - s2) / a, s2 / a, 1 / x["alpha_s_MZ"]]
+    sm2 = [[float(v) for v in r] for r in (sm_two_loop_b() if loops == 2 else [[0] * 3] * 3)]
+    i1, i2, i3 = _run_inv(inv0, [float(v) for v in sm_gauge_b()], sm2, math.log(x["M_Z"]), math.log(m), loops)
+    return [i3, i2, i1 / float(GUT_NORM) - (1 / 3) * i2]
+
+
+def t331_loops(x: Dict[str, float], loops: int) -> Dict[str, Any]:
+    """The 3-3-1's C = L unification at `loops` loops: (a) with M_GUT fixed at the PS+15 chain's, the colourless
+    L-triplet number n (real) that closes C = L at M_331 = 3 TeV; (b) for integer n the solved (M_331, M_GUT) with
+    1/alpha_X = (4/3)/alpha_G (the SU(6) condition)."""
+    tp = 2 * math.pi
+
+    bcache: Dict[Any, Tuple[List[float], List[List[float]]]] = {}
+
+    def run(m: float, n: Any, t_top: float) -> List[float]:
+        if n not in bcache:
+            b1, b2 = chain_b(_G331, fields_331(n), Fr(1))
+            bcache[n] = ([float(v) for v in b1], [[float(v) for v in r] for r in (b2 if loops == 2 else [[0] * 3] * 3)])
+        return _run_inv(_inv_331_at(m, x, loops), bcache[n][0], bcache[n][1], math.log(m), t_top, loops)
+
+    def cl_gap(m: float, n: Any, t_top: float) -> float:
+        top = run(m, n, t_top)
+        return top[0] - top[1]
+    mg = float(solve_chain(so10_chains()["PS+15"], x, loops)["M_GUT"])
+    lo, hi = 0.0, 40.0                                    # n_extra: the gap is monotone in n
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if cl_gap(3e3, mid, math.log(mg)) > 0 else (mid, hi)
+    n_need = (lo + hi) / 2
+
+    def top_scale(m: float, n: int) -> float | None:      # ln M_GUT where C = L
+        a, b = math.log(m) + 1.0, math.log(1.2e19)           # M_GUT below the Planck mass
+        fa, fb = cl_gap(m, n, a), cl_gap(m, n, b)
+        if fa * fb > 0:
+            return None
+        for _ in range(25):
+            mid = (a + b) / 2
+            if cl_gap(m, n, a) * cl_gap(m, n, mid) <= 0:
+                b = mid
+            else:
+                a = mid
+        return (a + b) / 2
+
+    def x_res(m: float, n: int) -> Tuple[float, float, float] | None:
+        tg = top_scale(m, n)
+        if tg is None:
+            return None
+        top = run(m, n, tg)
+        return math.exp(tg), top[0], top[2] - 4 / 3 * top[0]
+
+    sols = []
+    for n in range(0, 27):
+        grid = [3e2 * (1e8 / 3e2) ** (k / 24) for k in range(25)]
+        prev = None
+        for m in grid:
+            r = x_res(m, n)
+            cur = (m, r[2]) if r else None
+            if prev and cur and prev[1] * cur[1] < 0:
+                a, b = prev[0], cur[0]
+                for _ in range(25):
+                    mid = math.sqrt(a * b)
+                    ra, rm = x_res(a, n), x_res(mid, n)
+                    if ra and rm and ra[2] * rm[2] <= 0:
+                        b = mid
+                    else:
+                        a = mid
+                m_ = math.sqrt(a * b)
+                r_ = x_res(m_, n)
+                if r_ and r_[0] > m_ and abs(r_[2]) < 0.05:
+                    sols.append({"n": n, "M_331": m_, "M_GUT": r_[0], "inv_alpha_GUT": r_[1]})
+                break
+            prev = cur
+        if sols:
+            break
+    return {"loops": loops, "M_GUT_PS15": mg, "n_need": n_need, "sols": sols}
+
+
 def t331_completions(x: Dict[str, float]) -> Dict[str, Any]:
     """Part T16: can the 3-3-1 (beta = -1/sqrt3) be completed with no fitted number?  One loop, nothing tuned.
     (a) Base b from the field count (3 families: Q's with their colour-bar singlets, three lepton triplets, three
-    complex scalar triplets): SU(3)_C -5, SU(3)_L -13/2; b_X = 26/3 is Part R's gauge_b_331 (tests/test_theory.py checks
-    it against production_v2_2).  (b) With M_GUT fixed at the PS+15 chain's, the extra colour-neutral b_L that makes
+    complex scalar triplets, fields_331): SU(3)_C -5, SU(3)_L -13/2, U(1)_X 26/3 (Part R's gauge_b_331; tests/test_theory.py
+    checks it against production_v2_2).  (b) With M_GUT fixed at the PS+15 chain's, the extra colour-neutral b_L that makes
     1/alpha_C = 1/alpha_L there.  (c) Trinification: the pieces of the 27 as relative b_L - b_C (complete multiplets give
     0).  (d) SU(6): Q traceless fixes X = (1/3)diag(1,1,1,-1,-1,-1) on the 6, so 1/alpha_X = (4/3)/alpha_G is a
     prediction; M_331 and M_GUT are solved for n extra light colourless SU(3)_L triplet Weyl fermions."""
     tp = 2 * math.pi
-    b_c = Fr(-11) + Fr(1, 3) * (3 * 3 + 3 * 3)          # (2/3)(1/2) x [Q's L-dim + colour-bar singlets' L-dim]
-    b_l = Fr(-11) + Fr(1, 3) * (3 * 3 + 3) + Fr(1, 6) * 3   # + three lepton triplets, three scalar triplets
-    b_x = Fr(26, 3)
+    b1_, _ = chain_b(_G331, fields_331(0), Fr(1))
+    b_c, b_l, b_x = b1_
     mg = float(solve_chain(so10_chains()["PS+15"], x, 2)["M_GUT"])
 
     def need(m: float) -> float:
@@ -10126,40 +10226,10 @@ def t331_completions(x: Dict[str, float]) -> Dict[str, Any]:
     best_f = 3 * 3 * Fr(1, 3) - 3 * Fr(1, 3)                          # two extra L-triplets per family
     n_h = (d3 - float(best_f)) / 0.5
 
-    def at(m: float, n: int) -> Tuple[float, float, float] | None:
-        a1, a2, a3 = _alpha_one_loop(m, x, None)
-        ic, il = 1 / a3, 1 / a2
-        ix = 1 / (float(GUT_NORM) * a1) - (1 / 3) / a2
-        bl, bx = float(b_l) + n / 3, float(b_x) + 2 * n / 9
-        if float(b_c) == bl:
-            return None
-        lg = tp * (ic - il) / (float(b_c) - bl)
-        if lg <= 0 or lg > 60:
-            return None
-        ig = ic - float(b_c) * lg / tp
-        return m * math.exp(lg), ig, ix - bx * lg / tp - 4 / 3 * ig
-
-    def solve(n: int) -> Dict[str, float] | None:
-        grid = [3e2 * (1e9 / 3e2) ** (k / 400) for k in range(401)]
-        res = lambda m: (at(m, n) or (0, 0, math.nan))[2]
-        for a, b in zip(grid, grid[1:]):
-            fa, fb = res(a), res(b)
-            if fa == fa and fb == fb and fa * fb < 0:
-                for _ in range(60):
-                    mid = math.sqrt(a * b)
-                    if res(a) * res(mid) <= 0:
-                        b = mid
-                    else:
-                        a = mid
-                m = math.sqrt(a * b)
-                r = at(m, n)
-                if r and r[0] > m:
-                    return {"n": n, "M_331": m, "M_GUT": r[0], "inv_alpha_GUT": r[1]}
-        return None
-    su6 = [r for r in (solve(n) for n in range(0, 25)) if r]
+    one, two = t331_loops(x, 1), t331_loops(x, 2)
     return {"b_C": b_c, "b_L": b_l, "b_X": b_x, "M_GUT_PS15": mg, "need": rows, "menu_total": float(sum(menu)),
             "trin_f": {k: float(v) for k, v in f_rel.items()}, "trin_s": {k: float(v) for k, v in s_rel.items()},
-            "trin_best_f": float(best_f), "trin_nH": n_h, "su6": su6, "su6_n_min": su6[0]["n"] if su6 else None}
+            "trin_best_f": float(best_f), "trin_nH": n_h, "one": one, "two": two}
 
 
 def report_t331(t: Dict[str, Any]) -> List[str]:
@@ -10176,13 +10246,15 @@ def report_t331(t: Dict[str, Any]) -> List[str]:
                      + "; for a scalar 27, " + ", ".join(f"{v:+.2f}" for v in t["trin_s"].values())
                      + f". A complete 27 gives 0, so b_C = b_L and the gap never closes. The best split gives "
                        f"{t['trin_best_f']:+.2f}; the rest takes {t['trin_nH']:.1f} light scalar 27s.", 2))
-    if t["su6"]:
-        f_ = t["su6"][0]
-        out.append(_wrap("SU(6): Q traceless fixes X = (1/3)diag(1,1,1,-1,-1,-1), so 1/alpha_X = (4/3)/alpha_G is a prediction "
-                         f"and M_331, M_GUT are solved. The first solution needs n = {f_['n']} extra light colourless "
-                         f"L-triplets: M_331 = {f_['M_331']:.2e} GeV, M_GUT = {f_['M_GUT']:.2e} GeV.", 2))
-    else:
-        out.append("  SU(6): no solution for n <= 24 extra light colourless L-triplets.")
+    out.append(_wrap("SU(6): Q traceless fixes X = (1/3)diag(1,1,1,-1,-1,-1), so 1/alpha_X = (4/3)/alpha_G is a prediction "
+                     "and M_331, M_GUT are solved, with the SM and 3-3-1 running done at one and two loops (gauge two-loop "
+                     "terms from chain_b; Yukawa two-loop terms not included).", 2))
+    for lab, d in (("one loop", t["one"]), ("two loops", t["two"])):
+        sol = d["sols"][0] if d["sols"] else None
+        out.append(_wrap(f"At {lab}: the PS+15 M_GUT is {d['M_GUT_PS15']:.2e} GeV and C = L at M_331 = 3 TeV needs "
+                         f"n = {d['n_need']:.1f} extra colourless L-triplets; "
+                         + (f"the SU(6) condition first holds for n = {sol['n']}: M_331 = {sol['M_331']:.2e} GeV, "
+                            f"M_GUT = {sol['M_GUT']:.2e} GeV." if sol else "the SU(6) condition holds for no n <= 26."), 4))
     out.append(_wrap("RESULT: neither minimal multiplets, trinification nor SU(6) gives a 3-3-1 completion without new "
                      "content or a threshold the sim does not predict; the 3-3-1 stays off the scorecard.", 2))
     return out
@@ -11159,7 +11231,7 @@ def self_checks(flav: Dict[str, Any], cosmo: Dict[str, Any], scales: Sequence[fl
         t16["b_C"] == -5 and t16["b_L"] == Fr(-13, 2) and abs(sum(t16["trin_f"].values())) < 1e-12
         and abs(sum(t16["trin_s"].values())) < 1e-12
         and max(r["need"] for r in t16["need"]) / min(r["need"] for r in t16["need"]) < 1.005
-        and all(r["M_GUT"] > r["M_331"] for r in t16["su6"]),
+        and all(r["M_GUT"] > r["M_331"] for d_ in (t16["one"], t16["two"]) for r in d_["sols"]),
         f"b_C {t16['b_C']}, b_L {t16['b_L']}, need {t16['need'][1]['need']:.2f}")
     return checks
 

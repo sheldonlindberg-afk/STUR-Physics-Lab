@@ -415,7 +415,7 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    take ~7 light scalar 27s. Negative again: neither route gives a parameter-free 3-3-1 completion. Both attempts
    are one-loop, C=L only; U(1)_X matching (1/alpha_X = (4/3)/alpha_G for X = T3R + beta T8R) was not reached.*
    *In the sim: the 3-3-1 completion bookkeeping (minimal menu, trinification, SU(6)) is now Part T16 of
-   sims/so10_flavour.py, computed with its own chains (pure arithmetic, seconds). The quartic engine (jax, ~3 min), the
+   sims/so10_flavour.py, computed with its own chains, at one and two loops (gauge two-loop terms from chain_b, Yukawa terms not included): two loops move the needed extra triplets from 16.9 to 16.1 and the SU(6) solution from n = 22 to 21 (M_GUT 6.9e12 GeV), so the verdict does not change. The quartic engine (jax, ~3 min), the
    inert-doublet theory and the neutrino refit (~1 h) stay in theory/ and CI (STUR_THEORY=1): they need jax and
    hours, which the dependency-free sim does not.*
    *SU(6) embedding tried (theory/ps331_su6.py): Q traceless fixes X = (1/3)diag(1,1,1,-1,-1,-1) on the 6, so
