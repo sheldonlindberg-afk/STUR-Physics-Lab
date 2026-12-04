@@ -23,10 +23,10 @@ Status: [x] done, [~] in progress, [ ] not started.
       Super-K limit), SM g1 = g2 point 5e23 yr (excluded).
 - [x] 1b. Dimension-five p -> nubar K+ in minimal SUSY SU(5), with M_S (Part I), tan(beta)
       (Part J), M_HC = M_GUT, GUT phases scanned (Hisano et al. 2013, eqs. 15-49). Result:
-      3e28-7e29 yr vs 5.9e33: excluded. Open (debug): the higgsino part is a factor 2.2 shorter
-      than their eq. 19 scaling; wino/higgsino thresholds below M_S; two-loop running; the
-      CKM phases in the operator coefficients checked against their conventions; at tan(beta) =
-      1.313 y_t(M_HC) = 3.55 is just past sqrt(4 pi), at the edge of perturbation theory.
+      3e28-7e29 yr vs 5.9e33: excluded. The factor 2.2 against eq. 19 is closed (not a bug: "After the
+      'Next' round", item 7). Left open, and moot (kind C below): wino/higgsino thresholds below M_S;
+      two-loop running; the CKM phases checked against their conventions; at tan(beta) = 1.313
+      y_t(M_HC) = 3.55 is just past sqrt(4 pi), at the edge of perturbation theory.
 - [x] 1c. Feed proton decay into Part M as a condition: done by Part M2 (Round 6, item 8), a one-sided limit with the
       threshold band as its error.
 
@@ -46,7 +46,7 @@ Status: [x] done, [~] in progress, [ ] not started.
 ## Phase 4: SO(10) (Part T) -- done (first pass)
 - [x] Group theory: B - L needs nu^c; sin^2 theta_W = 3/8, normalization 3/5 (exact).
 - [x] Minimal 10_H Yukawa relations: excluded. t-b-tau (MSSM): needs a ~+28% m_b threshold.
-- [x] Non-SUSY SO(10) via Pati-Salam (one loop): M_I = 5.5e11, M_GUT = 1.1e16 GeV, tau_p ~ 6e35 yr;
+- [x] Non-SUSY SO(10) via Pati-Salam (one loop): M_I = 5.5e11, M_GUT = 1.1e16 GeV, tau_p ~ 4e35 yr (with Q1b's (X', Y') vectors);
       M_I inside the leptogenesis window. Closed since: two-loop running (Next 1), the other chains (Next 1),
       thresholds (T7, T15h), operator running above M_I ('Next', item 4), the vacuum test at M_I (T6, T15g).
 
@@ -60,8 +60,8 @@ Status: [x] done, [~] in progress, [ ] not started.
 ## Next round (proposed order)
 1. [x] Two-loop running for every minimal chain (PS, PS+D, LR, LR+D; Part T5): b from the field
    content (checked on the SM); none predicts a coupling (unknowns = conditions). Two loops:
-   PS M_I = 1.4e11, M_GUT = 8.0e15 GeV; both D-parity chains excluded by proton decay;
-   lambda(M_I) = 0 gives 125.6 (PS), 123.3 (LR) GeV. Open: threshold corrections (tree matching).
+   PS M_I = 1.5e11, M_GUT = 8.4e15 GeV; both D-parity chains excluded by proton decay;
+   lambda(M_I) = 0 gives 125.6 (PS), 123.4 (LR) GeV. Open: threshold corrections (tree matching).
 2. [x] What lambda(M_I) is (Part T6): lambda_SM(M_I) = lambda_H - lambda_HS^2/lambda_S (tree threshold,
    Elias-Miro et al. 2012), unknown shift; lambda(M_I) = 0 is not required. Stability needs M_I < mu_0
    = 6.2e10 GeV (2.3e10-2.0e11 for M_t +- 1 sigma): LR, LR+D stabilizable; PS undecided (inside the
@@ -74,7 +74,7 @@ Status: [x] done, [~] in progress, [ ] not started.
    eq. 19 is itself an approximation (hadronic and CKM factors dropped), so it may not be a bug.
 4. [x] Leptogenesis efficiency (Part S): kappa_f from BDP eqs. 22, 59 (z_B solved exactly), m_* from g*
    and M_P; SM CP bound with 16 pi (BDP eq. 31). M_1 >= 6.5e8 GeV at kappa = 1; 1.5e10-1.3e11 GeV over
-   m_sol <= m~_1 <= m_atm. PS covers it; LR (M_I = 2.8e9) needs weak washout. Open: scatterings,
+   m_sol <= m~_1 <= m_atm. PS covers it; LR (M_I = 2.9e9) needs weak washout. Open: scatterings,
    flavour effects, dynamical initial abundance.
 
 ## Round 3 (in order)
@@ -136,7 +136,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 2. [x] Left-right Yukawa running between M_I and M_GUT (Part Y). The bidoublet theory's one-loop matrix RGE is
    derived, not quoted: the general Machacek-Vaughn formula over every component (checked on the SM's matrix RGE)
    fixes the reduced form exactly. Matrix SM running to M_I, symmetric matching (<Phi> = diag(k1, 0)), left-right
-   running to M_GUT (the four couplings meet there: a check). (m_b - m_tau)/m_b at M_GUT: -0.60 -> -0.41.
+   running to M_GUT (the four couplings meet there: a check). (m_b - m_tau)/m_b at M_GUT: -0.60 -> -0.42.
    Fix: the fits had dropped one physical phase (the overall phase of M_d against M_u): 9 unknowns, 19 model
    parameters. Fits run in parallel (fork), with cross-seeding and kicks.
 2b. [x] A reliable neutrino search. The type I + II mixture is now projective, M_nu ~ cos(theta) K^ + sin(theta)
@@ -257,7 +257,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
            T7's band in every viable draw; proton passes in all, neutrino floor in 83 %. The inert doublet's splitting
            window: k126 k10^2 in 2e-6-0.1. PQ quality: no PQ-breaking operator below dimension 9-15. Higgs: lambda_SM(M_I)
            = +0.0001 needed, from three unfixed quartics.
-       [~] (g) Toward a prediction. Done: the vacuum condition lambda_SM(M_I) > 0 bounds m_h, M_t and M_15 (T15g).
+       [x] (g) Toward a prediction (tested: no principle fixes the quartics, see Phase 6). Done: the vacuum condition lambda_SM(M_I) > 0 bounds m_h, M_t and M_15 (T15g).
            Open: a principle that fixes the quartics (e.g. lambda(M_I) = 0
            at the scale where it is already ~0, which would predict m_h; T6 says the theory does not impose it), the
            discrete gauge symmetry for PQ quality and whether it also fixes the PQ singlet's coupling, the holomorphic
@@ -275,8 +275,8 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
       lambda_HS^2/4 lambda_S > 0. Higgs row now a one-sided test: m_h >= 125.15 +/- 0.96 GeV (+0.05 sigma), M_t <=
       172.60 GeV (+0.09 sigma), M_15 <= 1.38 M_I. Error: a one-loop threshold (123.2 GeV) and T7's band (123.0-126.4).
-- [ ] Still open in the potential: the 126 share f, and the inert doublet's neutral splitting (k126 k10^2 window only):
-      item A4 of the triage below.
+- [x] The 126 share f and the inert doublet's neutral splitting: windows, not values (item A4 of the triage below, tightened by
+      the quartic running).
 - [x] The GUT-scale thresholds from the potential (T15h): T9-T11's couplings with the (15,2,2) tuned light (fixes the
       126's cubic); 384 viable of 300000. tau_p 1.5e33 / 6.9e34 / 1.7e36 yr (1/6, 1/2, 5/6), +-3.5 in ln tau (T7: +-7.3),
       63 % pass Super-K (+0.30 sigma). M_I rises (median 1.5e11 GeV): vacuum in 33 %, all of them also pass the proton;
@@ -290,8 +290,42 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 - [x] The inert doublet's quartics (T15i, Hambye et al. 2009): mass 573-1776 GeV over |lambda| <= 1; LZ 2024 caps
       |lambda_L| < 0.013 (573 GeV) to 0.068 (1776 GeV); charged splitting 358 MeV-10 GeV, c tau 6.3 mm at the radiative
       floor (disappearing track); Delta T <= 0.002, M_W moves <= 0.9 MeV: Part M2 unchanged.
-- [ ] Still open for the inert doublet: its gauge one-loop scattering at lambda_L = 0 and the disappearing-track reach
-      (item A1 below); a principle that fixes lambda_3, lambda_4 (kind D).
+- [x] The inert doublet's gauge one-loop scattering at lambda_L = 0 and the disappearing-track reach: done (item A1 below).
+- [x] A principle that fixes the inert doublet's lambda_3, lambda_4: tested, and none of the candidates does (theory sim,
+      `theory/ps15_inert_theory.py`, expected output in `results/theory/`; one-loop betas for the five quartics derived from
+      the general Machacek-Vaughn formula and checked to 1e-12 against the closed forms and, for the SM, its known beta).
+      P0 (bounded below and perturbative from the doublet's mass to M_I): 114 of 359 grid points survive, lambda_2 in
+      0.05-0.2. P1 (criticality lambda_1(M_I) = 0, Part L's principle at PS+15's own scale): the doublet always raises
+      lambda_1(M_I) by at least 0.0094 (the measured mass needs -0.00015), so criticality predicts m_h <= 122.33 GeV, 3.0 sigma
+      below the measured 125.20 at best: excluded with the doublet present. P2 (infrared attraction from M_I to 1 TeV): the
+      spreads of lambda_2, 3, 4 do not shrink (0.90, 1.00, 2.00 -> 0.86, 1.45, 1.67): nothing is forgotten. So lambda_3 and
+      lambda_4 stay a computed region, not a prediction. Found on the way: the doublet lowers T15g's Higgs bound by
+      at least 2.8 GeV (it raises lambda_1 along the flow), which is not yet folded into the PS+15 Higgs row (new item below).
+- [x] The doublet's running folded into T15g's Higgs-mass bound (theory sim, one loop above the doublet's mass): the
+      vacuum condition lambda_1(M_I) > 0 now reads m_h >= 122.33 GeV or lower over the 114 allowed points, against 125.16
+      without the doublet, so the measured 125.20 passes by at least 3.0 sigma instead of +0.05. Not yet carried into
+      Part M2's PS+15 row or the unified sim (those still print the doublet-free bound; one-loop doublet effect only).
+- [x] A principle that fixes PS+15's quartics (lambda_H, lambda_S, lambda_HS; T15g): the full quartic running above M_I is
+      built and tested; no principle fixes them, but the region is far smaller than assumed. Theory sim part 2
+      (`theory/ps15_quartics_theory.py`, `results/theory/ps15_quartics_theory.txt`; jax): the bidoublet (1,2,2) and the
+      126's triplet (10bar,1,3), 64 real fields, 21 gauge generators, seven quartics (the bidoublet's, one portal, and the
+      five of Delta: Sym^2(10 x 3) holds exactly five SU(4) x SU(2)_R irreps, and the pairing pool's rank is five). The
+      engine is the general Machacek-Vaughn formula applied to the potential itself, checked against the Standard Model's
+      beta_lambda (9e-16), the inert doublet's tensor derivation, the SU(2)_L group factor 9/8 and the representation (hypercharge
+      annihilates the neutral component); the seven-invariant set is closed under the flow to 1e-14.
+      Results (one loop, gauge couplings from the unified sim's alpha_GUT, f = 0, the 15 and inert doublet left out):
+      (Q0) perturbativity and boundedness from M_I to M_GUT allow |lambda_i| <~ 0.1: of starts bounded below at M_I, all
+      survive at w = 0.05, 239 of 241 at 0.1, 153 of 268 at 0.2, 19 of 259 at w = 0.5 and 0 of 258 at w = 1.0. The box
+      |lambda| <= 1 that T9-T15 assume for the 210's couplings is five to ten times too large for the sector above M_I
+      (the 126's triplet has 60 real components). (Q1) all quartics zero at M_GUT: the flow runs away at 3.50e+12 GeV, above
+      M_I: excluded. (Q2) all quartics zero at M_I (criticality for the whole sector): bounded below at M_GUT, but the
+      inert doublet already excludes criticality (part 1). (Q3) attraction: the M_GUT values of the Delta quartics D2-D5 are
+      pinned to 0.05-0.15 whatever the M_I values (the flow up contracts); a downward flow from a small UV box never lands
+      in the allowed region (0 of 591), so the UV boundary values are fixed, not the IR ones. lambda_SM(M_I) over the
+      allowed region (w = 0.1): 1/6, 1/2, 5/6 quantiles +0.0084, +0.042, +0.079; 82 % of it clears the bound 0.0094 that the
+      inert doublet puts on it. Conclusion: the vacuum's one condition is met by most of the allowed region, nothing fixes a
+      point in it, and the principle that would is a statement about the UV boundary at M_GUT (D2-D5 narrow), to be tested
+      against SO(10)'s relations among the 126's quartics, which the repository does not have.
 
 ## Round 6: does every stage lock into the next? (a consistency audit)
 The algorithm runs in one pass, but a pass is only meaningful if every stage reads the same physics as the stages it
@@ -313,10 +347,10 @@ takes from. This round checks the handoffs, not the physics inside each Part.
    own Part D. Part W states that it uses Part L's Higgs mass (the SM-to-M_P hypothesis's M_W) and that the PDG
    average is also Part L's matching input; stale audit findings are resolved.
 Still open, in order:
-6. [ ] 3-3-1 as a complete hypothesis: its own running from the 3-3-1 scale (matching 1/alpha_Y = 1/alpha_X + beta^2/alpha_L
+6. [~] 3-3-1 as a complete hypothesis (running done; the rest is item A7 below): its own running from the 3-3-1 scale (matching 1/alpha_Y = 1/alpha_X + beta^2/alpha_L
    for the hypercharge, the Landau-pole limit for each beta), its proton, neutrino and dark sectors, and a scorecard
    column; or a stage that embeds it in a unified group. Until then its family number is not credited.
-7. [ ] f_a from a PQ-charged potential instead of f_a = M_I, so the axion (Part V) and the neutrinos (Part Y4) read
+7. [x] (Superseded: the SO(10) sim's Part V2, see item A6 below.) f_a from a PQ-charged potential instead of f_a = M_I, so the axion (Part V) and the neutrinos (Part Y4) read
    one B - L / PQ scale; at Y4's v_R (~1e13 GeV) the same identification overcloses post-inflation.
 8. [x] Fold the scorecard's conditions into Part M's chi^2 machinery (with theory errors), so the two judges agree:
    Part M with theory errors lets SM criticality survive (2.95 sigma), Part U fails it (3.3 sigma, input errors).
@@ -325,12 +359,12 @@ Still open, in order:
    with its best chi^2 over three unknowns; proton decay where it passes is a one-sided limit with T7's threshold band
    as +-1 sigma in ln tau; fails with no error model are hard fails, kept apart; M_W and sin^2 theta_eff are shared
    tests, at the measured m_h except for the SM to M_P. Result: the two judges agree on every hypothesis; only PS+15
-   survives (chi^2 1.0, 3 dof, 0.3 sigma; the SM to M_P also fails the baryon asymmetry, so its Higgs row no longer
+   survives (chi^2 1.0, 4 dof, 0.1 sigma; the SM to M_P also fails the baryon asymmetry, so its Higgs row no longer
    decides it). Its own tests (since T15h, over the potential's GUT spectrum): the Higgs bound -0.3 sigma, proton decay +0.3 sigma.
    The inert doublet's oblique correction: computed in T15i, below M_W's error. The neutrino fits with the (15,2,2)
    split: in the open list below.
-9. [ ] Part Y's neutrino fits at the LR+D chain's own scales (its neutrino row stays open until then), and the SO(10)
-   sim's family bound with "no Landau pole below M_P" in place of asymptotic freedom.
+9. [x] Part Y's neutrino fits at the LR+D chain's own scales, and the SO(10) sim's family bound with "no Landau pole
+   below M_P" in place of asymptotic freedom (done: items A2 and A3 below).
 
 ## Later
 - GUT and superpartner thresholds beyond tree level.
@@ -348,10 +382,19 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
 3. [x] Part Y's neutrino fits at the LR+D chain's own scales (Round 6, item 9). *Done: at M_I = 3.2e10 GeV the
    type-I + II fits exist (28, M_R/M_I = 18 to 63), but they need v_R >= 8.3e10 GeV for a perturbative Y126 against the
    chain's 5.6e10 GeV: LR+D misses by a factor 1.5 (LR: >= 3600), so it fails the neutrinos narrowly.*
-4. [~] The light Higgs's 126 share f and the inert doublet's neutral splitting as computed functions of the potential's
-   couplings, with the neutrino fits redone over the (15,2,2) split (T15d's components) instead of at M_15 = M_I.
-   *Computed as a trade, not a prediction: f follows from one quartic of the potential, and the fits need f <= 3.4e-5;
-   which value the quartic takes is a kind-D question (below).*
+4. [x] The light Higgs's 126 share f, as a computed function of the potential (T15b's table: f = delta^2/(delta^2 + M_15^4),
+   delta = 0.866 lambda v_R^2, from the one quartic PQ allows): the neutrino fits' f <= 3.4e-5 needs lambda = 0.0011 at M_15 =
+   M_I, 0.0039 at 1.8 M_I, 0.046 at 5.6 M_I, 0.17 at 10 M_I. The new quartic running (theory sim part 2) shrinks the allowed
+   |lambda| from T15b's box of 1 to about 0.1 for the couplings of that sector, so the window closes at M_15 ~ 6-10 M_I instead
+   of ~ 25 M_I, and only r = 1 keeps the vacuum stable (T15b's own column). Assumption stated: the mixing quartic is not one of
+   the seven that the engine runs (it involves the 10 and the 126's (15,2,2)); the bound is carried over as a class, not
+   computed for it. What stays a trade: lambda = 0.0011 is inside the allowed region but nothing predicts it. The inert
+   doublet's neutral splitting (k126 k10^2 window) likewise stays a window, not a value. The neutrino fits are now redone at each (15,2,2) mass
+   (theory sim part 3, `theory/ps15_neutrino_refit.py`, `results/theory/ps15_neutrino_refit.txt`; the full search at M_I(r) for
+   r = 10^(k/4), about twelve minutes each): 62, 52, 53, 49 and 62 type-I+II fits (type I: none, as at r = 1) at r = 1, 1.8, 3.2, 5.6,
+   10, and T15b's test on them needs lambda = 0.0011, 0.0038, 0.0123, 0.0523, 0.1673 against the old table's 0.0011, 0.0039, 0.014,
+   0.046, 0.17: the table's shortcut (fits at r = 1 only) was good to 12 %, and the window is unchanged (|lambda| <= 0.1 closes it
+   near r = 6-7, |lambda| <= 1 near 25).
 5. [x] The Z-pole pseudo-observables Gamma_Z, R_l, R_b, sigma_had (Part W), from a published parametrization.
    *Done (Part W, Freitas 2014's full fermionic two-loop fit): all five within 1 sigma of LEP/SLD.*
 6. [x] f_a from the PQ charges in the main script (the sim's Part V2), retiring f_a = M_I there (Round 6, item 7).
@@ -362,6 +405,55 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    (+1/sqrt3 by a factor 1.3 at worst); beta = sqrt3 needs M < 3.6 TeV. The proton, neutrino and dark sectors need
    fields or discrete symmetries 3-3-1 does not contain: kind B (new content) and D (which symmetry), so it stays off
    the scorecard.*
+   *Extension attempt (theory/ps331_extension.py, results/theory/ps331_extension.txt; nothing fitted): with M_GUT at the
+   PS+15 value, SU(3)_C and SU(3)_L meet only if colour-neutral content adds db_L = 5.6 (any M_331 from 1 to 30 TeV).
+   The minimal menu (sextet, octet, lepton triplets, adjoint fermion, triplet scalar, each once) gives 5.0: no closure;
+   it takes ~17 Weyl-triplet equivalents. Negative result: 3-3-1 plus minimal multiplets does not unify, so a
+   parameter-free completion needs a different embedding (e.g. trinification with SU(3)_R), not yet built.*
+   *Trinification tried (theory/ps331_trinification.py): complete 27s have b_C = b_L, so the gap never closes; the
+   best split (2 extra L-triplets per family, coloured piece heavy) gives +2.0 of the needed +5.6, and the rest would
+   take ~7 light scalar 27s. Negative again: neither route gives a parameter-free 3-3-1 completion. Both attempts
+   are one-loop, C=L only; U(1)_X matching (1/alpha_X = (4/3)/alpha_G for X = T3R + beta T8R) was not reached.*
+   *In the sim: the 3-3-1 completion bookkeeping (minimal menu, trinification, SU(6)) is now Part T16 of
+   sims/so10_flavour.py, computed with its own chains, at one and two loops (gauge two-loop terms from chain_b, Yukawa terms not included): two loops move the needed extra triplets from 16.9 to 16.1 and the SU(6) solution from n = 22 to 21 (M_GUT 6.9e12 GeV), so the verdict does not change. The quartic engine (jax, ~3 min), the
+   inert-doublet theory and the neutrino refit (~1 h) stay in theory/ and CI (STUR_THEORY=1): they need jax and
+   hours, which the dependency-free sim does not.*
+   *SU(6) embedding tried (theory/ps331_su6.py): Q traceless fixes X = (1/3)diag(1,1,1,-1,-1,-1) on the 6, so
+   1/alpha_X = (4/3)/alpha_G is a prediction, and M_331 and M_GUT are both solved (one loop, nothing fitted).
+   A solution exists only for n >= 22 extra light colourless L-triplet Weyl fermions, and then M_GUT = 6e12-1e13 GeV,
+   three orders below the proton-decay bound for gauge-mediated decay. Negative: no SU(6) completion with sane content.*
+9. [x] SU(5) with an adjoint fermion 24_F (Bajc-Senjanovic), tried as a replacement for the failed 3-3-1 completions
+   (theory/su5_24f.py, results/theory/su5_24f.txt; two loops, gauge terms only, nothing fitted). With the colour octet
+   and weak triplet at a common mass the unification conditions have no solution (best residual 5.4 in 1/alpha). With
+   M_8 free there is a one-parameter family: M_3 = 50 GeV to 1e7 GeV fixes M_8 = 1.7e8 to 2e13 GeV and
+   M_GUT = 4.4e15 down to 2.8e14 GeV. The proton rules every point out: tau_p(e+ pi0) is 9.8e33 years at best (M_3 = 50 GeV)
+   against 2.4e34, falling as M_3 rises. With the heavy X, Y vectors' MS-bar matching constants (T = 5, 3, 2; no free
+   number) the best point is 1.2e34 years at M_3 = 50 GeV: the constants move the lifetime by only 25%, so a factor 2
+   remains. Negative but close; a weak triplet fermion at 50 GeV is also probably excluded by colliders (not checked).
+   Heavy scalars and fermions at M_GUT add no constant at their own mass. Not yet in the sim.
+10. [~] Split supersymmetry (theory/split_susy.py, results/theory/split_susy.txt; two loops, gauge terms only, nothing
+   fitted): gauginos and Higgsinos at M_f, sfermions and the second Higgs doublet at M_S >= M_f, SU(5) vectors with their
+   MS-bar constants. Unification holds on a one-parameter family (M_f = 100 GeV: M_S = 5.6e8, M_GUT = 3.7e16; 1 TeV:
+   1.3e5, 2.4e16) and no solution exists for M_f above about 1.5 TeV. The proton passes everywhere (dimension six, tau_p
+   2.5e37 to 3.8e36 years; dimension five is suppressed by the heavy sfermions). The one parameter is pinned if the
+   Higgsino is the dark matter: freeze-out of a Dirac doublet at the measured Omega_c h^2 gives M = 1183 GeV, so
+   M_S = 6.8e4 GeV, M_GUT = 2.3e16 GeV, 1/alpha_GUT = 26.0, tau_p = 3.3e36 years: the first candidate here that passes
+   unification and the proton with nothing fitted. Open: the freeze-out is tree-level (no Sommerfeld or gaugino mixing,
+   which move the Higgsino mass), the gauginos are taken degenerate with the Higgsinos, the Higgs mass (needs tan beta, a new
+   unknown), neutrino masses, axion/PQ and the d = 5 operators are not tested, and the gluino at 1.2 TeV against the LHC
+   limit is not checked. Not yet in the sim, so not on the scorecard.
+   *Tested next (theory/split_susy_checks.py, results/theory/split_susy_checks.txt; STUR_THEORY=1, about four minutes):
+   (1) The degenerate gluino fails: at 1.2 TeV it is excluded by ATLAS's long-lived R-hadron search (m > 2.2 TeV,
+   arXiv:2502.06694). With wino and Higgsinos at the dark-matter mass 1183 GeV and the gluino free, unification still
+   closes: M_g = 2.2 TeV gives M_S = 1.7e7 GeV, M_GUT = 1.9e16 GeV; 3 TeV: 2.5e8, 1.7e16; 5 TeV: 2.1e10, 1.5e16.
+   (2) The Higgs mass: lambda_SM(M_S) from the measured m_h and the SM running fixes cos^2(2 beta) and so tan beta
+   (2.0 at 2.2 TeV, 1.6 at 3 TeV, 1.2 at 5 TeV); at M_g = 10 TeV lambda(M_S) is negative and no tan beta reaches it, so
+   the gluino window is 2.2 TeV to about 6 TeV, a prediction. The light gauginos' effect on lambda between M_h and M_S
+   is neglected (their couplings depend on tan beta; Giudice-Romanino's split-SUSY RGEs not implemented). (3) Dimension
+   five: p -> K+ nubar at M_S >= 1.7e7 GeV is 2e38 years or more (limit 5.9e33), no triplet shift needed (k = 1); only
+   the degenerate case needs k = 1.5. (4) Sensitivity: a 10% shift in the Higgsino mass moves M_S by a factor 3-4 and M_GUT
+   by 1%. Still open: neutrino masses (SU(5) has none: a seesaw adds unknown right-handed masses), the axion and PQ sector,
+   Sommerfeld/mixing in the freeze-out, and wino/Higgsino disappearing-track limits at 1.2 TeV (not checked).*
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*
@@ -381,3 +473,46 @@ quartics (the Higgs mass, lambda_3 and lambda_4 of the inert doublet, the heavy 
 tuned (the inverse sim's proton floor); the discrete gauge symmetry for PQ quality. Each is stated as an assumption or
 scanned as an unknown, and the predictions are given as bands or floors over it. The top-mass error behind the
 proton floor closes only with a better measurement of M_t.
+
+## Audit fixes (December 2026)
+Found by re-running every sim in full and reading the documents against the expected outputs. The numbers they quote had
+drifted from the outputs (proton lifetimes after Q1b, the bottom-tau mismatch, a stale `--certify` report), and one
+website number was wrong in the generator. The prose is now corrected; these items stop it drifting again.
+1. [x] Pin the documents to the outputs: `tests/test_docs.py` (a second, no simulation) ties the README's Part T5 table and
+   scorecard proton row, the bottom-tau mismatch (README, ROADMAP, llms.txt), llms.txt's Part L line, this file's joint chi^2 line and the certified report's header counts to the lines that print them. Each
+   case was a real mismatch; it fails when the old mistake is put back.
+2. [x] The SO(10) sim's report prints the LR+D chain's own-scale neutrino fits (type I: 0 fits, best chi^2 140; types
+   I + II: 28 fits, M_R/M_I 18.4 to 62.6, v_R >= 8.3e10 GeV against the chain's 5.6e10: a factor 1.47). The expected output,
+   `sims/so10_flavour.diff` and the unified and inverse builds are regenerated (the latter two unchanged), and
+   `tests/test_docs.py` ties the README and ROADMAP claims to the new lines.
+3. [x] Tie every number on the sim cards to the output that prints it: `tools/sim_values.py` holds one regular expression per
+   number (82: 50 on the so10_flavour card, 16 each on the unified and inverse cards, which had no mark at all before the
+   `data-unified` and `data-inverse` spans), each span is `<span data-sim=NAME data-key=KEY>`, and
+   `tests/test_docs.py` fails if a span differs from what its rule captures (the old test only asked that the text appear
+   somewhere, which let a wrong "0.4" pass). `python3 tools/sim_values.py` rewrites the spans after an expected output
+   changes. Checked: it fails on a reintroduced 0.4 margin and on a wrong fit count; the rendered page is unchanged.
+4. [x] `llms.txt` is generated: `tools/build_llms.py` holds a short template whose every number is a placeholder read by
+   a regex from an expected output (Part L, T5 chains, PS+15, the inverse floor, eta_B, M_W and so on); the ~150 typed
+   numbers (94 lines) are gone, the detail lives in README.md. `python3 tools/build_llms.py` rewrites it, and
+   `tests/test_docs.py` fails if the file differs from the build.
+5. [x] The certified report's body is compared, not only its header counts: `tests/test_docs.py` requires that it differ
+   from the plain report only in the certificate section, the stage lists (+ `survey_certificates`), the model-graph
+   line and the timing. Checked: a changed age digit fails it. (Running `--certify` in CI itself takes about 50
+   minutes; regenerate the committed report when the model changes, and the test says when it is stale.)
+6. [x] The unification sigmas are quoted to one decimal where Part U prints them (78.8 and 78.5): README, the scorecard
+   table and the page (`jt.smU`, `jt.smB`); a test ties them to Part U.
+7. [x] Independent review of Parts T9 to T13, as far as it can be done inside the repository. `tools/review_t9.py`,
+   `review_t10.py` and `review_t13.py` (numpy; run by `tests/test_review.py`, skipped without numpy) rebuild the
+   potentials from the invariants' definitions by einsum, with no code shared with the sim:
+   - T9: the full 210 x 210 Hessian at the Pati-Salam vev has 24 massless modes (45 - 21 generators), and its spectrum is
+     exactly the sim's six multiplet masses with multiplicities 1, 15, 45, 45, 80 and the 24 Goldstones (= 210);
+     agreement 1e-15 at random couplings. The vacuum is stationary in all 210 directions.
+   - T10 and T11: the five 126 bilinears (norm, cubic, D, E, F) on the 252 five-forms agree element by element with the
+     sim's index-bookkeeping matrices, at the Pati-Salam vev (exactly) and at the left-right vev (1e-13); the 10's A_ij
+     is diag(0 x 6, 6 x 4) v^2.
+   - T13: at a two-component vacuum the full Hessian has 30 massless modes (45 - 15) and its sorted spectrum equals the
+     sim's block-diagonalized 3221 masses (complex multiplets counted twice) to 6e-15; the sim's mu^2 and eta from its
+     two plane conditions equal the least-squares solution of all 210 stationarity equations.
+   Not done: a comparison with a published spectrum (for example Bertolini, Di Luzio and Malinsky's formulas), which
+   needs their parametrization of the potential and the paper at hand; what is now checked is that the sim computes
+   the potential its comments define.

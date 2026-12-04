@@ -1,0 +1,168 @@
+"""The numbers on the website's sim cards, each tied to the expected output that prints it.
+
+Every number on a card is a span  <span data-sim="NAME" data-key="KEY">text</span>.  RULES[NAME][KEY] is a regular
+expression with one group, searched in that sim's expected output (whitespace collapsed to single spaces); the span's
+text must equal what it captures. A typed value that drifts from the output therefore fails, not just a value that is
+missing from it.
+
+    python3 tools/sim_values.py           rewrite every span from its rule (after the expected outputs change)
+    python3 tools/sim_values.py --check   exit 1 if any span disagrees (tests/test_docs.py does this)
+"""
+import os
+import re
+import sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
+         "unified": "results/unified/so10_ps15.txt",
+         "inverse": "results/inverse/so10_ps15_inverse.txt"}
+SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
+
+_N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
+_TWO_LOOP = rf"Two loops: M_I = ({_N}) GeV, M_GUT = ({_N}) GeV, 1/alpha_GUT = [0-9.]+ \(one loop: {_N}, {_N}"
+_HB = rf"m_h >= ([0-9.]+) \+/- ([0-9.]+) GeV at M_I = {_N} GeV \(M_t"
+_TAU3 = r"tau_p \(1/6, 1/2, 5/6 of the potentials\): ({n}), ({n}), ({n}) years".format(n=_N)
+
+RULES = {
+    "so10_flavour": {
+        "ps15.MI": _TWO_LOOP.replace("(" + _N + ") GeV, M_GUT = (" + _N + ")", "(" + _N + ") GeV, M_GUT = " + _N) + r"\)\. Proton: p -> e\+ pi0 in",
+        "ps15.MGUT": _TWO_LOOP.replace("M_I = (" + _N + ") GeV, M_GUT = (" + _N + ")", "M_I = " + _N + " GeV, M_GUT = (" + _N + ")") + r"\)\. Proton: p -> e\+ pi0 in",
+        "ps15.tau": rf"Proton: p -> e\+ pi0 in ({_N}) years against",
+        "ps15.fits": r"(\d+) type I \(\+ II\) fits \(17",
+        "c331.need": r"M_331 = 3e\+03 GeV: db_L = ([0-9.]+)",
+        "c331.menu": r"each once\) gives ([0-9.]+): no closure",
+        "c331.n": r"At two loops: .*?first holds for n = ([0-9]+):",
+        "c331.mgut": r"At two loops: .*?M_GUT = ([0-9.e+]+) GeV\.",
+        "s17.mh": r"M_h = ([0-9]+) GeV \(freeze-out of a Dirac doublet",
+        "s17.lo": r"hold together for M_g from ([0-9.]+) TeV up to",
+        "s17.hi": r"TeV up to ([0-9]+) TeV \(the next tried",
+        "s17.ms": r"2\.20e\+03 ([0-9.e+]+) [0-9.e+]+ [0-9.]+ [0-9.]+ [0-9.]+ [0-9.]+ ",
+        "s17.mgut": r"2\.20e\+03 [0-9.e+]+ ([0-9.e+]+) [0-9.]+ [0-9.]+ [0-9.]+ [0-9.]+ ",
+        "s17.tb": r"2\.20e\+03 [0-9.e+]+ [0-9.e+]+ [0-9.]+ [0-9.]+ ([0-9.]+) [0-9.]+ ",
+        "s17.d5": r"2\.20e\+03 [0-9.e+]+ [0-9.e+]+ [0-9.]+ [0-9.]+ [0-9.]+ [0-9.]+ ([0-9.e+]+) ",
+        "ps15.lam": r"the measured mass needs lambda_SM\(M_I\) = ([+-][0-9.]+) at M_I",
+        "dm.mass": r"Mass for all of Omega_c: (\d+)-\d+ GeV",
+        "hb.bound": _HB.replace("([0-9.]+) \\+/- ([0-9.]+)", "([0-9.]+) \\+/- [0-9.]+", 1),
+        "hb.err": _HB.replace("([0-9.]+) \\+/- ([0-9.]+)", "[0-9.]+ \\+/- ([0-9.]+)", 1),
+        "hb.pull": r"measured [0-9.]+ \+/- [0-9.]+: ([+-][0-9.]+) sigma above",
+        "hb.mt": r"M_t <= ([0-9.]+) GeV \([0-9.]+ with the threshold\)",
+        "hb.r15": r"needs M_15 <= ([0-9.]+) M_I",
+        "hb.loop": r"\|delta lambda\| <= 1/16 pi\^2 = [0-9.]+\): m_h >= ([0-9.]+) GeV",
+        "hb.gut": r"the bound rises to ([0-9.]+) \+/- [0-9.]+ GeV and the measured mass sits",
+        "hb.gut.err": r"the bound rises to [0-9.]+ \+/- ([0-9.]+) GeV and the measured mass sits",
+        "hb.gut.pull": r"the measured mass sits ([-+0-9.]+) sigma from it",
+        "ax.fa": r"strong CP open : the minimal PQ content's axion has f_a <= (\d+) GeV",
+        "ax.NDW": r"after inflation N_DW = (\d+) leaves stable",
+        "ax.iso": r"allows at most ([0-9.e-]+) of",
+        "flav.nsym": r"physical parameters (\d+) \(proved\): 0 prediction",
+        "flav.n15": r"(\d+) of those make relations",
+        "flav.n81": r"(\d+) classes fitted, 0 within 3 sigma",
+        "flav.miss": r"the closest misses by ([0-9.]+) sigma \(1 relation",
+        "fam.range": r"leaves (\d+ to \d+):",
+        "win.r": r"Window with \|lambda\| <= 1 \(T9's box\): r = (\d+-\d+)",
+        "tune.doublet": r"doublet ([0-9.e-]+), \(15,2,2\) [0-9.e-]+, inert doublet [0-9.e-]+\.",
+        "tune.152": r"doublet [0-9.e-]+, \(15,2,2\) ([0-9.e-]+), inert doublet [0-9.e-]+\.",
+        "tune.inert": r"doublet [0-9.e-]+, \(15,2,2\) [0-9.e-]+, inert doublet ([0-9.e-]+)\.",
+        "dd.thresh": r"Delta m > (\d+) keV",
+        "pq.dim": r"below dimension (\d+) \(f_a",
+        "gut.viable": r"300000 points: \d+ with a viable 210, (\d+) with the 126 and 10 too",
+        "gut.draws": r"(\d+) points: \d+ with a viable 210",
+        "gut.lo": _TAU3.replace("({n}), ({n}), ({n})".format(n=_N), "(" + _N + "), " + _N + ", " + _N),
+        "gut.med": _TAU3.replace("({n}), ({n}), ({n})".format(n=_N), _N + ", (" + _N + "), " + _N),
+        "gut.hi": _TAU3.replace("({n}), ({n}), ({n})".format(n=_N), _N + ", " + _N + ", (" + _N + ")"),
+        "gut.pass": r"(\d+) % of viable potentials pass",
+        "m2.chi2": r"SO\(10\) via PS\+15 \d+ [0-9.e+]+ \d+ [0-9.]+ ([0-9.]+) ",
+        "m2.hmargin": r"a margin of (-?[0-9.]+) sigma; proton decay",
+        "m2.pmargin": r"ln tau within \+-3\.5, a margin of ([0-9.]+) sigma",
+        "t14.vR": r"v_R <= ({n}) GeV everywhere on the family".format(n=_N),
+        "t14.short": r"Short by (\d+ times) at the floor",
+    },
+    "unified": {
+        "MI": _TWO_LOOP.replace("(" + _N + ") GeV, M_GUT = (" + _N + ")", "(" + _N + ") GeV, M_GUT = " + _N),
+        "MGUT": _TWO_LOOP.replace("M_I = (" + _N + ") GeV, M_GUT = (" + _N + ")", "M_I = " + _N + " GeV, M_GUT = (" + _N + ")"),
+        "tau": rf"p -> e\+ pi0: tau = ({_N}) years at M_I",
+        "limit": rf"against Super-K's ({_N}) \(A_L",
+        "rK": r"nubar K\+ and nubar pi\+ at ([0-9.]+) and [0-9.]+ times",
+        "rPi": r"nubar K\+ and nubar pi\+ at [0-9.]+ and ([0-9.]+) times",
+        "fits": r"misses by \d+ sigma \(Part T15\); (\d+) type I \(\+ II\) fits",
+        "dlo": r"Dirac CP phase delta between (\d+) and \d+ deg",
+        "dhi": r"Dirac CP phase delta between \d+ and (\d+) deg",
+        "mass": r"all of Omega_c h\^2 = 0\.12 at M = (\d+) GeV",
+        "axion": r"isocurvature lets the axion be at most ([0-9.e-]+) of the dark matter",
+        "chi2": r"\(inputs\), ([0-9.]+) \(with theory\) for 4 degrees",
+        "hbound": r"m_h >= ([0-9.]+) \+/- [0-9.]+ GeV at M_I",
+        "mt": r"M_t <= ([0-9.]+) GeV \([0-9.]+ with the threshold\)",
+        "hgut": r"the bound rises to ([0-9.]+) \+/- [0-9.]+ GeV and the measured mass sits",
+        "median": rf"Part T15h, section 5\): median ({_N}) years",
+    },
+    "inverse": {
+        "MI": rf"M_I = ({_N}) GeV, M_GUT = {_N} GeV, 1/alpha_GUT = [0-9.]+ \(two loops",
+        "MGUT": rf"M_I = {_N} GeV, M_GUT = ({_N}) GeV, 1/alpha_GUT = [0-9.]+ \(two loops",
+        "ainv": r"1/alpha_GUT = ([0-9.]+) \(two loops; the \(15,2,2\)",
+        "dlntau": r"ln tau_p \+/- ([0-9.]+):",
+        "mu0": rf"mu_0 = ({_N}) GeV \(M_t \+- 1 sigma: {_N}-{_N}\)",
+        "mu0band": rf"mu_0 = {_N} GeV \(M_t \+- 1 sigma: ({_N}-{_N})\)",
+        "floor": rf"so M_I >= ({_N}) GeV \(",
+        "tau_c": rf"tau\(p -> e\+ pi0\) >= ({_N}) years at the central M_t",
+        "hyperk": rf"Hyper-K \(one tank, 10 years\) reaches ({_N}) years in e\+ pi0",
+        "tau_m1": rf">= ({_N}) at M_t - 1 sigma",
+        "nowindow": rf"without the data's window the same potentials reach ({_N})\.",
+        "rK": r"tau\(p -> nubar K\+\)/tau\(e\+ pi0\): ([0-9.]+) \+/-",
+        "rPi": r"tau\(p -> nubar pi\+\)/tau\(e\+ pi0\): ([0-9.]+) \+/-",
+        "fits": r"Dirac CP phase delta \(PMNS\): \d+-\d+ deg over (\d+) fits",
+        "dlo": r"The fits leave the Dirac CP phase between (\d+) and \d+ deg",
+        "dhi": r"The fits leave the Dirac CP phase between \d+ and (\d+) deg",
+    },
+}
+
+
+def extract(name):
+    """{key: text} for one sim: every rule applied to its expected output; a rule that does not match is an error."""
+    with open(os.path.join(ROOT, FILES[name]), encoding="utf-8") as fh:
+        flat = re.sub(r"\s+", " ", fh.read())
+    out = {}
+    for key, rx in RULES[name].items():
+        m = re.search(rx, flat)
+        if not m:
+            raise LookupError(f"{name}/{key}: rule matches nothing in {FILES[name]}: {rx}")
+        out[key] = m.group(1)
+    return out
+
+
+def page(path=None):
+    with open(path or os.path.join(ROOT, "index.html"), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def mismatches(html):
+    """(name, key, shown, printed) for every span that disagrees with its rule, and every span without a rule."""
+    want = {n: extract(n) for n in RULES}
+    bad = []
+    for m in SPAN.finditer(html):
+        name, key, shown = m.groups()
+        if name not in want or key not in want[name]:
+            bad.append((name, key, shown, None))
+        elif want[name][key] != shown:
+            bad.append((name, key, shown, want[name][key]))
+    return bad
+
+
+def rewrite(html):
+    want = {n: extract(n) for n in RULES}
+    return SPAN.sub(lambda m: m.group(0) if m.group(1) not in want or m.group(2) not in want[m.group(1)] else
+                    f'<span data-sim="{m.group(1)}" data-key="{m.group(2)}">{want[m.group(1)][m.group(2)]}</span>', html)
+
+
+if __name__ == "__main__":
+    path = os.path.join(ROOT, "index.html")
+    html = page(path)
+    if "--check" in sys.argv:
+        bad = mismatches(html)
+        for b in bad:
+            print("MISMATCH", b)
+        sys.exit(1 if bad else 0)
+    new = rewrite(html)
+    if new != html:
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(new)
+    print(f"{len(SPAN.findall(new))} spans, {sum(len(v) for v in RULES.values())} rules")

@@ -78,7 +78,7 @@ has no stated reason. Part M tests each against every combination of
 the conditions the other parts impose (gauge unification, b-τ unification, the Higgs mass):
 
 * **SM up to M_P** has no unknowns, so every condition is a prediction, and it misses each one:
-  unification by 79σ, b-τ by 79σ, the Higgs mass from λ(M_P) = 0 by 3.3σ.
+  unification by 78.8σ, b-τ by 78.5σ, the Higgs mass from λ(M_P) = 0 by 3.3σ.
 * **MSSM above M_S** has three unknowns (M_S, tan β, the stop mixing X_t). It meets any one or
   two of the conditions, but only because the unknowns absorb them: it never predicts anything.
   All three together exclude it at 24σ: unification fixes M_S, b-τ fixes tan β ≈ 1.33, and
@@ -619,7 +619,7 @@ SO(10) puts a whole family, with a right-handed neutrino, into one 16.
 * **Non-supersymmetric SO(10) through Pati–Salam** SU(4)×SU(2)_L×SU(2)_R. The b_i come from the
   field content: (−23/3, −3, 11/3). The three measured couplings then fix the three unknowns
   exactly, through a linear system at one loop: **M_I = 5.5×10¹¹ GeV, M_GUT = 1.1×10¹⁶ GeV,
-  1/α_GUT = 45.7.** With Part Q's formula the proton lives about 6×10³⁵ years, which passes
+  1/α_GUT = 45.7.** With Part Q's formula the proton lives about 4×10³⁵ years, which passes
   Super-K. M_I, where B − L breaks and the right-handed neutrinos get their mass, falls inside the
   window leptogenesis needs (Part S). This one chain joins Parts I, P, Q and S without
   supersymmetry. It still predicts nothing, since three couplings fix three unknowns, and two-loop
@@ -637,10 +637,10 @@ unknowns as conditions, so none predicts a coupling; the solution only locates t
 
 | Chain | b (one loop) | M_I, M_GUT (two loops, GeV) | τ(p → e⁺π⁰) | λ(M_I) = 0 gives m_h |
 |---|---|---|---|---|
-| Pati–Salam | (−23/3, −3, 11/3) | 1.5×10¹¹, 8.4×10¹⁵ | 1.4×10³⁵ yr | 125.6 GeV |
-| Pati–Salam + D-parity | (−14/3, 11/3, 11/3) | 4.6×10¹³, 8.8×10¹⁴ | 1.8×10³¹ yr: **excluded** | 127.4 GeV |
-| SU(3)×SU(2)²×U(1)_{B−L} | (−7, −3, −7/3, 11/2) | 2.9×10⁹, 1.6×10¹⁶ | 1.9×10³⁶ yr | 123.3 GeV |
-| same + D-parity | (−7, −7/3, −7/3, 7) | 3.2×10¹⁰, 2.4×10¹⁵ | 1.0×10³³ yr: **excluded** | 124.8 GeV |
+| Pati–Salam | (−23/3, −3, 11/3) | 1.5×10¹¹, 8.4×10¹⁵ | 9.1×10³⁴ yr | 125.6 GeV |
+| Pati–Salam + D-parity | (−14/3, 11/3, 11/3) | 4.6×10¹³, 8.8×10¹⁴ | 1.2×10³¹ yr: **excluded** | 127.4 GeV |
+| SU(3)×SU(2)²×U(1)_{B−L} | (−7, −3, −7/3, 11/2) | 2.9×10⁹, 1.6×10¹⁶ | 1.2×10³⁶ yr | 123.4 GeV |
+| same + D-parity | (−7, −7/3, −7/3, 7) | 3.2×10¹⁰, 2.4×10¹⁵ | 6.5×10³² yr: **excluded** | 124.9 GeV |
 
 Above M_I the proton-decay operators run with the chain's own gauge group. Their anomalous dimensions are
 derived, not transcribed: in Landau gauge the fermion wave functions are not renormalized, and for an operator
@@ -651,7 +651,7 @@ for Pati–Salam and −4, −9/2, −9/2, −1/2 g² for the left-right group. 
 each lifetime by 8–23 % against SM running throughout; no verdict changes.
 
 Proton decay excludes both D-parity chains. Two loops move Pati–Salam's M_I down from 5.5×10¹¹
-to 1.4×10¹¹ GeV, and its λ(M_I) = 0 Higgs mass from 126.1 to 125.6 GeV, against 125.20 measured.
+to 1.5×10¹¹ GeV, and its λ(M_I) = 0 Higgs mass from 126.1 to 125.6 GeV, against 125.20 measured.
 
 **Part T6: what λ(M_I) really is.** The heavy scalar that breaks a chain at M_I shifts the SM
 quartic at tree level (Elias-Miró, Espinosa, Giudice, Lee, Strumia 2012, eq. 5):
@@ -659,7 +659,7 @@ quartic at tree level (Elias-Miró, Espinosa, Giudice, Lee, Strumia 2012, eq. 5)
 of the theory. What is fixed is this: the vacuum can be stable only if the SM's λ stays positive up
 to M_I, that is, if M_I lies below the scale μ₀ where λ turns negative. For the measured Higgs
 mass μ₀ = 6.2×10¹⁰ GeV (2.3×10¹⁰ to 2.0×10¹¹ for M_t ± 1σ). Both left-right chains break below
-μ₀, so the threshold can stabilize them. Pati–Salam's M_I = 1.4×10¹¹ lies inside the top-mass
+μ₀, so the threshold can stabilize them. Pati–Salam's M_I = 1.5×10¹¹ lies inside the top-mass
 band, so whether it is stable is decided by M_t. The "λ(M_I) = 0" Higgs masses only measure how
 close each chain's M_I lies to μ₀: the 125.6 GeV of Pati–Salam is a coincidence of scales, not a
 prediction. The scorecard has a vacuum-stability row.
@@ -671,10 +671,10 @@ Every corner is solved at two loops:
 
 | Chain | M_I range (GeV) | τ_p range (yr) | Verdicts that can flip |
 |---|---|---|---|
-| Pati–Salam | 1.5×10¹⁰ – 1.3×10¹² | 5×10³² – 3×10³⁷ | proton decay, vacuum |
-| Pati–Salam + D | 2.8×10¹³ – 6.7×10¹³ | 3×10²⁹ – 7×10³² | none: **robustly excluded** |
-| Left-right | 9×10⁷ – 9×10¹⁰ | 4×10³³ – 7×10³⁸ | proton decay, vacuum, leptogenesis |
-| Left-right + D | 5×10⁹ – 2×10¹¹ | 7×10³⁰ – 1×10³⁵ | all three, including its exclusion |
+| Pati–Salam | 1.6×10¹⁰ – 1.3×10¹² | 4×10³² – 2×10³⁷ | proton decay, vacuum |
+| Pati–Salam + D | 3.0×10¹³ – 7.0×10¹³ | 3×10²⁹ – 6×10³² | none: **robustly excluded** |
+| Left-right | 9×10⁷ – 9×10¹⁰ | 3×10³³ – 6×10³⁸ | proton decay, vacuum, leptogenesis |
+| Left-right + D | 5×10⁹ – 2×10¹¹ | 6×10³⁰ – 8×10³⁴ | proton decay, vacuum, including its exclusion |
 
 So only Pati–Salam with D-parity is excluded whatever the thresholds. The surviving chains'
 verdicts depend on the heavy spectrum, which is what has to be calculated next.
@@ -888,7 +888,7 @@ left-right one.
   share an SU(2)_R doublet, y_t pushes y_b up (+4y_t² in d ln(y_b/y_τ)) where the SM pushes it down. The
   masses and the CKM matrix run in the SM to M_I, are matched symmetrically there (the second doublet's vev
   neglected), and run in the left-right theory to M_GUT, where the four couplings meet (a check).
-  (m_b − m_τ)/m_b at M_GUT goes from −0.60 (SM running) to −0.41.
+  (m_b − m_τ)/m_b at M_GUT goes from −0.60 (SM running) to −0.42.
 * **Y3: type-II neutrinos.** With type-II seesaw, M_ν ∝ M_d − M_e, so the same unknowns must also give the
   three PMNS angles and Δm²₂₁/Δm²₃₁ (the six quark masses float within their errors: 13 data). They don't:
   the best point misses by about 19σ (sin²θ₂₃ ≈ 0.18). Large atmospheric mixing from M_d − M_e needs b and τ
@@ -1005,11 +1005,11 @@ the condition (λ(M_I) = 0, Part T6).
 
 | Condition | SM to M_P | minimal SUSY SU(5) | SO(10) via Pati–Salam | SO(10) via left-right | left-right + D |
 |---|---|---|---|---|---|
-| gauge unification | fail (79σ) | trade (M_S) | trade | trade | trade |
-| b–τ unification | fail (79σ) | trade (tan β) | open | trade (sum rule) | trade |
+| gauge unification | fail (78.8σ) | trade (M_S) | trade | trade | trade |
+| b–τ unification | fail (78.5σ) | trade (tan β) | open | trade (sum rule) | trade |
 | Higgs mass | fail (3.3σ) | fail (m_h ≤ 103 GeV) | open | open | open |
 | neutrino masses | trade (Dirac) | trade | trade (seesaw at M_I) | **fail** (v_R ≥ 800× short) | open |
-| proton decay | pass (no GUT) | **fail** (p → ν̄K⁺) | pass (1×10³⁵ yr) | pass (2×10³⁶ yr) | **fail** (1×10³³ yr) |
+| proton decay | pass (no GUT) | **fail** (p → ν̄K⁺) | pass (9×10³⁴ yr) | pass (1×10³⁶ yr) | **fail** (7×10³² yr) |
 | baryon asymmetry | fail | trade | trade | trade (M₁ ≤ 12.6 M_I) | trade |
 | strong CP | open | open | trade (axion) | trade | trade |
 | vacuum stability | open | pass | open | trade | trade |

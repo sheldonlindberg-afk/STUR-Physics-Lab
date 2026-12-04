@@ -1,0 +1,8 @@
+3-3-1 (beta=-1/sqrt3) C=L unification: required extra colour-neutral b_L (one loop)
+M_GUT fixed at the PS+15 value 1.51e16 GeV; no parameter is fitted
+M_331=1000 GeV: need db_L=5.57  (= sextet scalar (6, complex) x6.7, octet scalar (8, complex) x5.6, lepton triplet Weyl x3 fam x5.6, adjoint Weyl (8) fermion x2.8, extra scalar triplet (complex) x33.4)
+M_331=3000 GeV: need db_L=5.58  (= sextet scalar (6, complex) x6.7, octet scalar (8, complex) x5.6, lepton triplet Weyl x3 fam x5.6, adjoint Weyl (8) fermion x2.8, extra scalar triplet (complex) x33.5)
+M_331=10000 GeV: need db_L=5.59  (= sextet scalar (6, complex) x6.7, octet scalar (8, complex) x5.6, lepton triplet Weyl x3 fam x5.6, adjoint Weyl (8) fermion x2.8, extra scalar triplet (complex) x33.5)
+M_331=30000 GeV: need db_L=5.60  (= sextet scalar (6, complex) x6.7, octet scalar (8, complex) x5.6, lepton triplet Weyl x3 fam x5.6, adjoint Weyl (8) fermion x2.8, extra scalar triplet (complex) x33.6)
+largest minimal combination in menu (all five once) gives db_L=5.00: no closure
+conclusion: 3-3-1 + minimal colour-neutral multiplets does NOT unify C=L; needs ~17 extra Weyl-triplet equivalents

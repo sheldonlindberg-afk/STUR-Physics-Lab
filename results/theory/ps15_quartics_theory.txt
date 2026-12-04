@@ -1,0 +1,37 @@
+==============================================================================
+THEORY SIM: PS+15's QUARTICS ABOVE M_I (bidoublet + the 126's triplet, 64 real fields)
+==============================================================================
+  M_I = 5.660e+10 GeV, M_GUT = 1.510e+16 GeV, 1/alpha_GUT = 33.47; one-loop b (SU(4), SU(2)_L, SU(2)_R) = -2.333, +2.000, +8.667; top Yukawa 0.515.
+  g(SU4, L, R) at M_I: 0.660, 0.579, 0.498; at M_GUT: 0.613, 0.613, 0.613.
+  Engine and fields (checks below): the hypercharge generator annihilates Delta's neutral component;
+      Casimirs on Delta: SU(2)_R 2.0 and SU(4) 4.5 to 3e-15;
+      the beta function of the potential lies in the span of the seven invariants to 1e-14 (closed);
+      the engine reproduces the Standard Model's beta_lambda to 9e-16; its Phi-only terms are 24 lam^2 + 1.125 g_L^4 (= 9/8, the SM's).
+  Q0. Perturbative and bounded below at every scale from M_I to M_GUT. Starts at M_I, uniform in |lambda_i| <= w, bounded below there:
+        w = 0.05: 263 of 263 stay so up to M_GUT
+        w = 0.1 : 239 of 241 stay so up to M_GUT
+        w = 0.2 : 153 of 268 stay so up to M_GUT
+        w = 0.5 : 19 of 259 stay so up to M_GUT
+        w = 1.0 : 0 of 258 stay so up to M_GUT
+      Over w = 0.1, lambda_SM(M_I) = lambda_H - lambda_HS^2/(4 lambda_S) (1/6, 1/2, 5/6 quantiles): +0.0084, +0.0421, +0.0785; 82 % of the region has lambda_SM(M_I) >= 0.0094 (the bound the inert doublet puts on it, theory sim part 1); the median shift of a coupling between M_I and M_GUT is 0.224 at most.
+  Q1. All quartics zero at M_GUT: running down, the flow fails (runaway or instability) at 3.50e+12 GeV, above M_I = 5.66e+10.
+  Q2. All quartics zero at M_I: running up they reach +0.006, +0.040, +0.119, -0.071, -0.034, +0.216, +0.054 at M_GUT (bounded below there: smallest sampled V = +4.9e-05); the Standard Model's quartic is then lambda_SM(M_I) = 0, Part L's criticality.
+  Q3. Attraction. Downward from M_GUT with |lambda_i| <= 0.1: of 591 bounded starts, 0 stay bounded and perturbative to M_I (the gauge loops drive
+      small quartics negative on the way down: the values that arrive small at M_I start larger). The allowed region seen from below:
+      the 239 allowed starts at M_I (std 0.030 in each coupling) arrive at M_GUT with these spreads (max - min) and standard deviations:
+        lam_Phi     0.100 at M_I -> 0.333 at M_GUT (std 0.037): spread out (heavy tail toward the Landau pole)
+        lam_portal  0.197 at M_I -> 3.043 at M_GUT (std 0.203): spread out (heavy tail toward the Landau pole)
+        lam_D1      0.196 at M_I -> 5.067 at M_GUT (std 0.422): spread out (heavy tail toward the Landau pole)
+        lam_D2      0.199 at M_I -> 0.055 at M_GUT (std 0.011): pinned: the M_GUT value is nearly independent of the M_I one
+        lam_D3      0.199 at M_I -> 0.054 at M_GUT (std 0.012): pinned: the M_GUT value is nearly independent of the M_I one
+        lam_D4      0.197 at M_I -> 0.146 at M_GUT (std 0.022): pinned: the M_GUT value is nearly independent of the M_I one
+        lam_D5      0.198 at M_I -> 0.078 at M_GUT (std 0.011): pinned: the M_GUT value is nearly independent of the M_I one
+
+  [PASS] the hypercharge generator annihilates Delta's neutral component
+  [PASS] Delta's Casimirs are those of (10, 1, 3)
+  [PASS] the seven invariants are closed under the one-loop flow
+  [PASS] the stored coefficients reproduce the engine
+  [PASS] the engine reproduces the Standard Model's beta_lambda
+  [PASS] Phi's quartic beta has 24 lam^2 and 9/8 g_L^4
+  6/6 checks pass
+Elapsed: 194.7 s

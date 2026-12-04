@@ -269,6 +269,10 @@ COMPARISONS: Dict[str, Dict[str, Any]] = {
     "tau_p_K_nu": {"value": ("5.9e33", "0", "0"),
                    "source": "Super-Kamiokande, Abe et al. 2014 (PRD 90, 072005): tau/B(p -> nubar K+), "
                              "years, 90% CL"},
+    "m_gluino_lhc_GeV": {"value": ("2200", "0", "0"),
+                         "source": "ATLAS 13 TeV, 140 fb^-1, long-lived gluino R-hadrons (arXiv:2502.06694): m < 2.2 TeV excluded "
+                                   "for lifetimes above 200 ns, 95 % CL (split supersymmetry's gluino decays through "
+                                   "sfermions at M_S, so it is long-lived)"},
     "disappearing_track_higgsino_GeV": {"value": ("210", "0", "0"),
                                         "source": "ATLAS 2022 (EPJC 82, 606, arXiv:2201.02472), abstract: pure higgsinos "
                                                   "excluded up to 210 GeV (95 % CL); sec. 1: higgsino splittings 280-350 MeV, "
@@ -406,6 +410,10 @@ NUMERICS: Dict[str, Any] = {
     "v2_fa_points": 90,
     "t15d_points": 4000,              # Part T15d: quartic draws for the (15,2,2) component masses
     "t15d_n_max": 40,                 # Part T15d: largest operator dimension tried for PQ quality               # Part V2: f_a grid for the isocurvature bound, 1e8 GeV to M_P (log-spaced)
+    "t17_tb_floor": "1.5",            # Part T17: lowest tan(beta) the dimension-five integration is run at (the MSSM top Yukawa has a Landau pole below it)
+    "t17_fd": "1e-4",                 # Part T17: finite-difference step in ln(mu) for the Newton solve
+    "t16_x_tol": "0.05",              # Part T16: accepted residual of the SU(6) X-matching in 1/alpha (a root, not a sign flip)
+    "t16_spread": "0.01",             # Part T16: allowed relative spread of the C = L requirement over M_331
     "t15i_grid": 41,                  # Part T15i: grid points per quartic (lambda_3, lambda_4) of the inert doublet
     "aa3_mass_bisections": 80,        # Part AA3: bisection steps for the relic mass        # Part T15b: grid in M_15/M_I (any density works; the window's edges move by one step)
     "potential_eta_max": 1,           # Part T9: |eta / v| at most this (assumed)
@@ -770,6 +778,15 @@ STAGES: Dict[str, Dict[str, str]] = {
     "flavour_symmetry_so10": {"part": "E", "level": "exact", "uv": "SM up to M_I, SO(10)",
                               "assumes": "abelian Z_N up to symmetry_max_N on whole 16s; Higgs fields 10s and 126s; one "
                                          "light Higgs mixing every bidoublet (Part T13); scalar potential not solved"},
+    "completions_331": {"part": "T16", "level": "conditional", "uv": "3-3-1, SU(3)^3, SU(6)",
+                        "assumes": "one-loop C = L unification with M_GUT from the PS+15 chain; the extra content is a "
+                                   "discrete menu (colour-neutral multiplets, pieces of the 27, light SU(3)_L triplets "
+                                   "for SU(6)); b_X from the field count; no threshold or coupling is fitted"},
+    "split_susy": {"part": "T17", "level": "conditional", "uv": "SM, split SUSY, SU(5)",
+                   "assumes": "wino, Higgsinos at the dark-matter mass (tree-level freeze-out of a Dirac doublet), gauginos "
+                              "otherwise free (gluino bounded by the LHC), SU(5) vectors with their MS-bar constants, "
+                              "tan(beta) from lambda_SM(M_S) with the SM running (no light-gaugino effect); no neutrino "
+                              "or axion sector"},
     "so10_two_step": {"part": "T14", "level": "conditional", "uv": "SM up to M_I, SO(10)",
                       "assumes": "SO(10) -> 3221 -> 3211 -> SM; the left-right chain's fields plus a real (1,1,3,0) above "
                                  "M_R, the SM's with nu^c and Delta_R^0 below; two-loop gauge running, no U(1) kinetic "
@@ -10096,6 +10113,339 @@ def so10_dirac_identity(seed: int) -> float:
     return dev
 
 
+_G331 = ("SU3", "SU3", "U1")
+
+
+def fields_331(n_extra: Any) -> List[Any]:
+    """The 3-3-1's (beta = -1/sqrt3) Weyl and scalar content for chain_b over SU(3)_C x SU(3)_L x U(1)_X (X unnormalized):
+    Part D's quarks (two 3bar with X = 0, one 3 with X = 1/3) with their conjugate singlets, three lepton triplets
+    (X = -1/3) with the conjugate charged leptons, three complex scalar triplets, and n_extra further colourless
+    SU(3)_L-triplet Weyl fermions (X = -1/3)."""
+    f: List[Any] = []
+    for x_, ch in ((Fr(0), (Fr(-1, 3), Fr(2, 3), Fr(-1, 3))), (Fr(0), (Fr(-1, 3), Fr(2, 3), Fr(-1, 3))),
+                   (Fr(1, 3), (Fr(2, 3), Fr(-1, 3), Fr(2, 3)))):
+        f.append(((3, 3, x_), "weyl", 1))
+        f += [((3, 1, -c), "weyl", 1) for c in ch]
+    f += [((1, 3, Fr(-1, 3)), "weyl", 3), ((1, 1, Fr(1)), "weyl", 3)]
+    f += [((1, 3, x_), "scalar", 1) for x_ in (Fr(-1, 3), Fr(2, 3), Fr(-1, 3))]
+    if n_extra:
+        f.append(((1, 3, Fr(-1, 3)), "weyl", n_extra))
+    return f
+
+
+def _inv_331_at(m: float, x: Dict[str, float], loops: int) -> List[float]:
+    """(1/alpha_C, 1/alpha_L, 1/alpha_X) at the 3-3-1 scale m: SM running to m, alpha_L = alpha_2, alpha_C = alpha_3,
+    1/alpha_X = 1/alpha_Y - beta^2/alpha_L with Y/2 = beta T8 + X, beta^2 = 1/3."""
+    a, s2 = 1 / x["alpha_em_inv_MZ"], x["s2_hat_Z"]
+    inv0 = [float(GUT_NORM) * (1 - s2) / a, s2 / a, 1 / x["alpha_s_MZ"]]
+    sm2 = [[float(v) for v in r] for r in (sm_two_loop_b() if loops == 2 else [[0] * 3] * 3)]
+    i1, i2, i3 = _run_inv(inv0, [float(v) for v in sm_gauge_b()], sm2, math.log(x["M_Z"]), math.log(m), loops)
+    return [i3, i2, i1 / float(GUT_NORM) - (1 / 3) * i2]
+
+
+def t331_loops(x: Dict[str, float], loops: int) -> Dict[str, Any]:
+    """The 3-3-1's C = L unification at `loops` loops: (a) with M_GUT fixed at the PS+15 chain's, the colourless
+    L-triplet number n (real) that closes C = L at M_331 = 3 TeV; (b) for integer n the solved (M_331, M_GUT) with
+    1/alpha_X = (4/3)/alpha_G (the SU(6) condition)."""
+    tp = 2 * math.pi
+
+    bcache: Dict[Any, Tuple[List[float], List[List[float]]]] = {}
+
+    def run(m: float, n: Any, t_top: float) -> List[float]:
+        if n not in bcache:
+            b1, b2 = chain_b(_G331, fields_331(n), Fr(1))
+            bcache[n] = ([float(v) for v in b1], [[float(v) for v in r] for r in (b2 if loops == 2 else [[0] * 3] * 3)])
+        return _run_inv(_inv_331_at(m, x, loops), bcache[n][0], bcache[n][1], math.log(m), t_top, loops)
+
+    def cl_gap(m: float, n: Any, t_top: float) -> float:
+        top = run(m, n, t_top)
+        return top[0] - top[1]
+    mg = float(solve_chain(so10_chains()["PS+15"], x, loops)["M_GUT"])
+    lo, hi = 0.0, 40.0                                    # n_extra: the gap is monotone in n
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if cl_gap(3e3, mid, math.log(mg)) > 0 else (mid, hi)
+    n_need = (lo + hi) / 2
+
+    def top_scale(m: float, n: int) -> float | None:      # ln M_GUT where C = L
+        a, b = math.log(m) + 1.0, math.log(1.2e19)           # M_GUT below the Planck mass
+        fa, fb = cl_gap(m, n, a), cl_gap(m, n, b)
+        if fa * fb > 0:
+            return None
+        for _ in range(25):
+            mid = (a + b) / 2
+            if cl_gap(m, n, a) * cl_gap(m, n, mid) <= 0:
+                b = mid
+            else:
+                a = mid
+        return (a + b) / 2
+
+    def x_res(m: float, n: int) -> Tuple[float, float, float] | None:
+        tg = top_scale(m, n)
+        if tg is None:
+            return None
+        top = run(m, n, tg)
+        return math.exp(tg), top[0], top[2] - 4 / 3 * top[0]
+
+    sols = []
+    for n in range(0, 27):
+        grid = [3e2 * (1e8 / 3e2) ** (k / 24) for k in range(25)]
+        prev = None
+        for m in grid:
+            r = x_res(m, n)
+            cur = (m, r[2]) if r else None
+            if prev and cur and prev[1] * cur[1] < 0:
+                a, b = prev[0], cur[0]
+                for _ in range(25):
+                    mid = math.sqrt(a * b)
+                    ra, rm = x_res(a, n), x_res(mid, n)
+                    if ra and rm and ra[2] * rm[2] <= 0:
+                        b = mid
+                    else:
+                        a = mid
+                m_ = math.sqrt(a * b)
+                r_ = x_res(m_, n)
+                if r_ and r_[0] > m_ and abs(r_[2]) < num("t16_x_tol"):
+                    sols.append({"n": n, "M_331": m_, "M_GUT": r_[0], "inv_alpha_GUT": r_[1]})
+                break
+            prev = cur
+        if sols:
+            break
+    return {"loops": loops, "M_GUT_PS15": mg, "n_need": n_need, "sols": sols}
+
+
+def t331_completions(x: Dict[str, float]) -> Dict[str, Any]:
+    """Part T16: can the 3-3-1 (beta = -1/sqrt3) be completed with no fitted number?  One loop, nothing tuned.
+    (a) Base b from the field count (3 families: Q's with their colour-bar singlets, three lepton triplets, three
+    complex scalar triplets, fields_331): SU(3)_C -5, SU(3)_L -13/2, U(1)_X 26/3 (Part R's gauge_b_331; tests/test_theory.py
+    checks it against production_v2_2).  (b) With M_GUT fixed at the PS+15 chain's, the extra colour-neutral b_L that makes
+    1/alpha_C = 1/alpha_L there.  (c) Trinification: the pieces of the 27 as relative b_L - b_C (complete multiplets give
+    0).  (d) SU(6): Q traceless fixes X = (1/3)diag(1,1,1,-1,-1,-1) on the 6, so 1/alpha_X = (4/3)/alpha_G is a
+    prediction; M_331 and M_GUT are solved for n extra light colourless SU(3)_L triplet Weyl fermions."""
+    tp = 2 * math.pi
+    b1_, _ = chain_b(_G331, fields_331(0), Fr(1))
+    b_c, b_l, b_x = b1_
+    mg = float(solve_chain(so10_chains()["PS+15"], x, 2)["M_GUT"])
+
+    def need(m: float) -> float:
+        a1, a2, a3 = _alpha_one_loop(m, x, None)
+        return float(b_c) - tp * (1 / a3 - 1 / a2) / math.log(mg / m) - float(b_l)
+    rows = [{"M": m, "need": need(m)} for m in (1e3, 3e3, 1e4, 3e4)]
+    menu = (Fr(5, 6), Fr(1), Fr(1), Fr(2), Fr(1, 6))     # sextet, octet, 3 lepton triplets, adjoint fermion, triplet
+    d3 = need(3e3)
+    pieces = {"(3,3b,1)": (3, 3), "(3b,1,3)": (3, 0), "(1,3,3b)": (0, 3)}
+    f_rel = {k: 3 * Fr(l - c, 3) for k, (c, l) in pieces.items()}      # three families, Weyl triplet 1/3
+    s_rel = {k: Fr(l - c, 6) for k, (c, l) in pieces.items()}          # one complex scalar 27
+    best_f = 3 * 3 * Fr(1, 3) - 3 * Fr(1, 3)                          # two extra L-triplets per family
+    n_h = (d3 - float(best_f)) / float(Fr(1, 2))
+
+    one, two = t331_loops(x, 1), t331_loops(x, 2)
+    return {"b_C": b_c, "b_L": b_l, "b_X": b_x, "M_GUT_PS15": mg, "need": rows, "menu_total": float(sum(menu)),
+            "trin_f": {k: float(v) for k, v in f_rel.items()}, "trin_s": {k: float(v) for k, v in s_rel.items()},
+            "trin_best_f": float(best_f), "trin_nH": n_h, "one": one, "two": two}
+
+
+def report_t331(t: Dict[str, Any]) -> List[str]:
+    out = ["", "PART T16: IS THERE A PARAMETER-FREE 3-3-1 COMPLETION? (one and two loops, nothing fitted)", "-" * 78,
+           _wrap(f"3-3-1 above its scale (beta = -1/sqrt3): b_C = {t['b_C']}, b_L = {t['b_L']}, b_X = {t['b_X']} from the "
+                 f"field count. With M_GUT = {t['M_GUT_PS15']:.2e} GeV (the PS+15 chain's), SU(3)_C and SU(3)_L meet only "
+                 "if colour-neutral content adds to b_L:", 2)]
+    for r in t["need"]:
+        out.append(f"  M_331 = {r['M']:.0e} GeV: db_L = {r['need']:.2f}")
+    out.append(_wrap(f"The minimal menu (sextet, octet, three lepton triplets, adjoint fermion, triplet; each once) gives "
+                    f"{t['menu_total']:.2f}: no closure; it takes about {t['need'][1]['need'] / (1 / 3):.0f} Weyl-triplet equivalents.", 2))
+    out.append(_wrap("Trinification (27 of E6): relative b_L - b_C of the pieces (3,3b,1), (3b,1,3), (1,3,3b) is, for "
+                     + "fermions over three families, " + ", ".join(f"{v:+.2f}" for v in t["trin_f"].values())
+                     + "; for a scalar 27, " + ", ".join(f"{v:+.2f}" for v in t["trin_s"].values())
+                     + f". A complete 27 gives 0, so b_C = b_L and the gap never closes. The best split gives "
+                       f"{t['trin_best_f']:+.2f}; the rest takes {t['trin_nH']:.1f} light scalar 27s.", 2))
+    out.append(_wrap("SU(6): Q traceless fixes X = (1/3)diag(1,1,1,-1,-1,-1), so 1/alpha_X = (4/3)/alpha_G is a prediction "
+                     "and M_331, M_GUT are solved, with the SM and 3-3-1 running done at one and two loops (gauge two-loop "
+                     "terms from chain_b; Yukawa two-loop terms not included).", 2))
+    for lab, d in (("one loop", t["one"]), ("two loops", t["two"])):
+        sol = d["sols"][0] if d["sols"] else None
+        out.append(_wrap(f"At {lab}: the PS+15 M_GUT is {d['M_GUT_PS15']:.2e} GeV and C = L at M_331 = 3 TeV needs "
+                         f"n = {d['n_need']:.1f} extra colourless L-triplets; "
+                         + (f"the SU(6) condition first holds for n = {sol['n']}: M_331 = {sol['M_331']:.2e} GeV, "
+                            f"M_GUT = {sol['M_GUT']:.2e} GeV." if sol else "the SU(6) condition holds for no n <= 26."), 4))
+    out.append(_wrap("RESULT: neither minimal multiplets, trinification nor SU(6) gives a 3-3-1 completion without new "
+                     "content or a threshold the sim does not predict; the 3-3-1 stays off the scorecard.", 2))
+    return out
+
+
+_VEC_T = (Fr(5), Fr(3), Fr(2))            # SU(5) heavy vectors: T_i = C2(SU(5)) - C2(G_i) for (U(1)_Y, SU(2), SU(3)), Part T5c
+_B_TRIPLET = (Fr(2, 5), Fr(0), Fr(1))     # the colour-triplet Higgs superfields (3,1,-1/3) + (3b,1,1/3): their one-loop b
+_K_GRID = (Fr(1), Fr(3, 2), Fr(2), Fr(3), Fr(5), Fr(10), Fr(30))     # M_HC / M_GUT tried, smallest first
+
+
+def _split_fields() -> Dict[str, List[Any]]:
+    sm = [((y, d2, d3), "weyl" if kind == "weyl" else "scalar", copies) for _, d3, d2, y, kind, copies in SM_FIELDS]
+    return {"sm": sm, "wino": [((Fr(0), 3, 1), "weyl", 1)], "gluino": [((Fr(0), 1, 8), "weyl", 1)],
+            "higgsino": [((Fr(1, 2), 2, 1), "weyl", 1), ((Fr(-1, 2), 2, 1), "weyl", 1)],
+            "sfermion": [((y, d2, d3), "scalar", c) for _, d3, d2, y, kind, c in SM_FIELDS if kind == "weyl"]
+                        + [((Fr(1, 2), 2, 1), "scalar", 1)]}      # the sfermions and the second Higgs doublet
+
+
+def _split_b(extra: List[Any]) -> Tuple[List[float], List[List[float]]]:
+    b1, b2 = chain_b(("U1", "SU2", "SU3"), _split_fields()["sm"] + extra, GUT_NORM)
+    return [float(v) for v in b1], [[float(v) for v in r] for r in b2]
+
+
+def _split_run(x: Dict[str, float], m_h: float, m_g: float, m_s: float) -> Callable[[float], List[float]]:
+    """1/alpha_i(ln mu = t): SM to the lightest threshold, then each multiplet added at its mass (two loops): the wino and
+    Higgsinos at m_h, the gluino at m_g, the sfermions and second Higgs doublet at m_s."""
+    f = _split_fields()
+    b_sm = [float(v) for v in sm_gauge_b()]
+    s2 = [[float(v) for v in r] for r in sm_two_loop_b()]
+    pts = sorted([(m_h, f["wino"] + f["higgsino"]), (m_g, f["gluino"]), (m_s, f["sfermion"])], key=lambda p: p[0])
+    a, s2w = 1 / x["alpha_em_inv_MZ"], x["s2_hat_Z"]
+    inv0 = [float(GUT_NORM) * (1 - s2w) / a, s2w / a, 1 / x["alpha_s_MZ"]]
+
+    def at(tg: float) -> List[float]:
+        v, t0, extra, b1, b2 = list(inv0), math.log(x["M_Z"]), [], b_sm, s2
+        for m, fl in pts + [(math.exp(tg), None)]:
+            tm = min(math.log(m), tg)
+            if tm > t0:
+                v, t0 = _run_inv(v, b1, b2, t0, tm, 2), tm
+            if fl:
+                extra += fl
+                b1, b2 = _split_b(extra)
+        return v
+    return at
+
+
+def _split_vec_shift(k: float) -> List[float]:
+    """The two unification residual shifts (U(1) - SU(2), SU(3) - SU(2)) from the heavy vectors' MS-bar constants and the
+    colour-triplet Higgs at M_HC = k M_GUT (its b between M_GUT and M_HC)."""
+    t, bt = _VEC_T, _B_TRIPLET
+    lk = math.log(k)
+    return [float(t[0] - t[1]) / (12 * math.pi) + float(bt[0] - bt[1]) * lk / (2 * math.pi),
+            float(t[2] - t[1]) / (12 * math.pi) + float(bt[2] - bt[1]) * lk / (2 * math.pi)]
+
+
+def _split_solve(x: Dict[str, float], m_h: float, m_g: float, k: float) -> Dict[str, float] | None:
+    sh = _split_vec_shift(k)
+    h = num("t17_fd")
+    for l_s in (6, 8, 10, 12):
+        u = [math.log(10.0 ** l_s), math.log(2 * 10 ** 16)]
+
+        def res(u_: List[float]) -> List[float]:
+            v = _split_run(x, m_h, m_g, math.exp(u_[0]))(u_[1])
+            return [v[0] - v[1] + sh[0], v[2] - v[1] + sh[1]]
+        ok = False
+        for _ in range(int(num("unif_iterations")) + 20):
+            f0 = res(u)
+            if max(abs(v_) for v_ in f0) < num("unif_tol"):
+                ok = True
+                break
+            jac = []
+            for j in range(2):
+                d = list(u)
+                d[j] += h
+                fk = res(d)
+                jac.append([(fk[i] - f0[i]) / h for i in range(2)])
+            a_, b_, c_, d_ = jac[0][0], jac[1][0], jac[0][1], jac[1][1]
+            det = a_ * d_ - b_ * c_
+            if abs(det) < num("unif_tol") ** 2:
+                break
+            u = [u[0] - (d_ * f0[0] - b_ * f0[1]) / det, u[1] - (-c_ * f0[0] + a_ * f0[1]) / det]
+            if not all(math.isfinite(v_) for v_ in u) or abs(u[1]) > 60 or abs(u[0]) > 60:
+                break
+        if ok and math.log(max(m_h, m_g)) <= u[0] < u[1]:
+            v = _split_run(x, m_h, m_g, math.exp(u[0]))(u[1])
+            return {"M_S": math.exp(u[0]), "M_GUT": math.exp(u[1]), "inv_alpha_GUT": v[1] + float(_VEC_T[1]) / (12 * math.pi)}
+    return None
+
+
+def _split_higgs(x: Dict[str, float], m_s: float) -> Dict[str, Any]:
+    """tan(beta) from the measured Higgs mass: lambda_SM(M_S) = (g^2 + g'^2) cos^2(2 beta) / 8 at the matching scale, with
+    the SM running up to M_S (the light gauginos' effect on lambda between m_h and M_S is neglected)."""
+    lam = lambda_at_scale({}, _comparison("m_h")[0], m_s)
+    a1, a2, _ = _alpha_one_loop(m_s, x, None)
+    c2 = 8 * lam / (4 * math.pi * (a2 + float(GUT_NORM) * a1))
+    if c2 > 1 or c2 < 0:
+        return {"lambda": lam, "cos2_2beta": c2, "tan_beta": None}
+    c = math.sqrt(c2)
+    return {"lambda": lam, "cos2_2beta": c2, "tan_beta": math.sqrt((1 + c) / (1 - c))}
+
+
+def t17_split_susy(x: Dict[str, float]) -> Dict[str, Any]:
+    """Part T17: split supersymmetry inside SU(5).  Wino and Higgsinos at the dark-matter mass (freeze-out of a Dirac doublet
+    at the measured Omega_c h^2, Part AA3), the gluino at M_g (bounded below by the LHC), sfermions and a second Higgs
+    doublet at M_S, SU(5) vectors at M_GUT with their MS-bar constants, the colour-triplet Higgs at M_HC = k M_GUT.
+    Solved: M_S and M_GUT (two unification conditions), tan(beta) (measured Higgs mass), k (p -> K+ nubar).  Nothing fitted."""
+    steps, grid = int(num("rg_steps_per_efold")), int(num("phase_grid"))
+    mt = FlavourRunner(x, steps).mt_msbar
+    cache: Dict[float, Any] = {}
+
+    def flav(m_s: float) -> Dict[str, Any]:
+        key = round(math.log(m_s), 1)
+        if key not in cache:
+            cache[key] = run_flavour(sorted([mt, m_s]), steps, grid)
+        return cache[key]
+    m_h = dm_relic_mass("fermion doublet (10's (1,2,+-1/2), Dirac)", _comparison("Omega_c_h2")[0])["M_GeV"]
+    lim_k, lim_g = _comparison("tau_p_K_nu")[0], _comparison("m_gluino_lhc_GeV")[0]
+    rows = []
+    for m_g in (m_h, lim_g, 3 * 10 ** 3, 5 * 10 ** 3, 10 ** 4):
+        row: Dict[str, Any] = {"M_g": m_g, "lhc_excluded": m_g < lim_g}
+        for k in _K_GRID:
+            s = _split_solve(x, m_h, m_g, float(k))
+            if not s:
+                continue
+            hg = _split_higgs(x, s["M_S"])
+            row = dict(row, k=float(k), higgs=hg, **s)
+            if hg["tan_beta"] is None:
+                continue
+            tb = max(hg["tan_beta"], num("t17_tb_floor"))
+            try:
+                r5 = proton_decay_d5(flav(s["M_S"]), s["M_S"], s["M_GUT"], tb)
+            except OverflowError:
+                row["note"] = "MSSM Yukawa Landau pole"
+                continue
+            row["tau_d5"] = r5["tau_max"] * float(k) ** 2
+            if row["tau_d5"] >= lim_k:
+                row["passes"] = True
+                break
+        rows.append(row)
+    s3 = [(f_, _split_solve(x, f_ * m_h, 3 * 10 ** 3, 1.0)) for f_ in (Fr(9, 10), Fr(1), Fr(11, 10))]
+    # the model's content: all light and heavy pieces together are the MSSM's chiral superfields
+    f = _split_fields()
+    b_full = chain_b(("U1", "SU2", "SU3"), f["sm"] + f["wino"] + f["gluino"] + f["higgsino"] + f["sfermion"], GUT_NORM)[0]
+    return {"M_h": m_h, "lim_gluino": lim_g, "lim_K": lim_k, "dt_limit": _comparison("disappearing_track_higgsino_GeV")[0],
+            "rows": rows, "sens": [(float(f_), s_) for f_, s_ in s3], "b_full": b_full, "b_mssm": mssm_b()[0]}
+
+
+def report_t17(t: Dict[str, Any]) -> List[str]:
+    out = ["", "PART T17: SPLIT SUPERSYMMETRY IN SU(5) (two loops, gauge terms only, nothing fitted)", "-" * 78,
+           _wrap(f"The wino and Higgsinos sit at the dark-matter mass M_h = {t['M_h']:.0f} GeV (freeze-out of a Dirac doublet "
+                 f"at the measured Omega_c h^2, tree level; the disappearing-track limit on pure Higgsinos is "
+                 f"{t['dt_limit']:.0f} GeV). The gluino M_g is bounded by the LHC's long-lived R-hadron search "
+                 f"(M_g > {t['lim_gluino'] / 1e3:.1f} TeV). The sfermions and a second Higgs doublet sit at M_S, the SU(5) "
+                 "vectors at M_GUT with their MS-bar constants, the colour-triplet Higgs at M_HC = k M_GUT. The two unification "
+                 "conditions fix M_S and M_GUT; the measured Higgs mass fixes tan(beta); the p -> K+ nubar limit "
+                 f"({t['lim_K']:.1e} years) fixes the smallest k.", 2),
+           "  %9s %11s %12s %7s %9s %6s %5s %11s" % ("M_g (GeV)", "M_S (GeV)", "M_GUT (GeV)", "1/aG", "cos^2 2b", "tan b", "k", "d5 tau (yr)")]
+    for r in t["rows"]:
+        if "M_S" not in r:
+            out.append(f"  {r['M_g']:9.2e}  no unification solution with M_S >= M_g")
+            continue
+        h = r["higgs"]
+        tag = ("LHC-excluded " if r["lhc_excluded"] else "") + ("" if r.get("passes") else "d5/Higgs fails")
+        out.append("  %9.2e %11.3e %12.3e %7.1f %9.2f %6s %5.1f %11s %s" % (
+            r["M_g"], r["M_S"], r["M_GUT"], r["inv_alpha_GUT"], h["cos2_2beta"],
+            f"{h['tan_beta']:.1f}" if h["tan_beta"] else "none", r["k"], f"{r['tau_d5']:.1e}" if r.get("tau_d5") else "n/a", tag))
+    out.append("  A 10% shift of the Higgsino mass (Sommerfeld enhancement and gaugino mixing are not included), M_g = 3 TeV: "
+               + "; ".join(f"M_h x {f_:.1f}: " + (f"M_S = {s_['M_S']:.1e}, M_GUT = {s_['M_GUT']:.2e} GeV" if s_ else "no solution")
+                           for f_, s_ in t["sens"]))
+    ok = [r for r in t["rows"] if r.get("passes") and not r["lhc_excluded"]]
+    out.append(_wrap("RESULT: the degenerate gluino (M_g = M_h) is excluded by the LHC. With the gluino heavier, unification, the "
+                     f"Higgs mass and the dimension-five proton limit hold together for M_g from {t['lim_gluino'] / 1e3:.1f} TeV "
+                     f"up to {max(r['M_g'] for r in ok) / 1e3:.0f} TeV (the next tried value fails: lambda(M_S) turns negative): "
+                     "a gluino window. Nothing here gives neutrino masses or an axion; both stay open, so the scorecard "
+                     "does not count it as complete.", 2))
+    return out
+
+
 def _parallel_map(fn: Callable[[int], Any], n: int) -> List[Any]:
     """[fn(0), ..., fn(n - 1)], on every core where the platform can fork (each forked worker inherits fn and
     sends back its share of the results; nothing but the results is pickled), else in turn. The order of the
@@ -11060,6 +11410,21 @@ def self_checks(flav: Dict[str, Any], cosmo: Dict[str, Any], scales: Sequence[fl
         " + (2/5)/alpha_X, and with M_BL = M_R (and no (1,1,3,0)) the two-step solver returns the one-step chain's M_I, M_GUT,"
         " alpha_GUT", c2["sm_hypercharge_check"] == b_sm[0] and c2["b1_3211"][1] == b_sm[1] and c2["b1_3211"][0] == b_sm[2]
         and dev < num("check_rel_tol") ** (1 / 2), f"b_1 {c2['sm_hypercharge_check']}, rel dev {dev:.1e}")
+    # Part T17: the split-SUSY content, all pieces together, is the MSSM's (b through chain_b = mssm_b)
+    f17 = _split_fields()
+    b_all = chain_b(("U1", "SU2", "SU3"), f17["sm"] + f17["wino"] + f17["gluino"] + f17["higgsino"] + f17["sfermion"], GUT_NORM)[0]
+    add("Split SUSY (T17): the SM with the wino, gluino, Higgsinos, sfermions and the second Higgs doublet gives the MSSM's "
+        "one-loop b (the bino is a singlet), so the two-threshold running reduces to the MSSM's when every mass is equal",
+        b_all == mssm_b()[0], f"b = {[str(b_) for b_ in b_all]}")
+    # Part T16: the 3-3-1 completions' bookkeeping
+    t16 = t331_completions(x0)
+    add("3-3-1 completions (T16): the field count gives b_C = -5 and b_L = -13/2; a complete 27 (fermions and scalars) has "
+        "b_L - b_C = 0; the C = L requirement is the same at every M_331 to 1%; the SU(6) solutions have M_GUT above M_331",
+        t16["b_C"] == -5 and t16["b_L"] == Fr(-13, 2) and abs(sum(t16["trin_f"].values())) < num("check_rel_tol")
+        and abs(sum(t16["trin_s"].values())) < num("check_rel_tol")
+        and max(r["need"] for r in t16["need"]) / min(r["need"] for r in t16["need"]) < 1 + num("t16_spread")
+        and all(r["M_GUT"] > r["M_331"] for d_ in (t16["one"], t16["two"]) for r in d_["sols"]),
+        f"b_C {t16['b_C']}, b_L {t16['b_L']}, need {t16['need'][1]['need']:.2f}")
     return checks
 
 
@@ -11125,6 +11490,8 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
     s10y = _stage("so10_yukawa", lambda: so10_yukawa_tests(flav, s10))
     sfit = _stage("so10_flavour_fit", lambda: so10_flavour_fit(symm, s10y, flav, s10))
     ts2 = _stage("so10_two_step", lambda: so10_two_step(s10, s10y, flav, pdk))
+    c331 = _stage("completions_331", lambda: t331_completions(_float_inputs()))
+    sp17 = _stage("split_susy", lambda: t17_split_susy(_float_inputs()))
     t15b = _stage("so10_ps15_scan", lambda: so10_ps15_scan(s10, s10y, flav, scp, planck, bau, pdk, crit))
     # after T15b, so that the PS+15 chain's axion sits at the working point its neutrino row uses (one scale per chain)
     dm = _stage("dark_matter", lambda: dark_matter(scp, s10, planck, bau, t15b))
@@ -11628,7 +11995,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
     checks.append(("Model graph: every stage registered, acyclic, and run in dependency order",
                    lin["registered"] and lin["acyclic"] and lin["in_order"],
                    f"{len(lin['order'])} stages, {sum(len(u) for u in lin['uses'].values())} edges"))
-    return {"scales": scales, "cosmology": cosmo, "flavour": flav, "survey": survey, "yukawa_so10": yuk, "so10_flavour_fit": sfit, "so10_two_step": ts2, "so10_ps15_scan": t15b, "one_running": mrun,
+    return {"scales": scales, "cosmology": cosmo, "flavour": flav, "survey": survey, "yukawa_so10": yuk, "so10_flavour_fit": sfit, "so10_two_step": ts2, "completions_331": c331, "split_susy": sp17, "so10_ps15_scan": t15b, "one_running": mrun,
             "symmetry": symm, "closure": closure, "quantum_gravity": qg, "alpha_unification": alpha_unif,
             "alpha_numerology": alpha_num, "yukawa": yukawa, "higgs": higgs, "criticality": crit,
             "joint": joint, "mass_formulas": masses, "strong_cp": scp, "neutrinos": nus, "proton_decay": pdk,
@@ -13219,6 +13586,20 @@ def report(res: Dict[str, Any]) -> str:
         w("      Fits exist, as published fits with full running also find (Joshipura-Patel 2011, Ohlsson-Pernow 2019):")
         w("      with 17 unknowns for 13 data they reach the data without predicting it, and delta is not pinned. What")
         w("      every fit shares is the right-handed scale, far above the perturbative bound at the chain's M_I.")
+    ld_ = yy.get("LR+D")
+    if ld_:
+        # the left-right chain with D-parity, fitted at its own two-loop scales (Round 6, item 9); excluded by proton decay anyway
+        t1_, t12_ = ld_["type1"], ld_["type12"]
+        w(f"      Left-right with D-parity, at its own scales (M_I = {ld_['M_I']:.1e} GeV, g_R = {ld_['g_R']:.3f}):"
+          f" type I: {t1_['fits_found']} fit(s) (best chi^2 {t1_['chi2_min']:.0f});")
+        if t12_["fits_found"]:
+            w(f"        types I + II: {t12_['fits_found']} fit(s) within 3 sigma (best chi^2 {t12_['chi2_min']:.1f}),"
+              f" M_R,3/M_I {t12_['M_R_over_M_I_range'][0]:.1f} to {t12_['M_R_over_M_I_range'][1]:.1f},"
+              f" delta {t12_['delta_deg_range'][0]:.0f} to {t12_['delta_deg_range'][1]:.0f} deg.")
+        vr_d = ld_.get("v_R")
+        if vr_d:
+            w(f"        A perturbative Y126 needs v_R >= {vr_d['floor']:.1e} GeV against the chain's own M_I/g_R ="
+              f" {vr_d['v_R_chain']:.1e} GeV: a factor {vr_d['floor_ratio']:.2f} (the left-right chain's is thousands).")
     lf = yy.get("lift")
     if lf:
         w(f"  Lifting M_I (Part T12): the fits need v_R ~ M_I >= {lf['target_M_I']:.1e} GeV, {lf['factor']:.0f} times the chain's"
@@ -13319,6 +13700,10 @@ def report(res: Dict[str, Any]) -> str:
                "field content; it needs a chain whose SU(2)_R breaks far higher (Pati-Salam's M_I ~ 1e11 GeV is closer, "
                "but fails the fermion masses), more Yukawa structure, or a different B - L breaking (a 16_H)."
                if t14.get("fails_neutrinos") else "The family reaches the needed v_R: see the table."), 2))
+    for ln_ in report_t331(res["completions_331"]):
+        w(ln_)
+    for ln_ in report_t17(res["split_susy"]):
+        w(ln_)
     w("")
     if "PS+15" in res["so10"]["chains"] and "PS+15" in res["so10_yukawa"]:
         c15 = res["so10"]["chains"]["PS+15"]
@@ -13620,6 +14005,8 @@ def to_jsonable(res: Dict[str, Any]) -> Dict[str, Any]:
         "texture_survey": {mu: sv["classes"] for mu, sv in res["survey"].items()},
         "yukawa_so10": res["yukawa_so10"], "symmetry_so10": res["symmetry"],
         "so10_flavour_fit": res["so10_flavour_fit"], "so10_two_step": res["so10_two_step"],
+        "completions_331": res["completions_331"],
+        "split_susy": res["split_susy"],
         "so10_ps15_scan": res["so10_ps15_scan"],
         "general_texture_closure": res["closure"],
         "quantum_gravity": res["quantum_gravity"],

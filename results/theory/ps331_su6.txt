@@ -1,0 +1,26 @@
+SU(6) embedding: X-matching 1/aX = (4/3)/aG; solve M_331, M_GUT for n extra light L-triplet Weyl fermions
+n= 0: no solution
+n= 1: no solution
+n= 2: no solution
+n= 3: no solution
+n= 4: no solution
+n= 5: no solution
+n= 6: no solution
+n= 7: no solution
+n= 8: no solution
+n= 9: no solution
+n=10: no solution
+n=11: no solution
+n=12: no solution
+n=13: no solution
+n=14: no solution
+n=15: no solution
+n=16: no solution
+n=17: no solution
+n=18: no solution
+n=19: no solution
+n=20: no solution
+n=21: no solution
+n=22: M_331=5.26e+04 GeV  M_GUT=6.11e+12 GeV  1/aG=30.3
+n=23: M_331=1.99e+06 GeV  M_GUT=8.85e+12 GeV  1/aG=31.8
+n=24: M_331=2.54e+07 GeV  M_GUT=1.15e+13 GeV  1/aG=32.8

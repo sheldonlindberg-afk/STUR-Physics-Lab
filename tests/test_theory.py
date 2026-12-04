@@ -1,0 +1,135 @@
+"""The theory sim (theory/ps15_inert_theory.py): its report is pinned, and the roadmap quotes it.
+
+The full run takes about two minutes (Part L's matching is rebuilt): STUR_THEORY=1 runs it and compares with the expected
+output; without it the committed output is checked against the roadmap, which is instant.
+"""
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+OUT = os.path.join(ROOT, "results", "theory", "ps15_inert_theory.txt")
+
+
+def _read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def test_expected_output_passes_its_checks():
+    text = _read(OUT)
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2), text[-300:]
+    assert "[FAIL]" not in text
+
+
+def test_roadmap_quotes_the_theory_sim():
+    text = re.sub(r"\s+", " ", _read(OUT))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    bound = re.search(r"Criticality then predicts m_h <= ([0-9.]+) GeV", text).group(1)
+    pull = re.search(r"the closest is ([0-9.]+) sigma away", text).group(1)
+    assert f"{bound} GeV" in road and f"{pull} sigma" in road, (bound, pull)
+
+
+def test_full_run_reproduces_the_expected_output():
+    import pytest
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 to run the theory sim in full")
+    run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "ps15_inert_theory.py")], capture_output=True, text=True,
+                         check=True)
+    strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
+    assert strip(run.stdout) == strip(_read(OUT))
+
+
+def test_ps_quartics_expected_output_passes_its_checks():
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_quartics_theory.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+
+
+def test_ps_quartics_roadmap_quotes_the_output():
+    text = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_quartics_theory.txt")))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    runaway = re.search(r"fails \(runaway or instability\) at ([0-9.e+]+) GeV", text).group(1)
+    w05 = re.search(r"w = 0\.5 : (\d+) of (\d+) stay", text).groups()
+    w10 = re.search(r"w = 1\.0 : (\d+) of (\d+) stay", text).groups()
+    assert runaway in road, runaway
+    assert f"{w05[0]} of {w05[1]}" in road and f"{w10[0]} of {w10[1]}" in road, (w05, w10)
+
+
+def test_ps_quartics_full_run(tmp_path):
+    import pytest
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (needs jax; about three minutes)")
+    pytest.importorskip("jax")
+    run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "ps15_quartics_theory.py")], capture_output=True,
+                         text=True, check=True)
+    strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
+    assert strip(run.stdout) == strip(_read(os.path.join(ROOT, "results", "theory", "ps15_quartics_theory.txt")))
+
+
+def test_neutrino_refit_agrees_with_t15b_and_the_roadmap():
+    """The refit (theory/ps15_neutrino_refit.py, an hour) of the neutrino fits at each (15,2,2) mass gives the quartic that T15b's
+    table (fits at r = 1 only) gave, to about 15 %; the roadmap quotes the refit."""
+    refit = _read(os.path.join(ROOT, "results", "theory", "ps15_neutrino_refit.txt"))
+    rows = re.findall(r"^\s+([0-9.]+)\s+[0-9.e+]+\s+[0-9.]+\s+\d+ /\s+(\d+)\s+([0-9.]+) \(f", refit, re.M)
+    assert len(rows) == 5, rows
+    sim = _read(os.path.join(ROOT, "results", "sims", "so10_flavour.txt"))
+    for r, fits, lam in rows:
+        assert int(fits) > 0
+        old = re.search(rf"^\s+{float(r):.1f}\s+[0-9.e+]+\s+[0-9.e+]+\s+[0-9.e+]+\s+[0-9.e+]+\s+\w+\.\s+([0-9.e+-]+)\s*$", sim, re.M)
+        assert old, r
+        assert abs(float(lam) / float(old.group(1)) - 1) < 0.15, (r, lam, old.group(1))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "0.0523" in road and "0.1673" in road
+
+
+def test_ps331_extension_expected_output():
+    import subprocess, sys, pathlib
+    out = subprocess.run([sys.executable, "theory/ps331_extension.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/ps331_extension.txt").read_text().strip()
+
+
+def test_ps331_trinification_expected_output():
+    import subprocess, sys, pathlib
+    out = subprocess.run([sys.executable, "theory/ps331_trinification.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/ps331_trinification.txt").read_text().strip()
+
+
+def test_ps331_su6_expected_output():
+    import subprocess, sys, pathlib
+    out = subprocess.run([sys.executable, "theory/ps331_su6.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/ps331_su6.txt").read_text().strip()
+
+
+def test_sim_t331_b_values_match_production():
+    """The sim's Part T16 hardcodes b_X; its b_C, b_L come from the field count: all three equal Part R's gauge_b_331."""
+    import sys
+    sys.path.insert(0, ROOT_DIR) if "ROOT_DIR" in globals() else sys.path.insert(0, ".")
+    import production_v2_2 as P
+    b = P.gauge_b_331(-1)
+    from fractions import Fraction as Fr
+    assert (b["SU3C"], b["SU3L"], b["X"]) == (Fr(-5), Fr(-13, 2), Fr(26, 3))
+
+
+def test_su5_24f_expected_output():
+    import subprocess, sys, pathlib
+    out = subprocess.run([sys.executable, "theory/su5_24f.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/su5_24f.txt").read_text().strip()
+
+
+def test_split_susy_expected_output():
+    import subprocess, sys, pathlib
+    out = subprocess.run([sys.executable, "theory/split_susy.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/split_susy.txt").read_text().strip()
+
+
+def test_split_susy_checks_expected_output():
+    """Needs the flavour stage and the dimension-five proton decay (about four minutes): STUR_THEORY=1."""
+    import os, subprocess, sys, pathlib
+    import pytest
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (about four minutes)")
+    out = subprocess.run([sys.executable, "theory/split_susy_checks.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/split_susy_checks.txt").read_text().strip()

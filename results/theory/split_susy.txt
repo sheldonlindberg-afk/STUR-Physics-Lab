@@ -1,0 +1,15 @@
+Split supersymmetry (SU(5)): gauginos and Higgsinos at M_f, sfermions and the second Higgs doublet at M_S >= M_f
+(two loops, gauge terms only; heavy-vector MS-bar constants T = (5, 3, 2); dimension-five proton decay suppressed
+by the heavy sfermions, so only the dimension-six lifetime against 2.4e+34 years is shown)
+ M_f (GeV)    M_S (GeV)  M_GUT (GeV)      1/aG   tau_p (yr)
+     1e+02    5.568e+08    3.676e+16      28.5     2.52e+37 ok
+     3e+02    1.206e+07    2.948e+16      27.5     9.74e+36 ok
+     1e+03    1.322e+05    2.377e+16      26.2     3.77e+36 ok
+     3e+03   no solution with M_S >= M_f
+     1e+04   no solution with M_S >= M_f
+     1e+05   no solution with M_S >= M_f
+     1e+06   no solution with M_S >= M_f
+     1e+08   no solution with M_S >= M_f
+     1e+10   no solution with M_S >= M_f
+Higgsino dark matter as the light fermion: freeze-out of a Dirac doublet at the measured Omega_c h^2 gives M = 1183 GeV (tree-level s-wave, no Sommerfeld or mixing),
+so M_f = 1183 GeV is fixed, and the two conditions predict M_S = 6.83e+04 GeV, M_GUT = 2.31e+16 GeV, 1/aG = 26.0, tau_p = 3.3e+36 years (ok).
