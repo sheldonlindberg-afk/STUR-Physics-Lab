@@ -427,8 +427,10 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    and weak triplet at a common mass the unification conditions have no solution (best residual 5.4 in 1/alpha). With
    M_8 free there is a one-parameter family: M_3 = 50 GeV to 1e7 GeV fixes M_8 = 1.7e8 to 2e13 GeV and
    M_GUT = 4.4e15 down to 2.8e14 GeV. The proton rules every point out: tau_p(e+ pi0) is 9.8e33 years at best (M_3 = 50 GeV)
-   against 2.4e34, falling as M_3 rises. Negative but close: a factor 2.5, inside what a threshold constant at M_GUT could
-   move, which the run does not include. Not yet in the sim.
+   against 2.4e34, falling as M_3 rises. With the heavy X, Y vectors' MS-bar matching constants (T = 5, 3, 2; no free
+   number) the best point is 1.2e34 years at M_3 = 50 GeV: the constants move the lifetime by only 25%, so a factor 2
+   remains. Negative but close; a weak triplet fermion at 50 GeV is also probably excluded by colliders (not checked).
+   Heavy scalars and fermions at M_GUT add no constant at their own mass. Not yet in the sim.
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*

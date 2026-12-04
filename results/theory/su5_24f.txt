@@ -1,14 +1,26 @@
 SU(5) + adjoint fermion 24_F: colour octet at M_8, weak triplet at M_3, rest of the 24_F and the X,Y bosons at M_GUT
-(SM + gauge two-loop terms; no threshold constants at M_GUT; Yukawa two-loop terms not included)
+(SM + gauge two-loop terms; Yukawa two-loop terms not included)
 degenerate M_8 = M_3: best residual of the two conditions over a (M_F, M_GUT) grid is 5.4 in 1/alpha: no solution
 family: for each M_3 the two conditions fix M_8 and M_GUT (two loops); tau_p(e+ pi0) against 2.4e+34 years
- M_3 (GeV)    M_8 (GeV)  M_GUT (GeV)      1/aG   tau_p (yr) 
-     5e+01    1.676e+08    4.363e+15      38.2     9.76e+33 EXCLUDED
-     1e+02    1.839e+08    4.268e+15      38.2     8.95e+33 EXCLUDED
-     3e+02    5.540e+08    3.284e+15      38.4     3.20e+33 EXCLUDED
-     1e+03    1.861e+09    2.465e+15      38.6     1.04e+33 EXCLUDED
-     1e+04    1.900e+10    1.426e+15      39.0     1.21e+32 EXCLUDED
-     1e+05    1.955e+11    8.264e+14      39.3     1.42e+31 EXCLUDED
-     1e+06    2.024e+12    4.794e+14      39.7     1.67e+30 EXCLUDED
-     1e+07    2.104e+13    2.785e+14      40.0     1.98e+29 EXCLUDED
-     1e+08   no solution
+'plain' puts the heavy vectors at M_GUT with no constant; 'MS-bar' adds their matching constants -T_i/(12 pi),
+T = (5, 3, 2) for (U(1)_Y, SU(2), SU(3)): no free number
+plain   M_3 (GeV)    M_8 (GeV)  M_GUT (GeV)      1/aG   tau_p (yr)
+            5e+01    1.676e+08    4.363e+15      38.2     9.76e+33 EXCLUDED
+            1e+02    1.839e+08    4.268e+15      38.2     8.95e+33 EXCLUDED
+            3e+02    5.540e+08    3.284e+15      38.4     3.20e+33 EXCLUDED
+            1e+03    1.861e+09    2.465e+15      38.6     1.04e+33 EXCLUDED
+            1e+04    1.900e+10    1.426e+15      39.0     1.21e+32 EXCLUDED
+            1e+05    1.955e+11    8.264e+14      39.3     1.42e+31 EXCLUDED
+            1e+06    2.024e+12    4.794e+14      39.7     1.67e+30 EXCLUDED
+            1e+07    2.104e+13    2.785e+14      40.0     1.98e+29 EXCLUDED
+            1e+08   no solution
+MS-bar  M_3 (GeV)    M_8 (GeV)  M_GUT (GeV)      1/aG   tau_p (yr)
+            5e+01    1.665e+08    4.618e+15      38.3     1.23e+34 EXCLUDED
+            1e+02    1.827e+08    4.517e+15      38.3     1.13e+34 EXCLUDED
+            3e+02    5.504e+08    3.476e+15      38.5     4.03e+33 EXCLUDED
+            1e+03    1.848e+09    2.609e+15      38.7     1.31e+33 EXCLUDED
+            1e+04    1.888e+10    1.510e+15      39.1     1.52e+32 EXCLUDED
+            1e+05    1.942e+11    8.746e+14      39.4     1.79e+31 EXCLUDED
+            1e+06    2.010e+12    5.074e+14      39.8     2.10e+30 EXCLUDED
+            1e+07    2.090e+13    2.947e+14      40.1     2.49e+29 EXCLUDED
+            1e+08   no solution
