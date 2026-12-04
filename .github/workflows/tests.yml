@@ -62,6 +62,18 @@ jobs:
       - name: The inverse sim runs, passes its self-checks and reproduces its expected output
         run: STUR_INVERSE=1 python -m pytest tests/test_inverse.py -q
 
+  # The resistance sim (resistance/resistance_principle.py): the Higgs vacuum on the edge at every threshold, the same routines.
+  resistance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: The resistance sim runs, passes its self-checks and reproduces its expected output
+        run: STUR_RESISTANCE=1 python -m pytest tests/test_resistance.py -q
+
   # The theory sim (theory/ps15_inert_theory.py): which principles can fix the inert doublet's quartics.
   theory:
     runs-on: ubuntu-latest

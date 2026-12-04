@@ -1,0 +1,141 @@
+==============================================================================
+STUR Physics Lab, resistance v1 (the Higgs vacuum on the edge at every threshold; routines from sims/so10_flavour.py): nothing tuned, nothing fitted
+==============================================================================
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 37 measured results, never used in a calculation.
+The principle R: at the scale where a hypothesis's particle content changes,
+  the Higgs vacuum sits exactly on the edge of stability,
+  lambda_low(threshold) = 0. It is the boundary of the vacuum condition (Part
+  T15g) taken as an equality, and at the Planck mass it is Part L's
+  criticality. It adds no free number and predicts one per hypothesis, the
+  Higgs mass, measured at 125.20 +/- 0.11 GeV.
+
+R1. EACH HYPOTHESIS'S THRESHOLD -> ITS HIGGS MASS
+------------------------------------------------------------------------------
+  Hypothesis                   threshold  scale (GeV)   m_h (GeV)  inputs  theory   pull (inputs / + theory)
+  SM to M_P                    M_P       1.221e+19      128.34    0.95    0.46     +3.3 /  +3.0
+  minimal SUSY SU(5)           M_S       2.536e+03       81.99    3.29    0.25    -13.1 / -13.1
+  SO(10) via PS                M_I       1.469e+11      125.60    0.81    0.40     +0.5 /  +0.4
+  SO(10) via PS+D              M_I       4.570e+13      127.38    0.85    0.42     +2.6 /  +2.3
+  SO(10) via LR                M_I       2.902e+09      123.36    0.81    0.39     -2.3 /  -2.0
+  SO(10) via LR+D              M_I       3.194e+10      124.86    0.81    0.40     -0.4 /  -0.4
+  SO(10) via PS+15             M_I       5.659e+10      125.15    0.82    0.40     -0.1 /  -0.0
+  Input errors, per input (GeV; alpha_s moves the Higgs and the threshold together):
+    SM to M_P: M_W +0.00, M_t +0.60, alpha_s_MZ -0.74
+    minimal SUSY SU(5): M_W +0.00, M_t +0.29, alpha_s_MZ -0.18, M_S (Part I) +3.27
+    SO(10) via PS: M_W +0.00, M_t +0.53, alpha_em_inv_MZ +0.00, alpha_s_MZ -0.62, s2_hat_Z -0.01
+    SO(10) via PS+D: M_W +0.00, M_t +0.55, alpha_em_inv_MZ +0.00, alpha_s_MZ -0.65, s2_hat_Z -0.00
+    SO(10) via LR: M_W +0.00, M_t +0.51, alpha_em_inv_MZ +0.00, alpha_s_MZ -0.63, s2_hat_Z -0.02
+    SO(10) via LR+D: M_W +0.00, M_t +0.52, alpha_em_inv_MZ +0.00, alpha_s_MZ -0.62, s2_hat_Z -0.01
+    SO(10) via PS+15: M_W +0.00, M_t +0.52, alpha_em_inv_MZ +0.00, alpha_s_MZ -0.63, s2_hat_Z -0.01
+  Theory errors, the last order of each ingredient (GeV):
+    SM to M_P: running -0.23, matching -0.00, QCD -0.40
+    minimal SUSY SU(5): running -0.07, matching -0.13, QCD -0.21
+    SO(10) via PS: running -0.19, matching -0.03, QCD -0.35
+    SO(10) via PS+D: running -0.20, matching -0.02, QCD -0.37
+    SO(10) via LR: running -0.18, matching -0.03, QCD -0.34
+    SO(10) via LR+D: running -0.19, matching -0.03, QCD -0.35
+    SO(10) via PS+15: running -0.19, matching -0.03, QCD -0.35
+  In the MSSM the quartic at M_S is fixed by the gauge couplings:
+    lambda_SM(M_S) = (g^2 + g'^2)/4 cos^2 2beta plus the stop threshold,
+    which vanishes only at tan beta = 1 with X_t = 0 or X_t^2 = 12 M_S^2, so
+    R is an extra condition there; M_S's own error enters through dm_h/dln mu
+    = 11.81 GeV per e-fold.
+
+R2. THE SURVIVOR'S DARK MATTER: PS+15 WITH THE INERT DOUBLET
+------------------------------------------------------------------------------
+  At M_I = 5.659e+10 GeV the measured m_h needs lambda_SM(M_I) = +0.00015; without the doublet R gives m_h = 125.15 GeV.
+  The doublet (mass from its freeze-out at each coupling point) runs with the
+    Higgs from its mass to M_I. Of 2205 grid points (lambda_2 = 0.0625,
+    0.125, 0.25, 0.5, 1; lambda_3, lambda_4 over the box; lambda_5 = 0), 1258
+    are bounded below at the doublet's mass and 447 stay bounded below and
+    perturbative to M_I.
+  Over those the doublet shifts lambda_1(M_I) by +0.0094 to +4.5395, always
+    upward (its quartics enter beta_lambda_1 squared, and its gauge loops
+    drive lambda_3 up even from zero). R then gives m_h <= 122.21 GeV (the
+    smallest shift, at lambda_2 = 0.25, lambda_3 = 0.2, lambda_4 = -0.3, M =
+    729 GeV), against the measured 125.20: +3.6 sigma above the ceiling.
+
+R3. LOOK-ELSEWHERE: HOW OFTEN DOES A RANDOM THRESHOLD DO AS WELL?
+------------------------------------------------------------------------------
+  The curve R draws, m_h from lambda(mu) = 0 (log10 mu: m_h in GeV):
+     2.94:  68.09    3.64:  87.18    4.34:  98.33    5.05: 105.70
+     5.75: 110.89    6.45: 114.71    7.15: 117.60    7.85: 119.84
+     8.56: 121.60    9.26: 123.00    9.96: 124.13   10.66: 125.05
+    11.36: 125.79   12.07: 126.40   12.77: 126.89   13.47: 127.29
+    14.17: 127.61   14.87: 127.86   15.58: 128.05   16.28: 128.19
+    16.98: 128.29   17.68: 128.34   18.38: 128.36   19.09: 128.34
+  Best hypothesis: SO(10) via PS+15, |m_h - measured| = 0.05 GeV. A threshold
+    drawn uniformly in ln mu over [M_t, M_P] does as well with probability
+    0.005; the best of 7 such draws (as many as hypotheses tested) with
+    probability 0.04.
+  Within 3 sigma of the measured mass the curve spans mu = 1.8e+09 to 1.5e+14
+    GeV, 33% of the ln mu range: the SM's lambda is so flat above about 1e10
+    GeV (the curve peaks at 128.36 GeV) that R at any high threshold lands
+    within a few GeV.
+
+R4. R AS A ROW OF THE SCORECARD
+------------------------------------------------------------------------------
+  Each hypothesis against R (3 sigma; PS+15 with its doublet) and its other failures (Part U of the SO(10) sim):
+    SM to M_P                    R: pass with theory errors  ( +3.3 sigma)   other fails: gauge unification, b-tau unification, baryon asymmetry
+    minimal SUSY SU(5)           R: fail                     (-13.1 sigma)   other fails: proton decay, fermion masses
+    SO(10) via PS                R: pass                     ( +0.5 sigma)   other fails: fermion masses
+    SO(10) via PS+D              R: pass                     ( +2.6 sigma)   other fails: proton decay, fermion masses
+    SO(10) via LR                R: pass                     ( -2.3 sigma)   other fails: neutrino masses
+    SO(10) via LR+D              R: pass                     ( -0.4 sigma)   other fails: proton decay
+    SO(10) via PS+15             R: fail                     ( +3.6 sigma)   other fails: none
+  RESULT: no hypothesis passes R and every other condition. The chains R
+    accepts fail elsewhere; PS+15, the one that fails nothing else, fails R
+    once its dark-matter doublet runs. Without the doublet PS+15 would meet R
+    to 0.05 GeV, but it would then have no dark matter (the sim's Parts V2
+    and AA3).
+  R fixes one continuous number per hypothesis and nothing else; the exact
+    walls (anomaly cancellation: the hypercharges, charge quantization, sin^2
+    theta_W = 3/8) are the ones the main script already calculates.
+
+PREDICTIONS
+------------------------------------------------------------------------------
+  m_h, SM to M_P: 128.34 +/- 0.95 (inputs) +/- 0.46 (theory) GeV
+      fixed by: lambda = 0 at M_P = 1.221e+19 GeV
+  m_h, minimal SUSY SU(5): 81.99 +/- 3.29 (inputs) +/- 0.25 (theory) GeV
+      fixed by: lambda = 0 at M_S = 2.536e+03 GeV
+  m_h, SO(10) via PS: 125.60 +/- 0.81 (inputs) +/- 0.40 (theory) GeV
+      fixed by: lambda = 0 at M_I = 1.469e+11 GeV
+  m_h, SO(10) via PS+D: 127.38 +/- 0.85 (inputs) +/- 0.42 (theory) GeV
+      fixed by: lambda = 0 at M_I = 4.570e+13 GeV
+  m_h, SO(10) via LR: 123.36 +/- 0.81 (inputs) +/- 0.39 (theory) GeV
+      fixed by: lambda = 0 at M_I = 2.902e+09 GeV
+  m_h, SO(10) via LR+D: 124.86 +/- 0.81 (inputs) +/- 0.40 (theory) GeV
+      fixed by: lambda = 0 at M_I = 3.194e+10 GeV
+  m_h, SO(10) via PS+15: 125.15 +/- 0.82 (inputs) +/- 0.40 (theory) GeV
+      fixed by: lambda = 0 at M_I = 5.659e+10 GeV
+  m_h, SO(10) via PS+15 with its dark-matter doublet: <= 122.21 GeV (a ceiling: the doublet's couplings are free)
+      fixed by: lambda_1 = 0 at M_I over 447 allowed coupling points
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] QCD beta coefficients from Casimirs: b0(nf=5) = 23/3, b1(nf=5) = 116/3 (b0 = 23/3, b1 =
+    116/3)
+  [PASS] SM gauge b_i from field content = (41/10, -19/6, -7) (b = ('41/10', '-19/6', '-7'))
+  [PASS] The inert doublet adds (1/10, 1/6, 0) to the SM's b_i (a complex scalar doublet,
+    hypercharge 1/2) (b = ('21/5', '-3', '-7'))
+  [PASS] Three-loop RGEs: Buttazzo et al.'s couplings at M_t reproduce their Planck-scale values
+    (two loops must miss) (max dev 6.1e-05 at 3 loops, 7.8e-04 at 2)
+  [PASS] This script's own matching = SMDR's at its reference point, within Buttazzo et al.'s
+    theory errors (lambda +2.3e-04, y_t +1.9e-04)
+  [PASS] R at M_P is Part L's criticality: the same Higgs mass (128.3408 against 128.3408 GeV)
+  [PASS] R1: every SO(10) chain's two-loop solve is consistent (M_Z < M_I < M_GUT < M_P)
+  [PASS] R2: the tabulated lambda_SM(M_I), inverted at zero, gives R1's PS+15 Higgs mass (two
+    independent routes) (125.153 against 125.155 GeV)
+  [PASS] R2: the doublet's one-loop engine without the doublet follows the repository's one-loop SM
+    running to M_I (gauge, top and the Higgs quartic) (couplings 4.5e-05, lambda 1.0e-04 of
+    lambda(M_t))
+  [PASS] R2: the doublet only raises lambda_1(M_I), so R gives a ceiling (shift +0.0094 to +4.5395)
+  [PASS] R3: m_h(lambda(mu) = 0) rises monotonically from M_t to the SM's turnover (peak 128.36
+    GeV)
+  [PASS] R3: the look-elsewhere fractions lie in [0, 1] and grow with the band (0.0053 <= 0.327)
+  [PASS] PMNS matrix: angles and delta recovered exactly from the matrix built from them (max rel
+    dev 4.4e-16)
+==============================================================================
+  13/13 checks pass
+==============================================================================
+Elapsed: 354.7 s

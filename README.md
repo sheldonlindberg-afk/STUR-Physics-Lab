@@ -1198,6 +1198,25 @@ sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.p
 
 14 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 
+**[resistance/resistance_principle.py](resistance/resistance_principle.py): the resistance sim, one principle put to
+every hypothesis.** The earlier codebase's intuition, that nature is pushed until something resists and the measured
+values sit on that wall, restated as a condition the algorithm already has, with no new number: **at the scale where a
+hypothesis's particle content changes, the Higgs vacuum sits exactly on the edge of stability**, λ_low(threshold) = 0.
+At M_P it is Part L's criticality; at an SO(10) chain's M_I it is Part T15g's vacuum condition taken as an equality.
+Built like the unified sim, by [`tools/build_resistance.py`](tools/build_resistance.py) from
+[`tools/resistance_layer.py`](tools/resistance_layer.py) and the sim's routines, copied unchanged
+([`tests/test_resistance.py`](tests/test_resistance.py)).
+* *R1.* Each hypothesis's own threshold gives its Higgs mass: SM to M_P 128.34 GeV (+3.3σ), minimal SUSY SU(5) at M_S
+  82.0 GeV (−13σ), Pati–Salam 125.60, left-right 123.36, left-right + D 124.86, PS+15 125.15 GeV (measured 125.20 ± 0.11).
+* *R2.* PS+15's dark matter, the inert doublet, runs with the Higgs and always raises λ(M_I) (by at least 0.0094 over
+  447 allowed coupling points), so R caps m_h at 122.21 GeV: the measured mass is 3.6σ above.
+* *R3.* Look-elsewhere: the SM's λ is so flat above ~10¹⁰ GeV that a third of the ln μ range gives m_h within 3σ. A
+  random threshold matches as well as doublet-free PS+15 with probability 0.005, the best of seven with 0.04.
+* *R4.* The chains R accepts fail elsewhere in Part U; PS+15, which fails nothing else, fails R. **No hypothesis passes
+  R and every other condition**: a clean negative result, and a coincidence to watch.
+
+13 self-checks. Expected output: [results/resistance/resistance_principle.txt](results/resistance/resistance_principle.txt).
+
 ## What changed from production v1
 
 The first version of `production_v2_2.py` (commit `2fa12f0`) gave χ² ≈ 3,600 for its Fritzsch
@@ -1236,6 +1255,10 @@ inverse/so10_ps15_inverse.py  the inverse sim: the data -> PS+15's unknowns -> w
 results/inverse/              its expected output
 tests/test_inverse.py         the same rules; the file must equal the build; full run with STUR_INVERSE=1
 tools/build_inverse.py        writes inverse/so10_ps15_inverse.py from tools/inverse_layer.py and the sim's routines
+resistance/resistance_principle.py  the resistance sim: the Higgs vacuum on the edge at every threshold, put to every hypothesis
+results/resistance/           its expected output
+tests/test_resistance.py      the same rules; the file must equal the build; full run with STUR_RESISTANCE=1
+tools/build_resistance.py     writes resistance/resistance_principle.py from tools/resistance_layer.py and the sim's routines
 index.html                    website: the ladder, the results and their curves
 assets/site-data.js           every number and curve the website shows (generated)
 tools/site_data.py            writes assets/site-data.js from one run of the simulation

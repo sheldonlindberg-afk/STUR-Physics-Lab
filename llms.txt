@@ -31,6 +31,8 @@
 - production_v2_2.py: the simulation (Parts A-Z); expected output results/production_v2_2.txt, with proofs in results/production_v2_2_certified.txt
 - sims/so10_flavour.py: the same script with SO(10) in place of 3-3-1, plus PS+15; sims/so10_flavour.diff is its exact diff; output in results/sims/
 - unified/so10_ps15.py and inverse/so10_ps15_inverse.py: PS+15 alone and run backwards, built by tools/build_unified.py and tools/build_inverse.py
+- resistance/resistance_principle.py: one principle (the Higgs vacuum on the edge of stability at every threshold) put to every
+  hypothesis, built by tools/build_resistance.py; no hypothesis passes it and every other condition (results/resistance/)
 - tests/: the no-tuning rule, the pinned numbers, and tests/test_docs.py (the documents agree with the outputs)
 - index.html, assets/site-data.js: the website and the numbers it shows (tools/site_data.py, tools/sim_values.py)
 - archive/: notes and the 3-3-1 paper from the earlier codebase

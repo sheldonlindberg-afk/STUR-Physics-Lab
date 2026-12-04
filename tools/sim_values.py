@@ -15,7 +15,8 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "unified": "results/unified/so10_ps15.txt",
-         "inverse": "results/inverse/so10_ps15_inverse.txt"}
+         "inverse": "results/inverse/so10_ps15_inverse.txt",
+         "resistance": "results/resistance/resistance_principle.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -112,6 +113,25 @@ RULES = {
         "fits": r"Dirac CP phase delta \(PMNS\): \d+-\d+ deg over (\d+) fits",
         "dlo": r"The fits leave the Dirac CP phase between (\d+) and \d+ deg",
         "dhi": r"The fits leave the Dirac CP phase between \d+ and (\d+) deg",
+    },
+    "resistance": {
+        "mp": r"SM to M_P M_P [0-9.e+]+ ([0-9.]+) ",
+        "mp_pull": r"SM to M_P M_P [0-9.e+]+ [0-9.]+ [0-9.]+ [0-9.]+ \+([0-9.]+) /",
+        "mssm": r"minimal SUSY SU\(5\) M_S [0-9.e+]+ ([0-9.]+) ",
+        "ps": r"SO\(10\) via PS M_I [0-9.e+]+ ([0-9.]+) ",
+        "lr": r"SO\(10\) via LR M_I [0-9.e+]+ ([0-9.]+) ",
+        "lrd": r"SO\(10\) via LR\+D M_I [0-9.e+]+ ([0-9.]+) ",
+        "ps15": r"SO\(10\) via PS\+15 M_I [0-9.e+]+ ([0-9.]+) ",
+        "ps15_mi": r"SO\(10\) via PS\+15 M_I ([0-9.e+]+) ",
+        "n_ok": r"are bounded below at the doublet's mass and (\d+) stay bounded below",
+        "shift": r"the doublet shifts lambda_1\(M_I\) by \+([0-9.]+) to",
+        "ceil": r"R then gives m_h <= ([0-9.]+) GeV \(the smallest shift",
+        "cpull": r"against the measured [0-9.]+: \+([0-9.]+) sigma above the ceiling",
+        "band": r"\|m_h - measured\| = ([0-9.]+) GeV\.",
+        "f1": r"does as well with probability ([0-9]+\.[0-9]+);",
+        "fn": r"hypotheses tested\) with probability ([0-9]+\.[0-9]+)\.",
+        "f3": r"GeV, (\d+)% of the ln mu range",
+        "checks": r"(\d+/\d+) checks pass",
     },
 }
 

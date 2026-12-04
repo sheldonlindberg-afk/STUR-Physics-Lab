@@ -401,6 +401,25 @@ python3 production_v2_2.py --certify            # also prove the texture exclusi
     <p class="status" id="copy-status-inverse" role="status" aria-live="polite">One file, standard library only, about 20 minutes on four cores. Run it with <code>python3 so10_ps15_inverse.py</code>; <code>--json-out</code> and <code>--set</code> work as in the main script.</p>
   </div>
 
+  <h2 id="resistance">The resistance sim: is the Higgs vacuum on the edge at every threshold?</h2>
+  <p>The project began with the intuition that "resistance" explains things: nature is pushed until something resists, and the measured values sit on that wall. Earlier versions made resistance a new quantity with new parameters, and could not keep the no-tuning rule. This sim states it as a wall the algorithm already has, with no new number. <strong>R: at the scale where a theory's particle content changes, the Higgs vacuum sits exactly on the edge of stability</strong> (the Higgs self-coupling is zero there). At the Planck mass that is the criticality condition above; at an SO(10) chain's intermediate scale it is the vacuum condition taken as an equality. R predicts one number per hypothesis, the Higgs mass, and every hypothesis is put to it. Every routine is copied unchanged from the so10_flavour sim, as for the unified and inverse sims.</p>
+  <div class="card">
+    <h3>resistance_principle: one condition, every hypothesis</h3>
+    <ul class="patterns">
+      <li><span class="chip info">thresholds</span>Each hypothesis's own scale gives its Higgs mass: SM to the Planck mass <span data-sim="resistance" data-key="mp">128.34</span> GeV (<span data-sim="resistance" data-key="mp_pull">3.3</span>σ high), minimal supersymmetric SU(5) <span data-sim="resistance" data-key="mssm">81.99</span> GeV, SO(10) via Pati–Salam <span data-sim="resistance" data-key="ps">125.60</span>, via left-right <span data-sim="resistance" data-key="lr">123.36</span>, left-right with D-parity <span data-sim="resistance" data-key="lrd">124.86</span> GeV; measured 125.20 ± 0.11. The SO(10) chains that pass R already fail elsewhere (fermion masses, proton decay, the neutrinos).</li>
+      <li><span class="chip warn">a near miss</span>The one hypothesis that fails nothing else, PS+15, has its intermediate scale at <span data-sim="resistance" data-key="ps15_mi">5.659e+10</span> GeV, fixed by the gauge couplings alone. There R gives <span data-sim="resistance" data-key="ps15">125.15</span> GeV, <span data-sim="resistance" data-key="band">0.05</span> GeV from the measured mass. But that is PS+15 without its dark matter.</li>
+      <li><span class="chip bad">fails</span>PS+15's dark matter, the inert doublet, runs with the Higgs and always raises its self-coupling (by at least <span data-sim="resistance" data-key="shift">0.0094</span> over <span data-sim="resistance" data-key="n_ok">447</span> allowed coupling points). R then caps the Higgs mass at <span data-sim="resistance" data-key="ceil">122.21</span> GeV; the measured mass is <span data-sim="resistance" data-key="cpull">3.6</span>σ above. No hypothesis passes R and every other condition.</li>
+      <li><span class="chip info">look-elsewhere</span>Above about 10<sup>10</sup> GeV the Standard Model's self-coupling is so flat that R at any high scale lands within a few GeV: <span data-sim="resistance" data-key="f3">33</span>% of the energy range (in logarithm) is within 3σ. A scale drawn at random matches as well as PS+15 without its doublet with probability <span data-sim="resistance" data-key="f1">0.005</span>, the best of seven such draws with <span data-sim="resistance" data-key="fn">0.04</span>: a coincidence to watch, not a prediction.</li>
+      <li><span class="chip info">checks</span><span data-sim="resistance" data-key="checks">13/13</span> self-checks pass, among them that R at the Planck mass reproduces the criticality result exactly and that the doublet's running follows the Standard Model's when the doublet is removed.</li>
+    </ul>
+    <div class="cta">
+      <button class="btn primary copy-script" type="button" data-src="resistance/resistance_principle.py" data-status="copy-status-resistance">Copy Python script</button>
+      <a class="btn" href="resistance/resistance_principle.py" download="resistance_principle.py">Download .py</a>
+      <a class="btn" href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab/blob/main/results/resistance/resistance_principle.txt">Expected output</a>
+    </div>
+    <p class="status" id="copy-status-resistance" role="status" aria-live="polite">One file, standard library only, about 6 minutes on four cores. Run it with <code>python3 resistance_principle.py</code>; <code>--json-out</code> and <code>--set</code> work as in the main script.</p>
+  </div>
+
   <footer>
     Independent work, not peer reviewed. CC0 1.0 (public domain). Every number and curve on this page is generated from the script by <code>tools/site_data.py</code>. Source, tests and history:
     <a href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab">GitHub</a>.

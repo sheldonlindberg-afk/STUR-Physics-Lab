@@ -473,17 +473,19 @@ quartics (the Higgs mass, lambda_3 and lambda_4 of the inert doublet, the heavy 
 tuned (the inverse sim's proton floor); the discrete gauge symmetry for PQ quality. Each is stated as an assumption or
 scanned as an unknown, and the predictions are given as bands or floors over it. The top-mass error behind the
 proton floor closes only with a better measurement of M_t.
-*One principle for the Higgs quartic, tested (theory/resistance_principle.py, results/theory/resistance_principle.txt;
-STUR_THEORY=1, about five minutes). The "resistance" idea of the earlier codebase, restated with no new number: at a
-hypothesis's first threshold the Higgs vacuum sits exactly on the edge of stability, lambda_low(threshold) = 0 (T15g's
-condition as an equality; Part L's at M_P). It predicts m_h for every hypothesis from its own threshold: SM to M_P
-128.34 GeV (+3.3 sigma), the MSSM at M_S 81.99 GeV (-13.1 sigma; it would also need tan beta = 1), PS 125.60, PS+D
-127.38, LR 123.36, LR+D 124.86 and PS+15 without its doublet 125.15 GeV (-0.05 sigma). The chains that pass fail
-elsewhere in Part U; PS+15, the one that fails nothing else, fails it once its dark-matter doublet runs (m_h <= 122.33
-GeV, +3.5 sigma). So no hypothesis passes it and every other condition. Look-elsewhere: a threshold drawn uniformly in
-ln mu between M_t and M_P lands as close as doublet-free PS+15 with probability 0.005, the best of seven such draws with
-0.04; a third of the ln mu range lies within 3 sigma, because the SM's lambda is flat above ~1e10 GeV. The principle
-fixes one number and does not fix it in the complete survivor: it stays in D.*
+*One principle for the Higgs quartic, tested (resistance/resistance_principle.py, built by tools/build_resistance.py like
+the unified and inverse sims; expected output results/resistance/resistance_principle.txt; STUR_RESISTANCE=1, about six
+minutes). The "resistance" idea of the earlier codebase, restated with no new number: at a hypothesis's first threshold
+the Higgs vacuum sits exactly on the edge of stability, lambda_low(threshold) = 0 (T15g's condition as an equality; Part
+L's at M_P). It predicts m_h for every hypothesis from its own threshold: SM to M_P 128.34 GeV (+3.3 sigma), minimal SUSY
+SU(5) at M_S 81.99 GeV (-13.1 sigma; it would also need tan beta = 1), PS 125.60, PS+D 127.38, LR 123.36, LR+D 124.86
+and PS+15 without its doublet 125.15 GeV (-0.05 sigma). The chains that pass fail elsewhere in Part U; PS+15, the one
+that fails nothing else, fails it once its dark-matter doublet runs (over 447 allowed coupling points the doublet raises
+lambda_1(M_I) by at least 0.0094, so m_h <= 122.21 GeV, +3.6 sigma). So no hypothesis passes it and every other
+condition. Look-elsewhere: a threshold drawn uniformly in ln mu between M_t and M_P lands as close as doublet-free PS+15
+with probability 0.005, the best of seven such draws with 0.04; a third of the ln mu range lies within 3 sigma, because
+the SM's lambda is flat above ~1e10 GeV. The principle fixes one number and does not fix it in the complete survivor:
+it stays in D.*
 
 ## Audit fixes (December 2026)
 Found by re-running every sim in full and reading the documents against the expected outputs. The numbers they quote had
