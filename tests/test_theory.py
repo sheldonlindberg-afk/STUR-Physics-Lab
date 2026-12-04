@@ -133,3 +133,28 @@ def test_split_susy_checks_expected_output():
         pytest.skip("set STUR_THEORY=1 (about four minutes)")
     out = subprocess.run([sys.executable, "theory/split_susy_checks.py"], capture_output=True, text=True, check=True).stdout
     assert out.strip() == pathlib.Path("results/theory/split_susy_checks.txt").read_text().strip()
+
+
+def test_resistance_principle_expected_output_and_roadmap():
+    """The resistance-principle sim (theory/resistance_principle.py): its checks pass and the roadmap quotes it."""
+    text = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "resistance_principle.txt")))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    ceiling = re.search(r"m_h <= ([0-9.]+) GeV, against", text).group(1)
+    pull = re.search(r"the measured mass sits \+([0-9.]+) sigma above the ceiling", text).group(1)
+    f1, fn = re.search(r"does as well with probability ([0-9]+\.[0-9]+); the best of \d+ such draws .*? with probability ([0-9]+\.[0-9]+)",
+                       text).groups()
+    for q in (f"{ceiling} GeV, +{pull} sigma", f"probability {f1}", f"draws with {fn}"):
+        assert q in road, q
+    assert "Hypotheses that pass R and every other condition: none." in text
+
+
+def test_resistance_principle_full_run():
+    import pytest
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (about five minutes)")
+    run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "resistance_principle.py")], capture_output=True,
+                         text=True, check=True)
+    strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
+    assert strip(run.stdout) == strip(_read(os.path.join(ROOT, "results", "theory", "resistance_principle.txt")))
