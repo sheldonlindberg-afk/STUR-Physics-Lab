@@ -89,3 +89,9 @@ def test_ps331_extension_expected_output():
     import subprocess, sys, pathlib
     out = subprocess.run([sys.executable, "theory/ps331_extension.py"], capture_output=True, text=True, check=True).stdout
     assert out.strip() == pathlib.Path("results/theory/ps331_extension.txt").read_text().strip()
+
+
+def test_ps331_trinification_expected_output():
+    import subprocess, sys, pathlib
+    out = subprocess.run([sys.executable, "theory/ps331_trinification.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/ps331_trinification.txt").read_text().strip()

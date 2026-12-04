@@ -410,6 +410,10 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    The minimal menu (sextet, octet, lepton triplets, adjoint fermion, triplet scalar, each once) gives 5.0: no closure;
    it takes ~17 Weyl-triplet equivalents. Negative result: 3-3-1 plus minimal multiplets does not unify, so a
    parameter-free completion needs a different embedding (e.g. trinification with SU(3)_R), not yet built.*
+   *Trinification tried (theory/ps331_trinification.py): complete 27s have b_C = b_L, so the gap never closes; the
+   best split (2 extra L-triplets per family, coloured piece heavy) gives +2.0 of the needed +5.6, and the rest would
+   take ~7 light scalar 27s. Negative again: neither route gives a parameter-free 3-3-1 completion. Both attempts
+   are one-loop, C=L only; U(1)_X matching (1/alpha_X = (4/3)/alpha_G for X = T3R + beta T8R) was not reached.*
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*
