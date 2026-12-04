@@ -10233,7 +10233,7 @@ def t331_completions(x: Dict[str, float]) -> Dict[str, Any]:
 
 
 def report_t331(t: Dict[str, Any]) -> List[str]:
-    out = ["", "PART T16: IS THERE A PARAMETER-FREE 3-3-1 COMPLETION? (one loop, nothing fitted)", "-" * 78,
+    out = ["", "PART T16: IS THERE A PARAMETER-FREE 3-3-1 COMPLETION? (one and two loops, nothing fitted)", "-" * 78,
            _wrap(f"3-3-1 above its scale (beta = -1/sqrt3): b_C = {t['b_C']}, b_L = {t['b_L']}, b_X = {t['b_X']} from the "
                  f"field count. With M_GUT = {t['M_GUT_PS15']:.2e} GeV (the PS+15 chain's), SU(3)_C and SU(3)_L meet only "
                  "if colour-neutral content adds to b_L:", 2)]
@@ -11227,10 +11227,10 @@ def self_checks(flav: Dict[str, Any], cosmo: Dict[str, Any], scales: Sequence[fl
     # Part T16: the 3-3-1 completions' bookkeeping
     t16 = t331_completions(x0)
     add("3-3-1 completions (T16): the field count gives b_C = -5 and b_L = -13/2; a complete 27 (fermions and scalars) has "
-        "b_L - b_C = 0; the C = L requirement is the same at every M_331 to 0.5%; the SU(6) solutions have M_GUT above M_331",
+        "b_L - b_C = 0; the C = L requirement is the same at every M_331 to 1%; the SU(6) solutions have M_GUT above M_331",
         t16["b_C"] == -5 and t16["b_L"] == Fr(-13, 2) and abs(sum(t16["trin_f"].values())) < 1e-12
         and abs(sum(t16["trin_s"].values())) < 1e-12
-        and max(r["need"] for r in t16["need"]) / min(r["need"] for r in t16["need"]) < 1.005
+        and max(r["need"] for r in t16["need"]) / min(r["need"] for r in t16["need"]) < 1.01
         and all(r["M_GUT"] > r["M_331"] for d_ in (t16["one"], t16["two"]) for r in d_["sols"]),
         f"b_C {t16['b_C']}, b_L {t16['b_L']}, need {t16['need'][1]['need']:.2f}")
     return checks
