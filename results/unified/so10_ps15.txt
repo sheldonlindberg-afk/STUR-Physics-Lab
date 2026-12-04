@@ -1,7 +1,7 @@
 ==============================================================================
 STUR Physics Lab, unified v1 (SO(10) via Pati-Salam with a light (15,2,2): PS+15; routines from sims/so10_flavour.py): nothing tuned, nothing fitted
 ==============================================================================
-Inputs: 74 measured or defined constants (INPUTS). Comparisons: 36 measured results, never used in a calculation.
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 37 measured results, never used in a calculation.
 The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
   SO(10) -> SU(4) x SU(2)_L x SU(2)_R at M_GUT -> SM at M_I, with the 126's
   (15,2,2) near M_I, an inert scalar doublet of a 16 as the dark matter and a
@@ -335,4 +335,4 @@ SELF-CHECKS
 ==============================================================================
   41/41 checks pass
 ==============================================================================
-Elapsed: 2695.9 s
+Elapsed: 1259.9 s
