@@ -414,6 +414,10 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    best split (2 extra L-triplets per family, coloured piece heavy) gives +2.0 of the needed +5.6, and the rest would
    take ~7 light scalar 27s. Negative again: neither route gives a parameter-free 3-3-1 completion. Both attempts
    are one-loop, C=L only; U(1)_X matching (1/alpha_X = (4/3)/alpha_G for X = T3R + beta T8R) was not reached.*
+   *SU(6) embedding tried (theory/ps331_su6.py): Q traceless fixes X = (1/3)diag(1,1,1,-1,-1,-1) on the 6, so
+   1/alpha_X = (4/3)/alpha_G is a prediction, and M_331 and M_GUT are both solved (one loop, nothing fitted).
+   A solution exists only for n >= 22 extra light colourless L-triplet Weyl fermions, and then M_GUT = 6e12-1e13 GeV,
+   three orders below the proton-decay bound for gauge-mediated decay. Negative: no SU(6) completion with sane content.*
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*
