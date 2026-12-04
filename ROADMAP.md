@@ -275,8 +275,8 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
       lambda_HS^2/4 lambda_S > 0. Higgs row now a one-sided test: m_h >= 125.15 +/- 0.96 GeV (+0.05 sigma), M_t <=
       172.60 GeV (+0.09 sigma), M_15 <= 1.38 M_I. Error: a one-loop threshold (123.2 GeV) and T7's band (123.0-126.4).
-- [~] Still open in the potential: the 126 share f, and the inert doublet's neutral splitting (k126 k10^2 window only):
-      item A4 of the triage below.
+- [x] The 126 share f and the inert doublet's neutral splitting: windows, not values (item A4 of the triage below, tightened by
+      the quartic running).
 - [x] The GUT-scale thresholds from the potential (T15h): T9-T11's couplings with the (15,2,2) tuned light (fixes the
       126's cubic); 384 viable of 300000. tau_p 1.5e33 / 6.9e34 / 1.7e36 yr (1/6, 1/2, 5/6), +-3.5 in ln tau (T7: +-7.3),
       63 % pass Super-K (+0.30 sigma). M_I rises (median 1.5e11 GeV): vacuum in 33 %, all of them also pass the proton;
@@ -382,10 +382,15 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
 3. [x] Part Y's neutrino fits at the LR+D chain's own scales (Round 6, item 9). *Done: at M_I = 3.2e10 GeV the
    type-I + II fits exist (28, M_R/M_I = 18 to 63), but they need v_R >= 8.3e10 GeV for a perturbative Y126 against the
    chain's 5.6e10 GeV: LR+D misses by a factor 1.5 (LR: >= 3600), so it fails the neutrinos narrowly.*
-4. [~] The light Higgs's 126 share f and the inert doublet's neutral splitting as computed functions of the potential's
-   couplings, with the neutrino fits redone over the (15,2,2) split (T15d's components) instead of at M_15 = M_I.
-   *Computed as a trade, not a prediction: f follows from one quartic of the potential, and the fits need f <= 3.4e-5;
-   which value the quartic takes is a kind-D question (below).*
+4. [~] The light Higgs's 126 share f, as a computed function of the potential (T15b's table: f = delta^2/(delta^2 + M_15^4),
+   delta = 0.866 lambda v_R^2, from the one quartic PQ allows): the neutrino fits' f <= 3.4e-5 needs lambda = 0.0011 at M_15 =
+   M_I, 0.0039 at 1.8 M_I, 0.046 at 5.6 M_I, 0.17 at 10 M_I. The new quartic running (theory sim part 2) shrinks the allowed
+   |lambda| from T15b's box of 1 to about 0.1 for the couplings of that sector, so the window closes at M_15 ~ 6-10 M_I instead
+   of ~ 25 M_I, and only r = 1 keeps the vacuum stable (T15b's own column). Assumption stated: the mixing quartic is not one of
+   the seven that the engine runs (it involves the 10 and the 126's (15,2,2)); the bound is carried over as a class, not
+   computed for it. What stays a trade: lambda = 0.0011 is inside the allowed region but nothing predicts it. The inert
+   doublet's neutral splitting (k126 k10^2 window) likewise stays a window, not a value. The neutrino fits are still not redone
+   with the (15,2,2) split inside the fit (T15's fits sit at M_I): that remains open, and its size is not estimated here.
 5. [x] The Z-pole pseudo-observables Gamma_Z, R_l, R_b, sigma_had (Part W), from a published parametrization.
    *Done (Part W, Freitas 2014's full fermionic two-loop fit): all five within 1 sigma of LEP/SLD.*
 6. [x] f_a from the PQ charges in the main script (the sim's Part V2), retiring f_a = M_I there (Round 6, item 7).
