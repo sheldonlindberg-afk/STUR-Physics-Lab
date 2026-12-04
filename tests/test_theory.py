@@ -40,3 +40,30 @@ def test_full_run_reproduces_the_expected_output():
                          check=True)
     strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
     assert strip(run.stdout) == strip(_read(OUT))
+
+
+def test_ps_quartics_expected_output_passes_its_checks():
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_quartics_theory.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+
+
+def test_ps_quartics_roadmap_quotes_the_output():
+    text = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_quartics_theory.txt")))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    runaway = re.search(r"fails \(runaway or instability\) at ([0-9.e+]+) GeV", text).group(1)
+    w05 = re.search(r"w = 0\.5 : (\d+) of (\d+) stay", text).groups()
+    w10 = re.search(r"w = 1\.0 : (\d+) of (\d+) stay", text).groups()
+    assert runaway in road, runaway
+    assert f"{w05[0]} of {w05[1]}" in road and f"{w10[0]} of {w10[1]}" in road, (w05, w10)
+
+
+def test_ps_quartics_full_run(tmp_path):
+    import pytest
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (needs jax; about three minutes)")
+    pytest.importorskip("jax")
+    run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "ps15_quartics_theory.py")], capture_output=True,
+                         text=True, check=True)
+    strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
+    assert strip(run.stdout) == strip(_read(os.path.join(ROOT, "results", "theory", "ps15_quartics_theory.txt")))

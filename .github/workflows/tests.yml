@@ -70,6 +70,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pytest numpy
+      - run: pip install pytest numpy jax
       - name: The theory sim reproduces its expected output; its beta functions follow from the general formula
         run: STUR_THEORY=1 python -m pytest tests/test_theory.py tests/test_review.py -q

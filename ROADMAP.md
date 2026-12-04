@@ -305,12 +305,27 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       vacuum condition lambda_1(M_I) > 0 now reads m_h >= 122.33 GeV or lower over the 114 allowed points, against 125.16
       without the doublet, so the measured 125.20 passes by at least 3.0 sigma instead of +0.05. Not yet carried into
       Part M2's PS+15 row or the unified sim (those still print the doublet-free bound; one-loop doublet effect only).
-- [x] A principle that fixes PS+15's quartics (lambda_H, lambda_S, lambda_HS; T15g): tested, none found. The only
-      condition the vacuum imposes is lambda_SM(M_I) = lambda_H - lambda_HS^2/4 lambda_S > 0. The candidate that would fix
-      it, criticality (lambda_SM(M_I) = 0), is excluded at 3.0 sigma once the doublet runs (it predicts m_h <= 122.33 GeV);
-      infrared attraction fixes nothing; perturbativity leaves the 114-point region. PS+15's quartics stay a bound, which
-      the measured mass now clears by 3 sigma. A full PS+15 quartic RGE (the bidoublet and Delta_R with SU(4) x SU(2)^2
-      gauge loops above M_I) is what a further principle would need, and is not built.
+- [x] A principle that fixes PS+15's quartics (lambda_H, lambda_S, lambda_HS; T15g): the full quartic running above M_I is
+      built and tested; no principle fixes them, but the region is far smaller than assumed. Theory sim part 2
+      (`theory/ps15_quartics_theory.py`, `results/theory/ps15_quartics_theory.txt`; jax): the bidoublet (1,2,2) and the
+      126's triplet (10bar,1,3), 64 real fields, 21 gauge generators, seven quartics (the bidoublet's, one portal, and the
+      five of Delta: Sym^2(10 x 3) holds exactly five SU(4) x SU(2)_R irreps, and the pairing pool's rank is five). The
+      engine is the general Machacek-Vaughn formula applied to the potential itself, checked against the Standard Model's
+      beta_lambda (9e-16), the inert doublet's tensor derivation, the SU(2)_L group factor 9/8 and the representation (hypercharge
+      annihilates the neutral component); the seven-invariant set is closed under the flow to 1e-14.
+      Results (one loop, gauge couplings from the unified sim's alpha_GUT, f = 0, the 15 and inert doublet left out):
+      (Q0) perturbativity and boundedness from M_I to M_GUT allow |lambda_i| <~ 0.1: of starts bounded below at M_I, all
+      survive at w = 0.05, 239 of 241 at 0.1, 153 of 268 at 0.2, 19 of 259 at w = 0.5 and 0 of 258 at w = 1.0. The box
+      |lambda| <= 1 that T9-T15 assume for the 210's couplings is five to ten times too large for the sector above M_I
+      (the 126's triplet has 60 real components). (Q1) all quartics zero at M_GUT: the flow runs away at 3.50e+12 GeV, above
+      M_I: excluded. (Q2) all quartics zero at M_I (criticality for the whole sector): bounded below at M_GUT, but the
+      inert doublet already excludes criticality (part 1). (Q3) attraction: the M_GUT values of the Delta quartics D2-D5 are
+      pinned to 0.05-0.15 whatever the M_I values (the flow up contracts); a downward flow from a small UV box never lands
+      in the allowed region (0 of 591), so the UV boundary values are fixed, not the IR ones. lambda_SM(M_I) over the
+      allowed region (w = 0.1): 1/6, 1/2, 5/6 quantiles +0.0084, +0.042, +0.079; 82 % of it clears the bound 0.0094 that the
+      inert doublet puts on it. Conclusion: the vacuum's one condition is met by most of the allowed region, nothing fixes a
+      point in it, and the principle that would is a statement about the UV boundary at M_GUT (D2-D5 narrow), to be tested
+      against SO(10)'s relations among the 126's quartics, which the repository does not have.
 
 ## Round 6: does every stage lock into the next? (a consistency audit)
 The algorithm runs in one pass, but a pass is only meaningful if every stage reads the same physics as the stages it
