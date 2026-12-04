@@ -414,6 +414,10 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    best split (2 extra L-triplets per family, coloured piece heavy) gives +2.0 of the needed +5.6, and the rest would
    take ~7 light scalar 27s. Negative again: neither route gives a parameter-free 3-3-1 completion. Both attempts
    are one-loop, C=L only; U(1)_X matching (1/alpha_X = (4/3)/alpha_G for X = T3R + beta T8R) was not reached.*
+   *In the sim: the 3-3-1 completion bookkeeping (minimal menu, trinification, SU(6)) is now Part T16 of
+   sims/so10_flavour.py, computed with its own chains (pure arithmetic, seconds). The quartic engine (jax, ~3 min), the
+   inert-doublet theory and the neutrino refit (~1 h) stay in theory/ and CI (STUR_THEORY=1): they need jax and
+   hours, which the dependency-free sim does not.*
    *SU(6) embedding tried (theory/ps331_su6.py): Q traceless fixes X = (1/3)diag(1,1,1,-1,-1,-1) on the 6, so
    1/alpha_X = (4/3)/alpha_G is a prediction, and M_331 and M_GUT are both solved (one loop, nothing fitted).
    A solution exists only for n >= 22 extra light colourless L-triplet Weyl fermions, and then M_GUT = 6e12-1e13 GeV,

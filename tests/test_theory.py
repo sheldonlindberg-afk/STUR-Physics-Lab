@@ -101,3 +101,13 @@ def test_ps331_su6_expected_output():
     import subprocess, sys, pathlib
     out = subprocess.run([sys.executable, "theory/ps331_su6.py"], capture_output=True, text=True, check=True).stdout
     assert out.strip() == pathlib.Path("results/theory/ps331_su6.txt").read_text().strip()
+
+
+def test_sim_t331_b_values_match_production():
+    """The sim's Part T16 hardcodes b_X; its b_C, b_L come from the field count: all three equal Part R's gauge_b_331."""
+    import sys
+    sys.path.insert(0, ROOT_DIR) if "ROOT_DIR" in globals() else sys.path.insert(0, ".")
+    import production_v2_2 as P
+    b = P.gauge_b_331(-1)
+    from fractions import Fraction as Fr
+    assert (b["SU3C"], b["SU3L"], b["X"]) == (Fr(-5), Fr(-13, 2), Fr(26, 3))

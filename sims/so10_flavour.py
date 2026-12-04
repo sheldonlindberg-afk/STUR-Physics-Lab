@@ -770,6 +770,10 @@ STAGES: Dict[str, Dict[str, str]] = {
     "flavour_symmetry_so10": {"part": "E", "level": "exact", "uv": "SM up to M_I, SO(10)",
                               "assumes": "abelian Z_N up to symmetry_max_N on whole 16s; Higgs fields 10s and 126s; one "
                                          "light Higgs mixing every bidoublet (Part T13); scalar potential not solved"},
+    "completions_331": {"part": "T16", "level": "conditional", "uv": "3-3-1, SU(3)^3, SU(6)",
+                        "assumes": "one-loop C = L unification with M_GUT from the PS+15 chain; the extra content is a "
+                                   "discrete menu (colour-neutral multiplets, pieces of the 27, light SU(3)_L triplets "
+                                   "for SU(6)); b_X = 26/3 from Part R; no threshold or coupling is fitted"},
     "so10_two_step": {"part": "T14", "level": "conditional", "uv": "SM up to M_I, SO(10)",
                       "assumes": "SO(10) -> 3221 -> 3211 -> SM; the left-right chain's fields plus a real (1,1,3,0) above "
                                  "M_R, the SM's with nu^c and Delta_R^0 below; two-loop gauge running, no U(1) kinetic "
@@ -10096,6 +10100,94 @@ def so10_dirac_identity(seed: int) -> float:
     return dev
 
 
+def t331_completions(x: Dict[str, float]) -> Dict[str, Any]:
+    """Part T16: can the 3-3-1 (beta = -1/sqrt3) be completed with no fitted number?  One loop, nothing tuned.
+    (a) Base b from the field count (3 families: Q's with their colour-bar singlets, three lepton triplets, three
+    complex scalar triplets): SU(3)_C -5, SU(3)_L -13/2; b_X = 26/3 is Part R's gauge_b_331 (tests/test_theory.py checks
+    it against production_v2_2).  (b) With M_GUT fixed at the PS+15 chain's, the extra colour-neutral b_L that makes
+    1/alpha_C = 1/alpha_L there.  (c) Trinification: the pieces of the 27 as relative b_L - b_C (complete multiplets give
+    0).  (d) SU(6): Q traceless fixes X = (1/3)diag(1,1,1,-1,-1,-1) on the 6, so 1/alpha_X = (4/3)/alpha_G is a
+    prediction; M_331 and M_GUT are solved for n extra light colourless SU(3)_L triplet Weyl fermions."""
+    tp = 2 * math.pi
+    b_c = Fr(-11) + Fr(1, 3) * (3 * 3 + 3 * 3)          # (2/3)(1/2) x [Q's L-dim + colour-bar singlets' L-dim]
+    b_l = Fr(-11) + Fr(1, 3) * (3 * 3 + 3) + Fr(1, 6) * 3   # + three lepton triplets, three scalar triplets
+    b_x = Fr(26, 3)
+    mg = float(solve_chain(so10_chains()["PS+15"], x, 2)["M_GUT"])
+
+    def need(m: float) -> float:
+        a1, a2, a3 = _alpha_one_loop(m, x, None)
+        return float(b_c) - tp * (1 / a3 - 1 / a2) / math.log(mg / m) - float(b_l)
+    rows = [{"M": m, "need": need(m)} for m in (1e3, 3e3, 1e4, 3e4)]
+    menu = (Fr(5, 6), Fr(1), Fr(1), Fr(2), Fr(1, 6))     # sextet, octet, 3 lepton triplets, adjoint fermion, triplet
+    d3 = need(3e3)
+    pieces = {"(3,3b,1)": (3, 3), "(3b,1,3)": (3, 0), "(1,3,3b)": (0, 3)}
+    f_rel = {k: 3 * Fr(l - c, 3) for k, (c, l) in pieces.items()}      # three families, Weyl triplet 1/3
+    s_rel = {k: Fr(l - c, 6) for k, (c, l) in pieces.items()}          # one complex scalar 27
+    best_f = 3 * 3 * Fr(1, 3) - 3 * Fr(1, 3)                          # two extra L-triplets per family
+    n_h = (d3 - float(best_f)) / 0.5
+
+    def at(m: float, n: int) -> Tuple[float, float, float] | None:
+        a1, a2, a3 = _alpha_one_loop(m, x, None)
+        ic, il = 1 / a3, 1 / a2
+        ix = 1 / (float(GUT_NORM) * a1) - (1 / 3) / a2
+        bl, bx = float(b_l) + n / 3, float(b_x) + 2 * n / 9
+        if float(b_c) == bl:
+            return None
+        lg = tp * (ic - il) / (float(b_c) - bl)
+        if lg <= 0 or lg > 60:
+            return None
+        ig = ic - float(b_c) * lg / tp
+        return m * math.exp(lg), ig, ix - bx * lg / tp - 4 / 3 * ig
+
+    def solve(n: int) -> Dict[str, float] | None:
+        grid = [3e2 * (1e9 / 3e2) ** (k / 400) for k in range(401)]
+        res = lambda m: (at(m, n) or (0, 0, math.nan))[2]
+        for a, b in zip(grid, grid[1:]):
+            fa, fb = res(a), res(b)
+            if fa == fa and fb == fb and fa * fb < 0:
+                for _ in range(60):
+                    mid = math.sqrt(a * b)
+                    if res(a) * res(mid) <= 0:
+                        b = mid
+                    else:
+                        a = mid
+                m = math.sqrt(a * b)
+                r = at(m, n)
+                if r and r[0] > m:
+                    return {"n": n, "M_331": m, "M_GUT": r[0], "inv_alpha_GUT": r[1]}
+        return None
+    su6 = [r for r in (solve(n) for n in range(0, 25)) if r]
+    return {"b_C": b_c, "b_L": b_l, "b_X": b_x, "M_GUT_PS15": mg, "need": rows, "menu_total": float(sum(menu)),
+            "trin_f": {k: float(v) for k, v in f_rel.items()}, "trin_s": {k: float(v) for k, v in s_rel.items()},
+            "trin_best_f": float(best_f), "trin_nH": n_h, "su6": su6, "su6_n_min": su6[0]["n"] if su6 else None}
+
+
+def report_t331(t: Dict[str, Any]) -> List[str]:
+    out = ["", "PART T16: IS THERE A PARAMETER-FREE 3-3-1 COMPLETION? (one loop, nothing fitted)", "-" * 78,
+           _wrap(f"3-3-1 above its scale (beta = -1/sqrt3): b_C = {t['b_C']}, b_L = {t['b_L']}, b_X = {t['b_X']} from the "
+                 f"field count. With M_GUT = {t['M_GUT_PS15']:.2e} GeV (the PS+15 chain's), SU(3)_C and SU(3)_L meet only "
+                 "if colour-neutral content adds to b_L:", 2)]
+    for r in t["need"]:
+        out.append(f"  M_331 = {r['M']:.0e} GeV: db_L = {r['need']:.2f}")
+    out.append(_wrap(f"The minimal menu (sextet, octet, three lepton triplets, adjoint fermion, triplet; each once) gives "
+                    f"{t['menu_total']:.2f}: no closure; it takes about {t['need'][1]['need'] / (1 / 3):.0f} Weyl-triplet equivalents.", 2))
+    out.append(_wrap("Trinification (27 of E6): relative b_L - b_C of the pieces (3,3b,1), (3b,1,3), (1,3,3b) is, for "
+                     + "fermions over three families, " + ", ".join(f"{v:+.2f}" for v in t["trin_f"].values())
+                     + "; for a scalar 27, " + ", ".join(f"{v:+.2f}" for v in t["trin_s"].values())
+                     + f". A complete 27 gives 0, so b_C = b_L and the gap never closes. The best split gives "
+                       f"{t['trin_best_f']:+.2f}; the rest takes {t['trin_nH']:.1f} light scalar 27s.", 2))
+    if t["su6"]:
+        f_ = t["su6"][0]
+        out.append(_wrap("SU(6): Q traceless fixes X = (1/3)diag(1,1,1,-1,-1,-1), so 1/alpha_X = (4/3)/alpha_G is a prediction "
+                         f"and M_331, M_GUT are solved. The first solution needs n = {f_['n']} extra light colourless "
+                         f"L-triplets: M_331 = {f_['M_331']:.2e} GeV, M_GUT = {f_['M_GUT']:.2e} GeV.", 2))
+    else:
+        out.append("  SU(6): no solution for n <= 24 extra light colourless L-triplets.")
+    out.append(_wrap("RESULT: neither minimal multiplets, trinification nor SU(6) gives a 3-3-1 completion without new "
+                     "content or a threshold the sim does not predict; the 3-3-1 stays off the scorecard.", 2))
+    return out
+
+
 def _parallel_map(fn: Callable[[int], Any], n: int) -> List[Any]:
     """[fn(0), ..., fn(n - 1)], on every core where the platform can fork (each forked worker inherits fn and
     sends back its share of the results; nothing but the results is pickled), else in turn. The order of the
@@ -11060,6 +11152,15 @@ def self_checks(flav: Dict[str, Any], cosmo: Dict[str, Any], scales: Sequence[fl
         " + (2/5)/alpha_X, and with M_BL = M_R (and no (1,1,3,0)) the two-step solver returns the one-step chain's M_I, M_GUT,"
         " alpha_GUT", c2["sm_hypercharge_check"] == b_sm[0] and c2["b1_3211"][1] == b_sm[1] and c2["b1_3211"][0] == b_sm[2]
         and dev < num("check_rel_tol") ** (1 / 2), f"b_1 {c2['sm_hypercharge_check']}, rel dev {dev:.1e}")
+    # Part T16: the 3-3-1 completions' bookkeeping
+    t16 = t331_completions(x0)
+    add("3-3-1 completions (T16): the field count gives b_C = -5 and b_L = -13/2; a complete 27 (fermions and scalars) has "
+        "b_L - b_C = 0; the C = L requirement is the same at every M_331 to 0.5%; the SU(6) solutions have M_GUT above M_331",
+        t16["b_C"] == -5 and t16["b_L"] == Fr(-13, 2) and abs(sum(t16["trin_f"].values())) < 1e-12
+        and abs(sum(t16["trin_s"].values())) < 1e-12
+        and max(r["need"] for r in t16["need"]) / min(r["need"] for r in t16["need"]) < 1.005
+        and all(r["M_GUT"] > r["M_331"] for r in t16["su6"]),
+        f"b_C {t16['b_C']}, b_L {t16['b_L']}, need {t16['need'][1]['need']:.2f}")
     return checks
 
 
@@ -11125,6 +11226,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
     s10y = _stage("so10_yukawa", lambda: so10_yukawa_tests(flav, s10))
     sfit = _stage("so10_flavour_fit", lambda: so10_flavour_fit(symm, s10y, flav, s10))
     ts2 = _stage("so10_two_step", lambda: so10_two_step(s10, s10y, flav, pdk))
+    c331 = _stage("completions_331", lambda: t331_completions(_float_inputs()))
     t15b = _stage("so10_ps15_scan", lambda: so10_ps15_scan(s10, s10y, flav, scp, planck, bau, pdk, crit))
     # after T15b, so that the PS+15 chain's axion sits at the working point its neutrino row uses (one scale per chain)
     dm = _stage("dark_matter", lambda: dark_matter(scp, s10, planck, bau, t15b))
@@ -11628,7 +11730,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
     checks.append(("Model graph: every stage registered, acyclic, and run in dependency order",
                    lin["registered"] and lin["acyclic"] and lin["in_order"],
                    f"{len(lin['order'])} stages, {sum(len(u) for u in lin['uses'].values())} edges"))
-    return {"scales": scales, "cosmology": cosmo, "flavour": flav, "survey": survey, "yukawa_so10": yuk, "so10_flavour_fit": sfit, "so10_two_step": ts2, "so10_ps15_scan": t15b, "one_running": mrun,
+    return {"scales": scales, "cosmology": cosmo, "flavour": flav, "survey": survey, "yukawa_so10": yuk, "so10_flavour_fit": sfit, "so10_two_step": ts2, "completions_331": c331, "so10_ps15_scan": t15b, "one_running": mrun,
             "symmetry": symm, "closure": closure, "quantum_gravity": qg, "alpha_unification": alpha_unif,
             "alpha_numerology": alpha_num, "yukawa": yukawa, "higgs": higgs, "criticality": crit,
             "joint": joint, "mass_formulas": masses, "strong_cp": scp, "neutrinos": nus, "proton_decay": pdk,
@@ -13333,6 +13435,8 @@ def report(res: Dict[str, Any]) -> str:
                "field content; it needs a chain whose SU(2)_R breaks far higher (Pati-Salam's M_I ~ 1e11 GeV is closer, "
                "but fails the fermion masses), more Yukawa structure, or a different B - L breaking (a 16_H)."
                if t14.get("fails_neutrinos") else "The family reaches the needed v_R: see the table."), 2))
+    for ln_ in report_t331(res["completions_331"]):
+        w(ln_)
     w("")
     if "PS+15" in res["so10"]["chains"] and "PS+15" in res["so10_yukawa"]:
         c15 = res["so10"]["chains"]["PS+15"]
@@ -13634,6 +13738,7 @@ def to_jsonable(res: Dict[str, Any]) -> Dict[str, Any]:
         "texture_survey": {mu: sv["classes"] for mu, sv in res["survey"].items()},
         "yukawa_so10": res["yukawa_so10"], "symmetry_so10": res["symmetry"],
         "so10_flavour_fit": res["so10_flavour_fit"], "so10_two_step": res["so10_two_step"],
+        "completions_331": res["completions_331"],
         "so10_ps15_scan": res["so10_ps15_scan"],
         "general_texture_closure": res["closure"],
         "quantum_gravity": res["quantum_gravity"],
