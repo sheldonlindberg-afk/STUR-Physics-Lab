@@ -405,6 +405,11 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    (+1/sqrt3 by a factor 1.3 at worst); beta = sqrt3 needs M < 3.6 TeV. The proton, neutrino and dark sectors need
    fields or discrete symmetries 3-3-1 does not contain: kind B (new content) and D (which symmetry), so it stays off
    the scorecard.*
+   *Extension attempt (theory/ps331_extension.py, results/theory/ps331_extension.txt; nothing fitted): with M_GUT at the
+   PS+15 value, SU(3)_C and SU(3)_L meet only if colour-neutral content adds db_L = 5.6 (any M_331 from 1 to 30 TeV).
+   The minimal menu (sextet, octet, lepton triplets, adjoint fermion, triplet scalar, each once) gives 5.0: no closure;
+   it takes ~17 Weyl-triplet equivalents. Negative result: 3-3-1 plus minimal multiplets does not unify, so a
+   parameter-free completion needs a different embedding (e.g. trinification with SU(3)_R), not yet built.*
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*

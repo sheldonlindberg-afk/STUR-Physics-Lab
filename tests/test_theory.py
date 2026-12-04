@@ -83,3 +83,9 @@ def test_neutrino_refit_agrees_with_t15b_and_the_roadmap():
         assert abs(float(lam) / float(old.group(1)) - 1) < 0.15, (r, lam, old.group(1))
     road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
     assert "0.0523" in road and "0.1673" in road
+
+
+def test_ps331_extension_expected_output():
+    import subprocess, sys, pathlib
+    out = subprocess.run([sys.executable, "theory/ps331_extension.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/ps331_extension.txt").read_text().strip()
