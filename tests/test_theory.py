@@ -67,3 +67,19 @@ def test_ps_quartics_full_run(tmp_path):
                          text=True, check=True)
     strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
     assert strip(run.stdout) == strip(_read(os.path.join(ROOT, "results", "theory", "ps15_quartics_theory.txt")))
+
+
+def test_neutrino_refit_agrees_with_t15b_and_the_roadmap():
+    """The refit (theory/ps15_neutrino_refit.py, an hour) of the neutrino fits at each (15,2,2) mass gives the quartic that T15b's
+    table (fits at r = 1 only) gave, to about 15 %; the roadmap quotes the refit."""
+    refit = _read(os.path.join(ROOT, "results", "theory", "ps15_neutrino_refit.txt"))
+    rows = re.findall(r"^\s+([0-9.]+)\s+[0-9.e+]+\s+[0-9.]+\s+\d+ /\s+(\d+)\s+([0-9.]+) \(f", refit, re.M)
+    assert len(rows) == 5, rows
+    sim = _read(os.path.join(ROOT, "results", "sims", "so10_flavour.txt"))
+    for r, fits, lam in rows:
+        assert int(fits) > 0
+        old = re.search(rf"^\s+{float(r):.1f}\s+[0-9.e+]+\s+[0-9.e+]+\s+[0-9.e+]+\s+[0-9.e+]+\s+\w+\.\s+([0-9.e+-]+)\s*$", sim, re.M)
+        assert old, r
+        assert abs(float(lam) / float(old.group(1)) - 1) < 0.15, (r, lam, old.group(1))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "0.0523" in road and "0.1673" in road

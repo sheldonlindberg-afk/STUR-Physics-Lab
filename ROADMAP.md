@@ -382,15 +382,19 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
 3. [x] Part Y's neutrino fits at the LR+D chain's own scales (Round 6, item 9). *Done: at M_I = 3.2e10 GeV the
    type-I + II fits exist (28, M_R/M_I = 18 to 63), but they need v_R >= 8.3e10 GeV for a perturbative Y126 against the
    chain's 5.6e10 GeV: LR+D misses by a factor 1.5 (LR: >= 3600), so it fails the neutrinos narrowly.*
-4. [~] The light Higgs's 126 share f, as a computed function of the potential (T15b's table: f = delta^2/(delta^2 + M_15^4),
+4. [x] The light Higgs's 126 share f, as a computed function of the potential (T15b's table: f = delta^2/(delta^2 + M_15^4),
    delta = 0.866 lambda v_R^2, from the one quartic PQ allows): the neutrino fits' f <= 3.4e-5 needs lambda = 0.0011 at M_15 =
    M_I, 0.0039 at 1.8 M_I, 0.046 at 5.6 M_I, 0.17 at 10 M_I. The new quartic running (theory sim part 2) shrinks the allowed
    |lambda| from T15b's box of 1 to about 0.1 for the couplings of that sector, so the window closes at M_15 ~ 6-10 M_I instead
    of ~ 25 M_I, and only r = 1 keeps the vacuum stable (T15b's own column). Assumption stated: the mixing quartic is not one of
    the seven that the engine runs (it involves the 10 and the 126's (15,2,2)); the bound is carried over as a class, not
    computed for it. What stays a trade: lambda = 0.0011 is inside the allowed region but nothing predicts it. The inert
-   doublet's neutral splitting (k126 k10^2 window) likewise stays a window, not a value. The neutrino fits are still not redone
-   with the (15,2,2) split inside the fit (T15's fits sit at M_I): that remains open, and its size is not estimated here.
+   doublet's neutral splitting (k126 k10^2 window) likewise stays a window, not a value. The neutrino fits are now redone at each (15,2,2) mass
+   (theory sim part 3, `theory/ps15_neutrino_refit.py`, `results/theory/ps15_neutrino_refit.txt`; the full search at M_I(r) for
+   r = 10^(k/4), about twelve minutes each): 62, 52, 53, 49 and 62 type-I+II fits (type I: none, as at r = 1) at r = 1, 1.8, 3.2, 5.6,
+   10, and T15b's test on them needs lambda = 0.0011, 0.0038, 0.0123, 0.0523, 0.1673 against the old table's 0.0011, 0.0039, 0.014,
+   0.046, 0.17: the table's shortcut (fits at r = 1 only) was good to 12 %, and the window is unchanged (|lambda| <= 0.1 closes it
+   near r = 6-7, |lambda| <= 1 near 25).
 5. [x] The Z-pole pseudo-observables Gamma_Z, R_l, R_b, sigma_had (Part W), from a published parametrization.
    *Done (Part W, Freitas 2014's full fermionic two-loop fit): all five within 1 sigma of LEP/SLD.*
 6. [x] f_a from the PQ charges in the main script (the sim's Part V2), retiring f_a = M_I there (Round 6, item 7).
