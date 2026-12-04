@@ -431,6 +431,17 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    number) the best point is 1.2e34 years at M_3 = 50 GeV: the constants move the lifetime by only 25%, so a factor 2
    remains. Negative but close; a weak triplet fermion at 50 GeV is also probably excluded by colliders (not checked).
    Heavy scalars and fermions at M_GUT add no constant at their own mass. Not yet in the sim.
+10. [~] Split supersymmetry (theory/split_susy.py, results/theory/split_susy.txt; two loops, gauge terms only, nothing
+   fitted): gauginos and Higgsinos at M_f, sfermions and the second Higgs doublet at M_S >= M_f, SU(5) vectors with their
+   MS-bar constants. Unification holds on a one-parameter family (M_f = 100 GeV: M_S = 5.6e8, M_GUT = 3.7e16; 1 TeV:
+   1.3e5, 2.4e16) and no solution exists for M_f above about 1.5 TeV. The proton passes everywhere (dimension six, tau_p
+   2.5e37 to 3.8e36 years; dimension five is suppressed by the heavy sfermions). The one parameter is pinned if the
+   Higgsino is the dark matter: freeze-out of a Dirac doublet at the measured Omega_c h^2 gives M = 1183 GeV, so
+   M_S = 6.8e4 GeV, M_GUT = 2.3e16 GeV, 1/alpha_GUT = 26.0, tau_p = 3.3e36 years: the first candidate here that passes
+   unification and the proton with nothing fitted. Open: the freeze-out is tree-level (no Sommerfeld or gaugino mixing,
+   which move the Higgsino mass), the gauginos are taken degenerate with the Higgsinos, the Higgs mass (needs tan beta, a new
+   unknown), neutrino masses, axion/PQ and the d = 5 operators are not tested, and the gluino at 1.2 TeV against the LHC
+   limit is not checked. Not yet in the sim, so not on the scorecard.
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*

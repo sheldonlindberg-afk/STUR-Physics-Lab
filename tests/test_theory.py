@@ -117,3 +117,9 @@ def test_su5_24f_expected_output():
     import subprocess, sys, pathlib
     out = subprocess.run([sys.executable, "theory/su5_24f.py"], capture_output=True, text=True, check=True).stdout
     assert out.strip() == pathlib.Path("results/theory/su5_24f.txt").read_text().strip()
+
+
+def test_split_susy_expected_output():
+    import subprocess, sys, pathlib
+    out = subprocess.run([sys.executable, "theory/split_susy.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/split_susy.txt").read_text().strip()
