@@ -1324,6 +1324,37 @@ PART T14. THE TWO-STEP LEFT-RIGHT CHAIN: CAN B - L BREAK ABOVE THE W_R SCALE'S L
     (Pati-Salam's M_I ~ 1e11 GeV is closer, but fails the fermion masses),
     more Yukawa structure, or a different B - L breaking (a 16_H).
 
+PART T16: IS THERE A PARAMETER-FREE 3-3-1 COMPLETION? (one and two loops, nothing fitted)
+------------------------------------------------------------------------------
+  3-3-1 above its scale (beta = -1/sqrt3): b_C = -5, b_L = -13/2, b_X = 26/3
+    from the field count. With M_GUT = 1.51e+16 GeV (the PS+15 chain's),
+    SU(3)_C and SU(3)_L meet only if colour-neutral content adds to b_L:
+  M_331 = 1e+03 GeV: db_L = 5.57
+  M_331 = 3e+03 GeV: db_L = 5.58
+  M_331 = 1e+04 GeV: db_L = 5.59
+  M_331 = 3e+04 GeV: db_L = 5.60
+  The minimal menu (sextet, octet, three lepton triplets, adjoint fermion,
+    triplet; each once) gives 5.00: no closure; it takes about 17
+    Weyl-triplet equivalents.
+  Trinification (27 of E6): relative b_L - b_C of the pieces (3,3b,1),
+    (3b,1,3), (1,3,3b) is, for fermions over three families, +0.00, -3.00,
+    +3.00; for a scalar 27, +0.00, -0.50, +0.50. A complete 27 gives 0, so
+    b_C = b_L and the gap never closes. The best split gives +2.00; the rest
+    takes 7.2 light scalar 27s.
+  SU(6): Q traceless fixes X = (1/3)diag(1,1,1,-1,-1,-1), so 1/alpha_X =
+    (4/3)/alpha_G is a prediction and M_331, M_GUT are solved, with the SM
+    and 3-3-1 running done at one and two loops (gauge two-loop terms from
+    chain_b; Yukawa two-loop terms not included).
+    At one loop: the PS+15 M_GUT is 1.10e+16 GeV and C = L at M_331 = 3 TeV
+      needs n = 16.9 extra colourless L-triplets; the SU(6) condition first
+      holds for n = 22: M_331 = 5.26e+04 GeV, M_GUT = 6.11e+12 GeV.
+    At two loops: the PS+15 M_GUT is 1.51e+16 GeV and C = L at M_331 = 3 TeV
+      needs n = 16.1 extra colourless L-triplets; the SU(6) condition first
+      holds for n = 21: M_331 = 9.94e+04 GeV, M_GUT = 6.86e+12 GeV.
+  RESULT: neither minimal multiplets, trinification nor SU(6) gives a 3-3-1
+    completion without new content or a threshold the sim does not predict;
+    the 3-3-1 stays off the scorecard.
+
 PART T15. PATI-SALAM WITH THE 126's (15,2,2) NEAR M_I: CAN THE DOUBLETS MIX?
 ------------------------------------------------------------------------------
   With the hypothesis's dark-matter candidate (Part AA3: the inert doublet of
@@ -1947,6 +1978,13 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
         plus a real (1,1,3,0) above M_R, the SM's with nu^c and Delta_R^0
         below; two-loop gauge running, no U(1) kinetic mixing; v_R <=
         M_R/g_R; the needed v_R from Part Y4's fits (left-right running)
+  completions_331 (T16, conditional)
+      inputs: G, M_Z, T_CMB, alpha_em_inv_MZ, alpha_s_MZ, au, c, e_charge, h,
+        k_B, s2_hat_Z
+      assumes: one-loop C = L unification with M_GUT from the PS+15 chain;
+        the extra content is a discrete menu (colour-neutral multiplets,
+        pieces of the 27, light SU(3)_L triplets for SU(6)); b_X from the
+        field count; no threshold or coupling is fitted
   so10_ps15_scan (T15b, conditional)
       inputs: A_r_Xe, CKM_A, CKM_etabar, CKM_lambda, CKM_rhobar, G, G_F, M_W,
         M_Z, M_t, T_CMB, V_ud, W_K_udR_sL, W_K_usR_dL, W_pi0_LL, W_pi0_RL,
@@ -2053,13 +2091,13 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
       quantum_gravity, yukawa_relations, higgs_mssm, criticality,
       uv_joint_test, mass_formulas, strong_cp, neutrinos, proton_decay,
       baryon_asymmetry, so10, so10_yukawa, so10_flavour_fit, so10_two_step,
-      so10_ps15_scan, dark_matter, w_mass, scorecard, global_chi2,
-      closed_cosmology, dark_sector, ledger
+      completions_331, so10_ps15_scan, dark_matter, w_mass, scorecard,
+      global_chi2, closed_cosmology, dark_sector, ledger
     G: cosmology, planck_units, quantum_gravity, yukawa_relations,
       higgs_mssm, criticality, uv_joint_test, strong_cp, neutrinos,
       proton_decay, baryon_asymmetry, so10, so10_yukawa, so10_flavour_fit,
-      so10_two_step, so10_ps15_scan, dark_matter, w_mass, scorecard,
-      global_chi2, closed_cosmology, dark_sector, ledger
+      so10_two_step, completions_331, so10_ps15_scan, dark_matter, w_mass,
+      scorecard, global_chi2, closed_cosmology, dark_sector, ledger
     H0: cosmology, quantum_gravity, neutrinos, baryon_asymmetry, so10,
       so10_yukawa, so10_flavour_fit, so10_two_step, so10_ps15_scan,
       dark_matter, scorecard, global_chi2, closed_cosmology, dark_sector,
@@ -2068,6 +2106,7 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
     MSSM above M_S  : gauge_unification, yukawa_relations, higgs_mssm, proton_decay
     SM up to M_I, SO(10): gauge_so10, flavour_symmetry_so10, so10, so10_yukawa, so10_flavour_fit, so10_two_step, so10_ps15_scan, dark_matter, closed_cosmology, dark_sector
     SM up to M_P    : criticality, w_mass
+    3-3-1, SU(3)^3, SU(6): completions_331
     These field contents exclude each other. No stage chooses: Parts M and U test every
     hypothesis against the conditions.
   Results handed across field contents (where the numbers could stop locking together):
@@ -2178,6 +2217,7 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] SO(10) spinors: the ten 32 x 32 gammas satisfy the Clifford algebra, chirality splits 32 = 16 + 16bar, and the 16 x 16 bilinears are 10 symmetric (k = 1), 120 antisymmetric (k = 3), 126 symmetric (k = 5, the self-dual half), together all 136 symmetric and 120 antisymmetric couplings (exact, mod p)  (10: 10, 120: 120, 126: 126, symmetric span 136)
   [PASS] SO(10) group theory from weights: T(16) = 2, T(45) = 8 = C2(adjoint), T(10) = 1 as in Part T8, the 16's cubic anomaly vanishes; the Hermitian count of the Part C survivor reproduces Part C's one prediction (rank 9, proved)  (T16 = 2, T45 = 8, ranks [9])
   [PASS] Two-step chain (T14): the 3211 content (with nu^c, without Delta_R^0) gives the SM's b through 1/alpha_1 = (3/5)/alpha_R + (2/5)/alpha_X, and with M_BL = M_R (and no (1,1,3,0)) the two-step solver returns the one-step chain's M_I, M_GUT, alpha_GUT  (b_1 41/10, rel dev 4.8e-08)
+  [PASS] 3-3-1 completions (T16): the field count gives b_C = -5 and b_L = -13/2; a complete 27 (fermions and scalars) has b_L - b_C = 0; the C = L requirement is the same at every M_331 to 1%; the SU(6) solutions have M_GUT above M_331  (b_C -5, b_L -13/2, need 5.58)
   [PASS] SM beta_lambda coefficients: -12 y_t^4, 12 lambda^2, (9/4) g^4, (3/4) g'^4  (-12.0000, 12.0000, 2.2500, 0.7500)
   [PASS] Higgs-mass running converged (step count doubled)  (rel change 2.3e-15)
   [PASS] Largest Higgs mass over the X_t scan sits at X_t^2 = 6 M_S^2 (the bound used)  (peak at X_t/M_S = 2.309)
@@ -2246,7 +2286,7 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] T15g: on random two-field potentials the two-vev stationary point is a minimum exactly when lambda_H - lambda_HS^2/(4 lambda_S) > 0, which is the valley's h^4 coefficient; the m_h bound (lambda_SM(M_I) = 0 by bisection) equals Part U's m_h(lambda(M_I) = 0)  (200/200 agree, valley 1e-14, bound 3e-07)
   [PASS] T15h: the (15,2,2) light condition holds at every kept point, and the leading-log responses the scan uses are linear (a full two-loop solve at the opposite sign)  (residual 0e+00, nonlinearity 0.06)
   [PASS] T15i: Hambye et al.'s eq. 32 averaged over H0, A0, H+, H- is their eq. 25, and the sim's CFS sigma v is twice it (the normalization the quartic term takes); eq. 34 averaged equals the SU(2) contraction of lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag eta|^2 / 8; 4 |<T->|^2 gives CFS's n^2 - 1 for n = 3, 5, 7 and 4 for the doublet  (gauge 2e-16, quartic 2e-16)
-  [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (33 stages, 112 edges)
-  90/90 checks pass
+  [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (34 stages, 112 edges)
+  91/91 checks pass
 ==============================================================================
-Elapsed: 3316.0 s
+Elapsed: 5139.4 s
