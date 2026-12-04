@@ -350,6 +350,8 @@ NUMERICS: Dict[str, Any] = {
     "v2_fa_points": 90,
     "t15d_points": 4000,              # Part T15d: quartic draws for the (15,2,2) component masses
     "t15d_n_max": 40,                 # Part T15d: largest operator dimension tried for PQ quality               # Part V2: f_a grid for the isocurvature bound, 1e8 GeV to M_P (log-spaced)
+    "t16_x_tol": "0.05",              # Part T16: accepted residual of the SU(6) X-matching in 1/alpha (a root, not a sign flip)
+    "t16_spread": "0.01",             # Part T16: allowed relative spread of the C = L requirement over M_331
     "t15i_grid": 41,                  # Part T15i: grid points per quartic (lambda_3, lambda_4) of the inert doublet
     "aa3_mass_bisections": 80,        # Part AA3: bisection steps for the relic mass        # Part T15b: grid in M_15/M_I (any density works; the window's edges move by one step)
     "potential_eta_max": 1,           # Part T9: |eta / v| at most this (assumed)

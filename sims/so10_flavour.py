@@ -406,6 +406,8 @@ NUMERICS: Dict[str, Any] = {
     "v2_fa_points": 90,
     "t15d_points": 4000,              # Part T15d: quartic draws for the (15,2,2) component masses
     "t15d_n_max": 40,                 # Part T15d: largest operator dimension tried for PQ quality               # Part V2: f_a grid for the isocurvature bound, 1e8 GeV to M_P (log-spaced)
+    "t16_x_tol": "0.05",              # Part T16: accepted residual of the SU(6) X-matching in 1/alpha (a root, not a sign flip)
+    "t16_spread": "0.01",             # Part T16: allowed relative spread of the C = L requirement over M_331
     "t15i_grid": 41,                  # Part T15i: grid points per quartic (lambda_3, lambda_4) of the inert doublet
     "aa3_mass_bisections": 80,        # Part AA3: bisection steps for the relic mass        # Part T15b: grid in M_15/M_I (any density works; the window's edges move by one step)
     "potential_eta_max": 1,           # Part T9: |eta / v| at most this (assumed)
@@ -10192,7 +10194,7 @@ def t331_loops(x: Dict[str, float], loops: int) -> Dict[str, Any]:
                         a = mid
                 m_ = math.sqrt(a * b)
                 r_ = x_res(m_, n)
-                if r_ and r_[0] > m_ and abs(r_[2]) < 0.05:
+                if r_ and r_[0] > m_ and abs(r_[2]) < num("t16_x_tol"):
                     sols.append({"n": n, "M_331": m_, "M_GUT": r_[0], "inv_alpha_GUT": r_[1]})
                 break
             prev = cur
@@ -10224,7 +10226,7 @@ def t331_completions(x: Dict[str, float]) -> Dict[str, Any]:
     f_rel = {k: 3 * Fr(l - c, 3) for k, (c, l) in pieces.items()}      # three families, Weyl triplet 1/3
     s_rel = {k: Fr(l - c, 6) for k, (c, l) in pieces.items()}          # one complex scalar 27
     best_f = 3 * 3 * Fr(1, 3) - 3 * Fr(1, 3)                          # two extra L-triplets per family
-    n_h = (d3 - float(best_f)) / 0.5
+    n_h = (d3 - float(best_f)) / float(Fr(1, 2))
 
     one, two = t331_loops(x, 1), t331_loops(x, 2)
     return {"b_C": b_c, "b_L": b_l, "b_X": b_x, "M_GUT_PS15": mg, "need": rows, "menu_total": float(sum(menu)),
@@ -11228,9 +11230,9 @@ def self_checks(flav: Dict[str, Any], cosmo: Dict[str, Any], scales: Sequence[fl
     t16 = t331_completions(x0)
     add("3-3-1 completions (T16): the field count gives b_C = -5 and b_L = -13/2; a complete 27 (fermions and scalars) has "
         "b_L - b_C = 0; the C = L requirement is the same at every M_331 to 1%; the SU(6) solutions have M_GUT above M_331",
-        t16["b_C"] == -5 and t16["b_L"] == Fr(-13, 2) and abs(sum(t16["trin_f"].values())) < 1e-12
-        and abs(sum(t16["trin_s"].values())) < 1e-12
-        and max(r["need"] for r in t16["need"]) / min(r["need"] for r in t16["need"]) < 1.01
+        t16["b_C"] == -5 and t16["b_L"] == Fr(-13, 2) and abs(sum(t16["trin_f"].values())) < num("check_rel_tol")
+        and abs(sum(t16["trin_s"].values())) < num("check_rel_tol")
+        and max(r["need"] for r in t16["need"]) / min(r["need"] for r in t16["need"]) < 1 + num("t16_spread")
         and all(r["M_GUT"] > r["M_331"] for d_ in (t16["one"], t16["two"]) for r in d_["sols"]),
         f"b_C {t16['b_C']}, b_L {t16['b_L']}, need {t16['need'][1]['need']:.2f}")
     return checks
