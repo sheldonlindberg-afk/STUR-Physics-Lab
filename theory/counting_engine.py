@@ -200,7 +200,215 @@ def report():
                "%.0e: %s" % (dev, "PASS" if dev < 1e-4 else "FAIL"))
     out.append("RESULT: %d of the solved hypotheses pass every condition and inequality:" % len(survivors))
     out += ["  " + s for s in survivors]
+    out += susy_report(dm_mass, a_l, lim_p, lim_g)
     return "\n".join(out)
+
+
+# --- SUSY completing at M_S, with R (resistance) fixing M_S and tan beta -----------------------------------------
+# With the option "SUSY at M_S", everything of the MSSM not already light switches on at M_S (sfermions, the second
+# Higgs doublet, and any Higgsino, wino or gluino not light): two more unknowns (M_S, tan beta), two more conditions
+# (R: lambda(M_S) = (g^2 + g'^2) cos^2(2 beta)/8 = 0, so tan beta = 1 and lambda = 0 at M_S). The light states may only
+# be the MSSM's own fermions (another light multiplet would need its superpartner placed too). The gaugino Yukawas act
+# on lambda where both their states are light: the bino's (gpu, gpd) with the Higgsinos (the bino, a singlet, sits
+# with them), the wino's (gu, gd) with the Higgsinos and the wino; they are fixed at M_S by the matching.
+import split_susy_resistance as SR
+import split_susy_checks as SC
+
+HIG, WIN, GLU = "Higgsino-like doublet (1,2,1/2) Dirac", "wino-like triplet (1,3,0) Majorana", "gluino-like octet (8,1,0) Majorana"
+MSSM_FERMIONS = {HIG: SS.HIGGSINOS, WIN: SC.WINO, GLU: SC.GLUINO}
+TIED = "Higgsino + wino at one mass"
+STEPS = int(S.num("crit_steps_per_efold"))
+
+
+def at_ms(light):
+    """The fields that switch on at M_S, given the light MSSM fermions."""
+    out = list(SS.SFERM) + list(SS.H2)
+    for n, f in MSSM_FERMIONS.items():
+        if n not in light:
+            out += f
+    return out
+
+
+def r_rhs(fields, wino_on, bino_on):
+    sm = S.sm_rge(3)
+    b1s = [float(v) for v in P.sm_gauge_b()]
+    b2s = [[float(v) for v in r] for r in P.sm_two_loop_b()]
+    b1, b2 = U.b_with(fields) if fields else (b1s, b2s)
+    db1 = [a - b for a, b in zip(b1, b1s)]
+    db2 = [[a - b for a, b in zip(r, q)] for r, q in zip(b2, b2s)]
+    rt = math.sqrt(float(S.GUT_NORM))
+    mask = [1.0 if wino_on else 0.0, 1.0 if bino_on else 0.0] * 2       # gu, gpu, gd, gpd
+
+    def rhs(v, nf):
+        out = sm(v[:7], nf)
+        a = [g * g for g in v[:3]]
+        for i, g in enumerate(v[:3]):
+            out[i] += db1[i] * g ** 3 / SR.K16 + g ** 3 * sum(db2[i][j] * a[j] for j in range(3)) / SR.K16 ** 2
+        if not bino_on:
+            return out + [0.0] * 4
+        g1, g2, g3, yt, _, _, lam, gu, gpu, gd, gpd = v
+        full = SR.split_one_loop(lam, g3, g2, g1 * rt, yt, gu, gpu, gd, gpd)
+        out[3] += SR.delta_yt(yt, gu, gpu, gd, gpd) / SR.K16
+        out[6] += SR.delta_lambda(lam, gu, gpu, gd, gpd) / SR.K16
+        return out + [m * b / SR.K16 for m, b in zip(mask, full[2:])]
+    return rhs
+
+
+def r_lambda(low, light, m_s):
+    """lambda(M_S) at tan beta = 1 for the light MSSM fermions {name: mass}, the gaugino Yukawas shot to the matching."""
+    big_mt, state = low
+    pts = sorted((m, n) for n, m in light.items() if m < m_s)
+    first = pts[0][0] if pts else m_s
+    st = S.integrate_ln_mu(state, big_mt, first, S.sm_rge(3), [], STEPS) + [0.0] * 4
+    guess = SR.boundary(st, 1.0)
+    for _ in range(int(S.num("crit_iterations"))):
+        y, mu, on, fields = list(st), first, set(), []
+        for m, n in pts + [(m_s, None)]:
+            if m > mu:
+                y = S.integrate_ln_mu(y, mu, m, r_rhs(fields, HIG in on and WIN in on, HIG in on), [], STEPS)
+                mu = m
+            if n:
+                before = (HIG in on and WIN in on, HIG in on)
+                on.add(n); fields = fields + CATALOGUE[n][0]
+                after = (HIG in on and WIN in on, HIG in on)
+                if after[0] and not before[0]:
+                    y[7], y[9] = guess[0], guess[2]
+                if after[1] and not before[1]:
+                    y[8], y[10] = guess[1], guess[3]
+        if HIG not in on:
+            return y[6]
+        want = SR.boundary(y, 1.0)
+        idx = [0, 1, 2, 3] if WIN in on else [1, 3]
+        if max(abs(y[7 + i] / want[i] - 1) for i in idx) < SR.TOL / 10:
+            return y[6]
+        for i in idx:
+            guess[i] *= want[i] / y[7 + i]
+    return y[6]
+
+
+def r_scale_general(low, light):
+    """M_S where lambda = 0 at tan beta = 1 (bisection in ln mu above every light mass), or NaN."""
+    lo, hi = math.log(max(list(light.values()) + [low[0]]) * 1.0001), math.log(1e19)
+    if r_lambda(low, light, math.exp(lo)) < 0 or r_lambda(low, light, math.exp(hi)) > 0:
+        return math.nan
+    while hi - lo > SR.TOL:
+        mid = (lo + hi) / 2
+        if r_lambda(low, light, math.exp(mid)) > 0:
+            lo = mid
+        else:
+            hi = mid
+    return math.exp((lo + hi) / 2)
+
+
+def unif_ms(light):
+    """M_S (with M_GUT, alpha_G) from unification for the light MSSM fermions {name: mass}: every root."""
+    fixed = [(m, CATALOGUE[n][0]) for n, m in light.items()]
+    return solve(at_ms(light), fixed)
+
+
+def susy_sets(dm_mass):
+    """(label, light names, which is DM (or None), the free light name (or None), tied?) for every SUSY spectrum."""
+    out = []
+    for k in range(0, 4):
+        for combo in itertools.combinations([HIG, WIN, GLU], k):
+            dms = [n for n in combo if CATALOGUE[n][1]]
+            if len(dms) > 1:
+                continue
+            frees = [n for n in combo if n not in dms]
+            out.append((" + ".join(combo) or "nothing light", combo, dms[0] if dms else None, frees, False))
+    for extra in ((), (GLU,)):
+        out.append((TIED + "".join(" + " + e for e in extra), (HIG, WIN) + extra, HIG, list(extra), True))
+    return out
+
+
+def susy_case(case, low, dm_mass):
+    """Solve one SUSY spectrum: surplus = 1 + d - n_free_light (R adds two conditions and two unknowns)."""
+    label, combo, dm, frees, tied = case
+
+    def light_for(m_free):
+        lt = {}
+        if dm:
+            lt[dm] = dm_mass[dm]
+            if tied:
+                lt[WIN] = dm_mass[dm]
+        for n in frees:
+            lt[n] = m_free
+        return lt
+    if not frees:                       # surplus +1 (or +0 with no DM): unification and R each give M_S
+        lt = light_for(None)
+        roots = unif_ms(lt)
+        r = r_scale_general(low, lt)
+        return {"label": label, "surplus": 1, "light": lt, "unif": roots, "R": r}
+    f = frees[0]
+
+    def gap(lm):
+        lt = light_for(math.exp(lm))
+        roots = unif_ms(lt)
+        r = r_scale_general(low, lt)
+        if not roots or not math.isfinite(r):
+            return math.nan
+        return math.log(roots[0]["M"]) - math.log(r)
+    grid = [math.log(10.0 ** (2 + 0.5 * i)) for i in range(15)]           # 100 GeV to 1e9 GeV
+    vals = [gap(g) for g in grid]
+    sols = []
+    for (a, fa), (b, fb) in zip(zip(grid, vals), zip(grid[1:], vals[1:])):
+        if not (math.isfinite(fa) and math.isfinite(fb)) or (fa > 0) == (fb > 0):
+            continue
+        while b - a > SR.TOL:
+            m = (a + b) / 2
+            fm = gap(m)
+            if not math.isfinite(fm):
+                break
+            if (fm > 0) == (fa > 0):
+                a, fa = m, fm
+            else:
+                b, fb = m, fm
+        lt = light_for(math.exp((a + b) / 2))
+        sols.append({"light": lt, "unif": unif_ms(lt), "R": r_scale_general(low, lt)})
+    return {"label": label, "surplus": 0, "free": f, "sols": sols}
+
+
+def susy_report(dm_mass, a_l, lim_p, lim_g):
+    anchor = S.smdr_offsets()
+    big_mt, _, full = S.anchored_state(None, S._comparison("m_h")[0], anchor)
+    low = (big_mt, full)
+    cases = susy_sets(dm_mass)
+    res = S._parallel_map(lambda i: susy_case(cases[i], low, dm_mass), len(cases))
+    out = ["with SUSY completing at M_S and R fixing M_S and tan beta = 1 (two conditions, two unknowns): %d spectra" % len(cases)]
+    surv = []
+    for r in res:
+        if "sols" not in r:
+            u = r["unif"]
+            if not u or not math.isfinite(r["R"]):
+                out.append("  [+1] %s: %s" % (r["label"], "unification never closes" if not u else "lambda never reaches zero"))
+                continue
+            out.append("  [+1] %s: unification puts M_S at %.2e GeV, R at %.2e GeV (ratio %.1e)%s"
+                       % (r["label"], u[0]["M"], r["R"], u[0]["M"] / r["R"],
+                          ": agree" if abs(math.log(u[0]["M"] / r["R"])) < math.log(2) else ": FAIL"))
+            if abs(math.log(u[0]["M"] / r["R"])) < math.log(2):
+                surv.append(r["label"])
+            continue
+        if not r["sols"]:
+            out.append("  [ 0] %s: no %s mass between 100 GeV and 1e9 GeV makes unification's M_S equal R's"
+                       % (r["label"], r["free"].split(" (")[0]))
+            continue
+        for sol in r["sols"]:
+            u = sol["unif"][0]
+            m = sol["light"][r["free"]]
+            tau = P.proton_lifetime(U.x, u["M_GUT"], 1 / u["inv_alpha_GUT"], u["M"], a_l)
+            fails = []
+            if CATALOGUE[r["free"]][2] and m < lim_g:
+                fails.append("LHC octet bound")
+            if tau < lim_p:
+                fails.append("p -> e+ pi0")
+            out.append("  [ 0] %s: %s at %.3e GeV, M_S = %.2e GeV, M_GUT = %.2e GeV, 1/aG = %.1f, tau(e+ pi0) = %.1e yr: %s"
+                       % (r["label"], r["free"].split(" (")[0], m, u["M"], u["M_GUT"], u["inv_alpha_GUT"], tau,
+                          "FAIL: " + ", ".join(fails) if fails else "ok"))
+            if not fails:
+                surv.append("%s (%s at %.2f TeV, M_S = %.1e GeV)" % (r["label"], r["free"].split(" (")[0], m / 1e3, u["M"]))
+    out.append("RESULT (SUSY with R): %d spectra pass:" % len(surv))
+    out += ["  " + x for x in surv]
+    return out
 
 
 if __name__ == "__main__":
