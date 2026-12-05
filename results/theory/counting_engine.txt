@@ -1,0 +1,37 @@
+The counting engine: SM + light multiplets, SU(5) vectors at M_GUT; conditions: unification (3), dark matter by
+freeze-out (1, at most one candidate); unknowns: each mass, M_GUT, alpha_GUT. Freeze-out masses:
+  Higgsino-like doublet (1,2,1/2) Dirac       1183 GeV
+  wino-like triplet (1,3,0) Majorana          2476 GeV
+  inert scalar doublet (1,2,1/2)               573 GeV
+hypotheses with up to 3 multiplets from 8: surplus (conditions - unknowns) tally:
+  surplus -1                          40
+  surplus -2                          10
+  surplus +0                          20
+  surplus +1                           3
+  two DM candidates (not counted)     19
+solved (surplus >= 0):
+  [+1] Higgsino-like doublet (1,2,1/2) Dirac: unification never closes
+  [+1] inert scalar doublet (1,2,1/2): unification never closes
+  [+1] wino-like triplet (1,3,0) Majorana: wino-like triplet at 8.251e+07 GeV, M_GUT = 1.79e+14, 1/aG = 40.5, tau_p = 3.5e+28 yr: FAIL: p -> e+ pi0, freeze-out wants 2476 GeV
+  [+0] Higgsino-like doublet (1,2,1/2) Dirac @ 1183 GeV + gluino-like octet (8,1,0) Majorana: unification never closes
+  [+0] Higgsino-like doublet (1,2,1/2) Dirac @ 1183 GeV + real scalar octet (8,1,0): unification never closes
+  [+0] Higgsino-like doublet (1,2,1/2) Dirac @ 1183 GeV + real scalar triplet (1,3,0): real scalar triplet at 6.481e+05 GeV, M_GUT = 7.33e+13, 1/aG = 39.5, tau_p = 9.7e+26 yr: FAIL: p -> e+ pi0
+  [+0] Higgsino-like doublet (1,2,1/2) Dirac @ 1183 GeV + vector-like down quark (3,1,-1/3): unification never closes
+  [+0] Higgsino-like doublet (1,2,1/2) Dirac @ 1183 GeV + vector-like quark doublet (3,2,1/6): vector-like quark doublet at 5.022e+11 GeV, M_GUT = 1.35e+14, 1/aG = 38.9, tau_p = 1.1e+28 yr: FAIL: p -> e+ pi0
+  [+0] gluino-like octet (8,1,0) Majorana: unification never closes
+  [+0] inert scalar doublet (1,2,1/2) @ 573 GeV + gluino-like octet (8,1,0) Majorana: unification never closes
+  [+0] inert scalar doublet (1,2,1/2) @ 573 GeV + real scalar octet (8,1,0): unification never closes
+  [+0] inert scalar doublet (1,2,1/2) @ 573 GeV + real scalar triplet (1,3,0): unification never closes
+  [+0] inert scalar doublet (1,2,1/2) @ 573 GeV + vector-like down quark (3,1,-1/3): unification never closes
+  [+0] inert scalar doublet (1,2,1/2) @ 573 GeV + vector-like quark doublet (3,2,1/6): vector-like quark doublet at 3.251e+08 GeV, M_GUT = 7.27e+14, 1/aG = 38.8, tau_p = 8.3e+30 yr: FAIL: p -> e+ pi0
+  [+0] real scalar octet (8,1,0): unification never closes
+  [+0] real scalar triplet (1,3,0): unification never closes
+  [+0] vector-like down quark (3,1,-1/3): unification never closes
+  [+0] vector-like quark doublet (3,2,1/6): vector-like quark doublet at 2.067e+07 GeV, M_GUT = 1.39e+15, 1/aG = 38.7, tau_p = 1.1e+32 yr: FAIL: p -> e+ pi0
+  [+0] wino-like triplet (1,3,0) Majorana @ 2476 GeV + gluino-like octet (8,1,0) Majorana: gluino-like octet at 4.610e+09 GeV, M_GUT = 2.10e+15, 1/aG = 38.8, tau_p = 5.6e+32 yr: FAIL: p -> e+ pi0
+  [+0] wino-like triplet (1,3,0) Majorana @ 2476 GeV + real scalar octet (8,1,0): unification never closes
+  [+0] wino-like triplet (1,3,0) Majorana @ 2476 GeV + real scalar triplet (1,3,0): unification never closes
+  [+0] wino-like triplet (1,3,0) Majorana @ 2476 GeV + vector-like down quark (3,1,-1/3): vector-like down quark at 1.602e+02 GeV, M_GUT = 5.57e+14, 1/aG = 38.5, tau_p = 2.9e+30 yr: FAIL: p -> e+ pi0
+  [+0] wino-like triplet (1,3,0) Majorana @ 2476 GeV + vector-like quark doublet (3,2,1/6): unification never closes
+check: the engine's wino + octet root against theory/su5_24f.py's Newton solve: largest relative difference 1e-06: PASS
+RESULT: 0 of the solved hypotheses pass every condition and inequality:

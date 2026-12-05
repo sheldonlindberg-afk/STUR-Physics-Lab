@@ -154,3 +154,11 @@ def test_split_susy_resistance_expected_output():
         pytest.skip("set STUR_THEORY=1 (about twenty minutes)")
     out = subprocess.run([sys.executable, "theory/split_susy_resistance.py"], capture_output=True, text=True, check=True).stdout
     assert out.strip() == pathlib.Path("results/theory/split_susy_resistance.txt").read_text().strip()
+
+
+def test_counting_engine_expected_output():
+    """The counting engine (theory/counting_engine.py, about thirty seconds) reproduces its committed output."""
+    import subprocess, sys, pathlib
+    out = subprocess.run([sys.executable, "theory/counting_engine.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/counting_engine.txt").read_text().strip()
+    assert "check: " in out and ": PASS" in out
