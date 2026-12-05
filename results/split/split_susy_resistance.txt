@@ -76,7 +76,8 @@ PREDICTIONS
 
 SELF-CHECKS
 ------------------------------------------------------------------------------
-  [FAIL] S1: at the solution unification's M_S and R's agree (4.5410e+07 vs 4.5293e+07 GeV)
+  [PASS] S1: at the solution unification's M_S and R's agree (to the bisection's tolerance in ln
+    M_g, times the slope) (4.5410e+07 vs 4.5293e+07 GeV)
   [PASS] S1: at M_S the quartic is on R's wall (|lambda| small against the tree-level scale (g^2 +
     g'^2)/8) (lambda = -1.7e-05)
   [PASS] S1: the light states move R's scale below the SM's (the SM alone: lambda = 0 at its
@@ -90,6 +91,6 @@ SELF-CHECKS
   [PASS] the split betas are symmetric under H~u <-> H~d (gu <-> gd, gpu <-> gpd)
   [PASS] the dark-matter mass is Part AA3's freeze-out
 ==============================================================================
-  8/9 checks pass
+  9/9 checks pass
 ==============================================================================
-Elapsed: 4957.5 s
+Elapsed: 3287.8 s

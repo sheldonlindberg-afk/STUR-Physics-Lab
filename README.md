@@ -1232,7 +1232,7 @@ GeV throughout. The counting engine
 conditions against unknowns and solves the determined ones: without supersymmetry none of 61 survives (all that unify
 decay the proton too fast); with supersymmetry and R, one of 12 does, the same spectrum and gluino mass. Expected
 outputs in [results/split/](results/split/) and [results/theory/](results/theory/); full runs with `STUR_SPLIT=1`
-(about 80 minutes on four cores) and `STUR_THEORY=1`.
+(about an hour on four cores) and `STUR_THEORY=1`.
 
 ## What changed from production v1
 
