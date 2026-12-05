@@ -171,3 +171,24 @@ def test_counting_engine_expected_output():
         pytest.skip("set STUR_THEORY=1 (about nine minutes)")
     out = subprocess.run([sys.executable, "theory/counting_engine.py"], capture_output=True, text=True, check=True).stdout
     assert out.strip() == pathlib.Path("results/theory/counting_engine.txt").read_text().strip()
+
+
+def test_site_quotes_split_susy_and_the_engine():
+    """index.html's #gluino section quotes numbers that the theory outputs contain."""
+    html = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "index.html")))
+    sec = html[html.index('id="gluino"'):html.index("<footer>")]
+    ssr = _read(os.path.join(ROOT, "results", "theory", "split_susy_resistance.txt"))
+    eng = _read(os.path.join(ROOT, "results", "theory", "counting_engine.txt"))
+    m = re.search(r"AT M_HC = M_GUT: M_g = ([0-9.]+) \+- ([0-9.]+) \(inputs, dark-matter mass\) \+- ([0-9.]+) \(theory\) TeV = [0-9.]+ \+- ([0-9.]+) TeV", ssr)
+    assert m
+    assert f"M<sub>g</sub> = {m.group(1)} ± {m.group(4)} TeV" in sec
+    assert f"± {m.group(2)} from the inputs" in sec and f"± {m.group(3)} from the matching scale" in sec
+    k = dict(re.findall(r"^\s+([0-9.]+)\s+([0-9.]+)\s+[0-9.e+]+\s+[0-9.e+]+\s+[0-9.e+]+ ", ssr, re.M))
+    assert f"from {k['0.01']} to {k['3.00']} TeV" in sec
+    assert "1.8e+39" in ssr and "1.8 × 10³⁹" in sec
+    assert re.search(r"from 13 \(", sec) and "from 13 (each choice" in eng
+    n_solved = len(re.findall(r"^  \[[+-][01]\] (?!.*never closes)", eng.split("with SUSY completing")[0], re.M))
+    n_listed = len(re.findall(r"^  \[[+-][01]\] ", eng.split("with SUSY completing")[0], re.M))
+    assert f"{n_listed} sets are solved" in sec, (n_solved, n_listed)
+    assert "RESULT: 0 of the solved" in eng and "RESULT (SUSY with R): 1 spectra pass" in eng
+    assert re.search(r"SUSY with R\): 1 spectra", eng) and "12 spectra" in eng and "12 spectra, one survivor" in sec

@@ -420,6 +420,25 @@ python3 production_v2_2.py --certify            # also prove the texture exclusi
     <p class="status" id="copy-status-resistance" role="status" aria-live="polite">One file, standard library only, about 6 minutes on four cores. Run it with <code>python3 resistance_principle.py</code>; <code>--json-out</code> and <code>--set</code> work as in the main script.</p>
   </div>
 
+  <p class="kicker">Where R does predict</p>
+  <h2 id="gluino">Resistance meets split supersymmetry: a gluino near the LHC's reach</h2>
+  <p>In split supersymmetry the Higgs meets its first threshold at M<sub>S</sub>, where the scalar superpartners sit, and there its self-coupling is fixed at tree level: λ = (g² + g′²) cos²2β / 8. R sets it to zero, so it fixes two things at once: tan β = 1, and M<sub>S</sub> at the scale where the running coupling crosses zero. The Higgsinos and the wino sit at the dark-matter mass (freeze-out, 1183 GeV); they change how the coupling runs, and those corrections were derived from the general one-loop formulas, not copied. Gauge unification then fixes the gluino. Nothing is fitted.</p>
+  <div class="card">
+    <h3>split_susy_resistance and the counting engine</h3>
+    <ul class="patterns">
+      <li><span class="chip warn">testable</span>With the colour-triplet Higgs at the unification scale: <strong>gluino mass M<sub>g</sub> = 2.46 ± 0.42 TeV</strong> (± 0.37 from the inputs and the dark-matter mass, ± 0.19 from the matching scale), M<sub>S</sub> = 4.5 × 10⁷ GeV, M<sub>GUT</sub> = 1.8 × 10¹⁶ GeV. The LHC excludes long-lived gluinos below 2.2 TeV; the proton lives 1.8 × 10³⁹ years against a limit of 5.9 × 10³³, and the top coupling stays perturbative up to unification.</li>
+      <li><span class="chip info">an unknown</span>The colour-triplet Higgs mass is not fixed by anything here. From 0.01 to 3 times M<sub>GUT</sub> the gluino moves from 30.87 to 1.38 TeV, but M<sub>S</sub> stays between 3 and 6 × 10⁷ GeV and tan β stays 1. With the proton and LHC limits on this grid, the gluino lies between 2.2 and about 31 TeV: light enough to be within reach of a future collider, and at the LHC's edge if the triplet is where the unification scale puts it.</li>
+      <li><span class="chip good">unique</span>A counting engine lists every set of up to three light multiplets from 13 (dark-matter candidates, a gluino-like octet, vector-like quarks and leptons, coloured and weak scalars), counts conditions against unknowns, and solves every set with as many conditions as unknowns or more. Without supersymmetry, 61 sets are solved and none survives: every set that unifies decays the proton too fast, the closest by a factor of 40. With supersymmetry completing at M<sub>S</sub> and R, 12 spectra, one survivor: Higgsinos and wino at the dark-matter mass with a gluino at 2.46 TeV, the result above found again by the engine's own search and solver.</li>
+      <li><span class="chip bad">caveats</span>The Higgsino and wino are given one mass; untied, they form a family that contains the survivor but does not single it out. Freeze-out is at tree level (no Sommerfeld enhancement). These are theory scripts: they import the repository's code rather than standing alone.</li>
+    </ul>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab/blob/main/theory/split_susy_resistance.py">split_susy_resistance.py</a>
+      <a class="btn" href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab/blob/main/results/theory/split_susy_resistance.txt">Its output</a>
+      <a class="btn" href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab/blob/main/theory/counting_engine.py">counting_engine.py</a>
+      <a class="btn" href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab/blob/main/results/theory/counting_engine.txt">Its output</a>
+    </div>
+  </div>
+
   <footer>
     Independent work, not peer reviewed. CC0 1.0 (public domain). Every number and curve on this page is generated from the script by <code>tools/site_data.py</code>. Source, tests and history:
     <a href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab">GitHub</a>.
