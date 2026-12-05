@@ -152,6 +152,21 @@ def predict(low, m_dm, steps, lo_g, hi_g, kappa=1.0, k=1.0):
     return dict(s, M_g=m_g, M_S_R=r_scale(low, m_dm, m_g, steps) / kappa)
 
 
+def predict_scan(low, m_dm, steps, k, lo_g, hi_g, n):
+    """As predict, over [lo_g, hi_g] with n grid points in ln M_g, bisecting inside the first bracket where both ends
+    have a solution (unification and R can each fail at the ends of a wide range)."""
+    grid = [math.log(lo_g) + i * (math.log(hi_g) - math.log(lo_g)) / (n - 1) for i in range(n)]
+
+    def f(lg):
+        m_g = math.exp(lg)
+        return math.log(unif_ms(m_dm, m_g, k)) - math.log(r_scale(low, m_dm, m_g, steps))
+    vals = [f(g) for g in grid]
+    for a, b, fa, fb in zip(grid, grid[1:], vals, vals[1:]):
+        if math.isfinite(fa) and math.isfinite(fb) and fa * fb <= 0:
+            return predict(low, m_dm, steps, math.exp(a), math.exp(b), k=k)
+    return None
+
+
 def mssm_top_max(y_ms, m_s, m_gut, steps):
     """Largest MSSM top Yukawa between M_S and M_GUT at tan beta = 1 (y_t/sin b, y_b/cos b, y_tau/cos b at M_S)."""
     r2 = math.sqrt(2)
@@ -194,7 +209,7 @@ def report():
     mgs = S._parallel_map(one, len(cases))
 
     def per_k(i):
-        r = predict(base, m_dm, steps, 100.0, 1e6, k=ks[i])
+        r = predict_scan(base, m_dm, steps, ks[i], SC.M_G_LHC / 2, 1e6, 14)
         if not r:
             return None
         flav = P.run_flavour(sorted([P.FlavourRunner(U.x, int(P.num("rg_steps_per_efold"))).mt_msbar, r["M_S"]]),
@@ -241,7 +256,7 @@ def report():
     allowed = []
     for k_, r in zip(ks, krows):
         if not r:
-            out.append("  %7.2f   no solution with M_g between 0.1 and 1000 TeV" % k_)
+            out.append("  %7.2f   no solution with M_g between 1.1 and 1000 TeV" % k_)
             continue
         okp = math.isfinite(r["tau"]) and r["tau"] >= P._comparison("tau_p_K_nu")[0]
         okg = r["M_g"] >= SC.M_G_LHC
