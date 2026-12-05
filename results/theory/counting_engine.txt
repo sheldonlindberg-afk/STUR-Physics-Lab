@@ -35,3 +35,14 @@ solved (surplus >= 0):
   [+0] wino-like triplet (1,3,0) Majorana @ 2476 GeV + vector-like quark doublet (3,2,1/6): unification never closes
 check: the engine's wino + octet root against theory/su5_24f.py's Newton solve: largest relative difference 1e-06: PASS
 RESULT: 0 of the solved hypotheses pass every condition and inequality:
+with SUSY completing at M_S and R fixing M_S and tan beta = 1 (two conditions, two unknowns): 8 spectra
+  [+1] nothing light: unification puts M_S at 2.61e+03 GeV, R at 6.20e+10 GeV (ratio 4.2e-08): FAIL
+  [+1] Higgsino-like doublet (1,2,1/2) Dirac: unification puts M_S at 1.71e+04 GeV, R at 3.85e+10 GeV (ratio 4.4e-07): FAIL
+  [+1] wino-like triplet (1,3,0) Majorana: unification puts M_S at 2.34e+03 GeV, R at 3.49e+11 GeV (ratio 6.7e-09): FAIL
+  [ 0] gluino-like octet (8,1,0) Majorana: no gluino-like octet mass between 100 GeV and 1e9 GeV makes unification's M_S equal R's
+  [ 0] Higgsino-like doublet (1,2,1/2) Dirac + gluino-like octet (8,1,0) Majorana: no gluino-like octet mass between 100 GeV and 1e9 GeV makes unification's M_S equal R's
+  [ 0] wino-like triplet (1,3,0) Majorana + gluino-like octet (8,1,0) Majorana: no gluino-like octet mass between 100 GeV and 1e9 GeV makes unification's M_S equal R's
+  [+1] Higgsino + wino at one mass: unification puts M_S at 7.45e+02 GeV, R at 2.36e+07 GeV (ratio 3.2e-05): FAIL
+  [ 0] Higgsino + wino at one mass + gluino-like octet (8,1,0) Majorana: gluino-like octet at 2.459e+03 GeV, M_S = 4.52e+07 GeV, M_GUT = 1.81e+16 GeV, 1/aG = 28.6, tau(e+ pi0) = 1.9e+36 yr: ok
+RESULT (SUSY with R): 1 spectra pass:
+  Higgsino + wino at one mass + gluino-like octet (8,1,0) Majorana (gluino-like octet at 2.46 TeV, M_S = 4.5e+07 GeV)
