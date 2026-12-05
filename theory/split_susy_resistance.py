@@ -193,7 +193,8 @@ def unif_general(m_dm, m_w, m_g, k=1.0):
             f0 = res(u)
             if max(map(abs, f0)) < 1e-7:
                 if math.log(max(m_dm, m_w, m_g)) <= u[0] < u[1]:
-                    return {"M_S": math.exp(u[0]), "M_GUT": math.exp(u[1])}
+                    v = at(math.exp(u[0]), u[1])
+                    return {"M_S": math.exp(u[0]), "M_GUT": math.exp(u[1]), "inv_alpha_GUT": v[1] + U.VEC_T[1] / (12 * math.pi)}
                 break
             h = 1e-4; J = []
             for j in range(2):
@@ -288,7 +289,7 @@ def report():
             tau = math.nan
         return dict(r, tau=tau)
     krows = S._parallel_map(per_k, len(ks))
-    fws = (1.0, 2.0, 5.0, 20.0, 100.0)
+    fws = (1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0)
     wrows = S._parallel_map(lambda i: wino_point(base, m_dm, fws[i] * m_dm, SC.M_G_LHC / 2, 1e6, 14), len(fws))
     c = predict(base, m_dm, steps, lo_g, hi_g)
     if not c:
@@ -351,21 +352,27 @@ def report():
                    % (tau, lim, "ok" if tau >= lim else "FAIL"))
     except OverflowError:
         out.append("  p -> K+ nubar: the MSSM Yukawas hit a Landau pole below M_GUT: FAIL")
-    out.append("  the Higgsino-wino tie dropped: the Higgsinos are the dark matter, the wino heavier (M_HC = M_GUT):")
-    out.append("  %9s %10s %11s %11s" % ("M_W (GeV)", "M_g (TeV)", "M_S (GeV)", "M_GUT (GeV)"))
+    a_l = P.proton_long_distance(P.FlavourRunner(U.x, int(P.num("rg_steps_per_efold"))), U.x)
+    lim6 = P._comparison("tau_p_e_pi0")[0]
+    out.append("  the Higgsino-wino tie dropped: the Higgsinos are the dark matter, the wino heavier (M_HC = M_GUT);")
+    out.append("  p -> e+ pi0 (dimension six) against %.1e yr" % lim6)
+    out.append("  %9s %10s %11s %11s %10s" % ("M_W (GeV)", "M_g (TeV)", "M_S (GeV)", "M_GUT (GeV)", "tau (yr)"))
     band = list(allowed)
+    ms = [r["M_S"] for r in krows if r and r["M_g"] in allowed]
     for f_, r in zip(fws, wrows):
         if not r:
             out.append("  %9.0f   no solution with M_g between 1.1 and 1000 TeV" % (f_ * m_dm))
             continue
-        okg = r["M_g"] >= SC.M_G_LHC
-        out.append("  %9.0f %10.2f %11.2e %11.2e %s" % (f_ * m_dm, r["M_g"] / 1e3, r["M_S"], r["M_GUT"], "" if okg else "LHC-excluded"))
-        if okg:
-            band.append(r["M_g"])
-    ms = [r["M_S"] for r in krows + wrows if r and r["M_g"] in band]
-    out.append("  FINAL: the gluino is not one number: over the colour-triplet mass and the wino mass it lies between %.1f and"
-               " %.1f TeV (above the LHC bound); fixed throughout: tan beta = 1, Higgsino dark matter at %.0f GeV, M_S between"
-               " %.1e and %.1e GeV" % (min(band) / 1e3, max(band) / 1e3, m_dm, min(ms), max(ms)))
+        tau6 = P.proton_lifetime(U.x, r["M_GUT"], 1 / r["inv_alpha_GUT"], r["M_S"], a_l)
+        fails = ([] if r["M_g"] >= SC.M_G_LHC else ["LHC-excluded"]) + ([] if tau6 >= lim6 else ["p decay FAIL"])
+        out.append("  %9.0f %10.2f %11.2e %11.2e %10.1e %s" % (f_ * m_dm, r["M_g"] / 1e3, r["M_S"], r["M_GUT"], tau6,
+                                                           ", ".join(fails) or "ok"))
+        if not fails:
+            band.append(r["M_g"]); ms.append(r["M_S"])
+    out.append("  FINAL: the lightest gluino, %.2f TeV, comes with the wino at the Higgsino mass and M_HC = M_GUT; a heavier"
+               " wino or a lighter colour-triplet raises it, up to %.1f TeV on these grids where the proton and the LHC still"
+               " allow. Fixed throughout: tan beta = 1, Higgsino dark matter at %.0f GeV, M_S between %.1e and %.1e GeV"
+               % (min(band) / 1e3, max(band) / 1e3, m_dm, min(ms), max(ms)))
     return "\n".join(out)
 
 
