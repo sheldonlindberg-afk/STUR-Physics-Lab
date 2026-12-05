@@ -164,7 +164,7 @@ def chain_with(heavy, r_q, m_eta):
     return ch
 
 
-def solve_ps(chain, x, start=None, newton=True):
+def solve_ps(chain, x, start=None, newton=True, fallback=True):
     """Two-loop solve of a Pati-Salam chain (no D-parity), the residuals of S.solve_chain written out with a start
     point and damped Newton steps. S.solve_chain always starts at (1e11, 1e16) GeV and diverges when heavy quarks push
     M_GUT towards 1e18; this starts from the chain's own one-loop solution (one loop is linear in ln mu, so S.solve_chain
@@ -227,7 +227,9 @@ def solve_ps(chain, x, start=None, newton=True):
         u = [u[0] + damp * d0, u[1] + damp * d1]
     f0 = residuals(u)
     miss = None
-    if max(abs(v) for v in f0) >= S.num("unif_tol") or not t_z < u[0] < u[1]:
+    if not fallback and (max(abs(v) for v in f0) >= S.num("unif_tol") or not t_z < u[0] < u[1]):
+        miss = float("nan")                                      # continuation only: Newton lost the branch
+    elif max(abs(v) for v in f0) >= S.num("unif_tol") or not t_z < u[0] < u[1]:
         # Newton failed, or found a root with M_I outside (M_Z, M_GUT): reduce to one dimension. For each M_I, M_GUT(M_I) is where 2R meets 2L (bisection on res[1]);
         # what is left is the SU(4) mismatch f(M_I) = res[0] there. A sign change of f is a solution (bisection);
         # without one, the smallest |f| is how far the chain misses unification, in 1/alpha.
@@ -494,7 +496,7 @@ def run():
         heavy = r["heavy"]
 
         def solved(r_q, start):
-            sol_ = solve_ps(chain_with(heavy, r_q, m_eta0), ctx.x, start=start)
+            sol_ = solve_ps(chain_with(heavy, r_q, m_eta0), ctx.x, start=start, fallback=False)
             ok_ = sol_["consistent"] and sol_["residual"] < 1e-6 and sol_["miss"] is None
             return ok_, sol_
         t_hi = math.log(sol0["M_GUT"] / sol0["M_I"])
@@ -598,7 +600,8 @@ def report(res):
                  f"{'ok' if r['vacuum'] else ('band' if r['vacuum_band'] else 'NO'):5s}  {p['f_a']:.2e}   {p['m_a_eV'] * 1e6:7.1f}"
                  f"  {p['frac']:5.2f}  {('%5.0f' % p['M_eta']) if p['M_eta'] else ' over'}  {r['rho_max']:.2f}")
     L.append("")
-    L.append("S5b. How heavy the quarks must be for two-loop unification to return (continuation from M_Q = M_GUT down),")
+    L.append("S5b. How heavy the quarks must be for two-loop unification to return (continuation from M_Q = M_GUT down;")
+    L.append("  the edge is where the warm-started Newton solution is lost),")
     L.append("  and the singlet that can give them that mass: M_Q = y v_sigma/sqrt2, y <= sqrt(4 pi), so rho >= r_Q* M_I/(sqrt(2 pi) v_R).")
     L.append("  rho_max: misalignment alone overcloses above it (strings only add). The set survives only if rho_need <= rho_max.")
     L.append("    heavy (content, coupling as in S5)  r_Q* = M_Q/M_I  M_I (GeV)  M_GUT (GeV)  tau_p (yr) vacuum  rho_need  rho_max  m_a at rho_need (ueV)  axion")
