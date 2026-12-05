@@ -379,6 +379,15 @@ Still open, in order:
 - [x] The split sim (split/split_susy_resistance.py): the same calculation as a standalone sim built from the SO(10)
       sim's routines (Part T17 now runs the light states with lambda and checks R's gluino); the theory script stays
       as an independent implementation, and both betas are checked against the general formulas.
+- [x] One singlet, one scale (theory/ps15_singlet.py): the PQ singlet's vev set to v_R (rho = v_sigma/v_R = 1,
+      scanned 1/10 to 10), the SMASH-like reading of the 1e10-1e11 GeV cluster. At rho = 1 the axion is 147 (sigma 10 10)
+      or 293 (sigma^2 10 10) micro-eV, 15 or 7 % of the dark matter, the inert doublet the rest; but Part AA's
+      H_I/2 pi = 2.6e12 GeV restores PQ during inflation for every rho, so N_DW = 3 or 6 walls form. Heavy PQ quarks
+      (Pati-Salam 4, 6, 10, 15, up to three) give N_DW = 1 in 26 sets; at M_I or 4 M_I none unifies at two loops
+      (0 of 52, misses 2.55-3.41 in 1/alpha). Moving them up does not help: 17 of 20 contents lose unification as
+      soon as they are below M_GUT, and the other 3 need M_Q >= 2.5e15 GeV, a singlet 4e4 times v_R that overcloses
+      (rho_max <= 8.8). Verdict: H1 fails inside PS+15 unless the walls are removed some other way (a bias term,
+      which is a new unknown) or by r < 9e-6, which Part AA's plateau (r = 0.003-0.0042) excludes.
 - [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
       Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
 

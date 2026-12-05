@@ -202,3 +202,29 @@ def test_theory_script_and_split_sim_agree():
     assert fa.groups() == fb.groups(), (fa.groups(), fb.groups())
 
 
+
+
+def test_singlet_expected_output():
+    """One singlet at the B-L scale (theory/ps15_singlet.py): its self-checks pass, no domain-wall-free completion meets
+    every condition, and the roadmap quotes its counts. The full run (about forty minutes) needs STUR_THEORY=1."""
+    import pytest
+    out = os.path.join(ROOT, "results", "theory", "ps15_singlet.txt")
+    text = _read(out)
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2), text[-300:]
+    assert "[FAIL]" not in text
+    flat = re.sub(r"\s+", " ", text)
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    good = re.search(r"Points that meet all four at rho = 1: (\d+) of (\d+)", flat)
+    edge = re.search(r"Sets with rho_need <= rho_max, the proton above Super-K and M_I < mu_0: (\d+) of (\d+)", flat)
+    top = re.search(r"(\d+) of \d+ sets lose two-loop unification as soon as the quarks are below M_GUT", flat)
+    ones = re.search(r"N_DW = 1 after SO\(10\)'s centre: (\d+) sets", flat)
+    assert good.group(1) == "0" and edge.group(1) == "0", (good.group(0), edge.group(0))
+    for quoted in (f"{ones.group(1)} sets", f"0 of {good.group(2)}", f"{top.group(1)} of {edge.group(2)}"):
+        assert quoted in road, quoted
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (about forty minutes)")
+    run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "ps15_singlet.py")], capture_output=True, text=True,
+                         check=True)
+    strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
+    assert strip(run.stdout) == strip(text)
