@@ -167,6 +167,74 @@ def predict_scan(low, m_dm, steps, k, lo_g, hi_g, n):
     return None
 
 
+def unif_general(m_dm, m_w, m_g, k=1.0):
+    """M_S, M_GUT from the two unification conditions with the Higgsinos at m_dm, the wino at m_w, the gluino at m_g
+    (theory/split_susy_checks.py's solve with the wino's mass free), the colour-triplet Higgs at k M_GUT."""
+    b_sm = [float(v) for v in P.sm_gauge_b()]; s2 = [[float(v) for v in r] for r in P.sm_two_loop_b()]
+    sh = U.vec_shift(True); lk = math.log(k)
+    shift = [sh[0] + (SC.B_T[0] - SC.B_T[1]) * lk / (2 * math.pi), sh[1] + (SC.B_T[2] - SC.B_T[1]) * lk / (2 * math.pi)]
+
+    def at(m_s, tg):
+        pts = sorted([(m_dm, SS.HIGGSINOS), (m_w, SC.WINO), (m_g, SC.GLUINO), (m_s, SS.SFERM + SS.H2)], key=lambda q: q[0])
+        v = U.inv_at(0, 2); t0 = math.log(U.x["M_Z"]); extra = []; b1, b2 = b_sm, s2
+        for m, f in pts + [(math.exp(tg), None)]:
+            tm = min(math.log(m), tg)
+            if tm > t0:
+                v = P._run_inv(v, b1, b2, t0, tm, 2); t0 = tm
+            if f:
+                extra += f; b1, b2 = U.b_with(extra)
+        return v
+    for l_s in (6, 8, 10, 12):
+        u = [math.log(10.0 ** l_s), math.log(2e16)]
+
+        def res(u):
+            v = at(math.exp(u[0]), u[1]); return [v[0] - v[1] + shift[0], v[2] - v[1] + shift[1]]
+        for _ in range(60):
+            f0 = res(u)
+            if max(map(abs, f0)) < 1e-7:
+                if math.log(max(m_dm, m_w, m_g)) <= u[0] < u[1]:
+                    return {"M_S": math.exp(u[0]), "M_GUT": math.exp(u[1])}
+                break
+            h = 1e-4; J = []
+            for j in range(2):
+                d = list(u); d[j] += h; fk = res(d); J.append([(fk[i] - f0[i]) / h for i in range(2)])
+            a, b, c, d_ = J[0][0], J[1][0], J[0][1], J[1][1]; det = a * d_ - b * c
+            if abs(det) < 1e-14:
+                break
+            u = [u[0] - (d_ * f0[0] - b * f0[1]) / det, u[1] - (-c * f0[0] + a * f0[1]) / det]
+            if not all(map(math.isfinite, u)) or abs(u[1]) > 60 or abs(u[0]) > 60:
+                break
+    return None
+
+
+def wino_point(low, m_dm, m_w, lo_g, hi_g, n):
+    """The gluino mass with the wino's mass free (Higgsinos the dark matter at m_dm, the wino heavier): R's M_S (the
+    counting engine's general running, the gaugino Yukawas where their states are light) equal to unification's."""
+    import counting_engine as CE
+
+    def f(lg):
+        m_g = math.exp(lg)
+        u = unif_general(m_dm, m_w, m_g)
+        r = CE.r_scale_general(low, {CE.HIG: m_dm, CE.WIN: m_w, CE.GLU: m_g})
+        return (math.log(u["M_S"]) - math.log(r)) if (u and math.isfinite(r)) else math.nan
+    grid = [math.log(lo_g) + i * (math.log(hi_g) - math.log(lo_g)) / (n - 1) for i in range(n)]
+    vals = [f(g) for g in grid]
+    for a, b, fa, fb in zip(grid, grid[1:], vals, vals[1:]):
+        if math.isfinite(fa) and math.isfinite(fb) and fa * fb <= 0:
+            while b - a > TOL:
+                m = (a + b) / 2
+                fm = f(m)
+                if not math.isfinite(fm):
+                    break
+                if (fm > 0) == (fa > 0):
+                    a, fa = m, fm
+                else:
+                    b, fb = m, fm
+            m_g = math.exp((a + b) / 2)
+            return dict(unif_general(m_dm, m_w, m_g), M_g=m_g)
+    return None
+
+
 def mssm_top_max(y_ms, m_s, m_gut, steps):
     """Largest MSSM top Yukawa between M_S and M_GUT at tan beta = 1 (y_t/sin b, y_b/cos b, y_tau/cos b at M_S)."""
     r2 = math.sqrt(2)
@@ -220,6 +288,8 @@ def report():
             tau = math.nan
         return dict(r, tau=tau)
     krows = S._parallel_map(per_k, len(ks))
+    fws = (1.0, 2.0, 5.0, 20.0, 100.0)
+    wrows = S._parallel_map(lambda i: wino_point(base, m_dm, fws[i] * m_dm, SC.M_G_LHC / 2, 1e6, 14), len(fws))
     c = predict(base, m_dm, steps, lo_g, hi_g)
     if not c:
         out.append("  no gluino mass between %.1f and %.0f TeV satisfies R and unification together" % (lo_g / 1e3, hi_g / 1e3))
@@ -281,6 +351,21 @@ def report():
                    % (tau, lim, "ok" if tau >= lim else "FAIL"))
     except OverflowError:
         out.append("  p -> K+ nubar: the MSSM Yukawas hit a Landau pole below M_GUT: FAIL")
+    out.append("  the Higgsino-wino tie dropped: the Higgsinos are the dark matter, the wino heavier (M_HC = M_GUT):")
+    out.append("  %9s %10s %11s %11s" % ("M_W (GeV)", "M_g (TeV)", "M_S (GeV)", "M_GUT (GeV)"))
+    band = list(allowed)
+    for f_, r in zip(fws, wrows):
+        if not r:
+            out.append("  %9.0f   no solution with M_g between 1.1 and 1000 TeV" % (f_ * m_dm))
+            continue
+        okg = r["M_g"] >= SC.M_G_LHC
+        out.append("  %9.0f %10.2f %11.2e %11.2e %s" % (f_ * m_dm, r["M_g"] / 1e3, r["M_S"], r["M_GUT"], "" if okg else "LHC-excluded"))
+        if okg:
+            band.append(r["M_g"])
+    ms = [r["M_S"] for r in krows + wrows if r and r["M_g"] in band]
+    out.append("  FINAL: the gluino is not one number: over the colour-triplet mass and the wino mass it lies between %.1f and"
+               " %.1f TeV (above the LHC bound); fixed throughout: tan beta = 1, Higgsino dark matter at %.0f GeV, M_S between"
+               " %.1e and %.1e GeV" % (min(band) / 1e3, max(band) / 1e3, m_dm, min(ms), max(ms)))
     return "\n".join(out)
 
 
