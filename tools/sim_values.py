@@ -37,7 +37,7 @@ RULES = {
         "c331.mgut": r"At two loops: .*?M_GUT = ([0-9.e+]+) GeV\.",
         "s17.mh": r"M_h = ([0-9]+) GeV \(freeze-out of a Dirac doublet",
         "s17.lo": r"hold together for M_g from ([0-9.]+) TeV up to",
-        "s17.hi": r"TeV up to ([0-9]+) TeV \(the next tried",
+        "s17.r": r"M_S, so tan\(beta\) = 1\): .*? and the gluino at ([0-9.]+) TeV \(wino at",
         "s17.ms": r"2\.20e\+03 ([0-9.e+]+) [0-9.e+]+ [0-9.]+ [0-9.]+ [0-9.]+ [0-9.]+ ",
         "s17.mgut": r"2\.20e\+03 [0-9.e+]+ ([0-9.e+]+) [0-9.]+ [0-9.]+ [0-9.]+ [0-9.]+ ",
         "s17.tb": r"2\.20e\+03 [0-9.e+]+ [0-9.e+]+ [0-9.]+ [0-9.]+ ([0-9.]+) [0-9.]+ ",

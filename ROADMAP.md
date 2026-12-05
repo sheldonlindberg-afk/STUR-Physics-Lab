@@ -470,6 +470,10 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    the degenerate case needs k = 1.5. (4) Sensitivity: a 10% shift in the Higgsino mass moves M_S by a factor 3-4 and M_GUT
    by 1%. Still open: neutrino masses (SU(5) has none: a seesaw adds unknown right-handed masses), the axion and PQ sector,
    Sommerfeld/mixing in the freeze-out, and wino/Higgsino disappearing-track limits at 1.2 TeV (not checked).*
+   *Superseded (December 2026, Part T17 and 6t17b): with the light states running with lambda (their gaugino Yukawas
+   derived, tools/review_split_susy_betas.py) the window closes almost at once: tan beta = 1.3 at 2.2 TeV and 3 TeV
+   already needs cos^2(2 beta) < 0. The edge, lambda(M_S) = 0, is the resistance principle's point: a gluino at 2.46 TeV
+   (Round 7, split/split_susy_resistance.py).*
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*
