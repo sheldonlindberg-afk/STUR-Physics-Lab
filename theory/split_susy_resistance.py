@@ -183,7 +183,8 @@ def report():
     x = S._float_inputs()
     cases = [("central", None, 1.0)] + [(n, {n: x[n] + s_ * S.sig(n)}, s_) for n in ("M_t", "alpha_s_MZ") for s_ in (1, -1)]
     cases += [("M_DM", None, f_) for f_ in (0.9, 1.1)]
-    cases += [("kappa", None, f_) for f_ in (0.5, 2.0)] + [("k_HC", None, f_) for f_ in (1 / 3, 3.0)]
+    cases += [("kappa", None, f_) for f_ in (0.5, 2.0)]
+    ks = (0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0)
 
     def one(i):
         name, over, f_ = cases[i]
@@ -191,6 +192,19 @@ def report():
                     kappa=f_ if name == "kappa" else 1.0, k=f_ if name == "k_HC" else 1.0)
         return r["M_g"] if r else math.nan
     mgs = S._parallel_map(one, len(cases))
+
+    def per_k(i):
+        r = predict(base, m_dm, steps, 100.0, 1e6, k=ks[i])
+        if not r:
+            return None
+        flav = P.run_flavour(sorted([P.FlavourRunner(U.x, int(P.num("rg_steps_per_efold"))).mt_msbar, r["M_S"]]),
+                             int(P.num("rg_steps_per_efold")), int(P.num("phase_grid")))
+        try:
+            tau = P.proton_decay_d5(flav, r["M_S"], r["M_GUT"] * ks[i], 1.0)["tau_max"]
+        except OverflowError:
+            tau = math.nan
+        return dict(r, tau=tau)
+    krows = S._parallel_map(per_k, len(ks))
     c = predict(base, m_dm, steps, lo_g, hi_g)
     if not c:
         out.append("  no gluino mass between %.1f and %.0f TeV satisfies R and unification together" % (lo_g / 1e3, hi_g / 1e3))
@@ -215,12 +229,29 @@ def report():
     d = [mg - c["M_g"] for mg in mgs[1:]]
     if all(map(math.isfinite, d)):
         err = math.sqrt(sum(((d[2 * k] - d[2 * k + 1]) / 2) ** 2 for k in range(3)))
-        th = math.sqrt(sum(((d[2 * k] - d[2 * k + 1]) / 2) ** 2 for k in range(3, 5)))
-        out.append("  theory error: R's matching scale M_S/2 .. 2 M_S (the missing one-loop matching and two-loop gaugino terms)")
-        out.append("    and the colour-triplet Higgs at M_GUT/3 .. 3 M_GUT (the GUT spectrum); the stop threshold adds nothing:")
-        out.append("    R with tan beta = 1 needs it to vanish too (X_t/M_S = 0 or sqrt 12)")
-        out.append("  PREDICTION: M_g = %.2f +- %.2f (inputs, dark-matter mass) +- %.2f (theory) TeV = %.2f +- %.2f TeV"
+        th = abs(d[6] - d[7]) / 2
+        out.append("  theory error: R's matching scale M_S/2 .. 2 M_S (the missing one-loop matching and two-loop gaugino terms);")
+        out.append("    the stop threshold adds nothing: R with tan beta = 1 needs it to vanish too (X_t/M_S = 0 or sqrt 12)")
+        out.append("  AT M_HC = M_GUT: M_g = %.2f +- %.2f (inputs, dark-matter mass) +- %.2f (theory) TeV = %.2f +- %.2f TeV"
                    % (c["M_g"] / 1e3, err / 1e3, th / 1e3, c["M_g"] / 1e3, math.hypot(err, th) / 1e3))
+    out.append("  the colour-triplet Higgs mass M_HC = k M_GUT is not fixed by anything here (the GUT spectrum is unknown):")
+    out.append("  M_g as a function of k, with p -> K+ nubar at each (dimension five, tan beta = 1; limit %.1e yr)"
+               % P._comparison("tau_p_K_nu")[0])
+    out.append("  %7s %10s %11s %11s %10s" % ("k", "M_g (TeV)", "M_S (GeV)", "M_GUT (GeV)", "tau (yr)"))
+    allowed = []
+    for k_, r in zip(ks, krows):
+        if not r:
+            out.append("  %7.2f   no solution with M_g between 0.1 and 1000 TeV" % k_)
+            continue
+        okp = math.isfinite(r["tau"]) and r["tau"] >= P._comparison("tau_p_K_nu")[0]
+        okg = r["M_g"] >= SC.M_G_LHC
+        out.append("  %7.2f %10.2f %11.2e %11.2e %10.1e %s" % (k_, r["M_g"] / 1e3, r["M_S"], r["M_GUT"], r["tau"],
+                   ("ok" if okp else "p decay FAIL") + ("" if okg else ", LHC-excluded")))
+        if okp and okg:
+            allowed.append(r["M_g"])
+    if allowed:
+        out.append("  RESULT: over the k allowed by the proton and the LHC on this grid, M_g runs from %.1f to %.1f TeV;"
+                   " the single number needs M_HC = M_GUT" % (min(allowed) / 1e3, max(allowed) / 1e3))
     # checks
     top = mssm_top_max(y_ms, c["M_S"], c["M_GUT"], steps)
     out.append("  MSSM top Yukawa at tan beta = 1, M_S -> M_GUT: largest %.3f (perturbative limit %.3f): %s"
