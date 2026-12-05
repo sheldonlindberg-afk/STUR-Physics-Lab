@@ -164,6 +164,123 @@ def chain_with(heavy, r_q, m_eta):
     return ch
 
 
+def solve_ps(chain, x, start=None, newton=True):
+    """Two-loop solve of a Pati-Salam chain (no D-parity), the residuals of S.solve_chain written out with a start
+    point and damped Newton steps. S.solve_chain always starts at (1e11, 1e16) GeV and diverges when heavy quarks push
+    M_GUT towards 1e18; this starts from the chain's own one-loop solution (one loop is linear in ln mu, so S.solve_chain
+    finds it exactly). A self-check requires agreement with S.solve_chain wherever that converges."""
+    loops = 2
+    a, s2 = 1 / x["alpha_em_inv_MZ"], x["s2_hat_Z"]
+    inv0 = [float(S.GUT_NORM) * (1 - s2) / a, s2 / a, 1 / x["alpha_s_MZ"]]
+    sm1 = [float(v) for v in S.sm_gauge_b()]
+    sm2 = [[float(v) for v in r] for r in S.sm_two_loop_b()]
+    b1 = [float(v) for v in chain["b1"]]
+    b2 = [[float(v) for v in r] for r in chain["b2"]]
+    gn = float(S.GUT_NORM)
+    t_z = math.log(x["M_Z"])
+    vc = S.vector_threshold_constants(chain)
+    k12 = 12 * math.pi
+    c_mi = [float(t_) / k12 for t_ in vc["M_I"]]
+    c_g = [float(t_ - vc["M_GUT"][1]) / k12 for t_ in vc["M_GUT"]]
+    sms, step = chain.get("sm_step"), chain.get("step")
+
+    def at_mi(u):
+        if sms and math.log(sms[0]) < u[0]:
+            t_m = max(math.log(sms[0]), t_z)
+            s = S._run_inv(inv0, sm1, sm2, t_z, t_m, loops)
+            s = S._run_inv(s, [float(v) for v in sms[1]], [[float(v) for v in r] for r in sms[2]], t_m, u[0], loops)
+        else:
+            s = S._run_inv(inv0, sm1, sm2, t_z, u[0], loops)
+        i1, i2, i3 = (s_ + c_ for s_, c_ in zip(s, c_mi))
+        return [i3, i2, (i1 - (1 - gn) * i3) / gn]
+
+    def run_up(start_, u):
+        if not step:
+            return S._run_inv(start_, b1, b2, u[0], u[1], loops)
+        t_s = min(u[0] + math.log(step[0]), u[1])
+        mid = S._run_inv(start_, b1, b2, u[0], t_s, loops)
+        return S._run_inv(mid, [float(v) for v in step[1]], [[float(v) for v in r] for r in step[2]], t_s, u[1],
+                          loops) if t_s < u[1] else mid
+
+    def residuals(u):
+        top = run_up(at_mi(u), u)
+        return [top[0] - top[1] + c_g[0], top[2] - top[1] + c_g[2]]
+    if start is None:
+        one = S.solve_chain(chain, x, 1)
+        start = (one["M_I"], one["M_GUT"])
+    u = [math.log(start[0]), math.log(start[1])]
+    h_ = S.num("unif_ms_deriv_step")
+    for _ in range(int(S.num("unif_iterations")) if newton else 0):
+        f0 = residuals(u)
+        if max(abs(v) for v in f0) < S.num("unif_tol"):
+            break
+        jac = []
+        for k in range(2):
+            du = list(u)
+            du[k] += h_
+            jac.append([(fa - fb) / h_ for fa, fb in zip(residuals(du), f0)])
+        det = jac[0][0] * jac[1][1] - jac[1][0] * jac[0][1]
+        d0 = (-f0[0] * jac[1][1] + f0[1] * jac[1][0]) / det
+        d1 = (-f0[1] * jac[0][0] + f0[0] * jac[0][1]) / det
+        lim = max(abs(d0), abs(d1))
+        damp = 1.0 if lim < 2 else 2 / lim                       # at most 2 e-folds per step
+        u = [u[0] + damp * d0, u[1] + damp * d1]
+    f0 = residuals(u)
+    miss = None
+    if max(abs(v) for v in f0) >= S.num("unif_tol") or not t_z < u[0] < u[1]:
+        # Newton failed, or found a root with M_I outside (M_Z, M_GUT): reduce to one dimension. For each M_I, M_GUT(M_I) is where 2R meets 2L (bisection on res[1]);
+        # what is left is the SU(4) mismatch f(M_I) = res[0] there. A sign change of f is a solution (bisection);
+        # without one, the smallest |f| is how far the chain misses unification, in 1/alpha.
+        t_pl = math.log(S.planck_units()["E_P_GeV"])
+
+        def f_of(t_i):
+            def r1(t_g):
+                return residuals([t_i, t_g])[1]
+            lo, hi = t_i + 1e-3, t_pl
+            try:
+                a_, b_ = r1(lo), r1(hi)
+            except (ZeroDivisionError, OverflowError):
+                return None
+            if a_ * b_ > 0:
+                return None                                      # 2R never meets 2L below M_P
+            for _ in range(48):
+                mid = (lo + hi) / 2
+                if r1(mid) * a_ > 0:
+                    lo = mid
+                else:
+                    hi = mid
+            t_g = (lo + hi) / 2
+            return residuals([t_i, t_g])[0], t_g
+        grid = [t_z + 0.5 + k * (t_pl - t_z - 1) / 48 for k in range(49)]
+        vals = [(t_, f_of(t_)) for t_ in grid]
+        vals = [(t_, v_) for t_, v_ in vals if v_ is not None]
+        root = None
+        for (ta, va), (tb, vb) in zip(vals, vals[1:]):
+            if va[0] * vb[0] <= 0:
+                for _ in range(48):
+                    tm = (ta + tb) / 2
+                    vm = f_of(tm)
+                    if vm is None:
+                        break
+                    if vm[0] * va[0] > 0:
+                        ta, va = tm, vm
+                    else:
+                        tb, vb = tm, vm
+                root = (ta, va[1])
+                break
+        if root:
+            u = [root[0], root[1]]
+            f0 = residuals(u)
+        elif vals:
+            miss = min(abs(v_[0]) for _, v_ in vals)
+        else:
+            miss = float("inf")
+    top = run_up(at_mi(u), u)
+    inv_g = top[1] + float(vc["M_GUT"][1]) / k12
+    return {"M_I": math.exp(u[0]), "M_GUT": math.exp(u[1]), "alpha_GUT": 1 / inv_g, "inv_alpha_MI": at_mi(u),
+            "residual": max(abs(v) for v in f0), "consistent": t_z < u[0] < u[1] and miss is None, "miss": miss}
+
+
 def g_r_of(sol):
     return math.sqrt(4 * math.pi / sol["inv_alpha_MI"][2])
 
@@ -203,8 +320,12 @@ def point(ctx, q_sigma, heavy, r_q, rho, iters=8):
     n_tot = n_colour_16() + delta_n(q_sigma, heavy)
     m_eta = S.dm_relic_mass(S.PS15_DM, ctx.om_c)["M_GeV"]
     hist = []
+    prev = None
     for _ in range(iters):
-        sol = S.solve_chain(chain_with(heavy, r_q, m_eta), ctx.x, 2)
+        sol = solve_ps(chain_with(heavy, r_q, m_eta), ctx.x, start=prev)
+        if not sol["consistent"]:
+            return {"sol": sol, "N": n_tot, "converged": True, "M_eta": None, "f_a": None, "frac": None}
+        prev = (sol["M_I"], sol["M_GUT"])
         v_r = sol["M_I"] / g_r_of(sol)
         v_s = float(rho) * v_r
         rows = vev_rows(q_sigma, v_s, v_r, ctx.v_ew, math.pi / 4)
@@ -263,6 +384,14 @@ def run():
     checks.append(("S1: an empty heavy set entered as a step returns the same chain (to 1e-9)",
                    abs(stepped["M_I"] / sol0["M_I"] - 1) < 1e-9, ""))
 
+    mine = solve_ps(chain_with((), 1, m_eta0), ctx.x)
+    checks.append(("S5: the started solver reproduces S.solve_chain on PS+15 (to 1e-6)",
+                   abs(mine["M_I"] / sol0["M_I"] - 1) < 1e-6 and abs(mine["M_GUT"] / sol0["M_GUT"] - 1) < 1e-6, ""))
+    scan0 = solve_ps(chain_with((), 1, m_eta0), ctx.x, newton=False)
+    checks.append(("S5: the one-dimensional fallback (no Newton) finds PS+15's own solution (to 1e-5)",
+                   scan0["consistent"] and abs(scan0["M_I"] / sol0["M_I"] - 1) < 1e-5
+                   and abs(scan0["M_GUT"] / sol0["M_GUT"] - 1) < 1e-5, f"{scan0['M_I']:.4e}"))
+
     # S2
     n16 = n_colour_16()
     s2 = {}
@@ -315,19 +444,24 @@ def run():
         for r_q in R_Q:
             p = point(ctx, q_s, heavy, r_q, Fr(1))
             sol = p["sol"]
+            one = S.solve_chain(chain_with(heavy, r_q, p["M_eta"] or m_eta0), ctx.x, 1)
             rows5.append({"coupling": lab, "heavy": heavy, "N": n_tot, "r_Q": r_q, "p": p,
+                          "one_loop_consistent": one["consistent"] and one["M_GUT"] < ctx.m_pl,
                           "weyl": sum(d4 * (2 if kind == "pair" else 1) for d4, kind, _ in heavy),
-                          "tau": tau_scaled(ref, sol), "consistent": sol["consistent"] and sol["residual"] < 1e-6,
+                          "tau": tau_scaled(ref, sol),
+                          "consistent": sol["consistent"] and sol["residual"] < 1e-6 and sol["M_GUT"] < ctx.m_pl
+                          and 0 < sol["alpha_GUT"] < 1,
                           "vacuum": sol["M_I"] < ref["mu0"],
                           "vacuum_band": sol["M_I"] < ref["mu0_band"][1],
-                          "rho_max": rho_max(ctx, p)})
+                          "rho_max": rho_max(ctx, p) if p["f_a"] else None})
     rows5.sort(key=lambda r: (r["weyl"], r["r_Q"], r["coupling"]))
     out["S5"] = rows5
     checks.append(("S6: every fixed point converged", all(r["p"]["converged"] for r in rows5), ""))
-    checks.append(("S5: every N_DW = 1 chain solved (residual < 1e-6)",
-                   all(r["p"]["sol"]["residual"] < 1e-6 for r in rows5), ""))
+    checks.append(("S5: every N_DW = 1 chain is either solved (residual < 1e-6, M_Z < M_I < M_GUT) or has a computed miss",
+                   all((r["p"]["sol"]["residual"] < 1e-6 and r["p"]["sol"]["consistent"]) or r["p"]["sol"]["miss"] is not None
+                       for r in rows5), ""))
     for r in rows5:
-        r["passes"] = r["consistent"] and r["tau"] > limit and r["vacuum"] and r["p"]["frac"] < 1
+        r["passes"] = r["consistent"] and r["tau"] > limit and r["vacuum"] and r["p"]["frac"] is not None and r["p"]["frac"] < 1
     out["limit"] = limit
     out["elapsed"] = time.time() - t0
     return out
@@ -376,13 +510,20 @@ def report(res):
     L.append("")
     L.append("S5-S6. Every N_DW = 1 set in the running (r_Q = M_Q/M_I), rho = 1, dark matter shared to a fixed point")
     L.append("  (heavy: '~' = sigma^dagger coupling; '+bar' = vector-like pair; tau_p scaled from the unified sim)")
-    L.append("    coupling        heavy          N    r_Q  M_I (GeV)  M_GUT (GeV) 1/aG   tau_p (yr) vacuum  f_a (GeV)  m_a (ueV) axion  M_eta  rho_max")
+    L.append("    coupling        heavy               N  r_Q  M_I (GeV)  M_GUT (GeV) 1/aG   tau_p (yr) vacuum  f_a (GeV)  m_a (ueV) axion  M_eta  rho_max")
     for r in res["S5"]:
         p, sol = r["p"], r["p"]["sol"]
-        L.append(f"    {r['coupling']:14s} {heavy_label(r['heavy']):14s} {str(r['N']):>4s} {r['r_Q']:4d}  {sol['M_I']:.2e}   {sol['M_GUT']:.2e}"
-                 f"   {1 / sol['alpha_GUT']:5.1f}  {r['tau']:.1e}    {'ok' if r['vacuum'] else ('band' if r['vacuum_band'] else 'NO'):5s}"
-                 f"  {p['f_a']:.2e}   {p['m_a_eV'] * 1e6:7.1f}  {p['frac']:5.2f}  {('%5.0f' % p['M_eta']) if p['M_eta'] else ' over'}"
-                 f"  {r['rho_max']:.2f}")
+        head = f"    {r['coupling']:14s} {heavy_label(r['heavy']):17s} {str(r['N']):>3s} {r['r_Q']:4d}"
+        if not r["consistent"]:
+            miss = sol["miss"]
+            why = (f"no two-loop unification below M_P: misses by {miss:.2f} in 1/alpha at best" if miss not in (None, float("inf"))
+                   else "no two-loop unification below M_P (2R never meets 2L)" if miss == float("inf")
+                   else f"only an inconsistent root (M_I = {sol['M_I']:.1e}, M_GUT = {sol['M_GUT']:.1e} GeV)")
+            L.append(f"{head}  {why}{'' if r['one_loop_consistent'] else '; none at one loop'}")
+            continue
+        L.append(f"{head}  {sol['M_I']:.2e}   {sol['M_GUT']:.2e}   {1 / sol['alpha_GUT']:5.1f}  {r['tau']:.1e}    "
+                 f"{'ok' if r['vacuum'] else ('band' if r['vacuum_band'] else 'NO'):5s}  {p['f_a']:.2e}   {p['m_a_eV'] * 1e6:7.1f}"
+                 f"  {p['frac']:5.2f}  {('%5.0f' % p['M_eta']) if p['M_eta'] else ' over'}  {r['rho_max']:.2f}")
     good = [r for r in res["S5"] if r["passes"]]
     L.append("")
     L.append("S7. Verdict")
