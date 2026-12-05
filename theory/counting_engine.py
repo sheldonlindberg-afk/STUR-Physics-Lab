@@ -42,6 +42,25 @@ CATALOGUE = {
     "scalar leptoquark (3,2,1/6)": ([((Fr(1, 6), 2, 3), "scalar", 1)], None, False),
     "scalar colour triplet (3,1,-1/3)": ([((Fr(-1, 3), 1, 3), "scalar", 1)], None, False),
 }
+# SU(2) representations beyond the tables (production_v2_2's _rep_info): spin j = (d - 1)/2 has
+# T = j (j + 1) (2 j + 1)/3, C2 = j (j + 1); the tabulated doublet and triplet are reproduced (self-check below)
+_REP = P._rep_info
+
+
+def _rep_su2(group, dim):
+    if group == "SU2" and dim > 3:
+        j = Fr(dim - 1, 2)
+        return j * (j + 1) * (2 * j + 1) / 3, j * (j + 1)
+    return _REP(group, dim)
+
+
+def _rep_su2_formula(dim):
+    j = Fr(dim - 1, 2)
+    return j * (j + 1) * (2 * j + 1) / 3, j * (j + 1)
+
+
+assert all(_REP("SU2", d) == _rep_su2_formula(d) for d in (2, 3))
+P._rep_info = _rep_su2
 # the quintuplet ("minimal dark matter") joins the sim's catalogue of gauge-fixed candidates, same formula (Part AA3):
 # SU(2) n = 5, Y = 0, a Majorana fermion, g_X = 10 internal states
 S.DM_CANDIDATES.setdefault("fermion quintuplet (1,5,0), Majorana", (5, Fr(0), "fermion", 10, [((Fr(0), 5, 1), "weyl", 1)]))
