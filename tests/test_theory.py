@@ -192,3 +192,18 @@ def test_site_quotes_split_susy_and_the_engine():
     assert f"{n_listed} sets are solved" in sec, (n_solved, n_listed)
     assert "RESULT: 0 of the solved" in eng and "RESULT (SUSY with R): 1 spectra pass" in eng
     assert re.search(r"SUSY with R\): 1 spectra", eng) and "12 spectra" in eng and "12 spectra, one survivor" in sec
+
+
+def test_site_quotes_the_final_split_susy_band():
+    html = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "index.html")))
+    sec = html[html.index('id="gluino"'):html.index("<footer>")]
+    ssr = _read(os.path.join(ROOT, "results", "theory", "split_susy_resistance.txt"))
+    m = re.search(r"FINAL: the lightest gluino, ([0-9.]+) TeV.*?up to ([0-9.]+) TeV.*?Higgsino dark matter at (\d+) GeV, "
+                  r"M_S between ([0-9.]+)e\+0(\d) and ([0-9.]+)e\+0(\d) GeV", ssr)
+    assert m
+    sup = lambda d: "⁰¹²³⁴⁵⁶⁷⁸⁹"[int(d)]
+    assert f"between {m.group(1)} and {m.group(2)} TeV" in sec
+    assert f"Higgsino dark matter at {m.group(3)} GeV" in sec
+    assert f"between {m.group(4)} × 10{sup(m.group(5))} and {m.group(6)} × 10{sup(m.group(7))} GeV" in sec
+    w50 = re.search(r"^\s+59152\s+([0-9.]+)\s", ssr, re.M).group(1)
+    assert f"the gluino is {w50} TeV" in sec

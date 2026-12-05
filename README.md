@@ -1221,8 +1221,10 @@ Built like the unified sim, by [`tools/build_resistance.py`](tools/build_resista
 the matching lambda = (g^2 + g'^2) cos^2(2 beta)/8 makes R fix tan beta = 1 and M_S (where lambda crosses zero, with the
 Higgsinos and wino at the dark-matter mass running with it: their one-loop terms are derived from the general formulas
 by [tools/review_split_susy_betas.py](tools/review_split_susy_betas.py)); unification then fixes the gluino. With the
-colour-triplet Higgs at M_GUT: M_g = 2.46 +- 0.42 TeV, M_S = 4.5e7 GeV; the triplet's mass is an unknown, and over the
-range the proton and the LHC allow M_g runs from 2.2 to about 31 TeV. The counting engine
+colour-triplet Higgs at M_GUT: M_g = 2.46 +- 0.42 TeV, M_S = 4.5e7 GeV. Two masses stay unknown, the triplet's and
+the wino's once untied from the Higgsino; both only raise the gluino, so the result is a band: M_g from 2.46 to 189.5 TeV
+where the proton and the LHC allow, with tan beta = 1, Higgsino dark matter at 1183 GeV and M_S between 2.8e7 and 1.5e8
+GeV throughout. The counting engine
 ([theory/counting_engine.py](theory/counting_engine.py)) lists every set of up to three light multiplets from 13, counts
 conditions against unknowns and solves the determined ones: without supersymmetry none of 61 survives (all that unify
 decay the proton too fast); with supersymmetry and R, one of 12 does, the same spectrum and gluino mass. Expected

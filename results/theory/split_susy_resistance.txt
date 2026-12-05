@@ -28,3 +28,14 @@ R applied to split SUSY: tan beta = 1, M_S where lambda = 0; wino + Higgsinos at
   MSSM top Yukawa at tan beta = 1, M_S -> M_GUT: largest 0.871 (perturbative limit 3.545): ok
   LHC: M_g > 2.2 TeV: ok
   p -> K+ nubar (dimension five, M_HC = M_GUT, tan beta = 1): tau = 1.8e+39 yr (limit 5.9e+33): ok
+  the Higgsino-wino tie dropped: the Higgsinos are the dark matter, the wino heavier (M_HC = M_GUT);
+  p -> e+ pi0 (dimension six) against 2.4e+34 yr
+  M_W (GeV)  M_g (TeV)   M_S (GeV) M_GUT (GeV)   tau (yr)
+       1183       2.46    4.54e+07    1.81e+16    1.9e+36 ok
+       2366       5.20    5.23e+07    1.51e+16    9.0e+35 ok
+       5915      14.24    6.71e+07    1.17e+16    3.5e+35 ok
+      11830      30.80    8.37e+07    9.73e+15    1.7e+35 ok
+      23661      67.08    1.06e+08    8.06e+15    8.1e+34 ok
+      59152     189.48    1.49e+08    6.28e+15    3.1e+34 ok
+     118304     417.78    1.94e+08    5.21e+15    1.5e+34 p decay FAIL
+  FINAL: the lightest gluino, 2.46 TeV, comes with the wino at the Higgsino mass and M_HC = M_GUT; a heavier wino or a lighter colour-triplet raises it, up to 189.5 TeV on these grids where the proton and the LHC still allow. Fixed throughout: tan beta = 1, Higgsino dark matter at 1183 GeV, M_S between 2.8e+07 and 1.5e+08 GeV
