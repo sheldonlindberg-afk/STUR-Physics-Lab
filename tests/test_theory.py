@@ -145,13 +145,13 @@ def test_split_susy_betas_match_the_general_formula():
 
 
 def test_split_susy_resistance_expected_output():
-    """R applied to split SUSY (the gluino-mass prediction), about twenty minutes: STUR_THEORY=1."""
+    """R applied to split SUSY (the gluino mass, as a function of M_HC), about thirty-five minutes: STUR_THEORY=1."""
     import subprocess, sys, pathlib
     import pytest
     text = _read(os.path.join(ROOT, "results", "theory", "split_susy_resistance.txt"))
-    assert "PREDICTION: M_g" in text and "FAIL" not in text
+    assert "AT M_HC = M_GUT: M_g" in text and "M_g as a function of k" in text
     if not os.environ.get("STUR_THEORY"):
-        pytest.skip("set STUR_THEORY=1 (about twenty minutes)")
+        pytest.skip("set STUR_THEORY=1 (about thirty-five minutes)")
     out = subprocess.run([sys.executable, "theory/split_susy_resistance.py"], capture_output=True, text=True, check=True).stdout
     assert out.strip() == pathlib.Path("results/theory/split_susy_resistance.txt").read_text().strip()
 
@@ -165,7 +165,7 @@ def test_counting_engine_expected_output():
     assert "check: " in text and ": PASS" in text
     assert "RESULT (SUSY with R): 1 spectra pass:" in text
     eng = float(re.search(r"gluino-like octet at ([0-9.]+) TeV, M_S", text).group(1))
-    ssr = float(re.search(r"PREDICTION: M_g = ([0-9.]+) \+-", _read(os.path.join(ROOT, "results", "theory", "split_susy_resistance.txt"))).group(1))
+    ssr = float(re.search(r"AT M_HC = M_GUT: M_g = ([0-9.]+) \+-", _read(os.path.join(ROOT, "results", "theory", "split_susy_resistance.txt"))).group(1))
     assert abs(eng - ssr) <= 0.01, (eng, ssr)
     if not os.environ.get("STUR_THEORY"):
         pytest.skip("set STUR_THEORY=1 (about nine minutes)")

@@ -7,9 +7,24 @@ R applied to split SUSY: tan beta = 1, M_S where lambda = 0; wino + Higgsinos at
     M_t        -1 sigma 2.533
     alpha_s_MZ +1 sigma 2.535
     alpha_s_MZ -1 sigma 2.387
-    M_DM       x 0.9    2.111
-    M_DM       x 1.1    2.825
-  PREDICTION: M_g = 2.46 +- 0.37 TeV (M_t, alpha_s and the dark-matter mass; the theory error is not included)
+    M_DM       x 0.90   2.111
+    M_DM       x 1.10   2.825
+    kappa      x 0.50   2.656
+    kappa      x 2.00   2.277
+  theory error: R's matching scale M_S/2 .. 2 M_S (the missing one-loop matching and two-loop gaugino terms);
+    the stop threshold adds nothing: R with tan beta = 1 needs it to vanish too (X_t/M_S = 0 or sqrt 12)
+  AT M_HC = M_GUT: M_g = 2.46 +- 0.37 (inputs, dark-matter mass) +- 0.19 (theory) TeV = 2.46 +- 0.42 TeV
+  the colour-triplet Higgs mass M_HC = k M_GUT is not fixed by anything here (the GUT spectrum is unknown):
+  M_g as a function of k, with p -> K+ nubar at each (dimension five, tan beta = 1; limit 5.9e+33 yr)
+        k  M_g (TeV)   M_S (GeV) M_GUT (GeV)   tau (yr)
+     0.01      30.87    2.75e+07    1.31e+16    3.5e+34 ok
+     0.03      16.68    2.95e+07    1.42e+16    4.3e+35 ok
+     0.10       8.56    3.28e+07    1.54e+16    6.9e+36 ok
+     0.30       4.70    3.73e+07    1.67e+16    9.3e+37 ok
+     1.00       2.46    4.54e+07    1.81e+16    1.8e+39 ok
+     3.00       1.38    5.74e+07    1.95e+16    3.0e+40 ok, LHC-excluded
+    10.00   no solution with M_g between 1.1 and 1000 TeV
+  RESULT: over the k allowed by the proton and the LHC on this grid, M_g runs from 2.5 to 30.9 TeV; the single number needs M_HC = M_GUT
   MSSM top Yukawa at tan beta = 1, M_S -> M_GUT: largest 0.871 (perturbative limit 3.545): ok
   LHC: M_g > 2.2 TeV: ok
   p -> K+ nubar (dimension five, M_HC = M_GUT, tan beta = 1): tau = 1.8e+39 yr (limit 5.9e+33): ok
