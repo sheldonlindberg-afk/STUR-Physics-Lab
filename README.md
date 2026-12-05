@@ -1285,6 +1285,7 @@ theory/                       theory scripts: they import the repository's code 
 results/theory/               their expected outputs, checked by tests/test_theory.py (full runs with STUR_THEORY=1)
 tools/review_*.py             independent re-derivations of the sims' beta functions and coefficients (numpy)
 tools/sim_values.py           checks every data-sim number on the website against the expected outputs
+tools/libm_fingerprint.py     hashes the platform's floating-point maths: the expected outputs match bit for bit only on Ubuntu 24.04 (glibc 2.39)
 tools/build_llms.py           writes llms.txt, the plain-text summary for language models
 index.html                    website: the ladder, the results and their curves
 assets/site-data.js           every number and curve the website shows (generated)
