@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install pytest
       - name: The simulation runs and passes its self-checks
         run: python production_v2_2.py
@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install pytest
       - name: The sim runs, passes its self-checks and reproduces its expected output
         run: STUR_SIM=${{ matrix.sim }} python -m pytest tests/test_sims.py -q
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install pytest
       - name: The unified sim runs, passes its self-checks and reproduces its expected output
         run: STUR_UNIFIED=1 python -m pytest tests/test_unified.py -q
@@ -57,7 +57,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install pytest
       - name: The inverse sim runs, passes its self-checks and reproduces its expected output
         run: STUR_INVERSE=1 python -m pytest tests/test_inverse.py -q
@@ -69,7 +69,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install pytest
       - name: The resistance sim runs, passes its self-checks and reproduces its expected output
         run: STUR_RESISTANCE=1 python -m pytest tests/test_resistance.py -q
@@ -81,7 +81,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install pytest
       - name: The split sim runs, passes its self-checks and reproduces its expected output
         run: STUR_SPLIT=1 python -m pytest tests/test_split.py -q
@@ -93,7 +93,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install pytest numpy jax
       - name: The theory sim reproduces its expected output; its beta functions follow from the general formula
         run: STUR_THEORY=1 python -m pytest tests/test_theory.py tests/test_review.py -q
