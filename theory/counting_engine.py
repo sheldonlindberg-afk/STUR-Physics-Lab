@@ -36,7 +36,15 @@ CATALOGUE = {
     "real scalar octet (8,1,0)": ([((Fr(0), 1, 8), "scalar", HALF)], None, False),
     "vector-like quark doublet (3,2,1/6)": ([((Fr(1, 6), 2, 3), "weyl", 1), ((Fr(-1, 6), 2, 3), "weyl", 1)], None, False),
     "vector-like down quark (3,1,-1/3)": ([((Fr(-1, 3), 1, 3), "weyl", 1), ((Fr(1, 3), 1, 3), "weyl", 1)], None, False),
+    "fermion quintuplet (1,5,0) Majorana": ([((Fr(0), 5, 1), "weyl", 1)], "fermion quintuplet (1,5,0), Majorana", False),
+    "vector-like up quark (3,1,2/3)": ([((Fr(2, 3), 1, 3), "weyl", 1), ((Fr(-2, 3), 1, 3), "weyl", 1)], None, False),
+    "vector-like charged lepton (1,1,1)": ([((Fr(1), 1, 1), "weyl", 1), ((Fr(-1), 1, 1), "weyl", 1)], None, False),
+    "scalar leptoquark (3,2,1/6)": ([((Fr(1, 6), 2, 3), "scalar", 1)], None, False),
+    "scalar colour triplet (3,1,-1/3)": ([((Fr(-1, 3), 1, 3), "scalar", 1)], None, False),
 }
+# the quintuplet ("minimal dark matter") joins the sim's catalogue of gauge-fixed candidates, same formula (Part AA3):
+# SU(2) n = 5, Y = 0, a Majorana fermion, g_X = 10 internal states
+S.DM_CANDIDATES.setdefault("fermion quintuplet (1,5,0), Majorana", (5, Fr(0), "fermion", 10, [((Fr(0), 5, 1), "weyl", 1)]))
 MAX_SET = 3
 SCAN = 60
 
@@ -155,24 +163,24 @@ def report():
     rows = []
     for k in range(1, MAX_SET + 1):
         for combo in itertools.combinations(names, k):
-            dms = [n for n in combo if CATALOGUE[n][1]]
-            if len(dms) > 1:
-                tally["two DM candidates (not counted)"] = tally.get("two DM candidates (not counted)", 0) + 1
-                continue
-            d = len(dms)
-            surplus = 1 + d - k
-            tally[surplus] = tally.get(surplus, 0) + 1
-            if surplus >= 0:
-                rows.append((surplus, combo, dms))
-    out.append("hypotheses with up to %d multiplets from %d: surplus (conditions - unknowns) tally:" % (MAX_SET, len(names)))
-    for key in sorted(tally, key=str):
-        out.append("  %-34s %3d" % (key if isinstance(key, str) else "surplus %+d" % key, tally[key]))
+            cands = [n for n in combo if CATALOGUE[n][1]]
+            # a candidate is the dark matter or a heavier state that decays into it: the dark matter is one of them
+            for dm in (cands or [None]):
+                d = 1 if dm else 0
+                surplus = 1 + d - k
+                tally[surplus] = tally.get(surplus, 0) + 1
+                if surplus >= 0:
+                    rows.append((surplus, combo, dm))
+    out.append("hypotheses with up to %d multiplets from %d (each choice of which candidate is the dark matter counted once):"
+               % (MAX_SET, len(names)))
+    for key in sorted(tally):
+        out.append("  surplus (conditions - unknowns) %+d: %4d" % (key, tally[key]))
     out.append("solved (surplus >= 0):")
     survivors = []
-    for surplus, combo, dms in sorted(rows, key=lambda r: (-r[0], r[1])):
-        fixed = [(dm_mass[n], CATALOGUE[n][0]) for n in dms] if surplus == 0 else []
-        f = [n for n in combo if surplus == 1 or n not in dms][0]
-        label = " + ".join(("%s @ %.0f GeV" % (n, dm_mass[n])) if (n in dms and surplus == 0) else n for n in combo)
+    for surplus, combo, dm in sorted(rows, key=lambda r: (-r[0], r[1], str(r[2]))):
+        fixed = [(dm_mass[dm], CATALOGUE[dm][0])] if (dm and surplus == 0) else []
+        f = [n for n in combo if surplus == 1 or n != dm][0]
+        label = " + ".join(("%s = DM @ %.0f GeV" % (n, dm_mass[n])) if (n == dm and surplus == 0) else n for n in combo)
         roots = solve(CATALOGUE[f][0], fixed)
         if not roots:
             out.append("  [%+d] %s: unification never closes" % (surplus, label)); continue
@@ -187,6 +195,8 @@ def report():
                 fails.append("p -> e+ pi0")
             if surplus == 1 and abs(math.log(s["M"] / dm_mass[f])) > math.log(1.1):
                 fails.append("freeze-out wants %.0f GeV" % dm_mass[f])
+            if surplus == 0 and dm and CATALOGUE[f][1] and s["M"] < dm_mass[dm]:
+                fails.append("lighter than the dark matter")
             out.append("  [%+d] %s: %s at %.3e GeV, M_GUT = %.2e, 1/aG = %.1f, tau_p = %.1e yr: %s"
                        % (surplus, label, f.split(" (")[0], s["M"], s["M_GUT"], s["inv_alpha_GUT"], tau,
                           "FAIL: " + ", ".join(fails) if fails else "ok"))
@@ -307,15 +317,16 @@ def unif_ms(light):
 
 
 def susy_sets(dm_mass):
-    """(label, light names, which is DM (or None), the free light name (or None), tied?) for every SUSY spectrum."""
+    """(label, light names, which is DM (or None), the free light names, tied?) for every SUSY spectrum: a light
+    Higgsino or wino is the dark matter or heavier than it."""
     out = []
     for k in range(0, 4):
         for combo in itertools.combinations([HIG, WIN, GLU], k):
-            dms = [n for n in combo if CATALOGUE[n][1]]
-            if len(dms) > 1:
-                continue
-            frees = [n for n in combo if n not in dms]
-            out.append((" + ".join(combo) or "nothing light", combo, dms[0] if dms else None, frees, False))
+            cands = [n for n in combo if CATALOGUE[n][1]]
+            for dm in (cands or [None]):
+                frees = [n for n in combo if n != dm]
+                lab = " + ".join(("%s = DM" % n) if n == dm else n for n in combo) or "nothing light"
+                out.append((lab, combo, dm, frees, False))
     for extra in ((), (GLU,)):
         out.append((TIED + "".join(" + " + e for e in extra), (HIG, WIN) + extra, HIG, list(extra), True))
     return out
@@ -339,6 +350,8 @@ def susy_case(case, low, dm_mass):
         roots = unif_ms(lt)
         r = r_scale_general(low, lt)
         return {"label": label, "surplus": 1, "light": lt, "unif": roots, "R": r}
+    if len(frees) > 1:
+        return {"label": label, "surplus": 1 - len(frees), "family": True}
     f = frees[0]
 
     def gap(lm):
@@ -377,6 +390,9 @@ def susy_report(dm_mass, a_l, lim_p, lim_g):
     out = ["with SUSY completing at M_S and R fixing M_S and tan beta = 1 (two conditions, two unknowns): %d spectra" % len(cases)]
     surv = []
     for r in res:
+        if r.get("family"):
+            out.append("  [%+d] %s: a family (two free masses), not solved" % (r["surplus"], r["label"]))
+            continue
         if "sols" not in r:
             u = r["unif"]
             if not u or not math.isfinite(r["R"]):
@@ -399,6 +415,9 @@ def susy_report(dm_mass, a_l, lim_p, lim_g):
             fails = []
             if CATALOGUE[r["free"]][2] and m < lim_g:
                 fails.append("LHC octet bound")
+            dmn = [n for n, mm in sol["light"].items() if CATALOGUE[n][1] and n != r["free"]]
+            if CATALOGUE[r["free"]][1] and dmn and m < sol["light"][dmn[0]]:
+                fails.append("lighter than the dark matter")
             if tau < lim_p:
                 fails.append("p -> e+ pi0")
             out.append("  [ 0] %s: %s at %.3e GeV, M_S = %.2e GeV, M_GUT = %.2e GeV, 1/aG = %.1f, tau(e+ pi0) = %.1e yr: %s"

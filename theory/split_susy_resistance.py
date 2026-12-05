@@ -125,16 +125,17 @@ def r_scale(low, m_dm, m_g, steps):
     return math.exp((lo + hi) / 2)
 
 
-def unif_ms(m_dm, m_g):
-    s = SC.solve(m_dm, m_g, 1.0)
+def unif_ms(m_dm, m_g, k=1.0):
+    s = SC.solve(m_dm, m_g, k)
     return s["M_S"] if s else math.nan
 
 
-def predict(low, m_dm, steps, lo_g, hi_g):
-    """The gluino mass where unification's M_S equals R's: bisection in ln M_g; None if not bracketed."""
+def predict(low, m_dm, steps, lo_g, hi_g, kappa=1.0, k=1.0):
+    """The gluino mass where unification's M_S equals R's: bisection in ln M_g; None if not bracketed. Theory-error
+    proxies: kappa puts R's matching at mu = kappa M_S (lambda = 0 there); k puts the colour-triplet Higgs at k M_GUT."""
     def f(lg):
         m_g = math.exp(lg)
-        return math.log(unif_ms(m_dm, m_g)) - math.log(r_scale(low, m_dm, m_g, steps))
+        return math.log(unif_ms(m_dm, m_g, k)) - math.log(r_scale(low, m_dm, m_g, steps) / kappa)
     a, b = math.log(lo_g), math.log(hi_g)
     fa, fb = f(a), f(b)
     if not (math.isfinite(fa) and math.isfinite(fb)) or fa * fb > 0:
@@ -147,8 +148,8 @@ def predict(low, m_dm, steps, lo_g, hi_g):
         else:
             b, fb = m, fm
     m_g = math.exp((a + b) / 2)
-    s = SC.solve(m_dm, m_g, 1.0)
-    return dict(s, M_g=m_g, M_S_R=r_scale(low, m_dm, m_g, steps))
+    s = SC.solve(m_dm, m_g, k)
+    return dict(s, M_g=m_g, M_S_R=r_scale(low, m_dm, m_g, steps) / kappa)
 
 
 def mssm_top_max(y_ms, m_s, m_gut, steps):
@@ -182,10 +183,12 @@ def report():
     x = S._float_inputs()
     cases = [("central", None, 1.0)] + [(n, {n: x[n] + s_ * S.sig(n)}, s_) for n in ("M_t", "alpha_s_MZ") for s_ in (1, -1)]
     cases += [("M_DM", None, f_) for f_ in (0.9, 1.1)]
+    cases += [("kappa", None, f_) for f_ in (0.5, 2.0)] + [("k_HC", None, f_) for f_ in (1 / 3, 3.0)]
 
     def one(i):
         name, over, f_ = cases[i]
-        r = predict(low(over), m_dm * (f_ if name == "M_DM" else 1), steps, lo_g, hi_g)
+        r = predict(low(over), m_dm * (f_ if name == "M_DM" else 1), steps, lo_g, hi_g,
+                    kappa=f_ if name == "kappa" else 1.0, k=f_ if name == "k_HC" else 1.0)
         return r["M_g"] if r else math.nan
     mgs = S._parallel_map(one, len(cases))
     c = predict(base, m_dm, steps, lo_g, hi_g)
@@ -207,13 +210,17 @@ def report():
     out.append("  the SM alone: lambda = 0 at %.3e GeV; the light states move R's scale down by a factor %.0f" % (sm_ms, sm_ms / c["M_S_R"]))
     out.append("  sensitivity (M_g in TeV):")
     for (name, over, f_), mg in list(zip(cases, mgs))[1:]:
-        lab = ("%+d sigma" % f_) if name != "M_DM" else ("x %.1f" % f_)
+        lab = ("%+d sigma" % f_) if name in ("M_t", "alpha_s_MZ") else ("x %.2f" % f_)
         out.append("    %-10s %-8s %s" % (name, lab, "no solution" if not math.isfinite(mg) else "%.3f" % (mg / 1e3)))
     d = [mg - c["M_g"] for mg in mgs[1:]]
     if all(map(math.isfinite, d)):
         err = math.sqrt(sum(((d[2 * k] - d[2 * k + 1]) / 2) ** 2 for k in range(3)))
-        out.append("  PREDICTION: M_g = %.2f +- %.2f TeV (M_t, alpha_s and the dark-matter mass; the theory error is not included)"
-                   % (c["M_g"] / 1e3, err / 1e3))
+        th = math.sqrt(sum(((d[2 * k] - d[2 * k + 1]) / 2) ** 2 for k in range(3, 5)))
+        out.append("  theory error: R's matching scale M_S/2 .. 2 M_S (the missing one-loop matching and two-loop gaugino terms)")
+        out.append("    and the colour-triplet Higgs at M_GUT/3 .. 3 M_GUT (the GUT spectrum); the stop threshold adds nothing:")
+        out.append("    R with tan beta = 1 needs it to vanish too (X_t/M_S = 0 or sqrt 12)")
+        out.append("  PREDICTION: M_g = %.2f +- %.2f (inputs, dark-matter mass) +- %.2f (theory) TeV = %.2f +- %.2f TeV"
+                   % (c["M_g"] / 1e3, err / 1e3, th / 1e3, c["M_g"] / 1e3, math.hypot(err, th) / 1e3))
     # checks
     top = mssm_top_max(y_ms, c["M_S"], c["M_GUT"], steps)
     out.append("  MSSM top Yukawa at tan beta = 1, M_S -> M_GUT: largest %.3f (perturbative limit %.3f): %s"
