@@ -330,12 +330,12 @@ class Context:
         return math.exp((lo + hi) / 2)
 
 
-def point(ctx, q_sigma, heavy, r_q, rho, iters=8):
+def point(ctx, q_sigma, heavy, r_q, rho, iters=8, start=None):
     """H1 at one (coupling, heavy set, r_Q, rho), solved to a fixed point in the inert doublet's mass."""
     n_tot = n_colour_16() + delta_n(q_sigma, heavy)
     m_eta = S.dm_relic_mass(S.PS15_DM, ctx.om_c)["M_GeV"]
     hist = []
-    prev = None
+    prev = start
     for _ in range(iters):
         sol = solve_ps(chain_with(heavy, r_q, m_eta), ctx.x, start=prev)
         if not sol["consistent"]:
@@ -478,6 +478,64 @@ def run():
     for r in rows5:
         r["passes"] = r["consistent"] and r["tau"] > limit and r["vacuum"] and r["p"]["frac"] is not None and r["p"]["frac"] < 1
     out["limit"] = limit
+
+    # S5b: how heavy must the quarks be for unification to come back, and can sigma give them that mass?
+    # M_Q = y_Q v_sigma/sqrt2 with y_Q <= sqrt(4 pi), v_sigma = rho v_R: r_Q = M_Q/M_I <= sqrt(2 pi) rho v_R/M_I.
+    # Continuation from r_Q = M_GUT/M_I (no effect: PS+15's own solution) downward, Newton warm-started from the last
+    # solution; the edge is bisected. Running content only (the sign of the coupling does not enter).
+    contents, seen = [], set()
+    for r in rows5:
+        key = (r["coupling"], tuple(sorted((d4, kind) for d4, kind, _ in r["heavy"])))
+        if key not in seen:
+            seen.add(key)
+            contents.append(r)
+    edge = []
+    for r in contents:
+        heavy = r["heavy"]
+
+        def solved(r_q, start):
+            sol_ = solve_ps(chain_with(heavy, r_q, m_eta0), ctx.x, start=start)
+            ok_ = sol_["consistent"] and sol_["residual"] < 1e-6 and sol_["miss"] is None
+            return ok_, sol_
+        t_hi = math.log(sol0["M_GUT"] / sol0["M_I"])
+        last = (t_hi, (sol0["M_I"], sol0["M_GUT"]))
+        t_lo, found_fail = None, False
+        k = 1
+        while True:
+            t_ = t_hi - k * math.log(2)
+            if t_ <= 0:
+                break
+            ok_, sol_ = solved(math.exp(t_), last[1])
+            if not ok_:
+                t_lo, found_fail = t_, True
+                break
+            last = (t_, (sol_["M_I"], sol_["M_GUT"]))
+            k += 1
+        if found_fail:
+            a_, b_ = t_lo, last[0]
+            for _ in range(20):
+                m_ = (a_ + b_) / 2
+                ok_, sol_ = solved(math.exp(m_), last[1])
+                if ok_:
+                    b_, last = m_, (m_, (sol_["M_I"], sol_["M_GUT"]))
+                else:
+                    a_ = m_
+        r_star = math.exp(last[0])
+        ok_, sol_ = solved(r_star, last[1])
+        if found_fail:
+            r_star = r_star * 101 / 100                    # 1 % inside the edge: the inert doublet's mass moves slightly
+        v_r = sol_["M_I"] / g_r_of(sol_)
+        rho_need = r_star * sol_["M_I"] / (math.sqrt(2 * math.pi) * v_r)
+        q_s = Fr(4) if r["coupling"] == "sigma 10 10" else Fr(2)
+        p_ = point(ctx, q_s, heavy, r_star, Fr(rho_need).limit_denominator(10 ** 9), start=(sol_["M_I"], sol_["M_GUT"]))
+        edge.append({"heavy": heavy, "coupling": r["coupling"], "r_star": r_star, "all_r": not found_fail,
+                     "sol": p_["sol"], "rho_need": rho_need, "p": p_,
+                     "rho_max": rho_max(ctx, p_) * rho_need if p_["f_a"] else None,
+                     "tau": tau_scaled(ref, p_["sol"]), "vacuum": p_["sol"]["M_I"] < ref["mu0"],
+                     "vacuum_band": p_["sol"]["M_I"] < ref["mu0_band"][1]})
+    out["S5b"] = edge
+    checks.append(("S5b: every continuation ends on a solved chain (residual < 1e-6)",
+                   all(e["sol"]["consistent"] and e["sol"]["residual"] < 1e-6 for e in edge), ""))
     out["elapsed"] = time.time() - t0
     return out
 
@@ -539,6 +597,21 @@ def report(res):
         L.append(f"{head}  {sol['M_I']:.2e}   {sol['M_GUT']:.2e}   {1 / sol['alpha_GUT']:5.1f}  {r['tau']:.1e}    "
                  f"{'ok' if r['vacuum'] else ('band' if r['vacuum_band'] else 'NO'):5s}  {p['f_a']:.2e}   {p['m_a_eV'] * 1e6:7.1f}"
                  f"  {p['frac']:5.2f}  {('%5.0f' % p['M_eta']) if p['M_eta'] else ' over'}  {r['rho_max']:.2f}")
+    L.append("")
+    L.append("S5b. How heavy the quarks must be for two-loop unification to return (continuation from M_Q = M_GUT down),")
+    L.append("  and the singlet that can give them that mass: M_Q = y v_sigma/sqrt2, y <= sqrt(4 pi), so rho >= r_Q* M_I/(sqrt(2 pi) v_R).")
+    L.append("  rho_max: misalignment alone overcloses above it (strings only add). The set survives only if rho_need <= rho_max.")
+    L.append("    heavy (content, coupling as in S5)  r_Q* = M_Q/M_I  M_I (GeV)  M_GUT (GeV)  tau_p (yr) vacuum  rho_need  rho_max  m_a at rho_need (ueV)  axion")
+    for e in res["S5b"]:
+        p_, sol_ = e["p"], e["sol"]
+        if not p_["f_a"]:
+            L.append(f"    {heavy_label(e['heavy']):20s}  {e['r_star']:10.3g}     no solution once the dark matter is shared")
+            continue
+        L.append(f"    {heavy_label(e['heavy']):20s}  {e['r_star']:10.3g}     {sol_['M_I']:.2e}   {sol_['M_GUT']:.2e}   {e['tau']:.1e}"
+                 f"    {'ok' if e['vacuum'] else ('band' if e['vacuum_band'] else 'NO'):5s}  {e['rho_need']:7.3g}   {e['rho_max']:6.3g}"
+                 f"   {p_['m_a_eV'] * 1e6:8.2f}               {p_['frac']:7.3g}")
+    viable = [e for e in res["S5b"] if e["rho_max"] and e["rho_need"] <= e["rho_max"] and e["tau"] > res["limit"] and e["vacuum"]]
+    L.append(f"  Sets with rho_need <= rho_max, the proton above Super-K and M_I < mu_0: {len(viable)} of {len(res['S5b'])}.")
     good = [r for r in res["S5"] if r["passes"]]
     L.append("")
     L.append("S7. Verdict")
