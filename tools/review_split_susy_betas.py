@@ -9,7 +9,8 @@ The quartic's beta is the Machacek-Vaughn formula over the four real components 
 kappa = 1/2): 16 pi^2 beta_abcd = L2 + Ly - 4 H - 3 LS + 3 A, with Ly the legs' Y2(S) and
 H_abcd = (1/4) sum over the 24 permutations of Tr(Y^a Y^b+ Y^c Y^d+). The Yukawa betas are the general formula
 (the sim's mv_yukawa_beta) plus -3 {C2(F), Y^a}. Each tensor is fitted back onto the model's couplings (the residual
-proves the flow stays in the model) and compared with the closed forms in theory/split_susy_resistance.py; the
+proves the flow stays in the model) and compared with the closed forms in theory/split_susy_resistance.py and in the SO(10) sim (6t17b, copied into
+split/split_susy_resistance.py); the
 Standard Model's own lambda and y_t betas are reproduced first.
     python3 tools/review_split_susy_betas.py
 """
@@ -148,7 +149,8 @@ def fit_lambda(t):
 
 
 def main():
-    import split_susy_resistance as R
+    import split_susy_resistance as R          # the theory script
+    import so10_flavour as S                    # the SO(10) sim's Part T17 (6t17b), copied into the split sim
     # the Standard Model: no gaugino Yukawas
     lam, g3, g2, gp, yt = 0.13, 1.1, 0.65, 0.36, 0.95
     Y = yukawas(yt, 0, 0, 0, 0)
@@ -166,9 +168,9 @@ def main():
         Y = yukawas(yt, *gt)
         c, res = fit_lambda(beta_quartic(lam, g2, gp, Y))
         sol, r2 = fit_yukawas(beta_yukawa(Y, g3, g2, gp))
-        cf = R.split_one_loop(lam, g3, g2, gp, yt, *gt)
         got = [c] + list(sol)
-        worst = max(worst, max(abs(a - b) for a, b in zip(got, cf)))
+        for cf in (R.split_one_loop(lam, g3, g2, gp, yt, *gt), S.split_one_loop(lam, g3, g2, gp, yt, *gt)):
+            worst = max(worst, max(abs(a - b) for a, b in zip(got, cf)))
         wres = max(wres, res, r2)
     print(f"split SUSY: largest |general formula - closed form| over 6 random points {worst:.1e}; residual off the model {wres:.1e}")
     assert wres < 1e-12 and worst < 1e-12

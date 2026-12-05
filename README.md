@@ -1272,6 +1272,16 @@ resistance/resistance_principle.py  the resistance sim: the Higgs vacuum on the 
 results/resistance/           its expected output
 tests/test_resistance.py      the same rules; the file must equal the build; full run with STUR_RESISTANCE=1
 tools/build_resistance.py     writes resistance/resistance_principle.py from tools/resistance_layer.py and the sim's routines
+split/split_susy_resistance.py  the split sim: R in split supersymmetry, tan(beta) = 1, M_S and the gluino mass
+results/split/                its expected output
+tests/test_split.py           the same rules; the file must equal the build; full run with STUR_SPLIT=1
+tools/build_split.py          writes split/split_susy_resistance.py from tools/split_layer.py and the sim's routines
+theory/                       theory scripts: they import the repository's code (Pati-Salam quartics, the inert
+                              doublet, 3-3-1 extensions, SU(5) with a 24_F, split SUSY, the counting engine)
+results/theory/               their expected outputs, checked by tests/test_theory.py (full runs with STUR_THEORY=1)
+tools/review_*.py             independent re-derivations of the sims' beta functions and coefficients (numpy)
+tools/sim_values.py           checks every data-sim number on the website against the expected outputs
+tools/build_llms.py           writes llms.txt, the plain-text summary for language models
 index.html                    website: the ladder, the results and their curves
 assets/site-data.js           every number and curve the website shows (generated)
 tools/site_data.py            writes assets/site-data.js from one run of the simulation

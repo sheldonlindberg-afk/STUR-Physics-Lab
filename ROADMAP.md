@@ -375,6 +375,9 @@ Still open, in order:
       from 2.46 to 189.5 TeV (proton and LHC); fixed: Higgsino dark matter at 1183 GeV, M_S 2.8e7-1.5e8 GeV.
 - [x] The counting engine (theory/counting_engine.py): every set of up to three light multiplets from 13, conditions
       against unknowns; without SUSY none of 61 solved sets survives, with SUSY and R one of 12 (the split spectrum).
+- [x] The split sim (split/split_susy_resistance.py): the same calculation as a standalone sim built from the SO(10)
+      sim's routines (Part T17 now runs the light states with lambda and checks R's gluino); the theory script stays
+      as an independent implementation, and both betas are checked against the general formulas.
 - [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
       Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
 
