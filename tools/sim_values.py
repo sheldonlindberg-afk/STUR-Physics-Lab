@@ -16,7 +16,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "unified": "results/unified/so10_ps15.txt",
          "inverse": "results/inverse/so10_ps15_inverse.txt",
-         "resistance": "results/resistance/resistance_principle.txt"}
+         "resistance": "results/resistance/resistance_principle.txt",
+         "split": "results/split/split_susy_resistance.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -131,6 +132,27 @@ RULES = {
         "f1": r"does as well with probability ([0-9]+\.[0-9]+);",
         "fn": r"hypotheses tested\) with probability ([0-9]+\.[0-9]+)\.",
         "f3": r"GeV, (\d+)% of the ln mu range",
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "split": {
+        "dm": r"the dark matter at M_DM = (\d+) GeV",
+        "mg": r"M_g = ([0-9.]+) \+- [0-9.]+ \(inputs",
+        "err": r"\(theory\) TeV = [0-9.]+ \+- ([0-9.]+) TeV",
+        "err_in": r"M_g = [0-9.]+ \+- ([0-9.]+) \(inputs",
+        "err_th": r"\(inputs, dark-matter mass\) \+- ([0-9.]+) \(theory\)",
+        "ms": rf"M_S = ({_N}) GeV \(R:",
+        "mgut": rf"\(R: {_N}\), M_GUT = ({_N}) GeV",
+        "sm_mu": rf"lambda = 0 at ({_N}) GeV; the light",
+        "factor": r"down by a factor (\d+)",
+        "tau5": rf"p -> K\+ nubar ({_N}) yr \(limit",
+        "top": r"up to M_GUT at most ([0-9.]+) \(limit",
+        "k_lo": r" 0\.01 ([0-9.]+) ",
+        "k_hi": r" 3\.00 ([0-9.]+) ",
+        "w_hi": r" 59152 ([0-9.]+) ",
+        "g_lo": r"gluino lies between ([0-9.]+) and",
+        "g_hi": r"gluino lies between [0-9.]+ and ([0-9.]+) TeV",
+        "s_lo": rf"M_S between ({_N}) and",
+        "s_hi": rf"M_S between {_N} and ({_N}) GeV",
         "checks": r"(\d+/\d+) checks pass",
     },
 }

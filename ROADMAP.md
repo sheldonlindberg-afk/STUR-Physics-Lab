@@ -371,7 +371,8 @@ Still open, in order:
 - [x] R as its own sim (resistance/resistance_principle.py): no hypothesis passes R and every other condition.
 - [x] R applied to split SUSY (theory/split_susy_resistance.py): tan beta = 1, M_S where lambda = 0, the light
       Higgsinos' and wino's one-loop terms derived from the general formulas (tools/review_split_susy_betas.py).
-      Gluino 2.46 +- 0.42 TeV with the colour-triplet Higgs at M_GUT; with the triplet and the wino free, a band
+      Gluino 2.46 +- 0.64 TeV with the colour-triplet Higgs at M_GUT (first quoted as +- 0.42: alpha_s
+      had been shifted in lambda's running but not in unification; the split sim caught it); with the triplet and the wino free, a band
       from 2.46 to 189.5 TeV (proton and LHC); fixed: Higgsino dark matter at 1183 GeV, M_S 2.8e7-1.5e8 GeV.
 - [x] The counting engine (theory/counting_engine.py): every set of up to three light multiplets from 13, conditions
       against unknowns; without SUSY none of 61 solved sets survives, with SUSY and R one of 12 (the split spectrum).

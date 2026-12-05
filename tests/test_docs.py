@@ -122,7 +122,7 @@ def test_every_number_on_a_sim_card_is_the_one_its_output_prints():
     assert "<span data-unified>" not in INDEX and "<span data-inverse>" not in INDEX
     assert not re.search(r'<span data-sim="\w+">', INDEX)
     counts = {n: len(re.findall(rf'<span data-sim="{n}" data-key=', INDEX)) for n in sim_values.RULES}
-    assert counts == {"so10_flavour": 61, "unified": 16, "inverse": 16, "resistance": 17}, counts
+    assert counts == {"so10_flavour": 61, "unified": 16, "inverse": 16, "resistance": 17, "split": 20}, counts
 
 
 def test_unification_sigmas_are_quoted_to_one_decimal():

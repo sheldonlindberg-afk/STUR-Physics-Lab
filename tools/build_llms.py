@@ -15,12 +15,14 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 FILES = {"prod": "results/production_v2_2.txt", "sim": "results/sims/so10_flavour.txt",
          "uni": "results/unified/so10_ps15.txt", "inv": "results/inverse/so10_ps15_inverse.txt",
-         "ssr": "results/theory/split_susy_resistance.txt"}
+         "ssr": "results/split/split_susy_resistance.txt"}
 N = r"[0-9.]+(?:e[+-]?\d+)?"
 RULES = {
-    "g_lo": ("ssr", r"FINAL: the lightest gluino, ([0-9.]+) TeV"),
-    "g_hi": ("ssr", r"up to ([0-9.]+) TeV on these grids"),
+    "g_lo": ("ssr", r"gluino lies between ([0-9.]+) and"),
+    "g_hi": ("ssr", r"gluino lies between [0-9.]+ and ([0-9.]+) TeV"),
     "g_dm": ("ssr", r"Higgsino dark matter at (\d+) GeV"),
+    "g_c": ("ssr", r"M_g = ([0-9.]+) \+- [0-9.]+ \(inputs"),
+    "g_err": ("ssr", r"\(theory\) TeV = [0-9.]+ \+- ([0-9.]+) TeV"),
     "age": ("prod", r"Age of the universe t0 ([0-9.]+) Gyr"),
     "survivors": ("prod", r"RESULT: (\d+) of 83 predictive patterns survive"),
     "excluded": ("prod", r"survive at every scale; (\d+) are excluded"),
@@ -129,9 +131,10 @@ TEMPLATE = """\
 - unified/so10_ps15.py and inverse/so10_ps15_inverse.py: PS+15 alone and run backwards, built by tools/build_unified.py and tools/build_inverse.py
 - resistance/resistance_principle.py: one principle (the Higgs vacuum on the edge of stability at every threshold) put to every
   hypothesis, built by tools/build_resistance.py; no hypothesis passes it and every other condition (results/resistance/)
-- theory/split_susy_resistance.py and theory/counting_engine.py: where R does predict. In split SUSY it fixes tan beta = 1 and
-  M_S; with unification the gluino lies between {g_lo} and {g_hi} TeV and the dark matter is a Higgsino at {g_dm} GeV; the
-  engine's search over light multiplets finds this spectrum as the only survivor (results/theory/)
+- split/split_susy_resistance.py (built by tools/build_split.py) and theory/counting_engine.py: where R does predict. In split
+  SUSY it fixes tan beta = 1 and M_S; with unification the gluino is {g_c} +- {g_err} TeV with the colour-triplet Higgs at
+  M_GUT and lies between {g_lo} and {g_hi} TeV wherever the two free masses are allowed; the dark matter is a Higgsino at
+  {g_dm} GeV; the engine's search over light multiplets finds this spectrum as the only survivor (results/split/, results/theory/)
 - tests/: the no-tuning rule, the pinned numbers, and tests/test_docs.py (the documents agree with the outputs)
 - index.html, assets/site-data.js: the website and the numbers it shows (tools/site_data.py, tools/sim_values.py)
 - archive/: notes and the 3-3-1 paper from the earlier codebase

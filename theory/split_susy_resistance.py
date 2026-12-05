@@ -272,8 +272,13 @@ def report():
 
     def one(i):
         name, over, f_ = cases[i]
-        r = predict(low(over), m_dm * (f_ if name == "M_DM" else 1), steps, lo_g, hi_g,
-                    kappa=f_ if name == "kappa" else 1.0, k=f_ if name == "k_HC" else 1.0)
+        keep = U.x
+        U.x = dict(keep, **(over or {}))      # the shifted input enters unification too (alpha_s), not only lambda
+        try:
+            r = predict(low(over), m_dm * (f_ if name == "M_DM" else 1), steps, lo_g, hi_g,
+                        kappa=f_ if name == "kappa" else 1.0, k=f_ if name == "k_HC" else 1.0)
+        finally:
+            U.x = keep
         return r["M_g"] if r else math.nan
     mgs = S._parallel_map(one, len(cases))
 

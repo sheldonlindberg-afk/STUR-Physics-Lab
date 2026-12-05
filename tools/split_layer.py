@@ -203,7 +203,8 @@ def self_checks_split(res: Dict[str, Any]) -> List[Tuple[str, bool, str]]:
     tol = num("resistance_engine_tol")
     if c["c"]:
         cc = c["c"]
-        add("S1: at the solution unification's M_S and R's agree", abs(math.log(cc["M_S"] / cc["M_S_R"])) < 2 * tol,
+        add("S1: at the solution unification's M_S and R's agree (to the bisection's tolerance in ln M_g, times the slope)",
+            abs(math.log(cc["M_S"] / cc["M_S_R"])) < 10 * tol,
             f"{cc['M_S']:.4e} vs {cc['M_S_R']:.4e} GeV")
         g2s = c["state_ms"][1] ** 2 + float(GUT_NORM) * c["state_ms"][0] ** 2
         add("S1: at M_S the quartic is on R's wall (|lambda| small against the tree-level scale (g^2 + g'^2)/8)",

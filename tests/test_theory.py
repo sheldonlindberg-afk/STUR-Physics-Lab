@@ -173,37 +173,32 @@ def test_counting_engine_expected_output():
     assert out.strip() == pathlib.Path("results/theory/counting_engine.txt").read_text().strip()
 
 
-def test_site_quotes_split_susy_and_the_engine():
-    """index.html's #gluino section quotes numbers that the theory outputs contain."""
+def test_site_quotes_the_counting_engine():
+    """index.html's #gluino card: its split-SUSY numbers are data-sim spans (tests/test_docs.py checks them against the
+    split sim's output); the counting engine's are quoted in prose and checked here."""
     html = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "index.html")))
     sec = html[html.index('id="gluino"'):html.index("<footer>")]
-    ssr = _read(os.path.join(ROOT, "results", "theory", "split_susy_resistance.txt"))
     eng = _read(os.path.join(ROOT, "results", "theory", "counting_engine.txt"))
-    m = re.search(r"AT M_HC = M_GUT: M_g = ([0-9.]+) \+- ([0-9.]+) \(inputs, dark-matter mass\) \+- ([0-9.]+) \(theory\) TeV = [0-9.]+ \+- ([0-9.]+) TeV", ssr)
-    assert m
-    assert f"M<sub>g</sub> = {m.group(1)} ± {m.group(4)} TeV" in sec
-    assert f"± {m.group(2)} from the inputs" in sec and f"± {m.group(3)} from the matching scale" in sec
-    k = dict(re.findall(r"^\s+([0-9.]+)\s+([0-9.]+)\s+[0-9.e+]+\s+[0-9.e+]+\s+[0-9.e+]+ ", ssr, re.M))
-    assert f"from {k['0.01']} to {k['3.00']} TeV" in sec
-    assert "1.8e+39" in ssr and "1.8 × 10³⁹" in sec
     assert re.search(r"from 13 \(", sec) and "from 13 (each choice" in eng
-    n_solved = len(re.findall(r"^  \[[+-][01]\] (?!.*never closes)", eng.split("with SUSY completing")[0], re.M))
     n_listed = len(re.findall(r"^  \[[+-][01]\] ", eng.split("with SUSY completing")[0], re.M))
-    assert f"{n_listed} sets are solved" in sec, (n_solved, n_listed)
+    assert f"{n_listed} sets are solved" in sec, n_listed
     assert "RESULT: 0 of the solved" in eng and "RESULT (SUSY with R): 1 spectra pass" in eng
-    assert re.search(r"SUSY with R\): 1 spectra", eng) and "12 spectra" in eng and "12 spectra, one survivor" in sec
+    assert "12 spectra" in eng and "12 spectra, one survivor" in sec
+    g = re.search(r"gluino-like octet at ([0-9.]+) TeV, M_S", eng).group(1)
+    assert f"with a gluino at {g} TeV" in sec
 
 
-def test_site_quotes_the_final_split_susy_band():
-    html = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "index.html")))
-    sec = html[html.index('id="gluino"'):html.index("<footer>")]
-    ssr = _read(os.path.join(ROOT, "results", "theory", "split_susy_resistance.txt"))
-    m = re.search(r"FINAL: the lightest gluino, ([0-9.]+) TeV.*?up to ([0-9.]+) TeV.*?Higgsino dark matter at (\d+) GeV, "
-                  r"M_S between ([0-9.]+)e\+0(\d) and ([0-9.]+)e\+0(\d) GeV", ssr)
-    assert m
-    sup = lambda d: "⁰¹²³⁴⁵⁶⁷⁸⁹"[int(d)]
-    assert f"between {m.group(1)} and {m.group(2)} TeV" in sec
-    assert f"Higgsino dark matter at {m.group(3)} GeV" in sec
-    assert f"between {m.group(4)} × 10{sup(m.group(5))} and {m.group(6)} × 10{sup(m.group(7))} GeV" in sec
-    w50 = re.search(r"^\s+59152\s+([0-9.]+)\s", ssr, re.M).group(1)
-    assert f"the gluino is {w50} TeV" in sec
+def test_theory_script_and_split_sim_agree():
+    """Two implementations of R in split SUSY: theory/split_susy_resistance.py (the theory scripts' unification) and the
+    split sim (the SO(10) sim's routines). Their gluino, its errors and the band agree to the printed digits."""
+    ssr = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "split_susy_resistance.txt")))
+    sim = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "split", "split_susy_resistance.txt")))
+    a = re.search(r"AT M_HC = M_GUT: M_g = ([0-9.]+) \+- ([0-9.]+) \(inputs, dark-matter mass\) \+- ([0-9.]+) \(theory\) TeV", ssr)
+    b = re.search(r"M_g = ([0-9.]+) \+- ([0-9.]+) \(inputs, dark-matter mass\) \+- ([0-9.]+) \(theory\) TeV", sim)
+    for x, y in zip(a.groups(), b.groups()):
+        assert abs(float(x) - float(y)) <= 0.02, (a.groups(), b.groups())
+    fa = re.search(r"FINAL: the lightest gluino, ([0-9.]+) TeV.*?up to ([0-9.]+) TeV.*?Higgsino dark matter at (\d+) GeV", ssr)
+    fb = re.search(r"gluino lies between ([0-9.]+) and ([0-9.]+) TeV.*?Higgsino dark matter at (\d+) GeV", sim)
+    assert fa.groups() == fb.groups(), (fa.groups(), fb.groups())
+
+
