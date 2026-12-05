@@ -1,7 +1,7 @@
 ==============================================================================
 STUR Physics Lab, production v2.2 / sim so10_flavour (SO(10) in place of 3-3-1; the two-step left-right chain; Pati-Salam with a light (15,2,2)): nothing tuned, nothing fitted
 ==============================================================================
-Inputs: 74 measured or defined constants (INPUTS). Comparisons: 37 measured results, never used in a calculation.
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 38 measured results, never used in a calculation.
 
 PART A. COSMOLOGY (flat Lambda-CDM, Friedmann equation)
 ------------------------------------------------------------------------------
@@ -1355,6 +1355,37 @@ PART T16: IS THERE A PARAMETER-FREE 3-3-1 COMPLETION? (one and two loops, nothin
     completion without new content or a threshold the sim does not predict;
     the 3-3-1 stays off the scorecard.
 
+PART T17: SPLIT SUPERSYMMETRY IN SU(5) (two loops for the gauge couplings, nothing fitted)
+------------------------------------------------------------------------------
+  The wino and Higgsinos sit at the dark-matter mass M_h = 1183 GeV
+    (freeze-out of a Dirac doublet at the measured Omega_c h^2, tree level;
+    the disappearing-track limit on pure Higgsinos is 210 GeV). The gluino
+    M_g is bounded by the LHC's long-lived R-hadron search (M_g > 2.2 TeV).
+    The sfermions and a second Higgs doublet sit at M_S, the SU(5) vectors at
+    M_GUT with their MS-bar constants, the colour-triplet Higgs at M_HC = k
+    M_GUT. The two unification conditions fix M_S and M_GUT; the measured
+    Higgs mass fixes tan(beta), with the light states running with lambda
+    (their gauge terms and gaugino Yukawas, 6t17b); the p -> K+ nubar limit
+    (5.9e+33 years) fixes the smallest k.
+  M_g (GeV)   M_S (GeV)  M_GUT (GeV)    1/aG  cos^2 2b  tan b     k d5 tau (yr)
+   1.18e+03   5.097e+05    2.200e+16    26.8      0.43    2.2   1.5     5.0e+35 LHC-excluded 
+   2.20e+03   1.717e+07    1.876e+16    28.2      0.08    1.3   1.0     2.8e+38 
+   3.00e+03   5.142e+15    1.409e+16    35.5     -1.19   none  30.0         n/a d5/Higgs fails
+   5.00e+03   1.982e+15    1.328e+16    35.2     -1.18   none  10.0         n/a d5/Higgs fails
+   1.00e+04   2.258e+15    1.211e+16    35.2     -1.23   none   3.0         n/a d5/Higgs fails
+  A 10% shift of the Higgsino mass (Sommerfeld enhancement and gaugino mixing are not included), M_g = 3 TeV: M_h x 0.9: M_S = 9.5e+08, M_GUT = 1.70e+16 GeV; M_h x 1.0: M_S = 2.5e+08, M_GUT = 1.71e+16 GeV; M_h x 1.1: M_S = 7.7e+07, M_GUT = 1.73e+16 GeV
+  RESULT: the degenerate gluino (M_g = M_h) is excluded by the LHC. With the
+    gluino heavier, unification, the Higgs mass and the dimension-five proton
+    limit hold together for M_g from 2.2 TeV up to 2.2 TeV on this grid
+    (heavier gluinos need cos^2 2beta outside [0, 1]). Nothing here gives
+    neutrino masses or an axion; both stay open, so the scorecard does not
+    count it as complete.
+  With R in place of the measured Higgs mass (the self-coupling vanishes at
+    M_S, so tan(beta) = 1): M_S = 4.54e+07 GeV, M_GUT = 1.81e+16 GeV and the
+    gluino at 2.46 TeV (wino at the Higgsino mass, colour-triplet Higgs at
+    M_GUT; the errors, and the band when those two masses are free, in
+    split/split_susy_resistance.py)
+
 PART T15. PATI-SALAM WITH THE 126's (15,2,2) NEAR M_I: CAN THE DOUBLETS MIX?
 ------------------------------------------------------------------------------
   With the hypothesis's dark-matter candidate (Part AA3: the inert doublet of
@@ -1985,6 +2016,17 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
         the extra content is a discrete menu (colour-neutral multiplets,
         pieces of the 27, light SU(3)_L triplets for SU(6)); b_X from the
         field count; no threshold or coupling is fitted
+  split_susy (T17, conditional)
+      inputs: CKM_A, CKM_etabar, CKM_lambda, CKM_rhobar, G, G_F, M_W, M_Z,
+        M_t, T_CMB, alpha_em, alpha_em_inv_MZ, alpha_p_lattice, alpha_s_MZ,
+        au, baryon_D, baryon_F, beta_p_lattice, c, e_charge, f_pi_MeV, h,
+        k_B, m_K_MeV, m_Lambda_MeV, m_Sigma0_MeV, m_b, m_c, m_d, m_e,
+        m_mu_MeV, m_p, m_s, m_tau_MeV, m_u, mu_light, s2_hat_Z
+      assumes: wino, Higgsinos at the dark-matter mass (tree-level freeze-out
+        of a Dirac doublet), gauginos otherwise free (gluino bounded by the
+        LHC), SU(5) vectors with their MS-bar constants, tan(beta) from
+        lambda(M_S) with the light states running with lambda (one-loop
+        gaugino Yukawas, derived); no neutrino or axion sector
   so10_ps15_scan (T15b, conditional)
       inputs: A_r_Xe, CKM_A, CKM_etabar, CKM_lambda, CKM_rhobar, G, G_F, M_W,
         M_Z, M_t, T_CMB, V_ud, W_K_udR_sL, W_K_usR_dL, W_pi0_LL, W_pi0_RL,
@@ -2084,20 +2126,21 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
     M_t: flavour, texture_survey, gauge_so10, quantum_gravity,
       yukawa_relations, higgs_mssm, criticality, uv_joint_test,
       mass_formulas, strong_cp, neutrinos, proton_decay, baryon_asymmetry,
-      so10, so10_yukawa, so10_flavour_fit, so10_two_step, so10_ps15_scan,
-      dark_matter, w_mass, scorecard, global_chi2, closed_cosmology,
-      dark_sector, ledger
+      so10, so10_yukawa, so10_flavour_fit, so10_two_step, split_susy,
+      so10_ps15_scan, dark_matter, w_mass, scorecard, global_chi2,
+      closed_cosmology, dark_sector, ledger
     alpha_s_MZ: gauge_unification, flavour, texture_survey, gauge_so10,
       quantum_gravity, yukawa_relations, higgs_mssm, criticality,
       uv_joint_test, mass_formulas, strong_cp, neutrinos, proton_decay,
       baryon_asymmetry, so10, so10_yukawa, so10_flavour_fit, so10_two_step,
-      completions_331, so10_ps15_scan, dark_matter, w_mass, scorecard,
-      global_chi2, closed_cosmology, dark_sector, ledger
+      completions_331, split_susy, so10_ps15_scan, dark_matter, w_mass,
+      scorecard, global_chi2, closed_cosmology, dark_sector, ledger
     G: cosmology, planck_units, quantum_gravity, yukawa_relations,
       higgs_mssm, criticality, uv_joint_test, strong_cp, neutrinos,
       proton_decay, baryon_asymmetry, so10, so10_yukawa, so10_flavour_fit,
-      so10_two_step, completions_331, so10_ps15_scan, dark_matter, w_mass,
-      scorecard, global_chi2, closed_cosmology, dark_sector, ledger
+      so10_two_step, completions_331, split_susy, so10_ps15_scan,
+      dark_matter, w_mass, scorecard, global_chi2, closed_cosmology,
+      dark_sector, ledger
     H0: cosmology, quantum_gravity, neutrinos, baryon_asymmetry, so10,
       so10_yukawa, so10_flavour_fit, so10_two_step, so10_ps15_scan,
       dark_matter, scorecard, global_chi2, closed_cosmology, dark_sector,
@@ -2107,6 +2150,7 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
     SM up to M_I, SO(10): gauge_so10, flavour_symmetry_so10, so10, so10_yukawa, so10_flavour_fit, so10_two_step, so10_ps15_scan, dark_matter, closed_cosmology, dark_sector
     SM up to M_P    : criticality, w_mass
     3-3-1, SU(3)^3, SU(6): completions_331
+    SM, split SUSY, SU(5): split_susy
     These field contents exclude each other. No stage chooses: Parts M and U test every
     hypothesis against the conditions.
   Results handed across field contents (where the numbers could stop locking together):
@@ -2217,6 +2261,8 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] SO(10) spinors: the ten 32 x 32 gammas satisfy the Clifford algebra, chirality splits 32 = 16 + 16bar, and the 16 x 16 bilinears are 10 symmetric (k = 1), 120 antisymmetric (k = 3), 126 symmetric (k = 5, the self-dual half), together all 136 symmetric and 120 antisymmetric couplings (exact, mod p)  (10: 10, 120: 120, 126: 126, symmetric span 136)
   [PASS] SO(10) group theory from weights: T(16) = 2, T(45) = 8 = C2(adjoint), T(10) = 1 as in Part T8, the 16's cubic anomaly vanishes; the Hermitian count of the Part C survivor reproduces Part C's one prediction (rank 9, proved)  (T16 = 2, T45 = 8, ranks [9])
   [PASS] Two-step chain (T14): the 3211 content (with nu^c, without Delta_R^0) gives the SM's b through 1/alpha_1 = (3/5)/alpha_R + (2/5)/alpha_X, and with M_BL = M_R (and no (1,1,3,0)) the two-step solver returns the one-step chain's M_I, M_GUT, alpha_GUT  (b_1 41/10, rel dev 4.8e-08)
+  [PASS] Split SUSY (T17): the SM with the wino, gluino, Higgsinos, sfermions and the second Higgs doublet gives the MSSM's one-loop b (the bino is a singlet), so the two-threshold running reduces to the MSSM's when every mass is equal  (b = ['33/5', '1', '-3'])
+  [PASS] Split SUSY (T17, 6t17b): with the gaugino Yukawas off the split one-loop betas are the SM's lambda and y_t, and with no light state the split running is the SM's  (beta difference 1.8e-15, lambda difference 0.0e+00)
   [PASS] 3-3-1 completions (T16): the field count gives b_C = -5 and b_L = -13/2; a complete 27 (fermions and scalars) has b_L - b_C = 0; the C = L requirement is the same at every M_331 to 1%; the SU(6) solutions have M_GUT above M_331  (b_C -5, b_L -13/2, need 5.58)
   [PASS] SM beta_lambda coefficients: -12 y_t^4, 12 lambda^2, (9/4) g^4, (3/4) g'^4  (-12.0000, 12.0000, 2.2500, 0.7500)
   [PASS] Higgs-mass running converged (step count doubled)  (rel change 2.3e-15)
@@ -2286,7 +2332,7 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] T15g: on random two-field potentials the two-vev stationary point is a minimum exactly when lambda_H - lambda_HS^2/(4 lambda_S) > 0, which is the valley's h^4 coefficient; the m_h bound (lambda_SM(M_I) = 0 by bisection) equals Part U's m_h(lambda(M_I) = 0)  (200/200 agree, valley 1e-14, bound 3e-07)
   [PASS] T15h: the (15,2,2) light condition holds at every kept point, and the leading-log responses the scan uses are linear (a full two-loop solve at the opposite sign)  (residual 0e+00, nonlinearity 0.06)
   [PASS] T15i: Hambye et al.'s eq. 32 averaged over H0, A0, H+, H- is their eq. 25, and the sim's CFS sigma v is twice it (the normalization the quartic term takes); eq. 34 averaged equals the SU(2) contraction of lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag eta|^2 / 8; 4 |<T->|^2 gives CFS's n^2 - 1 for n = 3, 5, 7 and 4 for the doublet  (gauge 2e-16, quartic 2e-16)
-  [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (34 stages, 112 edges)
-  91/91 checks pass
+  [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (35 stages, 112 edges)
+  93/93 checks pass
 ==============================================================================
-Elapsed: 5139.4 s
+Elapsed: 5419.5 s

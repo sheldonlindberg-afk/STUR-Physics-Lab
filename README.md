@@ -1198,6 +1198,42 @@ sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.p
 
 14 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 
+**[resistance/resistance_principle.py](resistance/resistance_principle.py): the resistance sim, one principle put to
+every hypothesis.** The earlier codebase's intuition, that nature is pushed until something resists and the measured
+values sit on that wall, restated as a condition the algorithm already has, with no new number: **at the scale where a
+hypothesis's particle content changes, the Higgs vacuum sits exactly on the edge of stability**, λ_low(threshold) = 0.
+At M_P it is Part L's criticality; at an SO(10) chain's M_I it is Part T15g's vacuum condition taken as an equality.
+Built like the unified sim, by [`tools/build_resistance.py`](tools/build_resistance.py) from
+[`tools/resistance_layer.py`](tools/resistance_layer.py) and the sim's routines, copied unchanged
+([`tests/test_resistance.py`](tests/test_resistance.py)).
+* *R1.* Each hypothesis's own threshold gives its Higgs mass: SM to M_P 128.34 GeV (+3.3σ), minimal SUSY SU(5) at M_S
+  82.0 GeV (−13σ), Pati–Salam 125.60, left-right 123.36, left-right + D 124.86, PS+15 125.15 GeV (measured 125.20 ± 0.11).
+* *R2.* PS+15's dark matter, the inert doublet, runs with the Higgs and always raises λ(M_I) (by at least 0.0094 over
+  447 allowed coupling points), so R caps m_h at 122.21 GeV: the measured mass is 3.6σ above.
+* *R3.* Look-elsewhere: the SM's λ is so flat above ~10¹⁰ GeV that a third of the ln μ range gives m_h within 3σ. A
+  random threshold matches as well as doublet-free PS+15 with probability 0.005, the best of seven with 0.04.
+* *R4.* The chains R accepts fail elsewhere in Part U; PS+15, which fails nothing else, fails R. **No hypothesis passes
+  R and every other condition**: a clean negative result, and a coincidence to watch.
+
+13 self-checks. Expected output: [results/resistance/resistance_principle.txt](results/resistance/resistance_principle.txt).
+
+**Where R does predict: split supersymmetry** (the split sim, [split/split_susy_resistance.py](split/split_susy_resistance.py),
+built from the SO(10) sim's routines like the other sims; [theory/split_susy_resistance.py](theory/split_susy_resistance.py)
+is an independent implementation that agrees with it). At M_S
+the matching lambda = (g^2 + g'^2) cos^2(2 beta)/8 makes R fix tan beta = 1 and M_S (where lambda crosses zero, with the
+Higgsinos and wino at the dark-matter mass running with it: their one-loop terms are derived from the general formulas
+by [tools/review_split_susy_betas.py](tools/review_split_susy_betas.py)); unification then fixes the gluino. With the
+colour-triplet Higgs at M_GUT: M_g = 2.46 +- 0.64 TeV (+- 0.61 from the inputs, mostly alpha_s, and the dark-matter
+mass; +- 0.19 from the matching scale), M_S = 4.5e7 GeV. Two masses stay unknown, the triplet's and
+the wino's once untied from the Higgsino; both only raise the gluino, so the result is a band: M_g from 2.46 to 189.5 TeV
+where the proton and the LHC allow, with tan beta = 1, Higgsino dark matter at 1183 GeV and M_S between 2.8e7 and 1.5e8
+GeV throughout. The counting engine
+([theory/counting_engine.py](theory/counting_engine.py)) lists every set of up to three light multiplets from 13, counts
+conditions against unknowns and solves the determined ones: without supersymmetry none of 61 survives (all that unify
+decay the proton too fast); with supersymmetry and R, one of 12 does, the same spectrum and gluino mass. Expected
+outputs in [results/split/](results/split/) and [results/theory/](results/theory/); full runs with `STUR_SPLIT=1`
+(about an hour on four cores) and `STUR_THEORY=1`.
+
 ## What changed from production v1
 
 The first version of `production_v2_2.py` (commit `2fa12f0`) gave χ² ≈ 3,600 for its Fritzsch
@@ -1236,6 +1272,21 @@ inverse/so10_ps15_inverse.py  the inverse sim: the data -> PS+15's unknowns -> w
 results/inverse/              its expected output
 tests/test_inverse.py         the same rules; the file must equal the build; full run with STUR_INVERSE=1
 tools/build_inverse.py        writes inverse/so10_ps15_inverse.py from tools/inverse_layer.py and the sim's routines
+resistance/resistance_principle.py  the resistance sim: the Higgs vacuum on the edge at every threshold, put to every hypothesis
+results/resistance/           its expected output
+tests/test_resistance.py      the same rules; the file must equal the build; full run with STUR_RESISTANCE=1
+tools/build_resistance.py     writes resistance/resistance_principle.py from tools/resistance_layer.py and the sim's routines
+split/split_susy_resistance.py  the split sim: R in split supersymmetry, tan(beta) = 1, M_S and the gluino mass
+results/split/                its expected output
+tests/test_split.py           the same rules; the file must equal the build; full run with STUR_SPLIT=1
+tools/build_split.py          writes split/split_susy_resistance.py from tools/split_layer.py and the sim's routines
+theory/                       theory scripts: they import the repository's code (Pati-Salam quartics, the inert
+                              doublet, 3-3-1 extensions, SU(5) with a 24_F, split SUSY, the counting engine)
+results/theory/               their expected outputs, checked by tests/test_theory.py (full runs with STUR_THEORY=1)
+tools/review_*.py             independent re-derivations of the sims' beta functions and coefficients (numpy)
+tools/sim_values.py           checks every data-sim number on the website against the expected outputs
+tools/libm_fingerprint.py     hashes the platform's floating-point maths: the expected outputs match bit for bit only on Ubuntu 24.04 (glibc 2.39)
+tools/build_llms.py           writes llms.txt, the plain-text summary for language models
 index.html                    website: the ladder, the results and their curves
 assets/site-data.js           every number and curve the website shows (generated)
 tools/site_data.py            writes assets/site-data.js from one run of the simulation

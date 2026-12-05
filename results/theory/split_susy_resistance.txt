@@ -1,0 +1,41 @@
+R applied to split SUSY: tan beta = 1, M_S where lambda = 0; wino + Higgsinos at M_DM = 1183 GeV (freeze-out)
+  central: M_g = 2.46 TeV, M_S = 4.519e+07 GeV (R: 4.530e+07), M_GUT = 1.815e+16 GeV, 1/alpha_GUT = 28.5
+  at M_S: lambda = 1.3e-05, y_t = 0.6054, gu = gd = 0.4390, gpu = gpd = 0.2753
+  the SM alone: lambda = 0 at 6.202e+10 GeV; the light states move R's scale down by a factor 1369
+  sensitivity (M_g in TeV):
+    M_t        +1 sigma 2.389
+    M_t        -1 sigma 2.533
+    alpha_s_MZ +1 sigma 2.990
+    alpha_s_MZ -1 sigma 2.020
+    M_DM       x 0.90   2.111
+    M_DM       x 1.10   2.825
+    kappa      x 0.50   2.656
+    kappa      x 2.00   2.277
+  theory error: R's matching scale M_S/2 .. 2 M_S (the missing one-loop matching and two-loop gaugino terms);
+    the stop threshold adds nothing: R with tan beta = 1 needs it to vanish too (X_t/M_S = 0 or sqrt 12)
+  AT M_HC = M_GUT: M_g = 2.46 +- 0.61 (inputs, dark-matter mass) +- 0.19 (theory) TeV = 2.46 +- 0.64 TeV
+  the colour-triplet Higgs mass M_HC = k M_GUT is not fixed by anything here (the GUT spectrum is unknown):
+  M_g as a function of k, with p -> K+ nubar at each (dimension five, tan beta = 1; limit 5.9e+33 yr)
+        k  M_g (TeV)   M_S (GeV) M_GUT (GeV)   tau (yr)
+     0.01      30.87    2.75e+07    1.31e+16    3.5e+34 ok
+     0.03      16.68    2.95e+07    1.42e+16    4.3e+35 ok
+     0.10       8.56    3.28e+07    1.54e+16    6.9e+36 ok
+     0.30       4.70    3.73e+07    1.67e+16    9.3e+37 ok
+     1.00       2.46    4.54e+07    1.81e+16    1.8e+39 ok
+     3.00       1.38    5.74e+07    1.95e+16    3.0e+40 ok, LHC-excluded
+    10.00   no solution with M_g between 1.1 and 1000 TeV
+  RESULT: over the k allowed by the proton and the LHC on this grid, M_g runs from 2.5 to 30.9 TeV; the single number needs M_HC = M_GUT
+  MSSM top Yukawa at tan beta = 1, M_S -> M_GUT: largest 0.871 (perturbative limit 3.545): ok
+  LHC: M_g > 2.2 TeV: ok
+  p -> K+ nubar (dimension five, M_HC = M_GUT, tan beta = 1): tau = 1.8e+39 yr (limit 5.9e+33): ok
+  the Higgsino-wino tie dropped: the Higgsinos are the dark matter, the wino heavier (M_HC = M_GUT);
+  p -> e+ pi0 (dimension six) against 2.4e+34 yr
+  M_W (GeV)  M_g (TeV)   M_S (GeV) M_GUT (GeV)   tau (yr)
+       1183       2.46    4.54e+07    1.81e+16    1.9e+36 ok
+       2366       5.20    5.23e+07    1.51e+16    9.0e+35 ok
+       5915      14.24    6.71e+07    1.17e+16    3.5e+35 ok
+      11830      30.80    8.37e+07    9.73e+15    1.7e+35 ok
+      23661      67.08    1.06e+08    8.06e+15    8.1e+34 ok
+      59152     189.48    1.49e+08    6.28e+15    3.1e+34 ok
+     118304     417.78    1.94e+08    5.21e+15    1.5e+34 p decay FAIL
+  FINAL: the lightest gluino, 2.46 TeV, comes with the wino at the Higgsino mass and M_HC = M_GUT; a heavier wino or a lighter colour-triplet raises it, up to 189.5 TeV on these grids where the proton and the LHC still allow. Fixed throughout: tan beta = 1, Higgsino dark matter at 1183 GeV, M_S between 2.8e+07 and 1.5e+08 GeV

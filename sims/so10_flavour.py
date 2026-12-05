@@ -404,6 +404,14 @@ NUMERICS: Dict[str, Any] = {
     "inverse_min_step_div": 4096,     # inverse sim, I3: last compass step = box / this
     "inverse_cancellations": 3,       # inverse sim, I3: smallest heavy mass^2 >= 10^-n of the box, n = 1 .. this
     "ratio_stability_tol": "0.05",    # inverse sim, I4: the channel ratios may vary this much over the heavy spectrum (a check)
+    "resistance_scan_points": 25,     # resistance sim, R3: points in ln mu from M_t to M_P for the look-elsewhere curve
+    "resistance_quartic_grid": 21,    # resistance sim, R2: grid points per inert quartic (lambda_3, lambda_4) over T9's box
+    "resistance_l2_halvings": 5,      # resistance sim, R2: lambda_2 = box / 2^k, k = 0 .. this - 1
+    "resistance_inert_steps": 8,      # resistance sim, R2: RK4 steps per e-fold for the doublet's one-loop running
+    "resistance_mh_table": 5,         # resistance sim, R2: Higgs masses tabulated for inverting lambda_SM(M_I)
+    "resistance_mh_step": "0.025",    # resistance sim, R2: their relative spacing, downward from the measured m_h
+    "resistance_engine_tol": "1e-3",  # resistance sim: the one-loop doublet engine must follow the SM running this closely (a check)
+    "split_scan_points": 14,          # Part T17 and the split sim: grid points in ln M_g before bisecting for R's gluino
     "t15g_draws": 200,                # Part T15g: random two-field potentials checking the vacuum condition
     "potential_lambda_max": 1,        # Part T9: |lambda_a| (normalized quartics) at most this (perturbative box, assumed)
     "t15_steps_per_decade": 4,
@@ -785,8 +793,8 @@ STAGES: Dict[str, Dict[str, str]] = {
     "split_susy": {"part": "T17", "level": "conditional", "uv": "SM, split SUSY, SU(5)",
                    "assumes": "wino, Higgsinos at the dark-matter mass (tree-level freeze-out of a Dirac doublet), gauginos "
                               "otherwise free (gluino bounded by the LHC), SU(5) vectors with their MS-bar constants, "
-                              "tan(beta) from lambda_SM(M_S) with the SM running (no light-gaugino effect); no neutrino "
-                              "or axion sector"},
+                              "tan(beta) from lambda(M_S) with the light states running with lambda (one-loop gaugino "
+                              "Yukawas, derived); no neutrino or axion sector"},
     "so10_two_step": {"part": "T14", "level": "conditional", "uv": "SM up to M_I, SO(10)",
                       "assumes": "SO(10) -> 3221 -> 3211 -> SM; the left-right chain's fields plus a real (1,1,3,0) above "
                                  "M_R, the SM's with nu^c and Delta_R^0 below; two-loop gauge running, no U(1) kinetic "
@@ -10291,13 +10299,15 @@ def _split_b(extra: List[Any]) -> Tuple[List[float], List[List[float]]]:
     return [float(v) for v in b1], [[float(v) for v in r] for r in b2]
 
 
-def _split_run(x: Dict[str, float], m_h: float, m_g: float, m_s: float) -> Callable[[float], List[float]]:
-    """1/alpha_i(ln mu = t): SM to the lightest threshold, then each multiplet added at its mass (two loops): the wino and
-    Higgsinos at m_h, the gluino at m_g, the sfermions and second Higgs doublet at m_s."""
+def _split_run(x: Dict[str, float], m_h: float, m_g: float, m_s: float,
+               m_w: float | None = None) -> Callable[[float], List[float]]:
+    """1/alpha_i(ln mu = t): SM to the lightest threshold, then each multiplet added at its mass (two loops): the
+    Higgsinos at m_h, the wino at m_w (default m_h), the gluino at m_g, the sfermions and second Higgs doublet at m_s."""
     f = _split_fields()
     b_sm = [float(v) for v in sm_gauge_b()]
     s2 = [[float(v) for v in r] for r in sm_two_loop_b()]
-    pts = sorted([(m_h, f["wino"] + f["higgsino"]), (m_g, f["gluino"]), (m_s, f["sfermion"])], key=lambda p: p[0])
+    m_w = m_h if m_w is None else m_w
+    pts = sorted([(m_h, f["higgsino"]), (m_w, f["wino"]), (m_g, f["gluino"]), (m_s, f["sfermion"])], key=lambda p: p[0])
     a, s2w = 1 / x["alpha_em_inv_MZ"], x["s2_hat_Z"]
     inv0 = [float(GUT_NORM) * (1 - s2w) / a, s2w / a, 1 / x["alpha_s_MZ"]]
 
@@ -10323,14 +10333,16 @@ def _split_vec_shift(k: float) -> List[float]:
             float(t[2] - t[1]) / (12 * math.pi) + float(bt[2] - bt[1]) * lk / (2 * math.pi)]
 
 
-def _split_solve(x: Dict[str, float], m_h: float, m_g: float, k: float) -> Dict[str, float] | None:
+def _split_solve(x: Dict[str, float], m_h: float, m_g: float, k: float,
+                 m_w: float | None = None) -> Dict[str, float] | None:
     sh = _split_vec_shift(k)
+    m_w = m_h if m_w is None else m_w
     h = num("t17_fd")
     for l_s in (6, 8, 10, 12):
         u = [math.log(10.0 ** l_s), math.log(2 * 10 ** 16)]
 
         def res(u_: List[float]) -> List[float]:
-            v = _split_run(x, m_h, m_g, math.exp(u_[0]))(u_[1])
+            v = _split_run(x, m_h, m_g, math.exp(u_[0]), m_w)(u_[1])
             return [v[0] - v[1] + sh[0], v[2] - v[1] + sh[1]]
         ok = False
         for _ in range(int(num("unif_iterations")) + 20):
@@ -10351,22 +10363,185 @@ def _split_solve(x: Dict[str, float], m_h: float, m_g: float, k: float) -> Dict[
             u = [u[0] - (d_ * f0[0] - b_ * f0[1]) / det, u[1] - (-c_ * f0[0] + a_ * f0[1]) / det]
             if not all(math.isfinite(v_) for v_ in u) or abs(u[1]) > 60 or abs(u[0]) > 60:
                 break
-        if ok and math.log(max(m_h, m_g)) <= u[0] < u[1]:
-            v = _split_run(x, m_h, m_g, math.exp(u[0]))(u[1])
+        if ok and math.log(max(m_h, m_g, m_w)) <= u[0] < u[1]:
+            v = _split_run(x, m_h, m_g, math.exp(u[0]), m_w)(u[1])
             return {"M_S": math.exp(u[0]), "M_GUT": math.exp(u[1]), "inv_alpha_GUT": v[1] + float(_VEC_T[1]) / (12 * math.pi)}
     return None
 
 
-def _split_higgs(x: Dict[str, float], m_s: float) -> Dict[str, Any]:
-    """tan(beta) from the measured Higgs mass: lambda_SM(M_S) = (g^2 + g'^2) cos^2(2 beta) / 8 at the matching scale, with
-    the SM running up to M_S (the light gauginos' effect on lambda between m_h and M_S is neglected)."""
-    lam = lambda_at_scale({}, _comparison("m_h")[0], m_s)
-    a1, a2, _ = _alpha_one_loop(m_s, x, None)
-    c2 = 8 * lam / (4 * math.pi * (a2 + float(GUT_NORM) * a1))
-    if c2 > 1 or c2 < 0:
-        return {"lambda": lam, "cos2_2beta": c2, "tan_beta": None}
-    c = math.sqrt(c2)
-    return {"lambda": lam, "cos2_2beta": c2, "tan_beta": math.sqrt((1 + c) / (1 - c))}
+# 6t17b. The light states' effect on lambda. Below M_S the Higgsinos, wino and bino keep the gaugino Yukawas the MSSM's gauge
+# interactions leave behind: -L = (1/sqrt2) H^dag (gu sigma^a W^a + gpu B) H~u + (1/sqrt2) H^T eps (-gd sigma^a W^a + gpd B) H~d
+# + h.c., matched at M_S to gu = g sin b, gpu = g' sin b, gd = g cos b, gpd = g' cos b. Their one-loop terms in beta_lambda,
+# beta_yt and their own running are not quoted: tools/review_split_susy_betas.py derives every coefficient from the general
+# Machacek-Vaughn formulas (two-component fermions, real scalars) and checks these closed forms at random points; the
+# self-checks reduce them to the SM's lambda and y_t when the gaugino Yukawas vanish. V = lambda |H|^4, g' for Y = 1/2.
+def split_delta_lambda(lam: float, gu: float, gpu: float, gd: float, gpd: float) -> float:
+    return (2 * lam * (3 * gu ** 2 + gpu ** 2 + 3 * gd ** 2 + gpd ** 2)
+            - (5 * (gu ** 4 + gd ** 4) / 2 + (gpu ** 4 + gpd ** 4) / 2 + gu ** 2 * gpu ** 2 + gd ** 2 * gpd ** 2
+               + gu ** 2 * gd ** 2 + gpu ** 2 * gpd ** 2 + 2 * gu * gpu * gd * gpd))
+
+
+def split_delta_yt(yt: float, gu: float, gpu: float, gd: float, gpd: float) -> float:
+    return yt * (3 * (gu ** 2 + gd ** 2) + gpu ** 2 + gpd ** 2) / 2
+
+
+def split_one_loop(lam: float, g3: float, g2: float, gp: float, yt: float, gu: float, gpu: float, gd: float,
+                   gpd: float) -> List[float]:
+    """16 pi^2 x one-loop betas of (lambda, y_t, gu, gpu, gd, gpd) below M_S (the SM's terms included)."""
+    bl = (24 * lam ** 2 - 3 * lam * (3 * g2 ** 2 + gp ** 2) + 12 * lam * yt ** 2 - 6 * yt ** 4
+          + 3 * (2 * g2 ** 4 + (g2 ** 2 + gp ** 2) ** 2) / 8 + split_delta_lambda(lam, gu, gpu, gd, gpd))
+    byt = yt * (9 * yt ** 2 / 2 - 8 * g3 ** 2 - 9 * g2 ** 2 / 4 - 17 * gp ** 2 / 12) + split_delta_yt(yt, gu, gpu, gd, gpd)
+    gw, gb = (33 * g2 ** 2 + 3 * gp ** 2) / 4, (9 * g2 ** 2 + 3 * gp ** 2) / 4
+    bgu = gu * (3 * yt ** 2 - gw + 11 * gu ** 2 / 4 + 3 * gpu ** 2 / 4 + gd ** 2 + gpd ** 2 / 2) + gpu * gd * gpd
+    bgd = gd * (3 * yt ** 2 - gw + 11 * gd ** 2 / 4 + 3 * gpd ** 2 / 4 + gu ** 2 + gpu ** 2 / 2) + gpd * gu * gpu
+    bgpu = gpu * (3 * yt ** 2 - gb + 9 * gu ** 2 / 4 + 5 * gpu ** 2 / 4 + 3 * gd ** 2 / 2 + 2 * gpd ** 2) + 3 * gu * gd * gpd
+    bgpd = gpd * (3 * yt ** 2 - gb + 9 * gd ** 2 / 4 + 5 * gpd ** 2 / 4 + 3 * gu ** 2 / 2 + 2 * gpu ** 2) + 3 * gd * gu * gpu
+    return [bl, byt, bgu, bgpu, bgd, bgpd]
+
+
+def split_matching(state: List[float], tan_beta: float) -> List[float]:
+    """(gu, gpu, gd, gpd) at M_S from the gauge couplings and tan(beta)."""
+    sb, cb = tan_beta / math.sqrt(1 + tan_beta ** 2), 1 / math.sqrt(1 + tan_beta ** 2)
+    g2, gp = state[1], state[0] * math.sqrt(float(GUT_NORM))
+    return [g2 * sb, gp * sb, g2 * cb, gp * cb]
+
+
+def _split_rge(fields: List[Any], wino_on: bool, bino_on: bool) -> Callable[[List[float], int], List[float]]:
+    """(g1, g2, g3, y_t, y_b, y_tau, lambda, gu, gpu, gd, gpd): the SM's three-loop rhs plus the light states' gauge b (one
+    and two loops) and, where their states are light, the gaugino Yukawas' one-loop terms."""
+    sm = sm_rge(3)
+    b1s = [float(v) for v in sm_gauge_b()]
+    b2s = [[float(v) for v in r] for r in sm_two_loop_b()]
+    b1, b2 = _split_b(fields) if fields else (b1s, b2s)
+    db1 = [a - b for a, b in zip(b1, b1s)]
+    db2 = [[a - b for a, b in zip(r, q)] for r, q in zip(b2, b2s)]
+    rt = math.sqrt(float(GUT_NORM))
+    k = 16 * math.pi ** 2
+    mask = [1 if wino_on else 0, 1 if bino_on else 0] * 2
+
+    def rhs(v: List[float], nf: int) -> List[float]:
+        out = sm(v[:7], nf)
+        a = [g * g for g in v[:3]]
+        for i, g in enumerate(v[:3]):
+            out[i] += db1[i] * g ** 3 / k + g ** 3 * sum(db2[i][j] * a[j] for j in range(3)) / k ** 2
+        if not bino_on:
+            return out + [0.0] * 4
+        g1, g2, g3, yt, _, _, lam, gu, gpu, gd, gpd = v
+        full = split_one_loop(lam, g3, g2, g1 * rt, yt, gu, gpu, gd, gpd)
+        out[3] += split_delta_yt(yt, gu, gpu, gd, gpd) / k
+        out[6] += split_delta_lambda(lam, gu, gpu, gd, gpd) / k
+        return out + [m * b / k for m, b in zip(mask, full[2:])]
+    return rhs
+
+
+def split_state_ms(low: Tuple[float, List[float]], light: Dict[str, float], m_s: float, tan_beta: float) -> List[float]:
+    """The state at M_S from the SM state (M_t, couplings) for the light states {"higgsino", "wino", "gluino": mass}: the
+    bino sits with the Higgsinos; the bino's Yukawas act where the Higgsinos are light, the wino's where both are; the
+    gaugino Yukawas are shot to their matching values at M_S."""
+    big_mt, state = low
+    steps = int(num("crit_steps_per_efold"))
+    f = _split_fields()
+    pts = sorted((m, n) for n, m in light.items() if m < m_s)
+    first = pts[0][0] if pts else m_s
+    st = integrate_ln_mu(state, big_mt, first, sm_rge(3), [], steps) + [0.0] * 4
+    guess = split_matching(st, tan_beta)
+    tol = num("resistance_engine_tol") / 10
+    y = st
+    for _ in range(int(num("crit_iterations"))):
+        y, mu, on, fields = list(st), first, set(), []
+        for m, n in pts + [(m_s, None)]:
+            if m > mu:
+                y = integrate_ln_mu(y, mu, m, _split_rge(fields, "higgsino" in on and "wino" in on, "higgsino" in on),
+                                    [], steps)
+                mu = m
+            if n:
+                before = ("higgsino" in on and "wino" in on, "higgsino" in on)
+                on.add(n)
+                fields = fields + f[n]
+                after = ("higgsino" in on and "wino" in on, "higgsino" in on)
+                if after[0] and not before[0]:
+                    y[7], y[9] = guess[0], guess[2]
+                if after[1] and not before[1]:
+                    y[8], y[10] = guess[1], guess[3]
+        if "higgsino" not in on:
+            return y
+        want = split_matching(y, tan_beta)
+        idx = [0, 1, 2, 3] if "wino" in on else [1, 3]
+        if max(abs(y[7 + i] / want[i] - 1) for i in idx) < tol:
+            return y
+        for i in idx:
+            guess[i] *= want[i] / y[7 + i]
+    return y
+
+
+def split_low_state(overrides: Dict[str, float] | None = None) -> Tuple[float, List[float]]:
+    """(M_t, the SM couplings at M_t) at Part L's order, SMDR-anchored, for the measured Higgs mass."""
+    big_mt, _, full = anchored_state(overrides, _comparison("m_h")[0], smdr_offsets())
+    return big_mt, full
+
+
+def split_r_scale(low: Tuple[float, List[float]], light: Dict[str, float]) -> float:
+    """R: M_S where lambda(M_S) = 0 at tan(beta) = 1 (bisection in ln mu above every light mass, up to M_P), or NaN."""
+    lo, hi = math.log(max(list(light.values()) + [low[0]])), math.log(planck_units()["E_P_GeV"])
+    lam = lambda t: split_state_ms(low, light, math.exp(t), 1)[6]
+    if lam(lo) < 0 or lam(hi) > 0:
+        return math.nan
+    while hi - lo > num("resistance_engine_tol"):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if lam(mid) > 0 else (lo, mid)
+    return math.exp((lo + hi) / 2)
+
+
+def split_r_gluino(x: Dict[str, float], low: Tuple[float, List[float]], m_dm: float, m_w: float, k: float,
+                   lo_g: float, hi_g: float, kappa: float = 1) -> Dict[str, float] | None:
+    """The gluino mass where unification's M_S equals R's (R's matching at mu = kappa M_S): a scan of
+    num("split_scan_points") points in ln M_g, then bisection inside the first bracket where both sides have a solution."""
+    def gap(lg: float) -> float:
+        m_g = math.exp(lg)
+        u = _split_solve(x, m_dm, m_g, k, m_w)
+        r = split_r_scale(low, {"higgsino": m_dm, "wino": m_w, "gluino": m_g})
+        return math.log(u["M_S"]) - math.log(r / kappa) if (u and math.isfinite(r)) else math.nan
+    n = int(num("split_scan_points"))
+    grid = [math.log(lo_g) + i * (math.log(hi_g) - math.log(lo_g)) / (n - 1) for i in range(n)]
+    vals = [gap(g) for g in grid]
+    for a, b, fa, fb in zip(grid, grid[1:], vals, vals[1:]):
+        if math.isfinite(fa) and math.isfinite(fb) and fa * fb <= 0:
+            while b - a > num("resistance_engine_tol"):
+                m = (a + b) / 2
+                fm = gap(m)
+                if not math.isfinite(fm):
+                    break
+                if (fm > 0) == (fa > 0):
+                    a, fa = m, fm
+                else:
+                    b, fb = m, fm
+            m_g = math.exp((a + b) / 2)
+            u = _split_solve(x, m_dm, m_g, k, m_w)
+            return dict(u, M_g=m_g, M_S_R=split_r_scale(low, {"higgsino": m_dm, "wino": m_w, "gluino": m_g}) / kappa)
+    return None
+
+
+def _split_higgs(x: Dict[str, float], m_s: float, low: Tuple[float, List[float]], m_dm: float,
+                 m_g: float) -> Dict[str, Any]:
+    """tan(beta) from the measured Higgs mass: lambda(M_S) = (g^2 + g'^2) cos^2(2 beta) / 8 at the matching scale, with the
+    wino, Higgsinos and bino at m_dm and the gluino at m_g running with lambda (6t17b); the gaugino Yukawas' matching
+    depends on tan(beta), so the two are iterated."""
+    tb = 1.0
+    out: Dict[str, Any] = {}
+    for _ in range(int(num("crit_iterations"))):
+        y = split_state_ms(low, {"higgsino": m_dm, "wino": m_dm, "gluino": m_g}, m_s, tb)
+        g2s = y[1] ** 2 + float(GUT_NORM) * y[0] ** 2
+        c2 = 8 * y[6] / g2s
+        out = {"lambda": y[6], "cos2_2beta": c2, "tan_beta": None}
+        if not 0 <= c2 < 1:
+            return out
+        c = math.sqrt(c2)
+        new = math.sqrt((1 + c) / (1 - c))
+        out["tan_beta"] = new
+        if abs(new - tb) < num("resistance_engine_tol") * tb:
+            return out
+        tb = new
+    return out
 
 
 def t17_split_susy(x: Dict[str, float]) -> Dict[str, Any]:
@@ -10385,6 +10560,7 @@ def t17_split_susy(x: Dict[str, float]) -> Dict[str, Any]:
         return cache[key]
     m_h = dm_relic_mass("fermion doublet (10's (1,2,+-1/2), Dirac)", _comparison("Omega_c_h2")[0])["M_GeV"]
     lim_k, lim_g = _comparison("tau_p_K_nu")[0], _comparison("m_gluino_lhc_GeV")[0]
+    low = split_low_state()
     rows = []
     for m_g in (m_h, lim_g, 3 * 10 ** 3, 5 * 10 ** 3, 10 ** 4):
         row: Dict[str, Any] = {"M_g": m_g, "lhc_excluded": m_g < lim_g}
@@ -10392,7 +10568,7 @@ def t17_split_susy(x: Dict[str, float]) -> Dict[str, Any]:
             s = _split_solve(x, m_h, m_g, float(k))
             if not s:
                 continue
-            hg = _split_higgs(x, s["M_S"])
+            hg = _split_higgs(x, s["M_S"], low, m_h, m_g)
             row = dict(row, k=float(k), higgs=hg, **s)
             if hg["tan_beta"] is None:
                 continue
@@ -10408,21 +10584,26 @@ def t17_split_susy(x: Dict[str, float]) -> Dict[str, Any]:
                 break
         rows.append(row)
     s3 = [(f_, _split_solve(x, f_ * m_h, 3 * 10 ** 3, 1.0)) for f_ in (Fr(9, 10), Fr(1), Fr(11, 10))]
+    # R (resistance/resistance_principle.py's principle) in place of the measured Higgs mass: tan(beta) = 1, M_S where lambda
+    # vanishes, the gluino from unification (wino at the Higgsino mass, M_HC = M_GUT; errors and the band in split/)
+    r_pred = split_r_gluino(x, low, m_h, m_h, 1.0, lim_g / 2, 10 ** 4)
     # the model's content: all light and heavy pieces together are the MSSM's chiral superfields
     f = _split_fields()
     b_full = chain_b(("U1", "SU2", "SU3"), f["sm"] + f["wino"] + f["gluino"] + f["higgsino"] + f["sfermion"], GUT_NORM)[0]
     return {"M_h": m_h, "lim_gluino": lim_g, "lim_K": lim_k, "dt_limit": _comparison("disappearing_track_higgsino_GeV")[0],
-            "rows": rows, "sens": [(float(f_), s_) for f_, s_ in s3], "b_full": b_full, "b_mssm": mssm_b()[0]}
+            "rows": rows, "sens": [(float(f_), s_) for f_, s_ in s3], "b_full": b_full, "b_mssm": mssm_b()[0],
+            "r_pred": r_pred}
 
 
 def report_t17(t: Dict[str, Any]) -> List[str]:
-    out = ["", "PART T17: SPLIT SUPERSYMMETRY IN SU(5) (two loops, gauge terms only, nothing fitted)", "-" * 78,
+    out = ["", "PART T17: SPLIT SUPERSYMMETRY IN SU(5) (two loops for the gauge couplings, nothing fitted)", "-" * 78,
            _wrap(f"The wino and Higgsinos sit at the dark-matter mass M_h = {t['M_h']:.0f} GeV (freeze-out of a Dirac doublet "
                  f"at the measured Omega_c h^2, tree level; the disappearing-track limit on pure Higgsinos is "
                  f"{t['dt_limit']:.0f} GeV). The gluino M_g is bounded by the LHC's long-lived R-hadron search "
                  f"(M_g > {t['lim_gluino'] / 1e3:.1f} TeV). The sfermions and a second Higgs doublet sit at M_S, the SU(5) "
                  "vectors at M_GUT with their MS-bar constants, the colour-triplet Higgs at M_HC = k M_GUT. The two unification "
-                 "conditions fix M_S and M_GUT; the measured Higgs mass fixes tan(beta); the p -> K+ nubar limit "
+                 "conditions fix M_S and M_GUT; the measured Higgs mass fixes tan(beta), with the light states running with "
+                 "lambda (their gauge terms and gaugino Yukawas, 6t17b); the p -> K+ nubar limit "
                  f"({t['lim_K']:.1e} years) fixes the smallest k.", 2),
            "  %9s %11s %12s %7s %9s %6s %5s %11s" % ("M_g (GeV)", "M_S (GeV)", "M_GUT (GeV)", "1/aG", "cos^2 2b", "tan b", "k", "d5 tau (yr)")]
     for r in t["rows"]:
@@ -10438,11 +10619,17 @@ def report_t17(t: Dict[str, Any]) -> List[str]:
                + "; ".join(f"M_h x {f_:.1f}: " + (f"M_S = {s_['M_S']:.1e}, M_GUT = {s_['M_GUT']:.2e} GeV" if s_ else "no solution")
                            for f_, s_ in t["sens"]))
     ok = [r for r in t["rows"] if r.get("passes") and not r["lhc_excluded"]]
-    out.append(_wrap("RESULT: the degenerate gluino (M_g = M_h) is excluded by the LHC. With the gluino heavier, unification, the "
-                     f"Higgs mass and the dimension-five proton limit hold together for M_g from {t['lim_gluino'] / 1e3:.1f} TeV "
-                     f"up to {max(r['M_g'] for r in ok) / 1e3:.0f} TeV (the next tried value fails: lambda(M_S) turns negative): "
-                     "a gluino window. Nothing here gives neutrino masses or an axion; both stay open, so the scorecard "
-                     "does not count it as complete.", 2))
+    out.append(_wrap("RESULT: the degenerate gluino (M_g = M_h) is excluded by the LHC. With the gluino heavier, unification, "
+                     "the Higgs mass and the dimension-five proton limit hold together for "
+                     + (f"M_g from {min(r['M_g'] for r in ok) / 1e3:.1f} TeV up to {max(r['M_g'] for r in ok) / 1e3:.1f} TeV "
+                        "on this grid (heavier gluinos need cos^2 2beta outside [0, 1])" if ok else "no tried gluino mass")
+                     + ". Nothing here gives neutrino masses or an axion; both stay open, so the scorecard does not count it "
+                     "as complete.", 2))
+    r = t["r_pred"]
+    out.append(_wrap("With R in place of the measured Higgs mass (the self-coupling vanishes at M_S, so tan(beta) = 1): "
+                     + (f"M_S = {r['M_S']:.2e} GeV, M_GUT = {r['M_GUT']:.2e} GeV and the gluino at {r['M_g'] / 1e3:.2f} TeV "
+                        "(wino at the Higgsino mass, colour-triplet Higgs at M_GUT; the errors, and the band when those two "
+                        "masses are free, in split/split_susy_resistance.py)" if r else "no gluino mass solves it"), 2))
     return out
 
 
@@ -11416,6 +11603,21 @@ def self_checks(flav: Dict[str, Any], cosmo: Dict[str, Any], scales: Sequence[fl
     add("Split SUSY (T17): the SM with the wino, gluino, Higgsinos, sfermions and the second Higgs doublet gives the MSSM's "
         "one-loop b (the bino is a singlet), so the two-threshold running reduces to the MSSM's when every mass is equal",
         b_all == mssm_b()[0], f"b = {[str(b_) for b_ in b_all]}")
+    # Part T17 (6t17b): with the gaugino Yukawas off, the split betas are the SM's one-loop lambda and y_t (sm_rge(1));
+    # with no light state the split running is the SM's three-loop running
+    rt17, k17 = math.sqrt(float(GUT_NORM)), 16 * math.pi ** 2
+    v17 = [g * (1 + (i + 1) / 10) for i, g in enumerate([1 / 2, 2 / 3, 1, 9 / 10, 0, 0, 1 / 8])]
+    v17[4] = v17[5] = 0
+    one = sm_rge(1)(v17, 6)
+    sp = split_one_loop(v17[6], v17[2], v17[1], v17[0] * rt17, v17[3], 0, 0, 0, 0)
+    d17 = max(abs(sp[0] - k17 * one[6]), abs(sp[1] - k17 * one[3]))
+    low17 = split_low_state()
+    m17 = planck_units()["E_P_GeV"] ** (1 / 2)
+    e17 = abs(split_state_ms(low17, {}, m17, 1)[6]
+              - integrate_ln_mu(low17[1], low17[0], m17, sm_rge(3), [], int(num("crit_steps_per_efold")))[6])
+    add("Split SUSY (T17, 6t17b): with the gaugino Yukawas off the split one-loop betas are the SM's lambda and y_t, and with "
+        "no light state the split running is the SM's", d17 < num("check_lit_tol") and e17 < num("check_lit_tol"),
+        f"beta difference {d17:.1e}, lambda difference {e17:.1e}")
     # Part T16: the 3-3-1 completions' bookkeeping
     t16 = t331_completions(x0)
     add("3-3-1 completions (T16): the field count gives b_C = -5 and b_L = -13/2; a complete 27 (fermions and scalars) has "

@@ -366,6 +366,22 @@ Still open, in order:
 9. [x] Part Y's neutrino fits at the LR+D chain's own scales, and the SO(10) sim's family bound with "no Landau pole
    below M_P" in place of asymptotic freedom (done: items A2 and A3 below).
 
+## Round 7: resistance put to work (December 2026)
+
+- [x] R as its own sim (resistance/resistance_principle.py): no hypothesis passes R and every other condition.
+- [x] R applied to split SUSY (theory/split_susy_resistance.py): tan beta = 1, M_S where lambda = 0, the light
+      Higgsinos' and wino's one-loop terms derived from the general formulas (tools/review_split_susy_betas.py).
+      Gluino 2.46 +- 0.64 TeV with the colour-triplet Higgs at M_GUT (first quoted as +- 0.42: alpha_s
+      had been shifted in lambda's running but not in unification; the split sim caught it); with the triplet and the wino free, a band
+      from 2.46 to 189.5 TeV (proton and LHC); fixed: Higgsino dark matter at 1183 GeV, M_S 2.8e7-1.5e8 GeV.
+- [x] The counting engine (theory/counting_engine.py): every set of up to three light multiplets from 13, conditions
+      against unknowns; without SUSY none of 61 solved sets survives, with SUSY and R one of 12 (the split spectrum).
+- [x] The split sim (split/split_susy_resistance.py): the same calculation as a standalone sim built from the SO(10)
+      sim's routines (Part T17 now runs the light states with lambda and checks R's gluino); the theory script stays
+      as an independent implementation, and both betas are checked against the general formulas.
+- [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
+      Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
+
 ## Later
 - GUT and superpartner thresholds beyond tree level.
 
@@ -454,6 +470,10 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    the degenerate case needs k = 1.5. (4) Sensitivity: a 10% shift in the Higgsino mass moves M_S by a factor 3-4 and M_GUT
    by 1%. Still open: neutrino masses (SU(5) has none: a seesaw adds unknown right-handed masses), the axion and PQ sector,
    Sommerfeld/mixing in the freeze-out, and wino/Higgsino disappearing-track limits at 1.2 TeV (not checked).*
+   *Superseded (December 2026, Part T17 and 6t17b): with the light states running with lambda (their gaugino Yukawas
+   derived, tools/review_split_susy_betas.py) the window closes almost at once: tan beta = 1.3 at 2.2 TeV and 3 TeV
+   already needs cos^2(2 beta) < 0. The edge, lambda(M_S) = 0, is the resistance principle's point: a gluino at 2.46 TeV
+   (Round 7, split/split_susy_resistance.py).*
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*
@@ -473,6 +493,19 @@ quartics (the Higgs mass, lambda_3 and lambda_4 of the inert doublet, the heavy 
 tuned (the inverse sim's proton floor); the discrete gauge symmetry for PQ quality. Each is stated as an assumption or
 scanned as an unknown, and the predictions are given as bands or floors over it. The top-mass error behind the
 proton floor closes only with a better measurement of M_t.
+*One principle for the Higgs quartic, tested (resistance/resistance_principle.py, built by tools/build_resistance.py like
+the unified and inverse sims; expected output results/resistance/resistance_principle.txt; STUR_RESISTANCE=1, about six
+minutes). The "resistance" idea of the earlier codebase, restated with no new number: at a hypothesis's first threshold
+the Higgs vacuum sits exactly on the edge of stability, lambda_low(threshold) = 0 (T15g's condition as an equality; Part
+L's at M_P). It predicts m_h for every hypothesis from its own threshold: SM to M_P 128.34 GeV (+3.3 sigma), minimal SUSY
+SU(5) at M_S 81.99 GeV (-13.1 sigma; it would also need tan beta = 1), PS 125.60, PS+D 127.38, LR 123.36, LR+D 124.86
+and PS+15 without its doublet 125.15 GeV (-0.05 sigma). The chains that pass fail elsewhere in Part U; PS+15, the one
+that fails nothing else, fails it once its dark-matter doublet runs (over 447 allowed coupling points the doublet raises
+lambda_1(M_I) by at least 0.0094, so m_h <= 122.21 GeV, +3.6 sigma). So no hypothesis passes it and every other
+condition. Look-elsewhere: a threshold drawn uniformly in ln mu between M_t and M_P lands as close as doublet-free PS+15
+with probability 0.005, the best of seven such draws with 0.04; a third of the ln mu range lies within 3 sigma, because
+the SM's lambda is flat above ~1e10 GeV. The principle fixes one number and does not fix it in the complete survivor:
+it stays in D.*
 
 ## Audit fixes (December 2026)
 Found by re-running every sim in full and reading the documents against the expected outputs. The numbers they quote had

@@ -133,3 +133,72 @@ def test_split_susy_checks_expected_output():
         pytest.skip("set STUR_THEORY=1 (about four minutes)")
     out = subprocess.run([sys.executable, "theory/split_susy_checks.py"], capture_output=True, text=True, check=True).stdout
     assert out.strip() == pathlib.Path("results/theory/split_susy_checks.txt").read_text().strip()
+
+
+
+def test_split_susy_betas_match_the_general_formula():
+    """The closed-form split-SUSY betas in theory/split_susy_resistance.py equal the Machacek-Vaughn derivation."""
+    import subprocess, sys
+    import pytest
+    pytest.importorskip("numpy")
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "review_split_susy_betas.py")], check=True, cwd=ROOT)
+
+
+def test_split_susy_resistance_expected_output():
+    """R applied to split SUSY (the gluino mass, as a function of M_HC), about thirty-five minutes: STUR_THEORY=1."""
+    import subprocess, sys, pathlib
+    import pytest
+    text = _read(os.path.join(ROOT, "results", "theory", "split_susy_resistance.txt"))
+    assert "AT M_HC = M_GUT: M_g" in text and "M_g as a function of k" in text
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (about thirty-five minutes)")
+    out = subprocess.run([sys.executable, "theory/split_susy_resistance.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/split_susy_resistance.txt").read_text().strip()
+
+
+def test_counting_engine_expected_output():
+    """The counting engine's committed output: its self-check passes, and with SUSY and R it finds exactly one spectrum,
+    the gluino mass theory/split_susy_resistance.py predicts. The full run (about nine minutes) needs STUR_THEORY=1."""
+    import subprocess, sys, pathlib
+    import pytest
+    text = _read(os.path.join(ROOT, "results", "theory", "counting_engine.txt"))
+    assert "check: " in text and ": PASS" in text
+    assert "RESULT (SUSY with R): 1 spectra pass:" in text
+    eng = float(re.search(r"gluino-like octet at ([0-9.]+) TeV, M_S", text).group(1))
+    ssr = float(re.search(r"AT M_HC = M_GUT: M_g = ([0-9.]+) \+-", _read(os.path.join(ROOT, "results", "theory", "split_susy_resistance.txt"))).group(1))
+    assert abs(eng - ssr) <= 0.01, (eng, ssr)
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (about nine minutes)")
+    out = subprocess.run([sys.executable, "theory/counting_engine.py"], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == pathlib.Path("results/theory/counting_engine.txt").read_text().strip()
+
+
+def test_site_quotes_the_counting_engine():
+    """index.html's #gluino card: its split-SUSY numbers are data-sim spans (tests/test_docs.py checks them against the
+    split sim's output); the counting engine's are quoted in prose and checked here."""
+    html = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "index.html")))
+    sec = html[html.index('id="gluino"'):html.index("<footer>")]
+    eng = _read(os.path.join(ROOT, "results", "theory", "counting_engine.txt"))
+    assert re.search(r"from 13 \(", sec) and "from 13 (each choice" in eng
+    n_listed = len(re.findall(r"^  \[[+-][01]\] ", eng.split("with SUSY completing")[0], re.M))
+    assert f"{n_listed} sets are solved" in sec, n_listed
+    assert "RESULT: 0 of the solved" in eng and "RESULT (SUSY with R): 1 spectra pass" in eng
+    assert "12 spectra" in eng and "12 spectra, one survivor" in sec
+    g = re.search(r"gluino-like octet at ([0-9.]+) TeV, M_S", eng).group(1)
+    assert f"with a gluino at {g} TeV" in sec
+
+
+def test_theory_script_and_split_sim_agree():
+    """Two implementations of R in split SUSY: theory/split_susy_resistance.py (the theory scripts' unification) and the
+    split sim (the SO(10) sim's routines). Their gluino, its errors and the band agree to the printed digits."""
+    ssr = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "split_susy_resistance.txt")))
+    sim = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "split", "split_susy_resistance.txt")))
+    a = re.search(r"AT M_HC = M_GUT: M_g = ([0-9.]+) \+- ([0-9.]+) \(inputs, dark-matter mass\) \+- ([0-9.]+) \(theory\) TeV", ssr)
+    b = re.search(r"M_g = ([0-9.]+) \+- ([0-9.]+) \(inputs, dark-matter mass\) \+- ([0-9.]+) \(theory\) TeV", sim)
+    for x, y in zip(a.groups(), b.groups()):
+        assert abs(float(x) - float(y)) <= 0.02, (a.groups(), b.groups())
+    fa = re.search(r"FINAL: the lightest gluino, ([0-9.]+) TeV.*?up to ([0-9.]+) TeV.*?Higgsino dark matter at (\d+) GeV", ssr)
+    fb = re.search(r"gluino lies between ([0-9.]+) and ([0-9.]+) TeV.*?Higgsino dark matter at (\d+) GeV", sim)
+    assert fa.groups() == fb.groups(), (fa.groups(), fb.groups())
+
+

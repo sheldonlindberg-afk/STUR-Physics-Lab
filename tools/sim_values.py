@@ -15,7 +15,9 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "unified": "results/unified/so10_ps15.txt",
-         "inverse": "results/inverse/so10_ps15_inverse.txt"}
+         "inverse": "results/inverse/so10_ps15_inverse.txt",
+         "resistance": "results/resistance/resistance_principle.txt",
+         "split": "results/split/split_susy_resistance.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -35,7 +37,7 @@ RULES = {
         "c331.mgut": r"At two loops: .*?M_GUT = ([0-9.e+]+) GeV\.",
         "s17.mh": r"M_h = ([0-9]+) GeV \(freeze-out of a Dirac doublet",
         "s17.lo": r"hold together for M_g from ([0-9.]+) TeV up to",
-        "s17.hi": r"TeV up to ([0-9]+) TeV \(the next tried",
+        "s17.r": r"M_S, so tan\(beta\) = 1\): .*? and the gluino at ([0-9.]+) TeV \(wino at",
         "s17.ms": r"2\.20e\+03 ([0-9.e+]+) [0-9.e+]+ [0-9.]+ [0-9.]+ [0-9.]+ [0-9.]+ ",
         "s17.mgut": r"2\.20e\+03 [0-9.e+]+ ([0-9.e+]+) [0-9.]+ [0-9.]+ [0-9.]+ [0-9.]+ ",
         "s17.tb": r"2\.20e\+03 [0-9.e+]+ [0-9.e+]+ [0-9.]+ [0-9.]+ ([0-9.]+) [0-9.]+ ",
@@ -112,6 +114,46 @@ RULES = {
         "fits": r"Dirac CP phase delta \(PMNS\): \d+-\d+ deg over (\d+) fits",
         "dlo": r"The fits leave the Dirac CP phase between (\d+) and \d+ deg",
         "dhi": r"The fits leave the Dirac CP phase between \d+ and (\d+) deg",
+    },
+    "resistance": {
+        "mp": r"SM to M_P M_P [0-9.e+]+ ([0-9.]+) ",
+        "mp_pull": r"SM to M_P M_P [0-9.e+]+ [0-9.]+ [0-9.]+ [0-9.]+ \+([0-9.]+) /",
+        "mssm": r"minimal SUSY SU\(5\) M_S [0-9.e+]+ ([0-9.]+) ",
+        "ps": r"SO\(10\) via PS M_I [0-9.e+]+ ([0-9.]+) ",
+        "lr": r"SO\(10\) via LR M_I [0-9.e+]+ ([0-9.]+) ",
+        "lrd": r"SO\(10\) via LR\+D M_I [0-9.e+]+ ([0-9.]+) ",
+        "ps15": r"SO\(10\) via PS\+15 M_I [0-9.e+]+ ([0-9.]+) ",
+        "ps15_mi": r"SO\(10\) via PS\+15 M_I ([0-9.e+]+) ",
+        "n_ok": r"are bounded below at the doublet's mass and (\d+) stay bounded below",
+        "shift": r"the doublet shifts lambda_1\(M_I\) by \+([0-9.]+) to",
+        "ceil": r"R then gives m_h <= ([0-9.]+) GeV \(the smallest shift",
+        "cpull": r"against the measured [0-9.]+: \+([0-9.]+) sigma above the ceiling",
+        "band": r"\|m_h - measured\| = ([0-9.]+) GeV\.",
+        "f1": r"does as well with probability ([0-9]+\.[0-9]+);",
+        "fn": r"hypotheses tested\) with probability ([0-9]+\.[0-9]+)\.",
+        "f3": r"GeV, (\d+)% of the ln mu range",
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "split": {
+        "dm": r"the dark matter at M_DM = (\d+) GeV",
+        "mg": r"M_g = ([0-9.]+) \+- [0-9.]+ \(inputs",
+        "err": r"\(theory\) TeV = [0-9.]+ \+- ([0-9.]+) TeV",
+        "err_in": r"M_g = [0-9.]+ \+- ([0-9.]+) \(inputs",
+        "err_th": r"\(inputs, dark-matter mass\) \+- ([0-9.]+) \(theory\)",
+        "ms": rf"M_S = ({_N}) GeV \(R:",
+        "mgut": rf"\(R: {_N}\), M_GUT = ({_N}) GeV",
+        "sm_mu": rf"lambda = 0 at ({_N}) GeV; the light",
+        "factor": r"down by a factor (\d+)",
+        "tau5": rf"p -> K\+ nubar ({_N}) yr \(limit",
+        "top": r"up to M_GUT at most ([0-9.]+) \(limit",
+        "k_lo": r" 0\.01 ([0-9.]+) ",
+        "k_hi": r" 3\.00 ([0-9.]+) ",
+        "w_hi": r" 59152 ([0-9.]+) ",
+        "g_lo": r"gluino lies between ([0-9.]+) and",
+        "g_hi": r"gluino lies between [0-9.]+ and ([0-9.]+) TeV",
+        "s_lo": rf"M_S between ({_N}) and",
+        "s_hi": rf"M_S between {_N} and ({_N}) GeV",
+        "checks": r"(\d+/\d+) checks pass",
     },
 }
 

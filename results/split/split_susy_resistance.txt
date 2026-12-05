@@ -1,0 +1,96 @@
+==============================================================================
+STUR Physics Lab, split v1 (the resistance principle in split supersymmetry; routines from sims/so10_flavour.py): nothing tuned, nothing fitted
+==============================================================================
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 38 measured results, never used in a calculation.
+The principle R: at a hypothesis's first threshold the Higgs quartic of the
+  theory below vanishes. In split supersymmetry that threshold is M_S and the
+  matching is lambda(M_S) = (g^2 + g'^2) cos^2(2 beta)/8, so R gives
+  tan(beta) = 1 and puts M_S where lambda crosses zero; gauge unification
+  then gives the gluino. The Higgsinos are the dark matter at M_DM = 1183 GeV
+  (freeze-out).
+
+S1. THE GLUINO, WINO AT THE HIGGSINO MASS, COLOUR-TRIPLET HIGGS AT M_GUT
+------------------------------------------------------------------------------
+  M_g = 2.46 TeV, M_S = 4.541e+07 GeV (R: 4.529e+07), M_GUT = 1.814e+16 GeV, 1/alpha_GUT = 28.6
+  at M_S: lambda = -1.7e-05, y_t = 0.6053, gu = gd = 0.4390, gpu = gpd = 0.2754
+  the SM alone: lambda = 0 at 6.199e+10 GeV; the light states move R's scale down by a factor 1369
+  sensitivity (M_g in TeV):
+    M_t        +1 sigma 2.389
+    M_t        -1 sigma 2.533
+    alpha_s_MZ +1 sigma 2.990
+    alpha_s_MZ -1 sigma 2.020
+    M_DM       x 0.90   2.111
+    M_DM       x 1.10   2.826
+    kappa      x 0.50   2.655
+    kappa      x 2.00   2.278
+  Theory error: R's matching scale from M_S/2 to 2 M_S (the missing one-loop
+    matching and two-loop gaugino terms); the stop threshold adds nothing,
+    since R at tan(beta) = 1 needs it to vanish too (X_t/M_S = 0 or sqrt 12).
+  M_g = 2.46 +- 0.61 (inputs, dark-matter mass) +- 0.19 (theory) TeV = 2.46 +- 0.64 TeV
+  checks: MSSM top Yukawa at tan beta = 1 up to M_GUT at most 0.871 (limit 3.545); LHC M_g > 2.2 TeV: ok; p -> K+ nubar 1.8e+39 yr (limit 5.9e+33): ok
+
+S2. THE COLOUR-TRIPLET HIGGS MASS M_HC = k M_GUT, NOT FIXED BY ANYTHING HERE
+------------------------------------------------------------------------------
+        k  M_g (TeV)   M_S (GeV)  M_GUT (GeV)  d5 tau (yr)
+     0.01      30.87    2.75e+07     1.31e+16      3.5e+34 ok
+     0.03      16.68    2.95e+07     1.42e+16      4.3e+35 ok
+     0.10       8.56    3.28e+07     1.54e+16      6.9e+36 ok
+     0.30       4.70    3.73e+07     1.67e+16      9.3e+37 ok
+     1.00       2.46    4.54e+07     1.81e+16      1.8e+39 ok
+     3.00       1.38    5.74e+07     1.95e+16      3.0e+40 LHC-excluded
+    10.00   no solution with M_g between 1.1 and 1000 TeV
+
+S3. THE WINO UNTIED FROM THE HIGGSINOS (HEAVIER), M_HC = M_GUT
+------------------------------------------------------------------------------
+  M_W (GeV)  M_g (TeV)   M_S (GeV)  M_GUT (GeV)  d6 tau (yr)
+       1183       2.46    4.54e+07     1.81e+16      1.9e+36 ok
+       2366       5.20    5.23e+07     1.51e+16      9.3e+35 ok
+       5915      14.24    6.71e+07     1.17e+16      3.6e+35 ok
+      11830      30.80    8.37e+07     9.73e+15      1.7e+35 ok
+      23661      67.08    1.06e+08     8.06e+15      8.3e+34 ok
+      59152     189.48    1.49e+08     6.28e+15      3.2e+34 ok
+     118304     417.78    1.94e+08     5.21e+15      1.5e+34 p decay FAIL
+
+S4. THE BAND
+------------------------------------------------------------------------------
+  RESULT: the gluino lies between 2.46 and 189.5 TeV where the LHC and the
+    proton allow, its lightest value with the wino at the Higgsino mass and
+    the colour-triplet Higgs at M_GUT. Fixed throughout: tan(beta) = 1,
+    Higgsino dark matter at 1183 GeV, M_S between 2.8e+07 and 1.5e+08 GeV,
+    M_GUT between 6.3e+15 and 1.8e+16 GeV. Nothing here gives neutrino
+    masses, an axion or the baryon asymmetry: split SUSY with R is a
+    prediction for the gluino, not a complete hypothesis.
+
+PREDICTIONS
+------------------------------------------------------------------------------
+  tan(beta): 1
+      fixed by: R at M_S: lambda(M_S) = (g^2 + g'^2) cos^2(2 beta)/8 = 0
+  Higgsino dark matter: 1183 GeV
+      fixed by: freeze-out (Part AA3)
+  gluino mass (wino at the Higgsino mass, M_HC = M_GUT): 2.46 +- 0.64 TeV
+      fixed by: R's M_S and the two unification conditions
+  gluino mass, the two free masses anywhere allowed: 2.46 to 189.5 TeV
+      fixed by: the same, with the LHC and the proton bounding the colour-triplet and wino masses
+  M_S: 2.8e+07 to 1.5e+08 GeV
+      fixed by: R
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] S1: at the solution unification's M_S and R's agree (to the bisection's tolerance in ln
+    M_g, times the slope) (4.5410e+07 vs 4.5293e+07 GeV)
+  [PASS] S1: at M_S the quartic is on R's wall (|lambda| small against the tree-level scale (g^2 +
+    g'^2)/8) (lambda = -1.7e-05)
+  [PASS] S1: the light states move R's scale below the SM's (the SM alone: lambda = 0 at its
+    instability scale) (SM 6.199e+10 GeV, split 4.529e+07 GeV)
+  [PASS] S1: the MSSM top Yukawa stays perturbative from M_S to M_GUT at tan beta = 1 (largest
+    0.871)
+  [PASS] S2 against S1: the k = 1 row is the central solution (2459.7 vs 2460.0 GeV)
+  [PASS] S3 against S1: the wino-at-the-Higgsino-mass row is the central solution (2459.7 vs 2460.0
+    GeV)
+  [PASS] the split one-loop betas with the gaugino Yukawas off are the SM's lambda and y_t
+  [PASS] the split betas are symmetric under H~u <-> H~d (gu <-> gd, gpu <-> gpd)
+  [PASS] the dark-matter mass is Part AA3's freeze-out
+==============================================================================
+  9/9 checks pass
+==============================================================================
+Elapsed: 3287.8 s
