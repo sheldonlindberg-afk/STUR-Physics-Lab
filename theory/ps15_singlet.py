@@ -534,8 +534,17 @@ def run():
                      "sol": p_["sol"], "rho_need": rho_need, "p": p_,
                      "rho_max": rho_max(ctx, p_) * rho_need if p_["f_a"] else None,
                      "tau": tau_scaled(ref, p_["sol"]), "vacuum": p_["sol"]["M_I"] < ref["mu0"],
-                     "vacuum_band": p_["sol"]["M_I"] < ref["mu0_band"][1]})
+                     "vacuum_band": p_["sol"]["M_I"] < ref["mu0_band"][1],
+                     "at_top": r_star * sol_["M_I"] >= sol_["M_GUT"]})
     out["S5b"] = edge
+    # where the continuation stops at once, the full solver (grid fallback included) confirms a factor 2 lower has no solution
+    tops = []
+    for e in edge:
+        if e["at_top"]:
+            s_ = solve_ps(chain_with(e["heavy"], sol0["M_GUT"] / sol0["M_I"] / 2, m_eta0), ctx.x, start=(sol0["M_I"], sol0["M_GUT"]))
+            tops.append(not s_["consistent"] and s_["miss"] is not None and s_["miss"] > 0)
+    checks.append(("S5b: where no window is reported, the full solver finds no solution at M_Q = M_GUT/2 either",
+                   all(tops), f"({sum(tops)} of {len(tops)})"))
     checks.append(("S5b: every continuation ends on a solved chain (residual < 1e-6)",
                    all(e["sol"]["consistent"] and e["sol"]["residual"] < 1e-6 for e in edge), ""))
     out["elapsed"] = time.time() - t0
@@ -607,13 +616,22 @@ def report(res):
     L.append("    heavy (content, coupling as in S5)  r_Q* = M_Q/M_I  M_I (GeV)  M_GUT (GeV)  tau_p (yr) vacuum  rho_need  rho_max  m_a at rho_need (ueV)  axion")
     for e in res["S5b"]:
         p_, sol_ = e["p"], e["sol"]
-        if not p_["f_a"]:
+        if not p_["f_a"] and not e["at_top"]:
             L.append(f"    {heavy_label(e['heavy']):20s}  {e['r_star']:10.3g}     no solution once the dark matter is shared")
+            continue
+        if e["at_top"]:
+            L.append(f"    {heavy_label(e['heavy']):20s}  none below M_GUT: unification is lost as soon as M_Q < M_GUT")
             continue
         L.append(f"    {heavy_label(e['heavy']):20s}  {e['r_star']:10.3g}     {sol_['M_I']:.2e}   {sol_['M_GUT']:.2e}   {e['tau']:.1e}"
                  f"    {'ok' if e['vacuum'] else ('band' if e['vacuum_band'] else 'NO'):5s}  {e['rho_need']:7.3g}   {e['rho_max']:6.3g}"
                  f"   {p_['m_a_eV'] * 1e6:8.2f}               {p_['frac']:7.3g}")
-    viable = [e for e in res["S5b"] if e["rho_max"] and e["rho_need"] <= e["rho_max"] and e["tau"] > res["limit"] and e["vacuum"]]
+    viable = [e for e in res["S5b"] if not e["at_top"] and e["rho_max"] and e["rho_need"] <= e["rho_max"] and e["tau"] > res["limit"] and e["vacuum"]]
+    top = [e for e in res["S5b"] if e["at_top"]]
+    rest = [e for e in res["S5b"] if not e["at_top"]]
+    L.append(f"  {len(top)} of {len(res['S5b'])} sets lose two-loop unification as soon as the quarks are below M_GUT (no window at all).")
+    if rest:
+        L.append(f"  The other {len(rest)} need M_Q >= {min(e['r_star'] * e['sol']['M_I'] for e in rest):.1e} GeV, rho_need >= "
+                 f"{min(e['rho_need'] for e in rest):.2g} against rho_max <= {max(e['rho_max'] for e in rest if e['rho_max']):.2g}.")
     L.append(f"  Sets with rho_need <= rho_max, the proton above Super-K and M_I < mu_0: {len(viable)} of {len(res['S5b'])}.")
     good = [r for r in res["S5"] if r["passes"]]
     L.append("")
