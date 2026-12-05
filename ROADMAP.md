@@ -385,7 +385,7 @@ Still open, in order:
       H_I/2 pi = 2.6e12 GeV restores PQ during inflation for every rho, so N_DW = 3 or 6 walls form. Heavy PQ quarks
       (Pati-Salam 4, 6, 10, 15, up to three) give N_DW = 1 in 26 sets; at M_I or 4 M_I none unifies at two loops
       (0 of 52, misses 2.55-3.41 in 1/alpha). Moving them up does not help: 17 of 20 contents lose unification as
-      soon as they are below M_GUT, and the other 3 need M_Q >= 2.5e15 GeV, a singlet 4e4 times v_R that overcloses
+      soon as they are below M_GUT, and the other 3 need M_Q >= 2.3e15 GeV, a singlet 4e4 times v_R that overcloses
       (rho_max <= 8.8). Verdict: H1 fails inside PS+15 unless the walls are removed some other way (a bias term,
       which is a new unknown) or by r < 9e-6, which Part AA's plateau (r = 0.003-0.0042) excludes.
 - [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;

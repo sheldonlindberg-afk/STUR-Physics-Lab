@@ -544,7 +544,7 @@ def run():
             s_ = solve_ps(chain_with(e["heavy"], sol0["M_GUT"] / sol0["M_I"] / 2, m_eta0), ctx.x, start=(sol0["M_I"], sol0["M_GUT"]))
             tops.append(not s_["consistent"] and s_["miss"] is not None and s_["miss"] > 0)
     checks.append(("S5b: where no window is reported, the full solver finds no solution at M_Q = M_GUT/2 either",
-                   all(tops), f"({sum(tops)} of {len(tops)})"))
+                   all(tops), f"{sum(tops)} of {len(tops)}"))
     checks.append(("S5b: every continuation ends on a solved chain (residual < 1e-6)",
                    all(e["sol"]["consistent"] and e["sol"]["residual"] < 1e-6 for e in edge), ""))
     out["elapsed"] = time.time() - t0

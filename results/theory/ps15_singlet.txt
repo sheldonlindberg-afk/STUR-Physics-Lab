@@ -1,0 +1,136 @@
+ONE SCALAR, ONE SCALE: PS+15's PQ SINGLET AT ITS B - L SCALE (H1: v_sigma = rho v_R)
+====================================================================================================
+S1. PS+15 at two loops (the unified sim's working point, reproduced)
+  M_I = 5.659e+10 GeV, M_GUT = 1.507e+16 GeV, 1/alpha_GUT = 33.47; v_R = M_I/g_R = 1.18e+11 GeV; inert doublet 573 GeV.
+  The SM vacuum's instability scale (Part L): mu_0 = 6.20e+10 GeV (2.3e+10 to 2.0e+11 for M_t +/- 1 sigma); M_I/mu_0 = 0.91.
+
+S2. The singlet's PQ charge, f_a and m_a under H1 (rho = 1, no heavy quarks)
+  sigma 10 10    q_sigma = 4: f_a = 0.333 v_sigma = 3.94e+10 GeV, m_a = 147 micro-eV, N_DW = 3; misalignment: 0.15 of Omega_c
+  sigma^2 10 10  q_sigma = 2: f_a = 0.167 v_sigma = 1.97e+10 GeV, m_a = 293 micro-eV, N_DW = 6; misalignment: 0.07 of Omega_c
+  (misalignment alone gives all of Omega_c at f_a = 2.02e+11 GeV)
+
+S3. Inflation and PQ restoration
+  Part AA's plateau: r = 0.0030-0.0042, H_I = 1.60e+13-1.35e+13 GeV; H_I/2 pi = 2.6e+12 GeV.
+  PQ restored during inflation for every rho in [1/10, 10]: YES. The axion is then post-inflationary (strings, walls).
+  Keeping it pre-inflationary (walls inflated away) needs H_I/2 pi < v_sigma, i.e. r < 8 v_sigma^2/(A_s M_red^2):
+    rho = 1/10: r < 9.0e-08, rho = 1: r < 9.0e-06, rho = 10: r < 9.0e-04
+    then theta_i is a free unknown: the dark-matter share is a trade, and a measured r above these
+    (LiteBIRD, CMB-S4 reach ~1e-3) closes that route for H1.
+
+S4. Domain walls after inflation: heavy PQ-charged quarks (Pati-Salam 4, 6, 10, 15; up to three; either sign)
+  328 sets over both couplings; N = 0 (no axion) in 18; N_DW counts: 1: 26, 2: 33, 3: 28, 4: 27, 5: 31, 6: 20, 7: 27, 8: 17, 9: 20, 10: 17, 11: 10, 12: 15, 13: 6, 14: 9, 15: 7, 16: 3, 17: 5, 18: 2, 19: 3, 20: 1, 21: 1, 22: 1, 24: 1.
+  N_DW = 1 after SO(10)'s centre: 26 sets.
+
+S5-S6. Every N_DW = 1 set in the running (r_Q = M_Q/M_I), rho = 1, dark matter shared to a fixed point
+  (heavy: '~' = sigma^dagger coupling; '+bar' = vector-like pair; tau_p scaled from the unified sim)
+    coupling        heavy               N  r_Q  M_I (GeV)  M_GUT (GeV) 1/aG   tau_p (yr) vacuum  f_a (GeV)  m_a (ueV) axion  M_eta  rho_max
+    sigma 10 10    6 6                 2    1  no two-loop unification below M_P: misses by 2.89 in 1/alpha at best
+    sigma 10 10    6 6                 2    4  no two-loop unification below M_P: misses by 2.56 in 1/alpha at best
+    sigma 10 10    4+bar 6             2    1  no two-loop unification below M_P: misses by 2.89 in 1/alpha at best
+    sigma 10 10    4+bar 6             2    4  no two-loop unification below M_P: misses by 2.55 in 1/alpha at best
+    sigma 10 10    15                 -2    1  no two-loop unification below M_P: misses by 3.37 in 1/alpha at best; none at one loop
+    sigma 10 10    15                 -2    4  no two-loop unification below M_P: misses by 3.00 in 1/alpha at best
+    sigma 10 10    4+bar 4+bar         2    1  no two-loop unification below M_P: misses by 2.88 in 1/alpha at best
+    sigma 10 10    4+bar 4+bar         2    4  no two-loop unification below M_P: misses by 2.55 in 1/alpha at best
+    sigma^2 10 10  6 15                1    1  no two-loop unification below M_P: misses by 3.37 in 1/alpha at best; none at one loop
+    sigma^2 10 10  6 15                1    4  no two-loop unification below M_P: misses by 3.02 in 1/alpha at best
+    sigma^2 10 10  4+bar 15            1    1  no two-loop unification below M_P: misses by 3.37 in 1/alpha at best; none at one loop
+    sigma^2 10 10  4+bar 15            1    4  no two-loop unification below M_P: misses by 3.02 in 1/alpha at best
+    sigma^2 10 10  6 10+bar           -1    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma^2 10 10  ~6 10+bar           1    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma^2 10 10  6 10+bar           -1    4  no two-loop unification below M_P: misses by 3.05 in 1/alpha at best
+    sigma^2 10 10  ~6 10+bar           1    4  no two-loop unification below M_P: misses by 3.05 in 1/alpha at best
+    sigma 10 10    6 ~6 15            -2    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma 10 10    ~6 ~6 15            2    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma 10 10    6 ~6 15            -2    4  no two-loop unification below M_P: misses by 3.04 in 1/alpha at best
+    sigma 10 10    ~6 ~6 15            2    4  no two-loop unification below M_P: misses by 3.04 in 1/alpha at best
+    sigma^2 10 10  4+bar 10+bar       -1    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma^2 10 10  ~4+bar 10+bar       1    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma^2 10 10  4+bar 10+bar       -1    4  no two-loop unification below M_P: misses by 3.05 in 1/alpha at best
+    sigma^2 10 10  ~4+bar 10+bar       1    4  no two-loop unification below M_P: misses by 3.05 in 1/alpha at best
+    sigma 10 10    4+bar ~6 15        -2    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma 10 10    ~4+bar 6 15        -2    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma 10 10    ~4+bar ~6 15        2    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma 10 10    4+bar ~6 15        -2    4  no two-loop unification below M_P: misses by 3.04 in 1/alpha at best
+    sigma 10 10    ~4+bar 6 15        -2    4  no two-loop unification below M_P: misses by 3.04 in 1/alpha at best
+    sigma 10 10    ~4+bar ~6 15        2    4  no two-loop unification below M_P: misses by 3.04 in 1/alpha at best
+    sigma 10 10    4+bar ~4+bar 15    -2    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma 10 10    ~4+bar ~4+bar 15    2    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma 10 10    4+bar ~4+bar 15    -2    4  no two-loop unification below M_P: misses by 3.04 in 1/alpha at best
+    sigma 10 10    ~4+bar ~4+bar 15    2    4  no two-loop unification below M_P: misses by 3.04 in 1/alpha at best
+    sigma 10 10    ~6 ~6 10+bar       -2    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma 10 10    ~6 ~6 10+bar       -2    4  no two-loop unification below M_P: misses by 3.07 in 1/alpha at best
+    sigma 10 10    ~4+bar ~6 10+bar   -2    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma 10 10    ~4+bar ~6 10+bar   -2    4  no two-loop unification below M_P: misses by 3.07 in 1/alpha at best
+    sigma 10 10    10+bar ~15          2    1  no two-loop unification below M_P: misses by 3.39 in 1/alpha at best; none at one loop
+    sigma 10 10    10+bar ~15          2    4  no two-loop unification below M_P: misses by 3.11 in 1/alpha at best
+    sigma 10 10    ~4+bar ~4+bar 10+bar  -2    1  no two-loop unification below M_P: misses by 3.38 in 1/alpha at best; none at one loop
+    sigma^2 10 10  ~6 15 15           -1    1  no two-loop unification below M_P: misses by 3.39 in 1/alpha at best; none at one loop
+    sigma 10 10    ~4+bar ~4+bar 10+bar  -2    4  no two-loop unification below M_P: misses by 3.07 in 1/alpha at best
+    sigma^2 10 10  ~6 15 15           -1    4  no two-loop unification below M_P: misses by 3.09 in 1/alpha at best
+    sigma^2 10 10  ~4+bar 15 15       -1    1  no two-loop unification below M_P: misses by 3.39 in 1/alpha at best; none at one loop
+    sigma^2 10 10  ~4+bar 15 15       -1    4  no two-loop unification below M_P: misses by 3.09 in 1/alpha at best
+    sigma 10 10    15 15 ~15          -2    1  no two-loop unification below M_P: misses by 3.40 in 1/alpha at best; none at one loop
+    sigma 10 10    15 15 ~15          -2    4  no two-loop unification below M_P: misses by 3.15 in 1/alpha at best
+    sigma 10 10    ~10+bar 15 15       2    1  no two-loop unification below M_P: misses by 3.41 in 1/alpha at best; none at one loop
+    sigma 10 10    ~10+bar 15 15       2    4  no two-loop unification below M_P: misses by 3.19 in 1/alpha at best
+    sigma 10 10    10+bar ~10+bar 15  -2    1  no two-loop unification below M_P: misses by 3.41 in 1/alpha at best; none at one loop
+    sigma 10 10    10+bar ~10+bar 15  -2    4  no two-loop unification below M_P: misses by 3.22 in 1/alpha at best
+
+S5b. How heavy the quarks must be for two-loop unification to return (continuation from M_Q = M_GUT down;
+  the edge is where the warm-started Newton solution is lost),
+  and the singlet that can give them that mass: M_Q = y v_sigma/sqrt2, y <= sqrt(4 pi), so rho >= r_Q* M_I/(sqrt(2 pi) v_R).
+  rho_max: misalignment alone overcloses above it (strings only add). The set survives only if rho_need <= rho_max.
+    heavy (content, coupling as in S5)  r_Q* = M_Q/M_I  M_I (GeV)  M_GUT (GeV)  tau_p (yr) vacuum  rho_need  rho_max  m_a at rho_need (ueV)  axion
+    6 6                      2.2e+05     1.16e+10   5.41e+16   7.4e+37    ok     4.08e+04     8.11       0.01               2.08e+04
+    4+bar 6                 2.19e+05     1.12e+10   5.60e+16   8.4e+37    ok     4.04e+04     8.45       0.01               1.96e+04
+    15                    none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    4+bar 4+bar             2.17e+05     1.07e+10   5.79e+16   9.6e+37    ok       4e+04     8.81       0.01               1.85e+04
+    6 15                  none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    4+bar 15              none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    6 10+bar              none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    6 ~6 15               none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    4+bar 10+bar          none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    4+bar ~6 15           none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    4+bar ~4+bar 15       none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    ~6 ~6 10+bar          none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    ~4+bar ~6 10+bar      none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    10+bar ~15            none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    ~4+bar ~4+bar 10+bar  none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    ~6 15 15              none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    ~4+bar 15 15          none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    15 15 ~15             none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    ~10+bar 15 15         none below M_GUT: unification is lost as soon as M_Q < M_GUT
+    10+bar ~10+bar 15     none below M_GUT: unification is lost as soon as M_Q < M_GUT
+  17 of 20 sets lose two-loop unification as soon as the quarks are below M_GUT (no window at all).
+  The other 3 need M_Q >= 2.3e+15 GeV, rho_need >= 4e+04 against rho_max <= 8.8.
+  Sets with rho_need <= rho_max, the proton above Super-K and M_I < mu_0: 0 of 20.
+
+S7. Verdict
+  Conditions each N_DW = 1 point must meet: M_Z < M_I < M_GUT, tau_p > 2.4e+34 yr (Super-K), M_I < mu_0 (vacuum, T15g), axion floor below Omega_c.
+  Points that meet all four at rho = 1: 0 of 52.
+  Counting: H1 removes one unknown (v_sigma) only if rho is fixed; with rho = 1 it predicts m_a (one number per
+  heavy set), the heavy set itself being a new discrete choice. With rho free it predicts nothing: the band is
+  rho < rho_max. Strings and walls add to the axion density, so 'axion' above is a floor and rho_max a ceiling.
+
+SELF-CHECKS: 19/19 checks pass
+  [PASS] S1: PS+15 at two loops reproduces the unified sim's M_I, M_GUT, 1/alpha_GUT (to 1 %)
+  [PASS] S1: v_R = M_I/g_R reproduces the unified sim's (to 5 %) (1.181e+11)
+  [PASS] S1: the inert doublet's freeze-out mass reproduces Part AA3's (to 0.5 %) (573.1 GeV)
+  [PASS] S1: an empty heavy set entered as a step returns the same chain (to 1e-9)
+  [PASS] S5: the started solver reproduces S.solve_chain on PS+15 (to 1e-6)
+  [PASS] S5: the one-dimensional fallback (no Newton) finds PS+15's own solution (to 1e-5) (5.6590e+10)
+  [PASS] S2: sigma 10 10: f_a/v_sigma and N_DW reproduce Part V2 (0.333, 3) (0.3333, 3)
+  [PASS] S2: sigma 10 10: the identified vacua form a subgroup of Z_2N ([0, 3, 6, 9])
+  [PASS] S2: sigma^2 10 10: f_a/v_sigma and N_DW reproduce Part V2 (0.167, 6) (0.1667, 6)
+  [PASS] S2: sigma^2 10 10: the identified vacua form a subgroup of Z_2N ([0, 6])
+  [PASS] S2: misalignment alone gives all of Omega_c at Part V's f_a = 2.0e11 GeV (to 3 %) (2.023e+11)
+  [PASS] S4: SU(3) index of SU(4)'s 4 from its branching equals its SU(4) index (1/2)
+  [PASS] S4: SU(3) index of SU(4)'s 6 from its branching equals its SU(4) index (1)
+  [PASS] S4: SU(3) index of SU(4)'s 10 from its branching equals its SU(4) index (3)
+  [PASS] S4: SU(3) index of SU(4)'s 15 from its branching equals its SU(4) index (4)
+  [PASS] S6: every fixed point converged
+  [PASS] S5: every N_DW = 1 chain is either solved (residual < 1e-6, M_Z < M_I < M_GUT) or has a computed miss
+  [PASS] S5b: where no window is reported, the full solver finds no solution at M_Q = M_GUT/2 either (17 of 17)
+  [PASS] S5b: every continuation ends on a solved chain (residual < 1e-6)
+Elapsed: 2044.8 s
