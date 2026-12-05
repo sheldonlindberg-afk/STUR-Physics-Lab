@@ -234,30 +234,44 @@ def solve_ps(chain, x, start=None, newton=True):
         t_pl = math.log(S.planck_units()["E_P_GeV"])
 
         def f_of(t_i):
-            def r1(t_g):
-                return residuals([t_i, t_g])[1]
-            lo, hi = t_i + 1e-3, t_pl
-            try:
-                a_, b_ = r1(lo), r1(hi)
-            except (ZeroDivisionError, OverflowError):
+            """(SU(4) mismatch, t_GUT) where 2R first meets 2L above t_i, marching up in half e-folds with every
+            1/alpha > 1 (perturbative) on the way; None if they do not meet perturbatively below M_P."""
+            v = at_mi([t_i, t_i])
+            if min(v) <= 1:
                 return None
-            if a_ * b_ > 0:
-                return None                                      # 2R never meets 2L below M_P
-            for _ in range(48):
-                mid = (lo + hi) / 2
-                if r1(mid) * a_ > 0:
-                    lo = mid
+            t_ = t_i
+            prev = v[2] - v[1] + c_g[2]
+            t_s = t_i + math.log(step[0]) if step else None
+            while t_ < t_pl:
+                t_n = min(t_ + 0.5, t_pl)
+                if t_s is not None and t_ < t_s < t_n:               # the heavy multiplet enters inside this step
+                    v = S._run_inv(v, b1, b2, t_, t_s, loops)
+                    v = S._run_inv(v, [float(q) for q in step[1]], [[float(q) for q in r] for r in step[2]], t_s, t_n, loops)
+                elif t_s is not None and t_ >= t_s:
+                    v = S._run_inv(v, [float(q) for q in step[1]], [[float(q) for q in r] for r in step[2]], t_, t_n, loops)
                 else:
-                    hi = mid
-            t_g = (lo + hi) / 2
-            return residuals([t_i, t_g])[0], t_g
+                    v = S._run_inv(v, b1, b2, t_, t_n, loops)
+                if min(v) <= 1:
+                    return None
+                d = v[2] - v[1] + c_g[2]
+                if prev * d <= 0:
+                    lo, hi = t_, t_n
+                    for _ in range(30):
+                        mid = (lo + hi) / 2
+                        if residuals([t_i, mid])[1] * prev > 0:
+                            lo = mid
+                        else:
+                            hi = mid
+                    t_g = (lo + hi) / 2
+                    return residuals([t_i, t_g])[0], t_g
+                prev, t_ = d, t_n
+            return None
         grid = [t_z + 0.5 + k * (t_pl - t_z - 1) / 48 for k in range(49)]
         vals = [(t_, f_of(t_)) for t_ in grid]
-        vals = [(t_, v_) for t_, v_ in vals if v_ is not None]
         root = None
-        for (ta, va), (tb, vb) in zip(vals, vals[1:]):
-            if va[0] * vb[0] <= 0:
-                for _ in range(48):
+        for (ta, va), (tb, vb) in zip(vals, vals[1:]):             # neighbours only, both perturbative
+            if va is not None and vb is not None and va[0] * vb[0] <= 0:
+                for _ in range(30):
                     tm = (ta + tb) / 2
                     vm = f_of(tm)
                     if vm is None:
@@ -268,6 +282,7 @@ def solve_ps(chain, x, start=None, newton=True):
                         tb, vb = tm, vm
                 root = (ta, va[1])
                 break
+        vals = [(t_, v_) for t_, v_ in vals if v_ is not None]
         if root:
             u = [root[0], root[1]]
             f0 = residuals(u)
