@@ -37,6 +37,11 @@ EXCLUSIONS
       fixed by: the 10 + 126 Yukawa fits at M_I
       tested by: DUNE, Hyper-Kamiokande (reach about 15: DUNE and Hyper-Kamiokande, deg, after about 10 years (1 sigma, at maximal CP violation))
       note: a delta near +90 deg would exclude these fits
+  T15h's GUT spectrum with order-one 210 quartics: 0 of 384 potentials reach M_P
+      spread: each leaves the perturbative range by 1.5e+16-1.9e+16 GeV (1/6-5/6); with the box at M_P, 6320 draws stay perturbative down to M_GUT and none gives the Pati-Salam vacuum
+      fixed by: the 210's one-loop quartic betas (1744 l1^2; 108 g^4 on l3, l4)
+      tested by: consistency (no experiment)
+      note: the Planck-consistent quartics are small; the proton band over them is set by the prior, not computed
 BANDS
   tau(p -> e+ pi0): 5.1e+35 yr (no GUT thresholds)
       spread: 6.9e+34 yr median over the potential's GUT spectrum, 1/6-5/6: 1e+33-2e+36; with the Pati-Salam vacuum the global minimum: 3.2e+33-7.4e+35 (median 7.5e+34); any thresholds |d| <= 1: 5e+32-1e+39
@@ -66,7 +71,7 @@ BANDS
       fixed by: two-loop unification; the heavy spectrum
       tested by: indirectly: proton decay, the Higgs and top masses
 
-  13 entries: 7 fixed by the hypothesis and the measured inputs (predictions, bounds, exclusions), 6 bands that the free couplings fill.
+  14 entries: 8 fixed by the hypothesis and the measured inputs (predictions, bounds, exclusions), 6 bands that the free couplings fill.
   [PASS] every entry was read from an expected output
   [PASS] every computed prediction carries an error or a stated spread
   2/2 checks pass
