@@ -294,16 +294,19 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 - [x] A principle that fixes the inert doublet's lambda_3, lambda_4: tested, and none of the candidates does (theory sim,
       `theory/ps15_inert_theory.py`, expected output in `results/theory/`; one-loop betas for the five quartics derived from
       the general Machacek-Vaughn formula and checked to 1e-12 against the closed forms and, for the SM, its known beta).
-      P0 (bounded below and perturbative from the doublet's mass to M_I): 114 of 359 grid points survive, lambda_2 in
-      0.05-0.2. P1 (criticality lambda_1(M_I) = 0, Part L's principle at PS+15's own scale): the doublet always raises
-      lambda_1(M_I) by at least 0.0094 (the measured mass needs -0.00015), so criticality predicts m_h <= 122.33 GeV, 3.0 sigma
-      below the measured 125.20 at best: excluded with the doublet present. P2 (infrared attraction from M_I to 1 TeV): the
+      P0 (bounded below and perturbative from the doublet's mass to M_I, with lambda_1 = the three-loop lambda_SM plus the
+      doublet's shift): 138 of 359 grid points survive, lambda_2 in 0.05-0.2. P1 (criticality lambda_1(M_I) = 0, Part L's
+      principle at PS+15's own scale): the doublet always raises lambda_1(M_I), by at least +0.00045 (the measured mass
+      needs -0.00015), so criticality predicts m_h <= 125.02 GeV, 0.2 sigma below the measured 125.20 at best (9 of 138
+      points within 1 sigma): allowed, a ceiling rather than a prediction. (First reported as 122.33 GeV, 3.0 sigma, and
+      "excluded": the boundedness test then used the one-loop flow's own lambda_1, see Round 7.) P2 (infrared attraction from M_I to 1 TeV): the
       spreads of lambda_2, 3, 4 do not shrink (0.90, 1.00, 2.00 -> 0.86, 1.45, 1.67): nothing is forgotten. So lambda_3 and
       lambda_4 stay a computed region, not a prediction. Found on the way: the doublet lowers T15g's Higgs bound by
-      at least 2.8 GeV (it raises lambda_1 along the flow), which is not yet folded into the PS+15 Higgs row (new item below).
+      at least 0.1 GeV (it raises lambda_1 along the flow), which is not yet folded into the PS+15 Higgs row (new item below).
 - [x] The doublet's running folded into T15g's Higgs-mass bound (theory sim, one loop above the doublet's mass): the
-      vacuum condition lambda_1(M_I) > 0 now reads m_h >= 122.33 GeV or lower over the 114 allowed points, against 125.16
-      without the doublet, so the measured 125.20 passes by at least 3.0 sigma instead of +0.05. Not yet carried into
+      vacuum condition lambda_1(M_I) > 0 now reads m_h >= 125.02 GeV or lower over the 138 allowed points, against 125.16
+      without the doublet, so the measured 125.20 passes by at least 0.2 sigma instead of +0.05 (first reported as 122.33
+      GeV and 3.0 sigma, from the one-loop boundedness test; see Round 7). Not yet carried into
       Part M2's PS+15 row or the unified sim (those still print the doublet-free bound; one-loop doublet effect only).
 - [x] A principle that fixes PS+15's quartics (lambda_H, lambda_S, lambda_HS; T15g): the full quartic running above M_I is
       built and tested; no principle fixes them, but the region is far smaller than assumed. Theory sim part 2
@@ -322,7 +325,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       inert doublet already excludes criticality (part 1). (Q3) attraction: the M_GUT values of the Delta quartics D2-D5 are
       pinned to 0.05-0.15 whatever the M_I values (the flow up contracts); a downward flow from a small UV box never lands
       in the allowed region (0 of 591), so the UV boundary values are fixed, not the IR ones. lambda_SM(M_I) over the
-      allowed region (w = 0.1): 1/6, 1/2, 5/6 quantiles +0.0084, +0.042, +0.079; 82 % of it clears the bound 0.0094 that the
+      allowed region (w = 0.1): 1/6, 1/2, 5/6 quantiles +0.0084, +0.042, +0.079; 87 % of it clears the bound 0.00045 that the
       inert doublet puts on it. Conclusion: the vacuum's one condition is met by most of the allowed region, nothing fixes a
       point in it, and the principle that would is a statement about the UV boundary at M_GUT (D2-D5 narrow), to be tested
       against SO(10)'s relations among the 126's quartics, which the repository does not have.
@@ -368,7 +371,8 @@ Still open, in order:
 
 ## Round 7: resistance put to work (December 2026)
 
-- [x] R as its own sim (resistance/resistance_principle.py): no hypothesis passes R and every other condition.
+- [x] R as its own sim (resistance/resistance_principle.py): PS+15 with its doublet passes R and every other condition
+      (first reported as "no hypothesis passes": R2's boundedness test used the one-loop lambda_1; see below).
 - [x] R applied to split SUSY (theory/split_susy_resistance.py): tan beta = 1, M_S where lambda = 0, the light
       Higgsinos' and wino's one-loop terms derived from the general formulas (tools/review_split_susy_betas.py).
       Gluino 2.46 +- 0.64 TeV with the colour-triplet Higgs at M_GUT (first quoted as +- 0.42: alpha_s
@@ -404,13 +408,16 @@ Still open, in order:
       betas equal theory/inert_running.py's, closure and H <-> Phi symmetry. The two-loop terms move the smallest
       lambda_1(M_I) by -0.00003 and leave the earliest edge at 8.4e10 GeV: criticality at M_I predicts
       m_h <= 125.04 GeV (0.17 sigma below the measured 125.20).
-- [ ] Open, found by the two items above: theory/ps15_inert_theory.py (P0, P1) and the resistance sim (R2) test the
-      doublet's boundedness on their flow's own lambda_1, whose SM part runs at one loop from the doublet's mass and
-      reaches M_I at -0.00928 (the three-loop lambda_SM is +0.00015). The test therefore keeps only doublets that lift
-      lambda_1 by more than 0.00928, and that cut is their "smallest shift" (+0.0094). With the accurate lambda_1 the
-      smallest shift is +0.0004 and criticality at M_I predicts m_h <= 125.03 GeV (0.18 sigma), not 122.33 (3.0 sigma).
-      Not yet redone: the inert theory sim's P1, T15g's doublet bound (items above), R2's ceiling (122.21 GeV, 3.6 sigma)
-      and the README / index.html sentences that quote it, and the quartics sim's 0.0094.
+- [x] Found by the two items above, and fixed: theory/ps15_inert_theory.py (P0, P1) and the resistance sim (R2) tested
+      the doublet's boundedness on their flow's own lambda_1, whose SM part runs at one loop from the doublet's mass and
+      reaches M_I at -0.00928 (the three-loop lambda_SM is +0.00015). The test therefore kept only doublets that lift
+      lambda_1 by more than 0.00928, and that cut was their "smallest shift" (+0.0094); on its finer grid
+      theory/ps15_mi_boundary.py finds the accurate smallest shift +0.0004 and m_h <= 125.03 GeV (0.18 sigma). Both now test lambda_1 = the
+      three-loop lambda_SM (tabulated along the path) plus the doublet's shift. The inert theory sim: 138 points (was 114),
+      smallest shift +0.00045, criticality m_h <= 125.02 GeV (0.2 sigma; was 122.33, 3.0 sigma), and T15g's doublet bound
+      with it; the old test's numbers are kept in its report. R2: 473 points (was 447), smallest shift +0.0005, ceiling
+      125.01 GeV, the measured mass +0.2 sigma above (was 122.21, 3.6 sigma), so PS+15 passes R. The quartics sim reads the
+      doublet's smallest shift from the inert theory sim's output instead of quoting 0.0094.
 - [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
       Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
 
@@ -532,12 +539,13 @@ the Higgs vacuum sits exactly on the edge of stability, lambda_low(threshold) = 
 L's at M_P). It predicts m_h for every hypothesis from its own threshold: SM to M_P 128.34 GeV (+3.3 sigma), minimal SUSY
 SU(5) at M_S 81.99 GeV (-13.1 sigma; it would also need tan beta = 1), PS 125.60, PS+D 127.38, LR 123.36, LR+D 124.86
 and PS+15 without its doublet 125.15 GeV (-0.05 sigma). The chains that pass fail elsewhere in Part U; PS+15, the one
-that fails nothing else, fails it once its dark-matter doublet runs (over 447 allowed coupling points the doublet raises
-lambda_1(M_I) by at least 0.0094, so m_h <= 122.21 GeV, +3.6 sigma). So no hypothesis passes it and every other
-condition. Look-elsewhere: a threshold drawn uniformly in ln mu between M_t and M_P lands as close as doublet-free PS+15
+that fails nothing else, passes it with its dark-matter doublet running too (over 473 allowed coupling points the
+doublet raises lambda_1(M_I) by at least 0.0005, so m_h <= 125.01 GeV, the measured mass +0.2 sigma above; first
+reported as 122.21 GeV, +3.6 sigma, from a boundedness test on the one-loop lambda_1). So PS+15 passes it and every
+other condition. Look-elsewhere: a threshold drawn uniformly in ln mu between M_t and M_P lands as close as doublet-free PS+15
 with probability 0.005, the best of seven such draws with 0.04; a third of the ln mu range lies within 3 sigma, because
-the SM's lambda is flat above ~1e10 GeV. The principle fixes one number and does not fix it in the complete survivor:
-it stays in D.*
+the SM's lambda is flat above ~1e10 GeV. In the complete survivor the principle gives a ceiling, not a number (the
+doublet's couplings are free), and the look-elsewhere odds make the match a coincidence to watch: it stays in D.*
 
 ## Audit fixes (December 2026)
 Found by re-running every sim in full and reading the documents against the expected outputs. The numbers they quote had

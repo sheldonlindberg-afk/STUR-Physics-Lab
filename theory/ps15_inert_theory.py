@@ -9,7 +9,11 @@ tools/review_idm_betas.py. M_I is read from the unified sim's expected output (P
 
     P0  none: the allowed region. The doublet's potential must be bounded below at every scale from its mass to M_I
         (lambda_1, lambda_2 > 0, lambda_3 > -2 sqrt(lambda_1 lambda_2), lambda_3 + lambda_4 - |lambda_5| > the same)
-        and the couplings must stay perturbative (|lambda| < 4 pi).
+        and the couplings must stay perturbative (|lambda| < 4 pi). lambda_1 there is the SM's three-loop lambda (Part L)
+        plus the doublet's one-loop shift, the difference of the two flows from the doublet's mass. The flow's own
+        lambda_1 would not do: its SM part runs at one loop from the doublet's mass and reaches M_I near -0.009, against
+        the three-loop +0.00015, and a test on it keeps only doublets whose shift exceeds that gap (the report gives
+        that old test's numbers too).
     P1  criticality: lambda_1 = 0 at M_I (Part L's principle applied at PS+15's own scale). The doublet's quartics
         feed lambda_1's running, so the Higgs mass the principle predicts becomes a function of (lambda_2, 3, 4);
         the points that reproduce the measured m_h are the ones the principle allows.
@@ -84,15 +88,38 @@ def relic_mass(l3, l4):
     return S.dm_relic_mass(S.PS15_DM, om, q)["M_GeV"]
 
 
-def shift_at_mi(sm_state_at_M, m_phi, m_i, l2, l3, l4):
-    """lambda_1(M_I) with the doublet minus lambda_1(M_I) without it, one loop each from the doublet's mass; and whether
-    the flow stays bounded below and perturbative."""
+def sm_lambda_path(full, big_mt, m_i, steps, per_efold=8):
+    """lambda_SM(mu) at three loops (Part L) from M_t to M_I, tabulated every 1/per_efold of an e-fold, linear between."""
+    t0, dt = math.log(big_mt), 1 / per_efold
+    n = int((math.log(m_i) - t0) / dt) + 2
+    st, lam = list(full), []
+    for k in range(n):
+        if k:
+            st = S.run_sm(st, math.exp(t0 + (k - 1) * dt), math.exp(t0 + k * dt), 3, steps)
+        lam.append(st[6])
+
+    def at(t):
+        x = min(max((t - t0) / dt, 0.0), n - 1.0)
+        j = min(int(x), n - 2)
+        return lam[j] + (x - j) * (lam[j + 1] - lam[j])
+    return at
+
+
+def _bounded(l):
+    return stable(l) and max(abs(x) for x in l) < 4 * math.pi
+
+
+def shift_at_mi(sm_state_at_M, m_phi, m_i, l2, l3, l4, lam_sm):
+    """lambda_1(M_I) with the doublet minus lambda_1(M_I) without it, one loop each from the doublet's mass; whether the
+    potential stays bounded below and perturbative to M_I with lambda_1 = lambda_SM (three loops) + that shift; and the
+    old test's answer, on the flow's own lambda_1."""
     t0, t1 = math.log(m_phi), math.log(m_i)
     st = list(sm_state_at_M[:4]) + [sm_state_at_M[6], l2, l3, l4, 0.0]
     with_i, path = integrate(st, t0, t1, True)
-    sm_only, _ = integrate(st, t0, t1, False)
-    ok = all(stable(p[4:9]) for _, p in path) and all(max(abs(x) for x in p[4:9]) < 4 * math.pi for _, p in path)
-    return (with_i[4] - sm_only[4] if ok else math.nan), ok, with_i
+    sm_only, sm_path = integrate(st, t0, t1, False)
+    ok = all(_bounded([lam_sm(t) + p[4] - q[4]] + p[5:9]) for (t, p), (_, q) in zip(path, sm_path))
+    old = all(_bounded(p[4:9]) for _, p in path)
+    return with_i[4] - sm_only[4], ok, old, with_i, sm_only
 
 
 GRID = (-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.5, 1.0)   # inside the repo's perturbative box |lambda| <= potential_lambda_max
@@ -123,6 +150,8 @@ def main():
     st0 = [full[0], full[1], full[2], full[3], full[6], 0, 0, 0, 0]
     e, _ = integrate(st0, math.log(big_mt), math.log(m_i), False)
     out["engine_dev"] = max(abs(e[k] / s7[k] - 1) for k in (0, 1, 2, 3))
+    lam_sm = sm_lambda_path(full, big_mt, m_i, steps)
+    out["path_dev"] = abs(lam_sm(math.log(m_i)) - lam_mi[1]) / full[6]
     # P0 / P1 over the box
     rows = []
     for l2 in LAM2:
@@ -135,14 +164,20 @@ def main():
                 if not (l3 + l4) / 2 > -math.sqrt(0.13 * l2) or (l3 / 2) <= -math.sqrt(0.13 * l2):
                     continue                                          # T15i's floor on the portal couplings
                 st_m = S.run_sm(full, big_mt, m_phi, 3, steps)
-                d, ok, fin = shift_at_mi(st_m, m_phi, m_i, l2, l3, l4)
-                rows.append({"l2": l2, "l3": l3, "l4": l4, "M": m_phi, "dlam": d, "ok": ok,
-                             "bound": interp_bound(ms, lam_mi, -d) if ok else math.nan, "l2_MI": fin[5]})
+                d, ok, old, fin, sm_fin = shift_at_mi(st_m, m_phi, m_i, l2, l3, l4, lam_sm)
+                rows.append({"l2": l2, "l3": l3, "l4": l4, "M": m_phi, "dlam": d, "ok": ok, "old": old,
+                             "bound": interp_bound(ms, lam_mi, -d), "l2_MI": fin[5], "l1_loop_MI": sm_fin[4]})
     out["rows"] = rows
     out["slope"] = (lam_mi[2] - lam_mi[0]) / (ms[2] - ms[0])
     good = [r for r in rows if r["ok"]]
     out["n"], out["n_ok"] = len(rows), len(good)
     out["pulls"] = [(mh - r["bound"]) / sig_b for r in good]
+    old = [r for r in rows if r["old"]]
+    out["n_old"] = len(old)
+    o_min = min(old, key=lambda r: r["dlam"])
+    out["old_shift"] = o_min["dlam"]
+    out["old_bound"] = max(r["bound"] for r in old)
+    out["l1_loop_MI"] = o_min["l1_loop_MI"]       # the flow's own lambda_1 at M_I without the doublet, at that point
     # P2: the flow from M_I down to 1 TeV from the corners of the box
     g_mi = S.run_sm(full, big_mt, m_i, 3, steps)
     base = [g_mi[0], g_mi[1], g_mi[2], g_mi[3], max(lam_mi[1], 1e-6)]
@@ -174,7 +209,8 @@ def report(o):
     w.append(f"  M_I = {o['M_I']:.3e} GeV (unified sim); the one-loop engine without the doublet follows the repository's one-loop SM running to M_I to {o['engine_dev']:.1e}.")
     w.append(f"  SM bound at M_I (Part T15g): m_h >= {o['b_sm']:.2f} GeV (lambda_SM(M_I) = {o['lambda_SM_MI']:+.5f}); measured {o['m_h']:.2f}, error {o['sigma']:.2f}.")
     w.append(f"  P0. {o['n_ok']} of {o['n']} grid points (lambda_2 in {LAM2}, lambda_3, lambda_4 on {GRID}, lambda_5 = 0,")
-    w.append("      M from the relic density) keep the potential bounded below and perturbative from the doublet's mass to M_I. What is left:")
+    w.append("      M from the relic density) keep the potential bounded below and perturbative from the doublet's mass to M_I, with lambda_1 =")
+    w.append("      lambda_SM (three loops) + the doublet's shift. What is left:")
     for nm, k in (("lambda_2", "l2"), ("lambda_3", "l3"), ("lambda_4", "l4"), ("M_phi (GeV)", "M")):
         w.append(f"        {nm}: {min(r[k] for r in good):.3g} to {max(r[k] for r in good):.3g}")
     w.append(f"  P1. d lambda_SM(M_I)/d m_h = {o['slope']:.5f} per GeV: lambda_1(M_I) = 0 at the measured m_h needs the doublet to shift it by {-o['lambda_SM_MI']:+.5f}.")
@@ -189,6 +225,9 @@ def report(o):
     w.append(f"      Without it: m_h >= {o['b_sm']:.2f} GeV, the measured {mh_:.2f} passing by {(mh_ - o['b_sm']) / o['sigma']:+.2f} sigma.")
     w.append(f"      With it: m_h >= {max(bd):.2f} GeV or lower over the {len(good)} allowed points (the bound moves down by at least {o['b_sm'] - max(bd):.1f} GeV): the measured mass passes by at least {(mh_ - max(bd)) / o['sigma']:.1f} sigma.")
     w.append(f"      The other {o['n'] - len(good)} grid points fail already: the flow leaves the stable, perturbative region before M_I.")
+    w.append(f"  The old test (boundedness on the one-loop flow's own lambda_1, which without the doublet reaches M_I at {o['l1_loop_MI']:+.5f}")
+    w.append(f"      at its smallest-shift point, instead of {o['lambda_SM_MI']:+.5f}) keeps {o['n_old']} points, with smallest shift +{o['old_shift']:.5f} and m_h <= {o['old_bound']:.2f} GeV:")
+    w.append(f"      it drops every doublet whose shift is below the gap, so its bound was the gap's, not the doublet's.")
     w.append("  P2. Flow from M_I down to 1 TeV from the stable starting points (lambda_2, lambda_3, lambda_4):")
     for s_, e_ in zip(o["p2_start"], o["p2_end"]):
         w.append("      " + ", ".join(f"{v:+.2f}" for v in s_) + "  ->  " + ", ".join(f"{v:+.3f}" for v in e_))
@@ -197,7 +236,12 @@ def report(o):
         a1 = [e_[k] for e_ in o["p2_end"]]
         w.append(f"      {nm}: spread {max(a0) - min(a0):.2f} at M_I -> {max(a1) - min(a1):.2f} at 1 TeV")
     checks = [("the one-loop engine without the doublet follows the repository's SM running (< 1e-3)", o["engine_dev"] < 1e-3),
+              ("the tabulated three-loop lambda_SM path meets lambda_SM(M_I) (< 1e-3 of lambda(M_t))", o["path_dev"] < 1e-3),
               ("the doublet only raises lambda_1(M_I)", all(d > 0 for d in sh)),
+              ("the old test's smallest shift sits just above the gap -lambda_1loop(M_I) (within 0.002)",
+               0 < o["old_shift"] + o["l1_loop_MI"] < 0.002),
+              ("the old test's points all pass the accurate test", o["n_ok"] >= o["n_old"]
+               and all(r["ok"] for r in o["rows"] if r["old"])),
               ("the grid keeps a non-empty allowed region", len(good) > 0)]
     w.append("")
     for nm, ok in checks:

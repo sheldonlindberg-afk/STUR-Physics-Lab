@@ -3,21 +3,25 @@ THEORY SIM: PRINCIPLES FOR THE INERT DOUBLET'S QUARTICS (PS+15)
 ==============================================================================
   M_I = 5.660e+10 GeV (unified sim); the one-loop engine without the doublet follows the repository's one-loop SM running to M_I to 4.5e-05.
   SM bound at M_I (Part T15g): m_h >= 125.16 GeV (lambda_SM(M_I) = +0.00015); measured 125.20, error 0.96.
-  P0. 114 of 359 grid points (lambda_2 in (0.05, 0.1, 0.2, 0.5, 1.0), lambda_3, lambda_4 on (-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.5, 1.0), lambda_5 = 0,
-      M from the relic density) keep the potential bounded below and perturbative from the doublet's mass to M_I. What is left:
+  P0. 138 of 359 grid points (lambda_2 in (0.05, 0.1, 0.2, 0.5, 1.0), lambda_3, lambda_4 on (-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.5, 1.0), lambda_5 = 0,
+      M from the relic density) keep the potential bounded below and perturbative from the doublet's mass to M_I, with lambda_1 =
+      lambda_SM (three loops) + the doublet's shift. What is left:
         lambda_2: 0.05 to 0.2
         lambda_3: -0.2 to 1
         lambda_4: -0.3 to 1
-        M_phi (GeV): 645 to 1.95e+03
+        M_phi (GeV): 573 to 1.95e+03
   P1. d lambda_SM(M_I)/d m_h = 0.00333 per GeV: lambda_1(M_I) = 0 at the measured m_h needs the doublet to shift it by -0.00015.
-      The doublet shifts lambda_1(M_I) by +0.00942 to +4.02052 over the allowed points: always upward (its quartics enter
+      The doublet shifts lambda_1(M_I) by +0.00045 to +4.02052 over the allowed points: always upward (its quartics enter
       beta_lambda_1 squared, and the gauge loops drive lambda_3 up even from zero).
-      Criticality then predicts m_h <= 122.33 GeV (the best case, the smallest shift; the SM's 125.16 without the doublet); measured 125.20.
-      Within 1 sigma (0.96 GeV) of the measured mass: 0 of 114 points; within 2 sigma: 0; the closest is 3.0 sigma away.
+      Criticality then predicts m_h <= 125.02 GeV (the best case, the smallest shift; the SM's 125.16 without the doublet); measured 125.20.
+      Within 1 sigma (0.96 GeV) of the measured mass: 9 of 138 points; within 2 sigma: 14; the closest is 0.2 sigma away.
   PS+15's Higgs row with the doublet: the vacuum needs lambda_1(M_I) > 0 (T15g's one-sided test, now with the doublet's running).
       Without it: m_h >= 125.16 GeV, the measured 125.20 passing by +0.05 sigma.
-      With it: m_h >= 122.33 GeV or lower over the 114 allowed points (the bound moves down by at least 2.8 GeV): the measured mass passes by at least 3.0 sigma.
-      The other 245 grid points fail already: the flow leaves the stable, perturbative region before M_I.
+      With it: m_h >= 125.02 GeV or lower over the 138 allowed points (the bound moves down by at least 0.1 GeV): the measured mass passes by at least 0.2 sigma.
+      The other 221 grid points fail already: the flow leaves the stable, perturbative region before M_I.
+  The old test (boundedness on the one-loop flow's own lambda_1, which without the doublet reaches M_I at -0.00928
+      at its smallest-shift point, instead of +0.00015) keeps 114 points, with smallest shift +0.00942 and m_h <= 122.33 GeV:
+      it drops every doublet whose shift is below the gap, so its bound was the gap's, not the doublet's.
   P2. Flow from M_I down to 1 TeV from the stable starting points (lambda_2, lambda_3, lambda_4):
       +0.10, +0.00, +0.00  ->  +0.093, -0.024, -0.018
       +0.10, +0.00, +0.50  ->  +0.073, -0.098, +0.442
@@ -60,7 +64,10 @@ THEORY SIM: PRINCIPLES FOR THE INERT DOUBLET'S QUARTICS (PS+15)
       lambda_4: spread 2.00 at M_I -> 1.67 at 1 TeV
 
   [PASS] the one-loop engine without the doublet follows the repository's SM running (< 1e-3)
+  [PASS] the tabulated three-loop lambda_SM path meets lambda_SM(M_I) (< 1e-3 of lambda(M_t))
   [PASS] the doublet only raises lambda_1(M_I)
+  [PASS] the old test's smallest shift sits just above the gap -lambda_1loop(M_I) (within 0.002)
+  [PASS] the old test's points all pass the accurate test
   [PASS] the grid keeps a non-empty allowed region
-  3/3 checks pass
-Elapsed: 110.9 s
+  6/6 checks pass
+Elapsed: 128.3 s

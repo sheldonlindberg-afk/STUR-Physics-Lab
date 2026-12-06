@@ -138,10 +138,11 @@ def edge_scan(crit, mh, mt, m_i, ceiling, l2s, l34s, flows=None):
 def inert_refs():
     with open(os.path.join(ROOT, "results", "theory", "ps15_inert_theory.txt"), encoding="utf-8") as fh:
         flat = re.sub(r"\s+", " ", fh.read())
-    return {"p1_shift": float(re.search(r"shifts lambda_1\(M_I\) by \+([0-9.]+) to", flat).group(1)),
+    old = re.search(r"The old test .*? keeps \d+ points, with smallest shift \+([0-9.]+) and m_h <= ([0-9.]+) GeV", flat)
+    return {"p1_shift": float(old.group(1)),
             "slope": float(re.search(r"d lambda_SM\(M_I\)/d m_h = ([0-9.]+) per GeV", flat).group(1)),
             "sigma": float(re.search(r"measured [0-9.]+, error ([0-9]+\.[0-9]+)", flat).group(1)),
-            "p1_bound": float(re.search(r"Criticality then predicts m_h <= ([0-9.]+) GeV", flat).group(1))}
+            "p1_bound": float(old.group(2))}
 
 
 def run(flows=None, sigmas=MT_SIGMAS):

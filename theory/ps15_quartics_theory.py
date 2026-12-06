@@ -37,6 +37,14 @@ import ps_fields as F  # noqa: E402
 import ps_quartics as P  # noqa: E402
 import quartic_engine as Q  # noqa: E402
 
+
+def inert_shift():
+    """The inert doublet's smallest shift of lambda_1(M_I), from theory/ps15_inert_theory.py's expected output (its
+    boundedness test on lambda_SM at three loops plus the shift)."""
+    with open(os.path.join(ROOT, "results", "theory", "ps15_inert_theory.txt"), encoding="utf-8") as fh:
+        flat = re.sub(r"\s+", " ", fh.read())
+    return float(re.search(r"The doublet shifts lambda_1\(M_I\) by \+([0-9.]+) to", flat).group(1))
+
 K16 = 16 * math.pi ** 2
 
 
@@ -169,7 +177,8 @@ def main():
     lam_sm_mi = [x for x in lam_sm_mi if math.isfinite(x)]
     o["lam_sm_quantiles"] = [float(np.quantile(lam_sm_mi, q)) for q in (1 / 6, 1 / 2, 5 / 6)]
     o["lam_sm_n"] = len(lam_sm_mi)
-    o["lam_sm_frac_above"] = float(np.mean(np.array(lam_sm_mi) >= 0.0094))
+    o["inert_shift"] = inert_shift()
+    o["lam_sm_frac_above"] = float(np.mean(np.array(lam_sm_mi) >= o["inert_shift"]))
     o["move_up"] = np.median(np.abs(np.array([k[1] - k[0] for k in keep])), axis=0).tolist()
     # Q1: zeros at M_GUT run down
     l, ok, at = fl.run(np.zeros(7), t_g, t_i, 400, None, 4 * math.pi)
@@ -226,7 +235,7 @@ def report(o):
     for wd, n, ok in o["q0"]:
         w.append(f"        w = {wd:<4}: {ok} of {n} stay so up to M_GUT")
     w.append(f"      Over w = 0.1, lambda_SM(M_I) = lambda_H - lambda_HS^2/(4 lambda_S) (1/6, 1/2, 5/6 quantiles): "
-             + ", ".join(f"{x:+.4f}" for x in o["lam_sm_quantiles"]) + f"; {100 * o['lam_sm_frac_above']:.0f} % of the region has lambda_SM(M_I) >= 0.0094 (the bound the inert doublet puts on it, theory sim part 1); the median shift of a coupling between M_I and M_GUT is {max(o['move_up']):.3f} at most.")
+             + ", ".join(f"{x:+.4f}" for x in o["lam_sm_quantiles"]) + f"; {100 * o['lam_sm_frac_above']:.0f} % of the region has lambda_SM(M_I) >= {o['inert_shift']:.5f} (the bound the inert doublet puts on it: its smallest shift of lambda_1(M_I), theory sim part 1); the median shift of a coupling between M_I and M_GUT is {max(o['move_up']):.3f} at most.")
     q1 = o["q1"]
     w.append(f"  Q1. All quartics zero at M_GUT: running down, " + ("they stay finite and bounded to M_I" if q1["ok"] else f"the flow fails (runaway or instability) at {q1['scale']:.2e} GeV, above M_I = {o['M_I']:.2e}") + ".")
     q2 = o["q2"]

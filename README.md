@@ -1208,12 +1208,14 @@ Built like the unified sim, by [`tools/build_resistance.py`](tools/build_resista
 ([`tests/test_resistance.py`](tests/test_resistance.py)).
 * *R1.* Each hypothesis's own threshold gives its Higgs mass: SM to M_P 128.34 GeV (+3.3σ), minimal SUSY SU(5) at M_S
   82.0 GeV (−13σ), Pati–Salam 125.60, left-right 123.36, left-right + D 124.86, PS+15 125.15 GeV (measured 125.20 ± 0.11).
-* *R2.* PS+15's dark matter, the inert doublet, runs with the Higgs and always raises λ(M_I) (by at least 0.0094 over
-  447 allowed coupling points), so R caps m_h at 122.21 GeV: the measured mass is 3.6σ above.
+* *R2.* PS+15's dark matter, the inert doublet, runs with the Higgs and always raises λ(M_I) (by at least 0.0005 over
+  473 allowed coupling points, with boundedness tested on the three-loop λ_SM plus the doublet's shift), so R caps m_h at
+  125.01 GeV: the measured mass is 0.2σ above, inside the errors.
 * *R3.* Look-elsewhere: the SM's λ is so flat above ~10¹⁰ GeV that a third of the ln μ range gives m_h within 3σ. A
   random threshold matches as well as doublet-free PS+15 with probability 0.005, the best of seven with 0.04.
-* *R4.* The chains R accepts fail elsewhere in Part U; PS+15, which fails nothing else, fails R. **No hypothesis passes
-  R and every other condition**: a clean negative result, and a coincidence to watch.
+* *R4.* The other chains R accepts fail elsewhere in Part U; PS+15, which fails nothing else, passes R with its doublet.
+  **PS+15 passes R and every other condition**, and R turns its Higgs row into a prediction (a ceiling, since the
+  doublet's couplings are free); given R3's look-elsewhere numbers, a coincidence to watch rather than evidence.
 
 13 self-checks. Expected output: [results/resistance/resistance_principle.txt](results/resistance/resistance_principle.txt).
 

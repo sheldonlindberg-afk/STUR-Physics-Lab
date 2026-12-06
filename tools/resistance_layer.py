@@ -203,20 +203,56 @@ def inert_stable(l: Sequence[float]) -> bool:
 
 
 def inert_integrate(state: Sequence[float], t0: float, t1: float, with_doublet: bool) -> Tuple[List[float], bool]:
-    """RK4 in ln mu; also whether the potential stays bounded below and perturbative all the way."""
+    """RK4 in ln mu (the doublet's one-loop running, or the SM's alone)."""
     n = max(int(abs(t1 - t0) * num("resistance_inert_steps")), 4)
     h = (t1 - t0) / n
     s = list(state)
-    ok = inert_stable(s[4:9]) or not with_doublet
     for _ in range(n):
-        if with_doublet and not inert_stable(s[4:9]):
-            return s, False
-        k1 = inert_rge(s, with_doublet)
-        k2 = inert_rge([a + h / 2 * b for a, b in zip(s, k1)], with_doublet)
-        k3 = inert_rge([a + h / 2 * b for a, b in zip(s, k2)], with_doublet)
-        k4 = inert_rge([a + h * b for a, b in zip(s, k3)], with_doublet)
-        s = [a + h / 6 * (b + 2 * c + 2 * d_ + e) for a, b, c, d_, e in zip(s, k1, k2, k3, k4)]
-    return s, ok and (inert_stable(s[4:9]) or not with_doublet)
+        s = _inert_step(s, h, with_doublet)
+    return s, True
+
+
+def _inert_step(s: Sequence[float], h: float, with_doublet: bool) -> List[float]:
+    k1 = inert_rge(s, with_doublet)
+    k2 = inert_rge([a + h / 2 * b for a, b in zip(s, k1)], with_doublet)
+    k3 = inert_rge([a + h / 2 * b for a, b in zip(s, k2)], with_doublet)
+    k4 = inert_rge([a + h * b for a, b in zip(s, k3)], with_doublet)
+    return [a + h / 6 * (b + 2 * c + 2 * d_ + e) for a, b, c, d_, e in zip(s, k1, k2, k3, k4)]
+
+
+def inert_pair(state: Sequence[float], t0: float, t1: float, lam_sm: Callable[[float], float]
+               ) -> Tuple[List[float], List[float], bool]:
+    """The two flows, SM + doublet and SM alone, side by side from the doublet's mass; and whether the potential stays
+    bounded below and perturbative all the way, tested on lambda_1 = lambda_SM (three loops, measured m_h) + the
+    doublet's shift (the difference of the two flows), not on the one-loop flow's own lambda_1, which runs low by
+    about 0.009 at M_I and would drop every doublet with a smaller shift."""
+    n = max(int(abs(t1 - t0) * num("resistance_inert_steps")), 4)
+    h = (t1 - t0) / n
+    sw, so = list(state), list(state)
+    for k_ in range(n + 1):
+        if not inert_stable([lam_sm(t0 + k_ * h) + sw[4] - so[4]] + sw[5:9]):
+            return sw, so, False
+        if k_ < n:
+            sw, so = _inert_step(sw, h, True), _inert_step(so, h, False)
+    return sw, so, True
+
+
+def _sm_lambda_path(full: Sequence[float], big_mt: float, mu1: float, steps: int) -> Callable[[float], float]:
+    """lambda_SM(mu) at three loops from M_t to mu1, tabulated at the doublet's own step spacing in ln mu and linear
+    in between."""
+    t0, dt = math.log(big_mt), 1 / num("resistance_inert_steps")
+    n = int((math.log(mu1) - t0) / dt) + 2
+    st, lam = list(full), []
+    for k_ in range(n):
+        if k_:
+            st = run_sm(st, math.exp(t0 + (k_ - 1) * dt), math.exp(t0 + k_ * dt), 3, steps)
+        lam.append(st[6])
+
+    def at(t: float) -> float:
+        x = min(max((t - t0) / dt, 0.0), n - 1.0)
+        j = min(int(x), n - 2)
+        return lam[j] + (x - j) * (lam[j + 1] - lam[j])
+    return at
 
 
 def _invert_table(table: Sequence[Tuple[float, float]], target: float) -> float:
@@ -247,6 +283,7 @@ def resistance_doublet(crit: Dict[str, Any], higgs: Dict[str, Any], thr: Dict[st
     l2_grid = [lam_max / 2 ** k_ for k_ in range(int(num("resistance_l2_halvings")))]
     omega = _comparison("Omega_c_h2")[0]
     pts = [(l2, l3, l4) for l2 in l2_grid for l3 in q_grid for l4 in q_grid]
+    lam_path = _sm_lambda_path(full, big_mt, m_i, steps)
 
     def one(i: int) -> Dict[str, Any] | None:
         l2, l3, l4 = pts[i]
@@ -258,8 +295,7 @@ def resistance_doublet(crit: Dict[str, Any], higgs: Dict[str, Any], thr: Dict[st
         st_m = run_sm(full, big_mt, m_phi, 3, steps)
         st = list(st_m[:4]) + [st_m[6], l2, l3, l4, 0.0]
         t0, t1 = math.log(m_phi), math.log(m_i)
-        with_d, ok = inert_integrate(st, t0, t1, True)
-        without, _ = inert_integrate(st, t0, t1, False)
+        with_d, without, ok = inert_pair(st, t0, t1, lam_path)
         d_ = with_d[4] - without[4]
         return {"l2": l2, "l3": l3, "l4": l4, "M": m_phi, "ok": ok, "dlam": d_,
                 "bound": _invert_table(table, -d_) if ok else math.nan}
@@ -270,10 +306,12 @@ def resistance_doublet(crit: Dict[str, Any], higgs: Dict[str, Any], thr: Dict[st
     e_, _ = inert_integrate([full[0], full[1], full[2], full[3], full[6], 0, 0, 0, 0], math.log(big_mt), math.log(m_i), False)
     engine = max(abs(e_[k_] / s7[k_] - 1) for k_ in range(4))
     engine_lam = abs(e_[4] - s7[6]) / full[6]                  # lambda too, against its size at M_t (it nearly vanishes at M_I)
+    path_dev = abs(lam_path(math.log(m_i)) - table[0][1]) / full[6]    # the tabulated path against R's own table at M_I
     ceiling = max(r_["bound"] for r_ in good) if good else math.nan
     best = max(good, key=lambda r_: r_["bound"]) if good else None
     return {"M_I": m_i, "table": table, "lambda_SM_MI": table[0][1], "rows": rows, "n": len(pts), "n_tried": len(rows),
             "n_ok": len(good), "ceiling": ceiling, "best": best, "engine_dev": engine, "engine_lam": engine_lam,
+            "path_dev": path_dev, "lambda_1loop_MI": e_[4],
             "bound_no_doublet": _invert_table(table, 0.0),
             "dlam_range": (min(r_["dlam"] for r_ in good), max(r_["dlam"] for r_ in good)) if good else None}
 
@@ -369,6 +407,8 @@ def self_checks_resistance(res: Dict[str, Any], steps: int) -> List[Tuple[str, b
     add("R2: the doublet's one-loop engine without the doublet follows the repository's one-loop SM running to M_I"
         " (gauge, top and the Higgs quartic)", max(d["engine_dev"], d["engine_lam"]) < num("resistance_engine_tol"),
         f"couplings {d['engine_dev']:.1e}, lambda {d['engine_lam']:.1e} of lambda(M_t)")
+    add("R2: the tabulated three-loop lambda_SM path the boundedness test uses meets R's own table at M_I",
+        d["path_dev"] < num("resistance_engine_tol"), f"{d['path_dev']:.1e} of lambda(M_t)")
     add("R2: the doublet only raises lambda_1(M_I), so R gives a ceiling", d["n_ok"] > 0 and d["dlam_range"][0] > 0,
         f"shift {d['dlam_range'][0]:+.4f} to {d['dlam_range'][1]:+.4f}" if d["dlam_range"] else "no allowed point")
     curve = [m_ for _, m_ in sc["curve"]]
@@ -455,7 +495,9 @@ def report(res: Dict[str, Any]) -> str:
     w(_wrap(f"The doublet (mass from its freeze-out at each coupling point) runs with the Higgs from its mass to M_I. Of "
             f"{d['n']} grid points (lambda_2 = {', '.join(f'{v_:g}' for v_ in sorted({r_['l2'] for r_ in d['rows']}))}; "
             f"lambda_3, lambda_4 over the box; lambda_5 = 0), {d['n_tried']} are bounded below at the doublet's mass and "
-            f"{d['n_ok']} stay bounded below and perturbative to M_I.", 2))
+            f"{d['n_ok']} stay bounded below and perturbative to M_I (lambda_1 taken as lambda_SM at three loops plus the "
+            f"doublet's shift; the one-loop flow's own lambda_1 reaches M_I at {d['lambda_1loop_MI']:+.5f} without the doublet "
+            "and would drop every doublet with a smaller shift).", 2))
     if d["dlam_range"]:
         b_ = d["best"]
         w(_wrap(f"Over those the doublet shifts lambda_1(M_I) by {d['dlam_range'][0]:+.4f} to {d['dlam_range'][1]:+.4f}, "

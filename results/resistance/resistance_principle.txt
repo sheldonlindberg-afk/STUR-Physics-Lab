@@ -47,13 +47,15 @@ R2. THE SURVIVOR'S DARK MATTER: PS+15 WITH THE INERT DOUBLET
   The doublet (mass from its freeze-out at each coupling point) runs with the
     Higgs from its mass to M_I. Of 2205 grid points (lambda_2 = 0.0625,
     0.125, 0.25, 0.5, 1; lambda_3, lambda_4 over the box; lambda_5 = 0), 1258
-    are bounded below at the doublet's mass and 447 stay bounded below and
-    perturbative to M_I.
-  Over those the doublet shifts lambda_1(M_I) by +0.0094 to +4.5395, always
+    are bounded below at the doublet's mass and 473 stay bounded below and
+    perturbative to M_I (lambda_1 taken as lambda_SM at three loops plus the
+    doublet's shift; the one-loop flow's own lambda_1 reaches M_I at -0.01534
+    without the doublet and would drop every doublet with a smaller shift).
+  Over those the doublet shifts lambda_1(M_I) by +0.0005 to +4.5395, always
     upward (its quartics enter beta_lambda_1 squared, and its gauge loops
-    drive lambda_3 up even from zero). R then gives m_h <= 122.21 GeV (the
-    smallest shift, at lambda_2 = 0.25, lambda_3 = 0.2, lambda_4 = -0.3, M =
-    729 GeV), against the measured 125.20: +3.6 sigma above the ceiling.
+    drive lambda_3 up even from zero). R then gives m_h <= 125.01 GeV (the
+    smallest shift, at lambda_2 = 0.0625, lambda_3 = 0, lambda_4 = 0, M = 573
+    GeV), against the measured 125.20: +0.2 sigma above the ceiling.
 
 R3. LOOK-ELSEWHERE: HOW OFTEN DOES A RANDOM THRESHOLD DO AS WELL?
 ------------------------------------------------------------------------------
@@ -82,12 +84,9 @@ R4. R AS A ROW OF THE SCORECARD
     SO(10) via PS+D              R: pass                     ( +2.6 sigma)   other fails: proton decay, fermion masses
     SO(10) via LR                R: pass                     ( -2.3 sigma)   other fails: neutrino masses
     SO(10) via LR+D              R: pass                     ( -0.4 sigma)   other fails: proton decay
-    SO(10) via PS+15             R: fail                     ( +3.6 sigma)   other fails: none
-  RESULT: no hypothesis passes R and every other condition. The chains R
-    accepts fail elsewhere; PS+15, the one that fails nothing else, fails R
-    once its dark-matter doublet runs. Without the doublet PS+15 would meet R
-    to 0.05 GeV, but it would then have no dark matter (the sim's Parts V2
-    and AA3).
+    SO(10) via PS+15             R: pass                     ( +0.2 sigma)   other fails: none
+  RESULT: SO(10) via PS+15 passes R and every other condition: R turns its
+    Higgs row into a prediction.
   R fixes one continuous number per hypothesis and nothing else; the exact
     walls (anomaly cancellation: the hypercharges, charge quantization, sin^2
     theta_W = 3/8) are the ones the main script already calculates.
@@ -108,8 +107,8 @@ PREDICTIONS
       fixed by: lambda = 0 at M_I = 3.194e+10 GeV
   m_h, SO(10) via PS+15: 125.15 +/- 0.82 (inputs) +/- 0.40 (theory) GeV
       fixed by: lambda = 0 at M_I = 5.659e+10 GeV
-  m_h, SO(10) via PS+15 with its dark-matter doublet: <= 122.21 GeV (a ceiling: the doublet's couplings are free)
-      fixed by: lambda_1 = 0 at M_I over 447 allowed coupling points
+  m_h, SO(10) via PS+15 with its dark-matter doublet: <= 125.01 GeV (a ceiling: the doublet's couplings are free)
+      fixed by: lambda_1 = 0 at M_I over 473 allowed coupling points
 
 SELF-CHECKS
 ------------------------------------------------------------------------------
@@ -129,13 +128,15 @@ SELF-CHECKS
   [PASS] R2: the doublet's one-loop engine without the doublet follows the repository's one-loop SM
     running to M_I (gauge, top and the Higgs quartic) (couplings 4.5e-05, lambda 1.0e-04 of
     lambda(M_t))
-  [PASS] R2: the doublet only raises lambda_1(M_I), so R gives a ceiling (shift +0.0094 to +4.5395)
+  [PASS] R2: the tabulated three-loop lambda_SM path the boundedness test uses meets R's own table
+    at M_I (1.4e-06 of lambda(M_t))
+  [PASS] R2: the doublet only raises lambda_1(M_I), so R gives a ceiling (shift +0.0005 to +4.5395)
   [PASS] R3: m_h(lambda(mu) = 0) rises monotonically from M_t to the SM's turnover (peak 128.36
     GeV)
   [PASS] R3: the look-elsewhere fractions lie in [0, 1] and grow with the band (0.0053 <= 0.327)
   [PASS] PMNS matrix: angles and delta recovered exactly from the matrix built from them (max rel
     dev 4.4e-16)
 ==============================================================================
-  13/13 checks pass
+  14/14 checks pass
 ==============================================================================
-Elapsed: 354.7 s
+Elapsed: 357.3 s
