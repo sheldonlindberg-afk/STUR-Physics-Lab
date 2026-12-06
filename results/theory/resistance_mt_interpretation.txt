@@ -1,0 +1,28 @@
+==============================================================================
+R WITH THE TOP MASS'S INTERPRETATION ERROR (resistance sim rerun per assumed error)
+==============================================================================
+  Measured m_h 125.20 GeV. M_t error = 0.29 (measured) (+) the interpretation error, in quadrature.
+  Pull in sigma (inputs only / with theory errors) and R's verdict at 3 sigma:
+  hypothesis                  d = 0.0 (sigma_Mt 0.29)       d = 0.5 (sigma_Mt 0.58)       d = 1.0 (sigma_Mt 1.04)     
+  SM to M_P                    +3.3 /  +3.0 pass (theory)    +2.2 /  +2.1 pass             +1.4 /  +1.4 pass          
+  minimal SUSY SU(5)          -13.1 / -13.1 fail            -13.0 / -12.9 fail            -12.5 / -12.5 fail          
+  SO(10) via PS                +0.5 /  +0.4 pass             +0.3 /  +0.3 pass             +0.2 /  +0.2 pass          
+  SO(10) via PS+D              +2.6 /  +2.3 pass             +1.7 /  +1.6 pass             +1.0 /  +1.0 pass          
+  SO(10) via LR                -2.3 /  -2.0 pass             -1.5 /  -1.5 pass             -1.0 /  -0.9 pass          
+  SO(10) via LR+D              -0.4 /  -0.4 pass             -0.3 /  -0.3 pass             -0.2 /  -0.2 pass          
+  SO(10) via PS+15             +0.2 /  +0.2 pass             +0.2 /  +0.1 pass             +0.1 /  +0.1 pass          
+  (PS+15's pull is the measured mass above its doublet ceiling, as in the sim's R4; 'pass (theory)': only with theory errors.)
+  Error on each hypothesis's m_h from M_t alone (GeV):
+    SM to M_P                   +0.60       +1.19       +2.15     
+    minimal SUSY SU(5)          +0.29       +0.58       +1.05     
+    SO(10) via PS               +0.53       +1.05       +1.89     
+    SO(10) via PS+D             +0.55       +1.10       +1.98     
+    SO(10) via LR               +0.51       +1.01       +1.82     
+    SO(10) via LR+D             +0.52       +1.04       +1.87     
+    SO(10) via PS+15            +0.52       +1.04       +1.88     
+  PS+15's doublet ceiling (GeV): 125.01, 125.01, 125.01
+  d = 0.0 GeV: survivors (R and every other condition): SO(10) via PS+15; the sim's self-checks pass
+  d = 0.5 GeV: survivors (R and every other condition): SO(10) via PS+15; the sim's self-checks pass
+  d = 1.0 GeV: survivors (R and every other condition): SO(10) via PS+15; the sim's self-checks pass
+  Verdicts that change with the interpretation error: SM to M_P.
+Elapsed: 1533.3 s
