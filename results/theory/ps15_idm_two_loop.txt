@@ -1,0 +1,33 @@
+==============================================================================
+THEORY SIM: B1/B2 WITH THE INERT DOUBLET AT TWO LOOPS (PS+15)
+==============================================================================
+  Two-loop betas from the general formulas (theory/general_rge.py), fitted to exact rationals:
+    beta_l1: 43 terms, beta_l2: 36 terms, beta_l3: 60 terms, beta_l4: 37 terms, beta_l5: 26 terms, beta_yt: 16 terms
+    beta_l1 at two loops has 22 terms with the doublet's quartics (the SM's beta_lambda has 21 in all).
+
+  theory/ps15_mi_boundary.py's scan with the doublet's shift at two loops (one loop from that script's output):
+    M_t (GeV)  loops  safe to M_I  smallest lambda_1(M_I)  edges below M_P (first)   edges <= 1.3e+12
+    172.57   one      507        +0.00057                  94 (8.4e+10)            59
+    172.57   two      509        +0.00054                  97 (8.4e+10)            64
+    173.15   one      424        -0.00014                 129 (1.3e+10)            105
+    173.15   two      428        -0.00018                 123 (1.3e+10)            100
+  The two-loop terms move the smallest lambda_1(M_I) by -0.00003; criticality at M_I (P1) predicts m_h <= 125.04 GeV,
+  0.17 sigma below the measured 125.20. The earliest vacuum edge, 8.4e+10 GeV at (0.01, 0.0, 0.0), is where B1 and B2
+  would put M_I: a lower bound, the doublet's quartics an unknown traded for M_I.
+
+SELF-CHECKS: 14/14 checks pass
+  [PASS] engine: the O(N) model's betas (N + 8)/3 and -(3N + 14)/3, N = 1-4 (to 1e-12) (3.1e-15)
+  [PASS] engine: the SM's two-loop beta_lambda equals LAMBDA_2L term by term (21 rational coefficients) (21 terms)
+  [PASS] engine: the SM's two-loop beta_yt equals YT_2L term by term (12 rational coefficients) (12 terms)
+  [PASS] engine: the doublet's one-loop betas equal theory/inert_running.py's (to 1e-12) (8.9e-16)
+  [PASS] engine: the doublet's two-loop betas close on its five quartics (gauge covariance, to 1e-10) (3.1e-13)
+  [PASS] engine: at y_t = 0 beta_l1(l1, l2) = beta_l2(l2, l1) at two loops (H <-> Phi)
+  [PASS] engine: every fitted coefficient is rational to 1e-9 (denominators <= 1e5) (7.7e-12)
+  [PASS] B1: the SM alone (no doublet) crosses zero on this grid at the unified sim's mu_0 (to 10 %) (6.217e+10)
+  [PASS] B1: the SM's mu_0 falls as M_t rises
+  [PASS] old test: the inert theory sim's boundedness test on its coarse grid reproduces its smallest shift (to 1e-4) (0.00942 vs 0.00942)
+  [PASS] old test: it needs its flow's one-loop lambda_1(M_I) > 0, so its smallest shift is just above -lambda_1loop(M_I) (within 0.002) (0.00928)
+  [PASS] every scan found points safe to M_I
+  [PASS] a doublet with no portal couplings at its mass raises lambda_1 (gauge loops), but by less than the old test's minimum
+  [PASS] B3: PS+15's two-loop solution reproduces the unified sim's M_I (to 1e-3, its printed digits) (5.6590e+10)
+Elapsed: 431.6 s

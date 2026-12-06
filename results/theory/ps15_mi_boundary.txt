@@ -6,38 +6,48 @@ THEORY SIM: CAN A BOUNDARY PRINCIPLE FIX PS+15's M_I?
   Unification spends its three conditions on M_I, M_GUT, alpha_GUT: a principle fixing M_I would be a fourth.
   The SM alone: lambda turns negative at mu_0 = 6.2e+10 GeV, next to M_I (the scale cluster).
 
-B1. The vacuum edge of PS+15's own light content (SM + the inert doublet, relic mass, P0's quartics)
-  grid: lambda_2 in (0.01, 0.02, 0.05, 0.1, 0.15, 0.2), lambda_3, lambda_4 from -0.3 to 0.3 in steps of 0.05; lambda_SM at three loops,
-  the doublet's shift at one loop, followed to M_P while the doublet stays perturbative.
-    M_t (GeV)      points  SM mu_0 (GeV)  smallest lambda_1 (where, GeV)     on mu <= 1.3e+12 GeV   crossings
-    172.57 (+0 sig)   318    6.2e+10        +0.0055 (1.7e+14)                 +0.0070 (1.2e+12)       0
-    172.86 (+1 sig)   303    2.3e+10        +0.0059 (9.6e+13)                 +0.0070 (1.2e+12)       0
-    173.15 (+2 sig)   270    9.7e+09        +0.0065 (5.8e+13)                 +0.0073 (1.2e+12)       0
-    173.44 (+3 sig)   246    4.5e+09        +0.0073 (1.9e+13)                 +0.0078 (1.2e+12)       0
-  Crossings: 0. With the doublet, lambda_1 stays above +0.0055 at every scale up to M_P and every
-  top mass to +3 sigma: PS+15's light theory has no vacuum edge, so B1 has no scale to give M_I.
-  mu_0 = 6.2e+10 GeV belongs to the SM alone: the doublet that PS+15 needs for its dark matter removes it.
-  At M_I itself lambda_1 >= +0.0096 (the inert theory sim's smallest shift, +0.00942, plus lambda_SM).
+The doublet's points: lambda_2 in (0.01, 0.02, 0.05, 0.1, 0.15, 0.2), lambda_3, lambda_4 from -0.3 to 0.3 in steps of 0.05,
+  mass from the relic density; lambda_1 = lambda_SM (three loops) + the doublet's shift, followed until the
+  potential first fails: 'edge' if lambda_1 reaches zero first, 'portal' if the doublet's own terms do.
+    M_t (GeV)     points  safe to M_I (old test)  smallest lambda_1(M_I)   edges below M_P (first, last)        edges <= 1.3e+12
+    172.57 (+0 sig)  693    507 ( 318)            +0.00057                 94 (8.4e+10, 2.9e+14)              59
+    172.86 (+1 sig)  693    463 ( 303)            -0.00003                112 (3.1e+10, 5.5e+14)              87
+    173.15 (+2 sig)  693    424 ( 270)            -0.00014                129 (1.3e+10, 2.2e+14)              105
+    173.44 (+3 sig)  693    390 ( 246)            -0.00017                146 (5.3e+09, 9.3e+13)              125
 
-B2. Criticality of the quartic above M_I (lambda_H(M_I) = 0, at any M_I the thresholds allow)
-  Tree matching (Part T6) gives lambda_H >= lambda_SM; the floor of lambda_1 over mu <= 1.3e+12 GeV is +0.0070, against
-  Part T15g's unknown one-loop threshold 1/16 pi^2 = 0.0063: excluded at every M_I, by a factor 1.10 (thin: a two-loop
-  doublet shift or a larger threshold could close it). Above the thresholds' range the floor drops to +0.0055 (below 0.0063),
-  but M_I cannot reach it there without leaving Part T7's band.
+  The old test (theory/ps15_inert_theory.py's P0) checks boundedness on its flow's own lambda_1, whose SM part
+  runs at one loop from the doublet's mass and reaches M_I at -0.00928, 0.0094 below the three-loop
+  lambda_SM: it keeps only doublets that lift lambda_1 by more than 0.00928, and its smallest shift
+  (+0.00942) is that cut. With the accurate lambda_1, doublets with small portal couplings stay
+  bounded below and lift it far less.
+
+B1. The vacuum edge: M_I = mu_c, where lambda_1 first turns negative.
+  At the measured top mass 94 of 693 points have an edge below M_P, the earliest at 8.4e+10 GeV ((0.01, 0.0, 0.0)); 59 lie inside
+  Part T7's band. B1 does not fix M_I: it trades it for the doublet's quartics (one condition, three unknowns),
+  and bounds it from below, M_I >= 8.4e+10 GeV, against unification's threshold-free 5.66e+10.
+
+B2. Criticality of the quartic above M_I, lambda_H(M_I) = 0 (Part T6: lambda_H = lambda_SM + lambda_HS^2/lambda_S).
+  Below M_I the potential must be bounded (lambda_1 > 0), so lambda_H(M_I) = 0 needs lambda_1(M_I) = 0 and
+  lambda_HS = 0 at tree level: B2 is B1's edge, M_I = mu_c. At unification's own M_I, P1 (the inert theory sim)
+  with the accurate lambda_1: smallest lambda_1(M_I) +0.00057 at (0.01, 0.0, 0.0), so criticality predicts m_h <= 125.03 GeV,
+  0.18 sigma below the measured 125.20 (the old test: m_h <= 122.33, 3.0 sigma).
 
 B3. The left-right edge (g_L = g_R at M_I, D-parity's boundary)
   PS+15 at M_I: 1/alpha_4 = 31.40, 1/alpha_2L = 39.07, 1/alpha_2R = 54.75: g_L = g_R misses by 15.68 in 1/alpha;
   imposing it is the PS+D chain, which Part T5 excludes by proton decay.
 
 Verdict
-  None of the three boundaries fixes M_I in PS+15. The vacuum edge that made M_I = mu_0 look like a principle
-  is the SM's alone: with the inert doublet, which the same model needs for its dark matter, it disappears.
-  The scale cluster loses that member; M_I stays where unification and the unknown GUT thresholds put it.
+  No boundary fixes M_I by itself. The vacuum edge exists for doublets with small portal couplings, so B1 and
+  B2 (the same condition at tree level) trade M_I for the doublet's quartics and bound it from below; B3 is
+  excluded. Criticality at unification's own M_I survives: the old test's 3-sigma exclusion came from checking
+  boundedness on a one-loop lambda_1.
 
-SELF-CHECKS: 5/5 checks pass
+SELF-CHECKS: 7/7 checks pass
   [PASS] B1: the SM alone (no doublet) crosses zero on this grid at the unified sim's mu_0 (to 10 %) (6.217e+10)
-  [PASS] B1: the SM's mu_0 falls as M_t rises (the scan reaches the heavy-top edge)
-  [PASS] B1: the coarse grid reproduces the inert theory sim's smallest shift at M_I (to 1e-4) (0.00942 vs 0.00942)
-  [PASS] B1: every scan found allowed points
+  [PASS] B1: the SM's mu_0 falls as M_t rises
+  [PASS] old test: the inert theory sim's boundedness test on its coarse grid reproduces its smallest shift (to 1e-4) (0.00942 vs 0.00942)
+  [PASS] old test: it needs its flow's one-loop lambda_1(M_I) > 0, so its smallest shift is just above -lambda_1loop(M_I) (within 0.002) (0.00928)
+  [PASS] every scan found points safe to M_I
+  [PASS] a doublet with no portal couplings at its mass raises lambda_1 (gauge loops), but by less than the old test's minimum
   [PASS] B3: PS+15's two-loop solution reproduces the unified sim's M_I (to 1e-3, its printed digits) (5.6590e+10)
-Elapsed: 191.7 s
+Elapsed: 196.1 s

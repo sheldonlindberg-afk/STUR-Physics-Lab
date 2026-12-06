@@ -389,12 +389,28 @@ Still open, in order:
       (rho_max <= 8.8). Verdict: H1 fails inside PS+15 unless the walls are removed some other way (a bias term,
       which is a new unknown) or by r < 9e-6, which Part AA's plateau (r = 0.003-0.0042) excludes.
 - [x] A boundary principle for M_I (theory/ps15_mi_boundary.py): unification spends its three conditions on M_I,
-      M_GUT, alpha_GUT (thresholds move M_I over 1.7e9-1.3e12 GeV), so a principle fixing M_I would be a fourth. B1, the
-      vacuum edge M_I = mu_0: with the inert doublet (PS+15's own dark matter) lambda_1 never turns negative below M_P
-      (floor +0.0055 at 1.7e14 GeV; 0 crossings for M_t up to +3 sigma): mu_0 = 6.2e10 GeV is the bare SM's, and the
-      model has no vacuum edge to give. B2, lambda_H(M_I) = 0 at any M_I the thresholds allow: floor +0.0070 on
-      mu <= 1.3e12 GeV against the one-loop threshold 0.0063, excluded by a thin factor 1.10. B3, g_L = g_R at M_I: misses
-      by 15.7 in 1/alpha (that is PS+D, excluded by proton decay). None fixes M_I; the scale cluster loses mu_0.
+      M_GUT, alpha_GUT (thresholds move M_I over 1.7e9-1.3e12 GeV), so a principle fixing M_I would be a fourth. The
+      doublet's points are tested for boundedness on lambda_1 = lambda_SM (three loops) + the doublet's shift. B1, the
+      vacuum edge M_I = mu_c: it exists for doublets with small portal couplings (94 of 693 points, the earliest at
+      8.4e10 GeV, 59 inside the thresholds' band), so B1 trades M_I for the doublet's quartics and only bounds it from
+      below (M_I >= 8.4e10 GeV against unification's 5.66e10). B2, lambda_H(M_I) = 0: with a bounded potential below
+      M_I it is B1's edge at tree level. B3, g_L = g_R at M_I: misses by 15.7 in 1/alpha (that is PS+D, excluded by
+      proton decay). None fixes M_I. (A first version tested boundedness on the one-loop lambda_1 and found no edge;
+      see the next items.)
+- [x] B1/B2 with the doublet at two loops (theory/ps15_idm_two_loop.py): the doublet's two-loop betas are derived
+      from the general two-loop formulas (theory/general_rge.py: Poole-Thomsen 2019 in PyR@TE 3's term layout, applied
+      to the field content in theory/sm_models.py) and fitted to exact rationals; checks: O(N) at two loops, the SM's
+      two-loop beta_lambda and beta_yt equal the repository's quoted coefficients term by term, the doublet's one-loop
+      betas equal theory/inert_running.py's, closure and H <-> Phi symmetry. The two-loop terms move the smallest
+      lambda_1(M_I) by -0.00003 and leave the earliest edge at 8.4e10 GeV: criticality at M_I predicts
+      m_h <= 125.04 GeV (0.17 sigma below the measured 125.20).
+- [ ] Open, found by the two items above: theory/ps15_inert_theory.py (P0, P1) and the resistance sim (R2) test the
+      doublet's boundedness on their flow's own lambda_1, whose SM part runs at one loop from the doublet's mass and
+      reaches M_I at -0.00928 (the three-loop lambda_SM is +0.00015). The test therefore keeps only doublets that lift
+      lambda_1 by more than 0.00928, and that cut is their "smallest shift" (+0.0094). With the accurate lambda_1 the
+      smallest shift is +0.0004 and criticality at M_I predicts m_h <= 125.03 GeV (0.18 sigma), not 122.33 (3.0 sigma).
+      Not yet redone: the inert theory sim's P1, T15g's doublet bound (items above), R2's ceiling (122.21 GeV, 3.6 sigma)
+      and the README / index.html sentences that quote it, and the quartics sim's 0.0094.
 - [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
       Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
 

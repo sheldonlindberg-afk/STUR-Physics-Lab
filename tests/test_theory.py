@@ -231,22 +231,44 @@ def test_singlet_expected_output():
 
 
 def test_mi_boundary_expected_output():
-    """Boundary principles for PS+15's M_I (theory/ps15_mi_boundary.py): its self-checks pass, the light theory with the
-    inert doublet has no vacuum edge, and the roadmap quotes the floor. Full run (about three minutes): STUR_THEORY=1."""
+    """Boundary principles for PS+15's M_I (theory/ps15_mi_boundary.py): its self-checks pass, and the roadmap quotes
+    its earliest vacuum edge and the criticality bound. Full run (about three minutes): STUR_THEORY=1."""
     import pytest
     text = _read(os.path.join(ROOT, "results", "theory", "ps15_mi_boundary.txt"))
     m = re.search(r"(\d+)/(\d+) checks pass", text)
     assert m and m.group(1) == m.group(2), text[-300:]
     assert "[FAIL]" not in text
     flat = re.sub(r"\s+", " ", text)
-    assert "Crossings: 0." in flat
-    floor = re.search(r"lambda_1 stays above \+([0-9.]+) at every scale", flat).group(1)
-    ceil = re.search(r"the floor of lambda_1 over mu <= [0-9.e+]+ GeV is \+([0-9.]+)", flat).group(1)
+    edge = re.search(r"the earliest at ([0-9.e+]+) GeV", flat).group(1)
+    bound = re.search(r"criticality predicts m_h <= ([0-9.]+) GeV", flat).group(1)
     road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
-    assert f"+{floor}" in road and f"+{ceil}" in road, (floor, ceil)
+    edge_road = f"{float(edge):.1e}".replace("+", "")
+    assert edge_road in road and f"{bound} GeV" in road, (edge_road, bound)
     if not os.environ.get("STUR_THEORY"):
         pytest.skip("set STUR_THEORY=1 (about three minutes)")
     run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "ps15_mi_boundary.py")], capture_output=True, text=True,
                          check=True)
+    strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
+    assert strip(run.stdout) == strip(text)
+
+
+def test_idm_two_loop_expected_output():
+    """The inert doublet at two loops (theory/ps15_idm_two_loop.py, betas from theory/general_rge.py): every self-check
+    passes (the SM's quoted two-loop coefficients reproduced exactly among them), and the roadmap quotes the two-loop
+    criticality bound. Full run (about seven minutes): STUR_THEORY=1."""
+    import pytest
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_idm_two_loop.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2), text[-300:]
+    assert "[FAIL]" not in text
+    flat = re.sub(r"\s+", " ", text)
+    bound = re.search(r"criticality at M_I \(P1\) predicts m_h <= ([0-9.]+) GeV", flat).group(1)
+    move = re.search(r"move the smallest lambda_1\(M_I\) by ([+-][0-9.]+)", flat).group(1)
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert f"{bound} GeV" in road and move in road, (bound, move)
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (about seven minutes)")
+    run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "ps15_idm_two_loop.py")], capture_output=True,
+                         text=True, check=True)
     strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
     assert strip(run.stdout) == strip(text)
