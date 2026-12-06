@@ -54,7 +54,8 @@ GRID18 = 18                   # the beta coefficients are exact multiples of 1/1
 N_FAMILIES = 3
 LOOSE = 4 * math.pi           # the looser perturbativity bound reported alongside the box
 SHELLS = (0.02, 0.05, 0.1, 0.2, 0.4, 0.7, 1.0)   # Part C: nested cubes |lambda| <= s (the last is T15h's box), sampled apart
-N_SHELL = 200000              # Part C: quartic draws per cube
+N_SHELL = (200000, 200000, 200000, 200000, 1000000, 1000000, 1000000)   # Part C: quartic draws per cube (more where
+                              #         few survive)
 PAIR = 50                     # Part C: T15h's other couplings (eta, the 126's, the 10's) paired with each surviving quartic set
 CAP = (2000, 100)             # Part C: per shell, at most this many surviving quartic sets, and global-vacuum tests (weights
                               #         rescaled for what is left out: a sampling setting)
@@ -219,8 +220,8 @@ def conditioned(bet, b, ctx, draws, args, dirs_n, grid_n, dirs, vac, g0, t_gut, 
     steps = int(U.NUMERICS["rg_steps_per_efold"])
     pts, stats, cyc = [], [], 0
     prev = 0.0
-    for s_ in SHELLS:
-        lam = np.array([[rng.uniform(-s_, s_) for _ in range(4)] for _ in range(N_SHELL)])
+    for s_, n_draw in zip(SHELLS, N_SHELL):
+        lam = np.array([[rng.uniform(-s_, s_) for _ in range(4)] for _ in range(n_draw)])
         shell = np.max(np.abs(lam), axis=1) > prev
         n_shell = int(shell.sum())
         vol = (2 * s_) ** 4 - (2 * prev) ** 4
@@ -406,7 +407,8 @@ def main():
         glob = [p_ for p_ in cp if p_.get("global")]
 
         def wsum(sel, key):
-            return {"n": len(sel), "M_I": wquantiles([p_["M_I"] for p_ in sel], [p_[key] for p_ in sel]),
+            return {"n": len(sel), "n_eff": (sum(p_[key] for p_ in sel) ** 2 / sum(p_[key] ** 2 for p_ in sel)) if sel else 0,
+                    "M_I": wquantiles([p_["M_I"] for p_ in sel], [p_[key] for p_ in sel]),
                     "tau": wquantiles([p_["tau_p"] for p_ in sel], [p_[key] for p_ in sel]),
                     "superk": (sum(p_[key] for p_ in sel if p_["tau_p"] > lim) / sum(p_[key] for p_ in sel)) if sel else math.nan,
                     "M_t": wquantiles([mt_of(p_["M_I"]) for p_ in sel], [p_[key] for p_ in sel]),
@@ -487,7 +489,7 @@ def report(o):
              " (15,1,1) and (10,2,2), whose masses come from the quartics alone, go tachyonic.")
     w.append("")
     w.append("  T15h's own prior (uniform in the box at M_GUT) conditioned on the 210 staying perturbative and bounded up to M_P:"
-             f" nested cubes |lambda| <= {', '.join(f'{x:g}' for x in SHELLS)}, {N_SHELL} draws each, each surviving set")
+             f" nested cubes |lambda| <= {', '.join(f'{x:g}' for x in SHELLS)} ({', '.join(f'{x:d}' for x in N_SHELL)} draws), each surviving set")
     w.append(f"  paired with {PAIR} of T15h's draws of eta, the 126's and the 10's couplings; weights by shell volume.")
     for nm, lab in (("loose", "|lambda| <= 4 pi"), ("box", "|lambda| <= 1")):
         c = o["cond"][nm]
@@ -503,6 +505,9 @@ def report(o):
     for nm, lab in (("loose", "4 pi to M_P"), ("box", "box to M_P")):
         w.append(line(f"T15h's prior, {lab}", o["cond"][nm]["viable"]))
         w.append(line(f"  and the vacuum global", o["cond"][nm]["global"]))
+    w.append("    (effective sample sizes, (sum w)^2/sum w^2: " + "; ".join(
+        f"{lab} {o['cond'][nm]['viable']['n_eff']:.1f}, global {o['cond'][nm]['global']['n_eff']:.1f}"
+        for nm, lab in (("loose", "4 pi"), ("box", "box"))) + ")")
     best = o["cond"]["loose"]["global"]
     if best["n"]:
         wa = math.log(a["tau"][2] / a["tau"][0])
