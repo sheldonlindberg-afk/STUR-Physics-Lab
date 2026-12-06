@@ -284,10 +284,13 @@ def report(o):
     for s in o["stats"]:
         w.append(f"       {s['s']:5g}   {s['planck']:16d}   {s['pairs']:12d}   {s['one210']:20d}   {s['all']:17d}")
     c = o["cond"]
-    w.append(f"     {c['n']} viable with the portal loops (n_eff {c['n_eff']:.1f}): M_I {_q(c['M_I'], '.1e')} GeV,"
-             f" tau_p {_q(c['tau'], '.1e')} yr, R's M_t {_q(c['M_t'], '.2f')} GeV.")
+    if c["n"]:
+        w.append(f"     {c['n']} viable with the portal loops (n_eff {c['n_eff']:.1f}): M_I {_q(c['M_I'], '.1e')} GeV,"
+                 f" tau_p {_q(c['tau'], '.1e')} yr, R's M_t {_q(c['M_t'], '.2f')} GeV.")
+    else:
+        w.append("     None is viable with the portal loops.")
     if c["n_eff"] < 20:
-        w.append("     Still a handful of points: no band. A Planck-consistent PS+15 needs the portals' own running"
+        w.append("     Too few points for a band. A Planck-consistent PS+15 needs the portals' own running"
                  " (the 126's and the 10's self-couplings) before it can say more.")
     w.append("")
     w.append("  T15h counts the colour triplets as for a real 10 (three real 6's: two mixed, one at the 126's mass);"
