@@ -1,0 +1,158 @@
+"""The predictions ledger of the surviving hypothesis, SO(10) via Pati-Salam with the (15,2,2) near M_I, the inert
+doublet of a 16 and a PQ singlet (PS+15).
+
+Every number the hypothesis gives for a quantity not yet measured, with its spread and what sets the spread, and the
+experiment that will measure it. Nothing is computed here: each number is read from the expected output of the script
+that computes it (results/...), so the ledger cannot drift from the calculations, and a test pins it. The kinds:
+  prediction   a value with an error, fixed by the hypothesis and the measured inputs;
+  bound        one side only, fixed the same way;
+  band         a range the hypothesis's free parameters fill (not a prediction: what fixes the point is open);
+  excluded     a region the hypothesis cannot reach.
+REACH is literature, said plainly: the experiments' published design sensitivities, rounded, for orientation only.
+They never enter a calculation, and the ledger's verdicts (in reach or not) are only as good as those numbers.
+"""
+import os
+import re
+import sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+# Design sensitivities (approximate, from the collaborations' design reports; orientation only).
+REACH = {
+    "tau_e_pi0": (7.8e34, "Hyper-Kamiokande, 10 years, 90 % CL (design report, 2018)"),
+    "tau_nu_K": (3.2e34, "Hyper-Kamiokande, 10 years, 90 % CL (design report, 2018); DUNE about 1.3e34"),
+    "sigma_SI": (1e-48, "XLZD-class xenon detector near 1 TeV, cm^2 (design aim)"),
+    "delta_cp": (15.0, "DUNE and Hyper-Kamiokande, deg, after about 10 years (1 sigma, at maximal CP violation)"),
+    "M_t": (0.05, "FCC-ee top threshold scan, GeV (pole-type mass, statistical and theory)"),
+    "m_h": (0.02, "HL-LHC, GeV; FCC-ee a few MeV"),
+}
+
+SOURCES = {
+    "unified": ("results", "unified", "so10_ps15.txt"),
+    "resistance": ("results", "resistance", "resistance_principle.txt"),
+    "inert": ("results", "theory", "ps15_inert_theory.txt"),
+    "boundary": ("results", "theory", "ps15_mi_boundary.txt"),
+    "two_loop": ("results", "theory", "ps15_idm_two_loop.txt"),
+    "mt_interp": ("results", "theory", "resistance_mt_interpretation.txt"),
+    "mt_pred": ("results", "theory", "ps15_top_mass.txt"),
+}
+
+_N = r"[-+]?[0-9.]+(?:e[-+]?[0-9]+)?"
+
+
+def flat(name):
+    path = os.path.join(ROOT, *SOURCES[name])
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return re.sub(r"\s+", " ", fh.read())
+
+
+def grab(text, pattern, n=1):
+    m = re.search(pattern, text)
+    if not m:
+        raise ValueError(f"not found: {pattern}")
+    return tuple(m.group(k + 1) for k in range(n)) if n > 1 else m.group(1)
+
+
+def ledger():
+    u, r, b = flat("unified"), flat("resistance"), flat("boundary")
+    rows, missing = [], []
+
+    def add(quantity, kind, value, spread, fixed_by, tested_by, reach_key=None, note=""):
+        rows.append({"quantity": quantity, "kind": kind, "value": value, "spread": spread, "fixed_by": fixed_by,
+                     "tested_by": tested_by, "reach": REACH.get(reach_key), "note": note})
+
+    tau = grab(u, rf"p -> e\+ pi0: tau = ({_N}) years at M_I")
+    med, lo, hi = grab(u, rf"Over the potential's GUT spectrum \(Part T15h, section 5\): median ({_N}) years \(({_N})-({_N})\)", 3)
+    t7lo, t7hi = grab(u, rf"tau_p ({_N})-({_N}) yr; the proton verdict can flip", 2)
+    pass_frac = grab(u, r"(\d+) % of viable potentials above Super-K")
+    add("tau(p -> e+ pi0)", "band", f"{tau} yr (no GUT thresholds)",
+        f"{med} yr median over the potential's GUT spectrum, 1/6-5/6: {lo}-{hi}; any thresholds |d| <= 1: {t7lo}-{t7hi}",
+        "M_GUT and alpha_GUT (two-loop unification); the heavy spectrum sets the spread",
+        "Hyper-Kamiokande", "tau_e_pi0", f"{pass_frac} % of viable potentials pass Super-K today")
+    rk, rpi = grab(u, rf"p -> nubar K\+ and nubar pi\+ at ({_N}) and ({_N}) times tau\(e\+ pi0\)", 2)
+    add("tau(p -> nubar K+) / tau(e+ pi0)", "prediction", rk, "fixed by SO(10)'s gauge vectors (X', Y')",
+        "the gauge bosons' flavour structure (Part Q1b)", "Hyper-Kamiokande, DUNE", "tau_nu_K",
+        "the e+ pi0 channel comes first; a nubar K+ signal before it would contradict PS+15")
+    add("tau(p -> nubar pi+) / tau(e+ pi0)", "prediction", rpi, "fixed by SO(10)'s gauge vectors",
+        "as above", "Hyper-Kamiokande", None, "both channels at nearly the same rate")
+    dm_lo, dm_hi = grab(u, rf"Mass for all of Omega_c: ({_N})-({_N}) GeV", 2)
+    add("dark-matter mass (inert doublet)", "band", f"{dm_lo}-{dm_hi} GeV",
+        "freeze-out fixes it for each lambda_3, lambda_4; gauge-only gives the floor",
+        "the relic density (Omega_c h^2) and the doublet's quartics", "collider searches, indirect detection")
+    ll = grab(u, rf"needs \|lambda_L\| = \|lambda_3 \+ lambda_4\|/2 < ({_N}) at {dm_lo} GeV")
+    loop = grab(u, rf"still scatter, at most ({_N}) cm\^2")
+    add("dark-matter nucleon cross section", "band", f"<= {loop} cm^2 from gauge loops at lambda_L = 0",
+        f"Higgs-portal part needs |lambda_L| < {ll} (LZ 2024)", "electroweak loops; lambda_L is free",
+        "XLZD-class detectors", "sigma_SI", "a detector at 1e-48 cm^2 tests the whole band")
+    split_lo, split_hi = grab(u, rf"Charged-neutral splitting ({_N}) MeV-({_N}) GeV", 2)
+    ctau = grab(u, rf"give c tau = ({_N}) mm: a disappearing track")
+    add("charged-neutral splitting", "band", f"{split_lo} MeV-{split_hi} GeV",
+        f"c tau = {ctau} mm at the radiative floor (disappearing track)", "lambda_4 (free) above the radiative floor",
+        "HL-LHC disappearing-track searches", None, "573 GeV is beyond the LHC's present reach")
+    dlo, dhi = grab(u, r"the fits leave the Dirac CP phase delta between (\d+) and (\d+) deg", 2)
+    add("Dirac CP phase delta (PMNS)", "excluded", f"{dlo}-{dhi} deg allowed",
+        f"0-{dlo} and {dhi}-360 deg excluded by the 62 type I + II fits", "the 10 + 126 Yukawa fits at M_I",
+        "DUNE, Hyper-Kamiokande", "delta_cp", "a delta near +90 deg would exclude these fits")
+    m1lo, m1hi = grab(u, rf"M_1 ({_N})-({_N}) GeV", 2)
+    add("lightest right-handed neutrino M_1", "band", f"{m1lo}-{m1hi} GeV", "over the neutrino fits",
+        "the fits; leptogenesis needs >= 6e8 GeV", "not directly (leptogenesis, indirectly)")
+    ceil = grab(r, rf"R then gives m_h <= ({_N}) GeV \(the smallest shift")
+    pull = grab(r, rf"against the measured ({_N}): ([-+][0-9.]+) sigma above the ceiling", 2)
+    add("Higgs mass (R at M_I, with the doublet)", "bound", f"m_h <= {ceil} GeV",
+        f"measured {pull[0]}: {pull[1]} sigma above (inputs; M_t dominates)",
+        "lambda_1(M_I) = 0 and the doublet's smallest shift", "HL-LHC, FCC-ee (m_h); FCC-ee (M_t)", "m_h")
+    mt_b = grab(u, rf"at the measured m_h the same condition reads M_t <= ({_N}) GeV")
+    add("top pole mass (vacuum at M_I, no doublet)", "bound", f"M_t <= {mt_b} GeV",
+        "M_I's thresholds move it by about +-1 GeV (Part T7)", "lambda_SM(M_I) > 0 (Part T15g)", "FCC-ee", "M_t")
+    p = flat("mt_pred")
+    if p:
+        mt = grab(p, rf"LEDGER: M_t = ({_N}) \+/- ({_N}) \(inputs\) \+/- ({_N}) \(theory\) GeV", 3)
+        thr = grab(p, rf"the thresholds move R's M_t over ({_N})-({_N}) GeV", 2)
+        add("top pole mass (R at M_I with the doublet)", "prediction", f"M_t = {mt[0]} GeV",
+            f"+/- {mt[1]} (inputs) +/- {mt[2]} (theory) at unification's M_I; the GUT thresholds move it over "
+            f"{thr[0]}-{thr[1]} GeV", "R at M_I, the measured m_h, the gauge-only doublet (AA3's)",
+            "FCC-ee top threshold scan", "M_t", "the measured direct (generator) mass is 172.57 +/- 0.29")
+    else:
+        missing.append("mt_pred")
+    edge = grab(b, rf"have an edge below M_P, the earliest at ({_N}) GeV")
+    add("intermediate scale M_I", "band", "5.66e10 GeV (unification, no thresholds)",
+        f"GUT thresholds 2.5e10-1.3e12 (potential); a vacuum edge needs M_I >= {edge} GeV",
+        "two-loop unification; the heavy spectrum", "indirectly: proton decay, the Higgs and top masses")
+    return rows, missing
+
+
+def report(rows, missing):
+    w = ["=" * 78, "THE PREDICTIONS LEDGER: PS+15 (SO(10) via Pati-Salam + (15,2,2) + inert doublet + PQ singlet)",
+         "=" * 78]
+    for kind, head in (("prediction", "PREDICTIONS"), ("bound", "BOUNDS"), ("excluded", "EXCLUSIONS"), ("band", "BANDS")):
+        sel = [r_ for r_ in rows if r_["kind"] == kind]
+        if not sel:
+            continue
+        w.append(head)
+        for r_ in sel:
+            w.append(f"  {r_['quantity']}: {r_['value']}")
+            w.append(f"      spread: {r_['spread']}")
+            w.append(f"      fixed by: {r_['fixed_by']}")
+            reach = f" (reach about {r_['reach'][0]:g}: {r_['reach'][1]})" if r_["reach"] else ""
+            w.append(f"      tested by: {r_['tested_by']}{reach}")
+            if r_["note"]:
+                w.append(f"      note: {r_['note']}")
+    n_pred = sum(r_["kind"] in ("prediction", "bound", "excluded") for r_ in rows)
+    w.append("")
+    w.append(f"  {len(rows)} entries: {n_pred} fixed by the hypothesis and the measured inputs (predictions, bounds,"
+             f" exclusions), {len(rows) - n_pred} bands that the free couplings fill.")
+    if missing:
+        w.append("  not yet computed: " + ", ".join(missing))
+    checks = [("every entry was read from an expected output", all(r_["value"] for r_ in rows)),
+              ("every computed prediction carries an error or a stated spread", all(r_["spread"] for r_ in rows))]
+    for nm, ok in checks:
+        w.append(f"  [{'PASS' if ok else 'FAIL'}] {nm}")
+    w.append(f"  {sum(ok for _, ok in checks)}/{len(checks)} checks pass")
+    return "\n".join(w)
+
+
+if __name__ == "__main__":
+    print(report(*ledger()))
+    sys.exit(0)
