@@ -35,6 +35,7 @@ SOURCES = {
     "two_loop": ("results", "theory", "ps15_idm_two_loop.txt"),
     "mt_interp": ("results", "theory", "resistance_mt_interpretation.txt"),
     "mt_pred": ("results", "theory", "ps15_top_mass.txt"),
+    "thr_sel": ("results", "theory", "ps15_threshold_selection.txt"),
 }
 
 _N = r"[-+]?[0-9.]+(?:e[-+]?[0-9]+)?"
@@ -116,6 +117,18 @@ def ledger():
             "FCC-ee top threshold scan", "M_t", "the measured direct (generator) mass is 172.57 +/- 0.29")
     else:
         missing.append("mt_pred")
+    ts = flat("thr_sel")
+    if ts:
+        mi_r = grab(ts, rf"R puts M_I at ({_N}) GeV")
+        rng = grab(ts, rf"interpretation error 0\.0\): \d+ of \d+ potentials M_I 1/6, 1/2, 5/6: {_N}, {_N}, {_N} GeV \(all within ({_N})-({_N})\)", 2)
+        fut = grab(ts, rf"Projection .*? M_I 1/6, 1/2, 5/6: {_N}, {_N}, {_N} GeV \(all within ({_N})-({_N})\) tau\(p -> e\+ pi0\) 1/6, 1/2, 5/6: ({_N}), ({_N}), ({_N}) yr", 5)
+        add("intermediate scale M_I from R and the measured top mass", "prediction", f"M_I = {mi_r} GeV",
+            f"2 sigma today: {rng[0]}-{rng[1]} GeV (R's M_t is flat above ~1e11 GeV); with a 0.1 GeV total error on M_t: "
+            f"{fut[0]}-{fut[1]} GeV", "R at M_I with the gauge-only doublet, the measured m_h and M_t",
+            "FCC-ee (M_t), with alpha_s and the theory errors improved", "M_t",
+            f"at that precision the proton band narrows to {fut[2]}-{fut[4]} yr (median {fut[3]})")
+    else:
+        missing.append("thr_sel")
     edge = grab(b, rf"have an edge below M_P, the earliest at ({_N}) GeV")
     add("intermediate scale M_I", "band", "5.66e10 GeV (unification, no thresholds)",
         f"GUT thresholds 2.5e10-1.3e12 (potential); a vacuum edge needs M_I >= {edge} GeV",

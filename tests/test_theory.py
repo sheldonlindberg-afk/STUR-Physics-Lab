@@ -272,3 +272,28 @@ def test_idm_two_loop_expected_output():
                          text=True, check=True)
     strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
     assert strip(run.stdout) == strip(text)
+
+
+def test_new_theory_outputs_pass_their_checks():
+    """The top-mass prediction, the top-mass interpretation rerun, the threshold selection, the multiple-point principle
+    and the ledger: each expected output passes its own self-checks."""
+    for name in ("ps15_top_mass", "ps15_threshold_selection", "ps15_mpp", "ps15_ledger"):
+        text = _read(os.path.join(ROOT, "results", "theory", f"{name}.txt"))
+        m = re.search(r"(\d+)/(\d+) checks pass", text)
+        assert m and m.group(1) == m.group(2) and "[FAIL]" not in text, name
+    text = _read(os.path.join(ROOT, "results", "theory", "resistance_mt_interpretation.txt"))
+    assert "the sim's self-checks FAIL" not in text and "survivors" in text
+
+
+def test_ledger_reproduces_from_the_expected_outputs():
+    """The ledger only reads expected outputs, so it runs in a second and must equal its own expected output."""
+    run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "ps15_ledger.py")], capture_output=True, text=True,
+                         check=True)
+    assert run.stdout.strip() == _read(os.path.join(ROOT, "results", "theory", "ps15_ledger.txt")).strip()
+
+
+def test_roadmap_quotes_the_top_mass_prediction():
+    text = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_top_mass.txt")))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    mt = re.search(r"LEDGER: M_t = ([0-9.]+) \+/- ([0-9.]+) \(inputs\) \+/- ([0-9.]+) \(theory\)", text).groups()
+    assert f"M_t = {mt[0]} +/- {mt[1]} (inputs) +/- {mt[2]} (theory) GeV" in road, mt

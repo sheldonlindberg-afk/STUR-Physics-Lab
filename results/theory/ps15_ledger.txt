@@ -17,6 +17,11 @@ PREDICTIONS
       fixed by: R at M_I, the measured m_h, the gauge-only doublet (AA3's)
       tested by: FCC-ee top threshold scan (reach about 0.05: FCC-ee top threshold scan, GeV (pole-type mass, statistical and theory))
       note: the measured direct (generator) mass is 172.57 +/- 0.29
+  intermediate scale M_I from R and the measured top mass: M_I = 9.11e+10 GeV
+      spread: 2 sigma today: 3.7e+09-4.3e+13 GeV (R's M_t is flat above ~1e11 GeV); with a 0.1 GeV total error on M_t: 4.1e+10-2.1e+11 GeV
+      fixed by: R at M_I with the gauge-only doublet, the measured m_h and M_t
+      tested by: FCC-ee (M_t), with alpha_s and the theory errors improved (reach about 0.05: FCC-ee top threshold scan, GeV (pole-type mass, statistical and theory))
+      note: at that precision the proton band narrows to 6.0e+34-4.0e+35 yr (median 1.6e+35)
 BOUNDS
   Higgs mass (R at M_I, with the doublet): m_h <= 125.01 GeV
       spread: measured 125.20: +0.2 sigma above (inputs; M_t dominates)
@@ -61,7 +66,7 @@ BANDS
       fixed by: two-loop unification; the heavy spectrum
       tested by: indirectly: proton decay, the Higgs and top masses
 
-  12 entries: 6 fixed by the hypothesis and the measured inputs (predictions, bounds, exclusions), 6 bands that the free couplings fill.
+  13 entries: 7 fixed by the hypothesis and the measured inputs (predictions, bounds, exclusions), 6 bands that the free couplings fill.
   [PASS] every entry was read from an expected output
   [PASS] every computed prediction carries an error or a stated spread
   2/2 checks pass

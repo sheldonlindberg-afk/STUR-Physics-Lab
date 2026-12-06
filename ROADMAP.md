@@ -418,6 +418,22 @@ Still open, in order:
       with it; the old test's numbers are kept in its report. R2: 473 points (was 447), smallest shift +0.0005, ceiling
       125.01 GeV, the measured mass +0.2 sigma above (was 122.21, 3.6 sigma), so PS+15 passes R. The quartics sim reads the
       doublet's smallest shift from the inert theory sim's output instead of quoting 0.0094.
+- [x] R with a top-mass interpretation error (theory/resistance_mt_interpretation.py): the resistance sim rerun with
+      M_t's error widened by 0, 0.5 and 1 GeV (the generator mass against the pole mass). PS+15 stays the only survivor
+      each time; the one verdict that moves is SM-to-M_P (from passing only with theory errors to passing outright).
+- [x] The top pole mass from R (theory/ps15_top_mass.py): with AA3's gauge-only doublet R at M_I has no free number
+      left, and at the measured m_h it gives M_t = 172.67 +/- 0.36 (inputs) +/- 0.22 (theory) GeV; the direct
+      measurement 172.57 +/- 0.29 is 0.2 sigma away. The GUT thresholds move it over 172.0-172.9 GeV: the largest error.
+- [x] The thresholds selected by R and M_t (theory/ps15_threshold_selection.py): R puts M_I at 9.1e10 GeV, but its
+      M_t flattens above ~1e11 GeV, so today's error keeps 366 of 384 potentials (proton band 5 % narrower). Projection:
+      a 0.1 GeV total error on M_t - M_t,R would keep M_I in 4e10-2e11 GeV and the proton at 6e34-4e35 yr (73 % narrower,
+      all above Super-K): the top mass, alpha_s and the theory errors are the levers on PS+15's proton prediction.
+- [x] The predictions ledger (theory/ps15_ledger.py): every not-yet-measured number of PS+15, read from the expected
+      outputs, with its spread and the experiment that tests it.
+- [x] The multiple-point principle at M_I (theory/ps15_mpp.py): lambda_1(M_I) = 0 and beta_lambda_1(M_I) = 0 together.
+      The doublet's quartics must cancel the SM's top-loop fall, which needs lambda_3, lambda_4 ~ 0.3-0.4 (dark matter at
+      790-900 GeV); quartics that large lift lambda_1(M_I) by ~0.03, so R then needs M_t >= 177.43 GeV: 16.8 sigma above
+      the measured top mass, 4.3 sigma with every error and a generous 1 GeV interpretation error. Excluded for PS+15.
 - [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
       Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
 
