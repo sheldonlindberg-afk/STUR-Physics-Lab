@@ -508,16 +508,11 @@ def report(o):
     w.append("    (effective sample sizes, (sum w)^2/sum w^2: " + "; ".join(
         f"{lab} {o['cond'][nm]['viable']['n_eff']:.1f}, global {o['cond'][nm]['global']['n_eff']:.1f}"
         for nm, lab in (("loose", "4 pi"), ("box", "box"))) + ")")
-    best = o["cond"]["loose"]["global"]
-    if best["n"]:
-        wa = math.log(a["tau"][2] / a["tau"][0])
-        wk = math.log(best["tau"][2] / best["tau"][0])
-        w.append(f"  Against T15h (4 pi to M_P, vacuum global): the 1/6-5/6 band in ln tau {wa:.2f} -> {wk:.2f}, in ln M_I"
-                 f" {math.log(a['M_I'][2] / a['M_I'][0]):.2f} -> {math.log(best['M_I'][2] / best['M_I'][0]):.2f}; all M_I within"
-                 f" {best['M_I_range'][0]:.1e}-{best['M_I_range'][1]:.1e} GeV.")
-        lo_c, hi_c = o["curve_range"]
-        if best["M_I_range"][0] < lo_c * (1 - 1e-9) or best["M_I_range"][1] > hi_c * (1 + 1e-9):
-            w.append(f"  (R's M_t curve spans {lo_c:.2e}-{hi_c:.2e} GeV; beyond it the end value is used.)")
+    neff = min(o["cond"][nm][k]["n_eff"] for nm in ("loose", "box") for k in ("viable", "global"))
+    w.append(f"  These bands are not a prediction: their effective sample sizes are {neff:.1f} and up, and the weight sits in the"
+             " outer shells,")
+    w.append("  on the few quartic sets near the box's edge that still reach M_P. Under T15h's prior the Planck-consistent"
+             " distribution is set by the prior's edge, not by the physics.")
     w.append("  Caveat: the kept quartics are small (the heavy 210 states sit below M_GUT), where one-loop corrections to those"
              " masses are of the tree size; their sign is not computed here.")
     sm = o["sm"]

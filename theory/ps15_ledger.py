@@ -37,6 +37,7 @@ SOURCES = {
     "mt_pred": ("results", "theory", "ps15_top_mass.txt"),
     "thr_sel": ("results", "theory", "ps15_threshold_selection.txt"),
     "vac": ("results", "theory", "ps15_vacuum_spectrum.txt"),
+    "planck": ("results", "theory", "ps15_planck_running.txt"),
 }
 
 _N = r"[-+]?[0-9.]+(?:e[-+]?[0-9]+)?"
@@ -147,6 +148,17 @@ def ledger():
     add("intermediate scale M_I", "band", "5.66e10 GeV (unification, no thresholds)",
         f"GUT thresholds 2.5e10-1.3e12 (potential); a vacuum edge needs M_I >= {edge} GeV",
         "two-loop unification; the heavy spectrum", "indirectly: proton decay, the Higgs and top masses")
+    pl = flat("planck")
+    if pl:
+        n_t, q1, q3 = grab(pl, rf"Part T15h's viable potentials: (\d+)\. Where they first fail .*?: ({_N}), {_N}, ({_N}) GeV", 3)
+        alive = grab(pl, r"no Landau pole\): (\d+) draws stay perturbative")
+        add("T15h's GUT spectrum with order-one 210 quartics", "excluded", f"0 of {n_t} potentials reach M_P",
+            f"each leaves the perturbative range by {q1}-{q3} GeV (1/6-5/6); with the box at M_P, {alive} draws stay"
+            " perturbative down to M_GUT and none gives the Pati-Salam vacuum",
+            "the 210's one-loop quartic betas (1744 l1^2; 108 g^4 on l3, l4)", "consistency (no experiment)", None,
+            "the Planck-consistent quartics are small; the proton band over them is set by the prior, not computed")
+    else:
+        missing.append("planck")
     return rows, missing
 
 

@@ -439,6 +439,16 @@ Still open, in order:
       every vacuum that leaves the SM unbroken, and in 108 of T15h's 384 potentials one of them lies deeper. Over the
       276 that remain the proton band (1/6-5/6) is 3.2e33-7.4e35 yr (median 7.5e34; ln tau 23 % narrower), M_I
       3.9e10-8.2e11 GeV, and R's top mass 172.10-172.77 GeV (was 172.01-172.95).
+- [x] The 210 up to the Planck mass (theory/ps15_planck_running.py, with theory/so10_210_betas.py): the 210's one-loop
+      quartic betas from the general formula (checked on the SM Higgs; index 56, Casimir 12, the O(210) limit
+      1744 l1^2), the SO(10) coupling above M_GUT at b = -10/3. None of T15h's 384 potentials stays perturbative to
+      M_P: each leaves the box within a fraction of an e-fold above M_GUT. With the box at M_P instead, 6320 of the
+      300000 draws stay perturbative down to M_GUT, and none gives the Pati-Salam vacuum (lambda_3 runs positive and the
+      (15,1,1) and (10,2,2) go tachyonic). Planck-consistent Pati-Salam potentials exist only at small quartics
+      (|lambda| <~ 0.1 at M_GUT, a thin tail beyond); over T15h's prior restricted to them the proton band has an
+      effective sample size of 5-8, set by the prior's edge: not a prediction.
+- [ ] Open: one-loop corrections to the light 210 masses (of the tree size at Planck-consistent quartics) decide
+      whether that region holds the Pati-Salam vacuum; T15h's GUT-threshold band needs redoing over it.
 - [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
       Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
 
