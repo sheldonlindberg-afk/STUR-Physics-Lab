@@ -53,6 +53,11 @@ import ps15_vacuum_spectrum as VS  # noqa: E402
 GRID18 = 18                   # the beta coefficients are exact multiples of 1/18 (checked); rounded to them
 N_FAMILIES = 3
 LOOSE = 4 * math.pi           # the looser perturbativity bound reported alongside the box
+SHELLS = (0.02, 0.05, 0.1, 0.2, 0.4, 0.7, 1.0)   # Part C: nested cubes |lambda| <= s (the last is T15h's box), sampled apart
+N_SHELL = 200000              # Part C: quartic draws per cube
+PAIR = 50                     # Part C: T15h's other couplings (eta, the 126's, the 10's) paired with each surviving quartic set
+CAP = (2000, 100)             # Part C: per shell, at most this many surviving quartic sets, and global-vacuum tests (weights
+                              #         rescaled for what is left out: a sampling setting)
 
 
 def exact_betas():
@@ -163,6 +168,108 @@ def replay_draws(heavy, alpha_gut, n):
             continue
         out.append((lam, eta, k126, k10, mix10))
     return ctx, out
+
+
+def run_up(bet, b, lam0, g_gut, t_gut, t_p, dirs, grid, steps, bound, every=20):
+    """All points at once, from M_GUT up to M_P (as run_down, upward). Returns alive."""
+    pairs, m, c16 = bet["pairs"], bet["M"], 16 * math.pi ** 2
+
+    def g2(t):
+        return 1 / (1 / g_gut ** 2 - 2 * float(b) * (t - t_gut) / c16)
+
+    def rhs(lam, t):
+        quad = np.stack([lam[:, i] * lam[:, j] for i, j in pairs], axis=1)
+        gg = g2(t)
+        return (quad @ m.T + bet["lin"][0] * gg * lam + bet["K"] * gg * gg) / c16
+    lam = np.array(lam0, dtype=float)
+    alive = np.ones(len(lam), dtype=bool)
+    n = int(math.ceil((t_p - t_gut) * steps))
+    h = (t_p - t_gut) / n
+    dirs, grid = np.array(dirs), np.array(grid)
+    t = t_gut
+    for i in range(n + 1):
+        bad = (np.max(np.abs(lam), axis=1) > bound) | (np.min(lam @ dirs.T, axis=1) <= 0)
+        if i % every == 0 or i == n:
+            idx = np.nonzero(alive & ~bad)[0]
+            for c0 in range(0, len(idx), 20000):
+                sl = idx[c0:c0 + 20000]
+                bad[sl] |= np.min(lam[sl] @ grid.T, axis=1) <= 0
+        alive &= ~bad
+        lam[~alive] = 0.0
+        if i == n:
+            break
+        k1 = rhs(lam, t)
+        k2 = rhs(lam + h / 2 * k1, t + h / 2)
+        k3 = rhs(lam + h / 2 * k2, t + h / 2)
+        k4 = rhs(lam + h * k3, t + h)
+        lam = lam + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+        t = t_gut + (i + 1) * h
+    return alive
+
+
+def conditioned(bet, b, ctx, draws, args, dirs_n, grid_n, dirs, vac, g0, t_gut, t_p, bound):
+    """Part C: T15h's prior (uniform in the box at M_GUT) conditioned on the 210 staying perturbative (|lambda| <= bound)
+    and bounded up to M_P. The box is split in nested shells (SHELLS), each sampled uniformly and weighted by its volume;
+    each surviving quartic set meets PAIR of T15h's draws of the other couplings (in order, cycling), and goes through
+    T15h's tests (potential_point) and the global-vacuum test. Returns weighted points."""
+    rng = U._UniformStream(int(U.num("potential_seed")) + 29)
+    curv = U.potential_210_curvatures()
+    pure = [n_ for n_, c_ in curv.items() if c_["eta"] == 0 and n_ != "(6,2,2)"]
+    cvec = {n_: np.array([curv[n_][q] for q in U.QUARTICS_210]) for n_ in pure}
+    steps = int(U.NUMERICS["rg_steps_per_efold"])
+    pts, stats, cyc = [], [], 0
+    prev = 0.0
+    for s_ in SHELLS:
+        lam = np.array([[rng.uniform(-s_, s_) for _ in range(4)] for _ in range(N_SHELL)])
+        shell = np.max(np.abs(lam), axis=1) > prev
+        n_shell = int(shell.sum())
+        vol = (2 * s_) ** 4 - (2 * prev) ** 4
+        # necessary at M_GUT, and cheap: the eta-free heavy masses positive and the quartic positive along T9's directions
+        pre = shell.copy()
+        for n_ in pure:
+            pre &= lam @ cvec[n_] > 0
+        pre &= np.min(lam @ np.array(dirs_n).T, axis=1) > 0
+        idx = np.nonzero(pre)[0]
+        alive = run_up(bet, b, lam[idx], g0, t_gut, t_p, dirs_n, grid_n, steps, bound) if len(idx) else np.zeros(0, bool)
+        surv = idx[alive]
+        used = surv[:CAP[0]]
+        w_set = vol / n_shell * (len(surv) / len(used)) / PAIR if len(used) else 0.0
+        found = []
+        for i in used:
+            for _ in range(PAIR):
+                _, eta, k126, k10, mix10 = draws[cyc % len(draws)]
+                cyc += 1
+                ld = dict(zip(U.QUARTICS_210, (float(x) for x in lam[i])))
+                p3 = U.potential_point(ctx, ld, eta, dict(k126), k10, mix10, args[2], args[3])[2]
+                if p3 is not None:
+                    found.append({"M_I": p3["M_I"], "tau_p": p3["tau_p"], "lam": ld, "eta": eta, "w": w_set})
+        tested = found[:CAP[1]]
+        for p_ in tested:
+            p_["global"] = vac.test(p_["lam"], p_["eta"], dirs)[0] <= 1 + 1e-9
+            p_["w_g"] = p_["w"] * len(found) / len(tested)
+        pts.extend(found)
+        stats.append({"s": s_, "shell": n_shell, "pre": len(idx), "planck": len(surv), "used": len(used), "viable": len(found),
+                      "tested": len(tested), "global": sum(p_["global"] for p_ in tested), "w_viable": w_set * len(found),
+                      "w_global": sum(p_["w_g"] for p_ in tested if p_["global"])})
+        prev = s_
+    return pts, stats
+
+
+def wquantiles(vals, ws):
+    """Weighted 1/6, 1/2, 5/6 quantiles (the smallest value whose cumulative weight reaches each)."""
+    if not vals:
+        return (math.nan,) * 3
+    pairs = sorted(zip(vals, ws))
+    tot = sum(w for _, w in pairs)
+    out = []
+    for q in (1 / 6, 1 / 2, 5 / 6):
+        acc = 0.0
+        for v, w in pairs:
+            acc += w
+            if acc >= q * tot:
+                out.append(v)
+                break
+    return tuple(out)
 
 
 def run_down(bet, b, lam_p, g_gut, t_gut, t_p, dirs, grid, steps, every=20, bound=None):
@@ -293,8 +400,20 @@ def main():
                     "global": summ_p([p_ for p_ in gp if p_["global"]], lim, mt_of),
                     "lam_q": [quantiles(list(lam_alive[:, a])) for a in range(4)] if len(lam_alive) else None,
                     "lam1_range": (float(lam_alive[:, 0].min()), float(lam_alive[:, 0].max())) if len(lam_alive) else None}
+    cond = {}
+    for nm, bound in (("loose", LOOSE), ("box", U.num("potential_lambda_max"))):
+        cp, st = conditioned(bet, b, ctx, draws, args, dirs_n, grid_n, dirs, vac, g0, t_gut, t_p, bound)
+        glob = [p_ for p_ in cp if p_.get("global")]
+
+        def wsum(sel, key):
+            return {"n": len(sel), "M_I": wquantiles([p_["M_I"] for p_ in sel], [p_[key] for p_ in sel]),
+                    "tau": wquantiles([p_["tau_p"] for p_ in sel], [p_[key] for p_ in sel]),
+                    "superk": (sum(p_[key] for p_ in sel if p_["tau_p"] > lim) / sum(p_[key] for p_ in sel)) if sel else math.nan,
+                    "M_t": wquantiles([mt_of(p_["M_I"]) for p_ in sel], [p_[key] for p_ in sel]),
+                    "M_I_range": (min(p_["M_I"] for p_ in sel), max(p_["M_I"] for p_ in sel)) if sel else None}
+        cond[nm] = {"stats": st, "viable": wsum(cp, "w"), "global": wsum(glob, "w_g")}
     curve_rng = VS_curve_range()
-    return {"tried": len(draws), "ident": summ_p(ident, lim, mt_of), "down": down, "curve_range": curve_rng,
+    return {"cond": cond, "tried": len(draws), "ident": summ_p(ident, lim, mt_of), "down": down, "curve_range": curve_rng,
             "sm": sm, "bet": bet, "b": b, "M_GUT": m_gut, "alpha_GUT": a_gut, "M_P": m_p, "lim": lim,
             "t15h": {"M_I": t15h["M_I_quantiles"], "tau": t15h["tau_p_quantiles"]},
             "all": summ(rows), "planck": summ(keep_p), "reduced": summ(keep_red), "loose": summ(keep_loose),
@@ -364,17 +483,38 @@ def report(o):
     for nm, lab in (("box", "|lambda| <= 1"), ("loose", "|lambda| <= 4 pi")):
         w.append(line(f"box at M_P, {lab}", o["down"][nm]["viable"]))
         w.append(line(f"  and the vacuum global", o["down"][nm]["global"]))
-    best = o["down"]["loose"]["global"]
+    w.append("  So couplings of order one at M_P never give the Pati-Salam vacuum: running down, lambda_3 turns positive and the"
+             " (15,1,1) and (10,2,2), whose masses come from the quartics alone, go tachyonic.")
+    w.append("")
+    w.append("  T15h's own prior (uniform in the box at M_GUT) conditioned on the 210 staying perturbative and bounded up to M_P:"
+             f" nested cubes |lambda| <= {', '.join(f'{x:g}' for x in SHELLS)}, {N_SHELL} draws each, each surviving set")
+    w.append(f"  paired with {PAIR} of T15h's draws of eta, the 126's and the 10's couplings; weights by shell volume.")
+    for nm, lab in (("loose", "|lambda| <= 4 pi"), ("box", "|lambda| <= 1")):
+        c = o["cond"][nm]
+        w.append(f"    {lab}:  shell  sets in shell  pass tree tests  reach M_P  viable points  vacuum global (tested)")
+        for st in c["stats"]:
+            w.append(f"      {st['s']:5g}   {st['shell']:8d}   {st['pre']:8d}   {st['planck']:8d}   {st['viable']:8d}"
+                     f"   {st['global']:5d} ({st['tested']})")
+        tot = sum(st["w_viable"] for st in c["stats"])
+        if tot > 0:
+            w.append("      weight by shell (viable): " + ", ".join(f"{st['s']:g}: {100 * st['w_viable'] / tot:.0f} %" for st in c["stats"]))
+    w.append("    condition                          n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t")
+    w.append(line("T15h (box at M_GUT)", o["ident"]))
+    for nm, lab in (("loose", "4 pi to M_P"), ("box", "box to M_P")):
+        w.append(line(f"T15h's prior, {lab}", o["cond"][nm]["viable"]))
+        w.append(line(f"  and the vacuum global", o["cond"][nm]["global"]))
+    best = o["cond"]["loose"]["global"]
     if best["n"]:
         wa = math.log(a["tau"][2] / a["tau"][0])
         wk = math.log(best["tau"][2] / best["tau"][0])
-        w.append(f"  The kept points (|lambda| <= 4 pi, vacuum global) against T15h: the 1/6-5/6 band in ln tau {wa:.2f} -> {wk:.2f},"
-                 f" in ln M_I {math.log(a['M_I'][2] / a['M_I'][0]):.2f} -> {math.log(best['M_I'][2] / best['M_I'][0]):.2f}; all their M_I"
-                 f" within {best['M_I_range'][0]:.1e}-{best['M_I_range'][1]:.1e} GeV.")
+        w.append(f"  Against T15h (4 pi to M_P, vacuum global): the 1/6-5/6 band in ln tau {wa:.2f} -> {wk:.2f}, in ln M_I"
+                 f" {math.log(a['M_I'][2] / a['M_I'][0]):.2f} -> {math.log(best['M_I'][2] / best['M_I'][0]):.2f}; all M_I within"
+                 f" {best['M_I_range'][0]:.1e}-{best['M_I_range'][1]:.1e} GeV.")
         lo_c, hi_c = o["curve_range"]
-        out_c = best["M_I_range"][0] < lo_c * (1 - 1e-9) or best["M_I_range"][1] > hi_c * (1 + 1e-9)
-        if out_c:
+        if best["M_I_range"][0] < lo_c * (1 - 1e-9) or best["M_I_range"][1] > hi_c * (1 + 1e-9):
             w.append(f"  (R's M_t curve spans {lo_c:.2e}-{hi_c:.2e} GeV; beyond it the end value is used.)")
+    w.append("  Caveat: the kept quartics are small (the heavy 210 states sit below M_GUT), where one-loop corrections to those"
+             " masses are of the tree size; their sign is not computed here.")
     sm = o["sm"]
     checks = [("the general formula reproduces the Standard-Model beta_lambda (relative < 1e-12)", abs(sm[0] / sm[1] - 1) < 1e-12),
               (f"the 210's Dynkin index is 56 and its Casimir 12 on every component ({bet['index']:.6f}, "
