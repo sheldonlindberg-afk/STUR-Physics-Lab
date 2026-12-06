@@ -36,6 +36,7 @@ SOURCES = {
     "mt_interp": ("results", "theory", "resistance_mt_interpretation.txt"),
     "mt_pred": ("results", "theory", "ps15_top_mass.txt"),
     "thr_sel": ("results", "theory", "ps15_threshold_selection.txt"),
+    "vac": ("results", "theory", "ps15_vacuum_spectrum.txt"),
 }
 
 _N = r"[-+]?[0-9.]+(?:e[-+]?[0-9]+)?"
@@ -65,11 +66,17 @@ def ledger():
                      "tested_by": tested_by, "reach": REACH.get(reach_key), "note": note})
 
     tau = grab(u, rf"p -> e\+ pi0: tau = ({_N}) years at M_I")
+    vac = flat("vac")
+    vac_note = ""
+    if vac:
+        vt = grab(vac, rf"tau_p \(yr\) 1/6, 1/2, 5/6: {_N}, {_N}, {_N} +({_N}), ({_N}), ({_N})", 3)
+        vac_note = f"; with the Pati-Salam vacuum the global minimum: {vt[0]}-{vt[2]} (median {vt[1]})"
     med, lo, hi = grab(u, rf"Over the potential's GUT spectrum \(Part T15h, section 5\): median ({_N}) years \(({_N})-({_N})\)", 3)
     t7lo, t7hi = grab(u, rf"tau_p ({_N})-({_N}) yr; the proton verdict can flip", 2)
     pass_frac = grab(u, r"(\d+) % of viable potentials above Super-K")
     add("tau(p -> e+ pi0)", "band", f"{tau} yr (no GUT thresholds)",
-        f"{med} yr median over the potential's GUT spectrum, 1/6-5/6: {lo}-{hi}; any thresholds |d| <= 1: {t7lo}-{t7hi}",
+        f"{med} yr median over the potential's GUT spectrum, 1/6-5/6: {lo}-{hi}{vac_note}; any thresholds |d| <= 1: "
+        f"{t7lo}-{t7hi}",
         "M_GUT and alpha_GUT (two-loop unification); the heavy spectrum sets the spread",
         "Hyper-Kamiokande", "tau_e_pi0", f"{pass_frac} % of viable potentials pass Super-K today")
     rk, rpi = grab(u, rf"p -> nubar K\+ and nubar pi\+ at ({_N}) and ({_N}) times tau\(e\+ pi0\)", 2)
@@ -111,9 +118,16 @@ def ledger():
     if p:
         mt = grab(p, rf"LEDGER: M_t = ({_N}) \+/- ({_N}) \(inputs\) \+/- ({_N}) \(theory\) GeV", 3)
         thr = grab(p, rf"the thresholds move R's M_t over ({_N})-({_N}) GeV", 2)
+        v = flat("vac")
+        if v:
+            vq = grab(v, rf"R's M_t \(GeV\) 1/6, 1/2, 5/6: {_N}, {_N}, {_N} +({_N}), ({_N}), ({_N})", 3)
+            thr_txt = (f"over the GUT spectrum with the Pati-Salam vacuum global, 1/6-5/6 {vq[0]}-{vq[2]} GeV (median "
+                       f"{vq[1]})")
+        else:
+            missing.append("vac")
+            thr_txt = f"the GUT thresholds move it over {thr[0]}-{thr[1]} GeV"
         add("top pole mass (R at M_I with the doublet)", "prediction", f"M_t = {mt[0]} GeV",
-            f"+/- {mt[1]} (inputs) +/- {mt[2]} (theory) at unification's M_I; the GUT thresholds move it over "
-            f"{thr[0]}-{thr[1]} GeV", "R at M_I, the measured m_h, the gauge-only doublet (AA3's)",
+            f"+/- {mt[1]} (inputs) +/- {mt[2]} (theory) at unification's M_I; {thr_txt}", "R at M_I, the measured m_h, the gauge-only doublet (AA3's)",
             "FCC-ee top threshold scan", "M_t", "the measured direct (generator) mass is 172.57 +/- 0.29")
     else:
         missing.append("mt_pred")

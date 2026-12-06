@@ -434,6 +434,11 @@ Still open, in order:
       The doublet's quartics must cancel the SM's top-loop fall, which needs lambda_3, lambda_4 ~ 0.3-0.4 (dark matter at
       790-900 GeV); quartics that large lift lambda_1(M_I) by ~0.03, so R then needs M_t >= 177.43 GeV: 16.8 sigma above
       the measured top mass, 4.3 sigma with every error and a generous 1 GeV interpretation error. Excluded for PS+15.
+- [x] The GUT spectrum with the Pati-Salam vacuum as the global minimum (theory/ps15_vacuum_spectrum.py): T15h kept
+      local minima; the 210's three Standard-Model singlets (the Pati-Salam one, the (15,1,1) and the (15,1,3)) span
+      every vacuum that leaves the SM unbroken, and in 108 of T15h's 384 potentials one of them lies deeper. Over the
+      276 that remain the proton band (1/6-5/6) is 3.2e33-7.4e35 yr (median 7.5e34; ln tau 23 % narrower), M_I
+      3.9e10-8.2e11 GeV, and R's top mass 172.10-172.77 GeV (was 172.01-172.95).
 - [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
       Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
 

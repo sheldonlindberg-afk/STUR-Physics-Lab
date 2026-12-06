@@ -13,7 +13,7 @@ PREDICTIONS
       tested by: Hyper-Kamiokande
       note: both channels at nearly the same rate
   top pole mass (R at M_I with the doublet): M_t = 172.67 GeV
-      spread: +/- 0.36 (inputs) +/- 0.22 (theory) at unification's M_I; the GUT thresholds move it over 172.00-172.90 GeV
+      spread: +/- 0.36 (inputs) +/- 0.22 (theory) at unification's M_I; over the GUT spectrum with the Pati-Salam vacuum global, 1/6-5/6 172.10-172.77 GeV (median 172.46)
       fixed by: R at M_I, the measured m_h, the gauge-only doublet (AA3's)
       tested by: FCC-ee top threshold scan (reach about 0.05: FCC-ee top threshold scan, GeV (pole-type mass, statistical and theory))
       note: the measured direct (generator) mass is 172.57 +/- 0.29
@@ -39,7 +39,7 @@ EXCLUSIONS
       note: a delta near +90 deg would exclude these fits
 BANDS
   tau(p -> e+ pi0): 5.1e+35 yr (no GUT thresholds)
-      spread: 6.9e+34 yr median over the potential's GUT spectrum, 1/6-5/6: 1e+33-2e+36; any thresholds |d| <= 1: 5e+32-1e+39
+      spread: 6.9e+34 yr median over the potential's GUT spectrum, 1/6-5/6: 1e+33-2e+36; with the Pati-Salam vacuum the global minimum: 3.2e+33-7.4e+35 (median 7.5e+34); any thresholds |d| <= 1: 5e+32-1e+39
       fixed by: M_GUT and alpha_GUT (two-loop unification); the heavy spectrum sets the spread
       tested by: Hyper-Kamiokande (reach about 7.8e+34: Hyper-Kamiokande, 10 years, 90 % CL (design report, 2018))
       note: 63 % of viable potentials pass Super-K today
