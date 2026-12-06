@@ -388,6 +388,13 @@ Still open, in order:
       soon as they are below M_GUT, and the other 3 need M_Q >= 2.3e15 GeV, a singlet 4e4 times v_R that overcloses
       (rho_max <= 8.8). Verdict: H1 fails inside PS+15 unless the walls are removed some other way (a bias term,
       which is a new unknown) or by r < 9e-6, which Part AA's plateau (r = 0.003-0.0042) excludes.
+- [x] A boundary principle for M_I (theory/ps15_mi_boundary.py): unification spends its three conditions on M_I,
+      M_GUT, alpha_GUT (thresholds move M_I over 1.7e9-1.3e12 GeV), so a principle fixing M_I would be a fourth. B1, the
+      vacuum edge M_I = mu_0: with the inert doublet (PS+15's own dark matter) lambda_1 never turns negative below M_P
+      (floor +0.0055 at 1.7e14 GeV; 0 crossings for M_t up to +3 sigma): mu_0 = 6.2e10 GeV is the bare SM's, and the
+      model has no vacuum edge to give. B2, lambda_H(M_I) = 0 at any M_I the thresholds allow: floor +0.0070 on
+      mu <= 1.3e12 GeV against the one-loop threshold 0.0063, excluded by a thin factor 1.10. B3, g_L = g_R at M_I: misses
+      by 15.7 in 1/alpha (that is PS+D, excluded by proton decay). None fixes M_I; the scale cluster loses mu_0.
 - [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
       Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
 

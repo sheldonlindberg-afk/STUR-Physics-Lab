@@ -228,3 +228,25 @@ def test_singlet_expected_output():
                          check=True)
     strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
     assert strip(run.stdout) == strip(text)
+
+
+def test_mi_boundary_expected_output():
+    """Boundary principles for PS+15's M_I (theory/ps15_mi_boundary.py): its self-checks pass, the light theory with the
+    inert doublet has no vacuum edge, and the roadmap quotes the floor. Full run (about three minutes): STUR_THEORY=1."""
+    import pytest
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_mi_boundary.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2), text[-300:]
+    assert "[FAIL]" not in text
+    flat = re.sub(r"\s+", " ", text)
+    assert "Crossings: 0." in flat
+    floor = re.search(r"lambda_1 stays above \+([0-9.]+) at every scale", flat).group(1)
+    ceil = re.search(r"the floor of lambda_1 over mu <= [0-9.e+]+ GeV is \+([0-9.]+)", flat).group(1)
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert f"+{floor}" in road and f"+{ceil}" in road, (floor, ceil)
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (about three minutes)")
+    run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "ps15_mi_boundary.py")], capture_output=True, text=True,
+                         check=True)
+    strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
+    assert strip(run.stdout) == strip(text)

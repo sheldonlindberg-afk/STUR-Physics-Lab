@@ -1,0 +1,43 @@
+==============================================================================
+THEORY SIM: CAN A BOUNDARY PRINCIPLE FIX PS+15's M_I?
+==============================================================================
+  M_I = 5.660e+10 GeV (unified sim, two loops); the GUT thresholds move it over 1.7e+09-1.3e+12 GeV (Part T7),
+  2.5e+10, 1.5e+11, 1.3e+12 GeV at 1/6, 1/2, 5/6 of the potentials (Part T15h).
+  Unification spends its three conditions on M_I, M_GUT, alpha_GUT: a principle fixing M_I would be a fourth.
+  The SM alone: lambda turns negative at mu_0 = 6.2e+10 GeV, next to M_I (the scale cluster).
+
+B1. The vacuum edge of PS+15's own light content (SM + the inert doublet, relic mass, P0's quartics)
+  grid: lambda_2 in (0.01, 0.02, 0.05, 0.1, 0.15, 0.2), lambda_3, lambda_4 from -0.3 to 0.3 in steps of 0.05; lambda_SM at three loops,
+  the doublet's shift at one loop, followed to M_P while the doublet stays perturbative.
+    M_t (GeV)      points  SM mu_0 (GeV)  smallest lambda_1 (where, GeV)     on mu <= 1.3e+12 GeV   crossings
+    172.57 (+0 sig)   318    6.2e+10        +0.0055 (1.7e+14)                 +0.0070 (1.2e+12)       0
+    172.86 (+1 sig)   303    2.3e+10        +0.0059 (9.6e+13)                 +0.0070 (1.2e+12)       0
+    173.15 (+2 sig)   270    9.7e+09        +0.0065 (5.8e+13)                 +0.0073 (1.2e+12)       0
+    173.44 (+3 sig)   246    4.5e+09        +0.0073 (1.9e+13)                 +0.0078 (1.2e+12)       0
+  Crossings: 0. With the doublet, lambda_1 stays above +0.0055 at every scale up to M_P and every
+  top mass to +3 sigma: PS+15's light theory has no vacuum edge, so B1 has no scale to give M_I.
+  mu_0 = 6.2e+10 GeV belongs to the SM alone: the doublet that PS+15 needs for its dark matter removes it.
+  At M_I itself lambda_1 >= +0.0096 (the inert theory sim's smallest shift, +0.00942, plus lambda_SM).
+
+B2. Criticality of the quartic above M_I (lambda_H(M_I) = 0, at any M_I the thresholds allow)
+  Tree matching (Part T6) gives lambda_H >= lambda_SM; the floor of lambda_1 over mu <= 1.3e+12 GeV is +0.0070, against
+  Part T15g's unknown one-loop threshold 1/16 pi^2 = 0.0063: excluded at every M_I, by a factor 1.10 (thin: a two-loop
+  doublet shift or a larger threshold could close it). Above the thresholds' range the floor drops to +0.0055 (below 0.0063),
+  but M_I cannot reach it there without leaving Part T7's band.
+
+B3. The left-right edge (g_L = g_R at M_I, D-parity's boundary)
+  PS+15 at M_I: 1/alpha_4 = 31.40, 1/alpha_2L = 39.07, 1/alpha_2R = 54.75: g_L = g_R misses by 15.68 in 1/alpha;
+  imposing it is the PS+D chain, which Part T5 excludes by proton decay.
+
+Verdict
+  None of the three boundaries fixes M_I in PS+15. The vacuum edge that made M_I = mu_0 look like a principle
+  is the SM's alone: with the inert doublet, which the same model needs for its dark matter, it disappears.
+  The scale cluster loses that member; M_I stays where unification and the unknown GUT thresholds put it.
+
+SELF-CHECKS: 5/5 checks pass
+  [PASS] B1: the SM alone (no doublet) crosses zero on this grid at the unified sim's mu_0 (to 10 %) (6.217e+10)
+  [PASS] B1: the SM's mu_0 falls as M_t rises (the scan reaches the heavy-top edge)
+  [PASS] B1: the coarse grid reproduces the inert theory sim's smallest shift at M_I (to 1e-4) (0.00942 vs 0.00942)
+  [PASS] B1: every scan found allowed points
+  [PASS] B3: PS+15's two-loop solution reproduces the unified sim's M_I (to 1e-3, its printed digits) (5.6590e+10)
+Elapsed: 191.7 s
