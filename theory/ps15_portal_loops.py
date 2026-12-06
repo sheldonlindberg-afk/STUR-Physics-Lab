@@ -143,7 +143,7 @@ def main():
         lam_a = np.array(lam)
         quad = np.array([lam_a[i] * lam_a[j] for i, j in bet["pairs"]])
         self_b = bet["M"] @ quad
-        for key, (kn, k10n) in (("none", None), ("portal", (0.0, 0.0)), ("portal_uni", (k_n, k_10n))):
+        for key, (kn, k10n) in (("none", (None, None)), ("portal", (0.0, 0.0)), ("portal_uni", (k_n, k_10n))):
             run.extra = np.zeros(4) if kn is None else portal_beta(pcoef, weights(pt, q["k126"], q["k10"], k_f, kn, k10n))
             if key == "portal_uni":
                 ratio.append(float(np.max(np.abs(run.extra)) / np.max(np.abs(self_b))))
