@@ -447,8 +447,16 @@ Still open, in order:
       (15,1,1) and (10,2,2) go tachyonic). Planck-consistent Pati-Salam potentials exist only at small quartics
       (|lambda| <~ 0.1 at M_GUT, a thin tail beyond); over T15h's prior restricted to them the proton band has an
       effective sample size of 5-8, set by the prior's edge: not a prediction.
-- [ ] Open: one-loop corrections to the light 210 masses (of the tree size at Planck-consistent quartics) decide
-      whether that region holds the Pati-Salam vacuum; T15h's GUT-threshold band needs redoing over it.
+- [x] The 210's masses at one loop (theory/ps15_one_loop_masses.py, with theory/so10_210_one_loop.py): Coleman-Weinberg
+      in Landau gauge at mu = M_V, the Goldstone bubble at the multiplet's own momentum. The gauge loops lift every
+      multiplet by 0.002-0.006 v^2 whatever the quartics. T15h's band barely moves: 356 of 384 points stay viable,
+      the proton median 6.9e34 -> 6.8e34 yr, the 1/6-5/6 range 1.6e33-1.0e36 yr. Of the 6320 box-at-M_P draws, the
+      ones with no tachyonic (15,1,1), (10,2,2) or (1,1,1) go from 87 to 97 at one loop; the typical shortfall
+      (0.56 v^2 median) is far beyond the gauge lift. Over the
+      Planck-consistent prior, 9 of 70000 tested pairs are viable at one loop (3 at tree), n_eff 1.1: a Planck-safe
+      210 with T15h's spectrum is a fine-tuned corner, and its proton band is not a prediction.
+- [ ] Open: the 126's and the 10's portal couplings to the 210 (left out of the betas and the loops) are the next
+      thing that could widen the Planck-consistent Pati-Salam region.
 - [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
       Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
 

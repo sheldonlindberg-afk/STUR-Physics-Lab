@@ -38,6 +38,7 @@ SOURCES = {
     "thr_sel": ("results", "theory", "ps15_threshold_selection.txt"),
     "vac": ("results", "theory", "ps15_vacuum_spectrum.txt"),
     "planck": ("results", "theory", "ps15_planck_running.txt"),
+    "one_loop": ("results", "theory", "ps15_one_loop_masses.txt"),
 }
 
 _N = r"[-+]?[0-9.]+(?:e[-+]?[0-9]+)?"
@@ -159,6 +160,18 @@ def ledger():
             "the Planck-consistent quartics are small; the proton band over them is set by the prior, not computed")
     else:
         missing.append("planck")
+    ol = flat("one_loop")
+    if ol:
+        n1, t1, t2, t3 = grab(ol, rf"one loop (\d+) {_N}, {_N}, {_N} ({_N}), ({_N}), ({_N})", 4)
+        n_pl, n_eff = grab(ol, r"not at tree level: \d+\. condition .*? n_eff one loop (\d+) [^%]*% [0-9.]+, [0-9.]+, [0-9.]+ ([0-9.]+) ", 2)
+        add("proton lifetime from T15h's GUT spectrum with the 210's masses at one loop", "band",
+            f"tau_p median {t2} yr ({n1} of 384 points stay viable)",
+            f"1/6-5/6: {t1}-{t3} yr; the Planck-consistent region holds {n_pl} viable points at one loop"
+            f" (n_eff {n_eff}): no band there", "Coleman-Weinberg masses of the 210 (gauge loops lift each multiplet"
+            " by 0.002-0.006 v^2)", "Hyper-Kamiokande (p -> e+ pi0)", None,
+            "the one-loop shift barely moves the median; the Planck-consistent vacua are too rare to give a prediction")
+    else:
+        missing.append("one_loop")
     return rows, missing
 
 
