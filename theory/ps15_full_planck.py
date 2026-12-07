@@ -260,9 +260,9 @@ class Vacuum:
         return out
 
 
-def t15h_couplings(idx, k126, k10, k_f, k_10n):
+def t15h_couplings(n, idx, k126, k10, k_f, k_10n):
     """T15h's portals as a coupling vector (its units; F is the 126's universal coupling n)."""
-    c = np.zeros(len(idx))
+    c = np.zeros(n)
     c[idx["D"]], c[idx["E"]], c[idx["10"]] = k126["D"], k126["E"], k10
     c[idx["n"]], c[idx["10n"]] = k_f, k_10n
     return c
@@ -302,7 +302,7 @@ def main():
     # checks: the generic (S, H) matrix against theory/so10_portal_one_loop.py on a T15h point
     q = pts[0]["params"]
     k_f, k_10n = 0.4, -0.3
-    c_t = t15h_couplings(idx, q["k126"], q["k10"], k_f, k_10n)
+    c_t = t15h_couplings(len(invs), idx, q["k126"], q["k10"], k_f, k_10n)
     lam_c = [q["lam"][x] for x in U.QUARTICS_210]
     o_c, _, _ = ol.masses(lam_c, q["eta"])
     mt_c = {n_: v[0] for n_, v in o_c.items()}
