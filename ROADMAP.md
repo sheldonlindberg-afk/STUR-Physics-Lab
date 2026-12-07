@@ -459,7 +459,7 @@ Still open, in order:
       the 126 and the complex 10 as one 136 x 136 field-dependent mass matrix (T15h's couplings plus the two universal
       ones; T15h's F is the 126's universal coupling, F = n/10 on self-dual forms, and moves only the radial (1,1,1)), its loops in the 210's one-loop masses and its exact part of the 210's betas. The portal loops
       lower the 210's masses (median -0.03 to -0.06 v^2, up to 4x the 210 + gauge part): 284 of T15h's 384 points stay
-      viable, proton median 8.3e34 yr (1/6-5/6 1.6e33-9.4e35). The portals' beta terms are Tr M^2 >= 0 and do not
+      viable, proton median 7.8e34 yr (1/6-5/6 1.5e33-8.9e35; with the complex-10 triplets). The portals' beta terms are Tr M^2 >= 0 and do not
       let any T15h point reach M_P. With T15h's order-one portals, none of the Planck-consistent 210 quartics gives
       the Pati-Salam vacuum (9 without the portal loops); the portals there are not themselves Planck-checked.
 - [ ] Open: the portals' own running needs the 126's and the 10's self-couplings (4 + 2 + 2 + 1 quartics under PQ,

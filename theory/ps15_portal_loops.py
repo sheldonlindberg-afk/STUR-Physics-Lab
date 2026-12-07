@@ -298,9 +298,9 @@ def report(o):
         w.append("     Too few points for a band. A Planck-consistent PS+15 needs the portals' own running"
                  " (the 126's and the 10's self-couplings) before it can say more.")
     w.append("")
-    w.append("  T15h counts the colour triplets as for a real 10 (three real 6's: two mixed, one at the 126's mass);"
-             " PS+15's 10 is complex (Part V2), and the mass matrix above gives four real 6's, two at each mixed"
-             f" eigenvalue (the mixing's singular values: {_q(o['mix_sv'], '.0f')}). Its proton band uses the former.")
+    w.append("  PS+15's 10 is complex (Part V2): the mass matrix above gives four real colour-triplet 6's, two at each"
+             f" mixed eigenvalue (the mixing's singular values: {_q(o['mix_sv'], '.0f')}), as T15h now counts them"
+             " (sims/so10_flavour.py; it had counted three real 6's, as for a real 10).")
     w.append("")
     checks = [
         ("the 136 x 136 tree spectrum reproduces T15h's 126 masses and the 10-126 triplet mixing (< 1e-9)",
