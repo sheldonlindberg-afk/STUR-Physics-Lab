@@ -2,7 +2,7 @@
 THEORY SIM: CAN A BOUNDARY PRINCIPLE FIX PS+15's M_I?
 ==============================================================================
   M_I = 5.660e+10 GeV (unified sim, two loops); the GUT thresholds move it over 1.7e+09-1.3e+12 GeV (Part T7),
-  2.5e+10, 1.5e+11, 1.3e+12 GeV at 1/6, 1/2, 5/6 of the potentials (Part T15h).
+  2.4e+10, 1.5e+11, 1.4e+12 GeV at 1/6, 1/2, 5/6 of the potentials (Part T15h).
   Unification spends its three conditions on M_I, M_GUT, alpha_GUT: a principle fixing M_I would be a fourth.
   The SM alone: lambda turns negative at mu_0 = 6.2e+10 GeV, next to M_I (the scale cluster).
 
@@ -50,4 +50,4 @@ SELF-CHECKS: 7/7 checks pass
   [PASS] every scan found points safe to M_I
   [PASS] a doublet with no portal couplings at its mass raises lambda_1 (gauge loops), but by less than the old test's minimum
   [PASS] B3: PS+15's two-loop solution reproduces the unified sim's M_I (to 1e-3, its printed digits) (5.6590e+10)
-Elapsed: 196.1 s
+Elapsed: 221.4 s
