@@ -168,7 +168,8 @@ def run(flows=None, sigmas=MT_SIGMAS):
     shifts = []
     for (l2, l3, l4), m_phi in doublet_points(T.LAM2, T.GRID):
         st_m = S.run_sm(full, big_mt, m_phi, 3, steps)
-        d, ok, _ = T.shift_at_mi(st_m, m_phi, m_i, l2, l3, l4)
+        # the old test (boundedness on the flow's own lambda_1); lambda_SM's path is not needed for it
+        d, _, ok, _, _ = T.shift_at_mi(st_m, m_phi, m_i, l2, l3, l4, lambda t: 0.0)
         if ok:
             shifts.append((d, m_phi, st_m))
     d_min, m_min, st_min = min(shifts, key=lambda x: x[0])

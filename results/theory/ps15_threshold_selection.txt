@@ -1,33 +1,33 @@
 ==============================================================================
 PS+15's GUT THRESHOLDS SELECTED BY R AND THE MEASURED TOP MASS
 ==============================================================================
-  Part T15h's viable potentials (with the 126 and the 10): 384; M_I 1/6, 1/2, 5/6: 2.5e+10, 1.5e+11, 1.3e+12 GeV; tau(p -> e+ pi0): 1.5e+33, 6.9e+34, 1.7e+36 yr; above Super-K (2.4e+34): 63 %.
+  Part T15h's viable potentials (with the 126 and the 10): 384; M_I 1/6, 1/2, 5/6: 2.4e+10, 1.5e+11, 1.4e+12 GeV; tau(p -> e+ pi0): 1.4e+33, 6.8e+34, 1.6e+36 yr; above Super-K (2.4e+34): 62 %.
   R's top mass along M_I (gauge-only doublet, measured m_h):
-      M_I = 3.96e+08 GeV: M_t = 174.665 GeV
-      M_I = 3.92e+09 GeV: M_t = 173.554 GeV
-      M_I = 3.87e+10 GeV: M_t = 172.775 GeV
-      M_I = 3.83e+11 GeV: M_t = 172.225 GeV
-      M_I = 3.79e+12 GeV: M_t = 171.837 GeV
-      M_I = 3.74e+13 GeV: M_t = 171.570 GeV
-      M_I = 3.70e+14 GeV: M_t = 171.393 GeV
-      M_I = 3.66e+15 GeV: M_t = 171.288 GeV
-      M_I = 3.62e+16 GeV: M_t = 171.240 GeV
-  At the measured M_t = 172.57 GeV, R puts M_I at 9.11e+10 GeV.
-  Selected (|M_t,R - M_t,measured| <= 2 sigma, sigma = 0.51 GeV, interpretation error 0.0): 366 of 384 potentials
-      M_I 1/6, 1/2, 5/6: 2.8e+10, 1.5e+11, 1.3e+12 GeV (all within 3.7e+09-4.3e+13)
-      tau(p -> e+ pi0) 1/6, 1/2, 5/6: 1.7e+33, 6.1e+34, 1.3e+36 yr; above Super-K: 63 %
-      the 1/6-5/6 band in ln tau: 7.05 -> 6.69 (5 % narrower)
+      M_I = 3.80e+08 GeV: M_t = 174.690 GeV
+      M_I = 3.77e+09 GeV: M_t = 173.570 GeV
+      M_I = 3.75e+10 GeV: M_t = 172.785 GeV
+      M_I = 3.72e+11 GeV: M_t = 172.231 GeV
+      M_I = 3.70e+12 GeV: M_t = 171.841 GeV
+      M_I = 3.67e+13 GeV: M_t = 171.571 GeV
+      M_I = 3.65e+14 GeV: M_t = 171.394 GeV
+      M_I = 3.63e+15 GeV: M_t = 171.289 GeV
+      M_I = 3.60e+16 GeV: M_t = 171.241 GeV
+  At the measured M_t = 172.57 GeV, R puts M_I at 9.13e+10 GeV.
+  Selected (|M_t,R - M_t,measured| <= 2 sigma, sigma = 0.51 GeV, interpretation error 0.0): 367 of 384 potentials
+      M_I 1/6, 1/2, 5/6: 2.8e+10, 1.5e+11, 1.3e+12 GeV (all within 3.8e+09-4.9e+13)
+      tau(p -> e+ pi0) 1/6, 1/2, 5/6: 1.5e+33, 6.1e+34, 1.2e+36 yr; above Super-K: 62 %
+      the 1/6-5/6 band in ln tau: 7.06 -> 6.67 (5 % narrower)
   Selected (|M_t,R - M_t,measured| <= 2 sigma, sigma = 0.72 GeV, interpretation error 0.5): 381 of 384 potentials
-      M_I 1/6, 1/2, 5/6: 2.5e+10, 1.5e+11, 1.3e+12 GeV (all within 2.0e+09-3.6e+16)
-      tau(p -> e+ pi0) 1/6, 1/2, 5/6: 1.3e+33, 6.2e+34, 1.5e+36 yr; above Super-K: 62 %
-      the 1/6-5/6 band in ln tau: 7.05 -> 7.01 (0 % narrower)
-  Projection (a stated assumption, not today's data): a total error of 0.1 GeV, centred at today's M_t: 124 of 384 potentials
-      M_I 1/6, 1/2, 5/6: 5.2e+10, 9.2e+10, 1.5e+11 GeV (all within 4.1e+10-2.1e+11)
-      tau(p -> e+ pi0) 1/6, 1/2, 5/6: 6.0e+34, 1.6e+35, 4.0e+35 yr; above Super-K: 100 %
-      the 1/6-5/6 band in ln tau: 7.05 -> 1.90 (73 % narrower)
+      M_I 1/6, 1/2, 5/6: 2.5e+10, 1.5e+11, 1.4e+12 GeV (all within 2.1e+09-3.6e+16)
+      tau(p -> e+ pi0) 1/6, 1/2, 5/6: 1.3e+33, 6.7e+34, 1.5e+36 yr; above Super-K: 62 %
+      the 1/6-5/6 band in ln tau: 7.06 -> 7.03 (0 % narrower)
+  Projection (a stated assumption, not today's data): a total error of 0.1 GeV, centred at today's M_t: 125 of 384 potentials
+      M_I 1/6, 1/2, 5/6: 5.2e+10, 9.1e+10, 1.5e+11 GeV (all within 4.1e+10-2.1e+11)
+      tau(p -> e+ pi0) 1/6, 1/2, 5/6: 6.2e+34, 1.7e+35, 4.2e+35 yr; above Super-K: 100 %
+      the 1/6-5/6 band in ln tau: 7.06 -> 1.91 (73 % narrower)
 
   [PASS] the captured potentials reproduce Part T15h's quantiles (tau_p and M_I)
   [PASS] R's M_t falls monotonically along M_I (one M_I per M_t)
   [PASS] the doublet's potential stays bounded to M_I along the whole grid
   3/3 checks pass
-Elapsed: 1441.7 s
+Elapsed: 2179.4 s

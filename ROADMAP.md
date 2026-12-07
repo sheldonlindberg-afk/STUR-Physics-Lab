@@ -278,7 +278,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 - [x] The 126 share f and the inert doublet's neutral splitting: windows, not values (item A4 of the triage below, tightened by
       the quartic running).
 - [x] The GUT-scale thresholds from the potential (T15h): T9-T11's couplings with the (15,2,2) tuned light (fixes the
-      126's cubic); 384 viable of 300000. tau_p 1.5e33 / 6.9e34 / 1.7e36 yr (1/6, 1/2, 5/6), +-3.5 in ln tau (T7: +-7.3),
+      126's cubic); 384 viable of 300000. tau_p 1.4e33 / 6.8e34 / 1.6e36 yr (complex-10 triplets) (1/6, 1/2, 5/6), +-3.5 in ln tau (T7: +-7.3),
       63 % pass Super-K (+0.30 sigma). M_I rises (median 1.5e11 GeV): vacuum in 33 %, all of them also pass the proton;
       the Higgs bound becomes 125.60 +/- 1.29 GeV (measured -0.31 sigma). Two-loop A_L (Nihei-Arafune): 1.250.
 - [x] p -> nubar K+ and nubar pi+ against p -> e+ pi0 (Part Q1b, Nath and Fileviez Perez 2007). Found on the way: Part
@@ -456,8 +456,8 @@ Still open, in order:
       Planck-consistent prior, 9 of 70000 tested pairs are viable at one loop (3 at tree), n_eff 1.1: a Planck-safe
       210 with T15h's spectrum is a fine-tuned corner, and its proton band is not a prediction.
 - [x] The 126's and the 10's couplings to the 210 (theory/ps15_portal_loops.py, with theory/so10_portal_one_loop.py):
-      the 126 and the complex 10 as one 136 x 136 field-dependent mass matrix (T15h's couplings plus F and the two
-      universal ones), its loops in the 210's one-loop masses and its exact part of the 210's betas. The portal loops
+      the 126 and the complex 10 as one 136 x 136 field-dependent mass matrix (T15h's couplings plus the two universal
+      ones; T15h's F is the 126's universal coupling, F = n/10 on self-dual forms, and moves only the radial (1,1,1)), its loops in the 210's one-loop masses and its exact part of the 210's betas. The portal loops
       lower the 210's masses (median -0.03 to -0.06 v^2, up to 4x the 210 + gauge part): 284 of T15h's 384 points stay
       viable, proton median 8.3e34 yr (1/6-5/6 1.6e33-9.4e35). The portals' beta terms are Tr M^2 >= 0 and do not
       let any T15h point reach M_P. With T15h's order-one portals, none of the Planck-consistent 210 quartics gives
@@ -465,8 +465,10 @@ Still open, in order:
 - [ ] Open: the portals' own running needs the 126's and the 10's self-couplings (4 + 2 + 2 + 1 quartics under PQ,
       and phi phi S H): with them, a Planck-consistent sample of the whole potential decides whether PS+15's 210
       vacuum survives at all.
-- [ ] Open: T15h's colour triplets are counted as for a real 10 (three real 6's); PS+15's 10 is complex (four real
-      6's, two at each mixed mass). The proton band needs redoing with the complex 10.
+- [x] T15h's colour triplets with the complex 10 (sims/so10_flavour.py, built into the unified and inverse sims):
+      the 10's (6,1,1) and the 126's mix through H S phi into two complex 6's at the mixed eigenvalues (was three
+      real 6's). T15h's band: tau_p 1.4e33, 6.8e34, 1.6e36 yr (1/6, 1/2, 5/6), 62 % above Super-K. production_v2_2.py
+      (certified) keeps the old count.
 - [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
       Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
 
