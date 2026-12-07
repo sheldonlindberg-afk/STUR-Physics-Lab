@@ -1,6 +1,6 @@
 """PS+15's whole GUT-scalar potential from the Planck mass down: does the Pati-Salam vacuum survive?
 
-theory/so10_full_potential.py lists every quartic of the 210, the 126 and the complex 10 that SO(10) and PQ allow (28
+theory/so10_full_potential.py lists every quartic of the 210, the 126 and the complex 10 that SO(10) and PQ allow (29
 real couplings); theory/so10_full_beta.py gives their exact one-loop beta functions (results/theory/so10_full_beta.json).
 Here:
 
@@ -47,7 +47,7 @@ N_DIRS = 1500                    # field directions for the bounded-below test
 PAIR = 20                        # cubic-coupling draws per survivor
 SEED = 20261210
 CHUNK = 20000
-PORTAL_KINDS = ("p2SSc", "p2HHc", "p2SH")
+PORTAL_KINDS = ("p2SSc", "p2HHc", "p2HHcodd", "p2SH")
 SH = slice(210, 482)             # the 126's and the 10's real coordinates
 
 
@@ -151,7 +151,7 @@ class SHMatrix:
         return np.vstack([np.asarray(self.fns[inv.label()](zj, jnp.asarray(eye[i:i + 34]))) for i in range(0, 272, 34)])
 
     def matrix(self, c, cub, mu126, mu10, nm):
-        """M0, A, B along nm for the couplings c (all 28; the portal ones used) and cub = (cubic, mix, mix_im)."""
+        """M0, A, B along nm for the couplings c (all of them; the portal ones used) and cub = (cubic, mix, mix_im)."""
         m0 = np.zeros((272, 272))
         a = np.zeros((272, 272))
         b = np.zeros((272, 272))
@@ -261,7 +261,7 @@ class Vacuum:
 
 
 def t15h_couplings(idx, k126, k10, k_f, k_10n):
-    """T15h's portals as a 28-vector (its units; F is the 126's universal coupling n)."""
+    """T15h's portals as a coupling vector (its units; F is the 126's universal coupling n)."""
     c = np.zeros(len(idx))
     c[idx["D"]], c[idx["E"]], c[idx["10"]] = k126["D"], k126["E"], k10
     c[idx["n"]], c[idx["10n"]] = k_f, k_10n

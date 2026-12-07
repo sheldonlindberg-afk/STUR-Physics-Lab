@@ -3,7 +3,8 @@
 Fields, as real coordinates z (482 of them): the 210's canonical phi_a (T9), the 126 as s = (x + i y)/sqrt2 on the
 self-dual basis of unified/so10_ps15.py's T10 (126 complex), the 10 as H = (h1 + i h2)/sqrt2. Peccei-Quinn charges
 (Part V2): 16 -> 1, 10 -> -2, 126 -> +2, 210 -> 0. Every quartic invariant is a full index contraction of four of
-phi_ijkl, S_ijklm, S*_ijklm, H_i, H*_i (with the 126 self-dual, an epsilon contraction reduces to these); for each
+phi_ijkl, S_ijklm, S*_ijklm, H_i, H*_i, or parity-odd, with one epsilon (with the 126 self-dual, an epsilon
+next to it reduces, so these are only phi^4 (none survive) and phi phi H H* (one), written with *phi); for each
 monomial type allowed by SO(10) and PQ, every contraction pattern is enumerated, its real and imaginary parts
 evaluated at random fields, and an independent set kept (greedily, preferring T9's Q_1..Q_4 and T15h's D, E, F,
 kappa_10 and the two universal couplings, in their own normalizations). That the beta functions then close on the
@@ -35,13 +36,16 @@ U = PL.U
 N_PHI, N_S, N_H = 210, 126, 10
 SL = {"p": slice(0, 210), "s": slice(210, 462), "h": slice(462, 482)}
 DIM = 482
-RANK = {"p": 4, "S": 5, "Sc": 5, "H": 1, "Hc": 1}
-FIELD = {"p": "p", "S": "s", "Sc": "s", "H": "h", "Hc": "h"}
+RANK = {"p": 4, "pd": 6, "S": 5, "Sc": 5, "H": 1, "Hc": 1}
+FIELD = {"p": "p", "pd": "p", "S": "s", "Sc": "s", "H": "h", "Hc": "h"}
 # the quartic monomial types SO(10) x PQ allows (one of each conjugate pair; the real and imaginary parts are both kept)
 TYPES = {"p4": ("p", "p", "p", "p"), "p2SSc": ("p", "p", "S", "Sc"), "p2HHc": ("p", "p", "H", "Hc"),
          "p2SH": ("p", "p", "S", "H"), "SScSSc": ("S", "Sc", "S", "Sc"), "HHcHHc": ("H", "Hc", "H", "Hc"),
          "SScHHc": ("S", "Sc", "H", "Hc"), "SSHH": ("S", "S", "H", "H"), "SSScH": ("S", "S", "Sc", "H"),
-         "SHHHc": ("S", "H", "H", "Hc")}
+         "SHHHc": ("S", "H", "H", "Hc"),
+         # parity-odd (one epsilon): Lambda^4 x det = Lambda^6, so they are the plain contractions with one phi replaced by
+         # its Hodge dual *phi; with the 126 present an epsilon reduces (S = i *S), so only these two types have them
+         "p4odd": ("pd", "p", "p", "p"), "p2HHcodd": ("pd", "p", "H", "Hc")}
 # T15h's couplings, by their contraction counts (slot pairs (i, j): number of shared indices) and N
 NAMED = {"p2SSc": [("n", {(0, 1): 4, (2, 3): 5}, 2880.0), ("D", {(0, 1): 2, (0, 3): 2, (1, 2): 2, (2, 3): 3}, None),
                    ("E", {(0, 2): 2, (0, 3): 2, (1, 2): 2, (1, 3): 2, (2, 3): 1}, None),
@@ -88,6 +92,16 @@ def einstr(slots, pat):
     return ",".join("".join(s) for s in subs) + "->"
 
 
+def _perm_sign(p):
+    p, sg = list(p), 1
+    for i in range(len(p)):
+        while p[i] != i:
+            j = p[i]
+            p[i], p[j] = p[j], p[i]
+            sg = -sg
+    return sg
+
+
 class Fields:
     """The tensors of a field point z."""
 
@@ -96,14 +110,25 @@ class Fields:
         e5 = PL.five_forms()
         self.ub = PL.selfdual_basis()
         self.us5 = jnp.asarray(np.einsum("Au,Aijklm->uijklm", self.ub, e5))
+        # the Hodge dual (*f)_{i1..i6} = 1/4! eps_{i1..i6 abcd} f_abcd: every ordered 6-tuple, its complement sorted
+        pos, src, sgn = [], [], []
+        for six in itertools.combinations(range(10), 6):
+            comp = tuple(k for k in range(10) if k not in six)
+            for perm in itertools.permutations(six):
+                pos.append(np.ravel_multi_index(perm, (10,) * 6))
+                src.append(np.ravel_multi_index(comp, (10,) * 4))
+                sgn.append(_perm_sign(perm + comp))
+        self.dual = (np.array(pos), np.array(src), np.array(sgn, dtype=float))
 
     def tensors(self, z):
         phi = z[SL["p"]]
         s = (z[210:336] + 1j * z[336:462]) / math.sqrt(2)
         h = (z[462:472] + 1j * z[472:482]) / math.sqrt(2)
         f = jnp.einsum("a,aijkl->ijkl", phi, self.e4)
+        pos, src, sgn = self.dual
+        fd = jnp.zeros(10 ** 6).at[pos].set(sgn * f.ravel()[src]).reshape((10,) * 6)
         S = jnp.einsum("u,uijklm->ijklm", s, self.us5)
-        return {"p": f, "S": S, "Sc": jnp.conj(S), "H": h, "Hc": jnp.conj(h)}
+        return {"p": f, "pd": fd, "S": S, "Sc": jnp.conj(S), "H": h, "Hc": jnp.conj(h)}
 
 
 class Invariant:

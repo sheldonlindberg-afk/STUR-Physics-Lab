@@ -12,7 +12,8 @@ projected onto the invariants at random field points. The last term is -3 sum_le
 (each invariant is homogeneous in each field): checked against the projection. Yukawa couplings (the 10's and the
 126's to the 16s) are left out: they enter only the 126's and the 10's own couplings and wave-function terms.
 
-The projection closing on the invariants (relative residual ~1e-12) checks the invariant set is complete; the 210's
+The projection closing on the invariants (relative residual ~1e-12) checks the invariant set is complete (it first
+failed by 2 %: the 126's chirality generates the parity-odd eps phi phi H H*, now in the set); the 210's
 part must reproduce theory/so10_210_betas.py's exact coefficients, and the portals' part theory/so10_portal_one_loop.py's.
 Writes results/theory/so10_full_beta.json (the coefficients) and prints the checks.
 """
@@ -153,10 +154,14 @@ def main():
         return coef / sc, r
     p = np.zeros((n, len(pairs)))
     res = 0.0
+    zero_tol = 1e-12 * float(np.max(np.abs(tgt)))     # a pair whose trace is rounding-sized everywhere does not run
+    n_zero = 0
     for j in range(len(pairs)):
-        if np.any(tgt[:, j]):
+        if np.max(np.abs(tgt[:, j])) > zero_tol:
             p[:, j], r = proj(tgt[:, j])
             res = max(res, r)
+        else:
+            n_zero += 1
     k4, r4 = proj(g4)
     res = max(res, r4)
     lin = np.array([-3 * sum(CASIMIR[s] for s in inv.slots) for inv in invs])
@@ -165,7 +170,7 @@ def main():
                            "part": inv.part, "name": inv.name, "norm": inv.norm} for inv in invs],
            "summary": {k: list(v) for k, v in summary.items()}, "pairs": pairs, "P": p.tolist(), "K": k4.tolist(),
            "lin": lin.tolist(), "residual": res, "lin_dev": lin_dev, "leak": leak, "casimir": cas_blocks,
-           "casimir_off": cas_off, "n_points": len(pts)}
+           "casimir_off": cas_off, "n_points": len(pts), "n_zero_pairs": n_zero}
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1)
     out["elapsed"] = time.perf_counter() - t0
@@ -184,7 +189,8 @@ def report(o):
     w.append("  Independent quartic invariants per type (candidates' real and imaginary parts -> kept):")
     for k, (c, r) in o["summary"].items():
         w.append(f"     {k:7s} {c:4d} -> {r}")
-    w.append(f"  {len(inv)} real quartic couplings in all; the projection used {o['n_points']} random field points.")
+    w.append(f"  {len(inv)} real quartic couplings in all; the projection used {o['n_points']} random field points;"
+             f" {o['n_zero_pairs']} of the {len(o['pairs'])} coupling pairs give no running (their traces are rounding-sized).")
     w.append("  The invariants (N: the normalization, V_4 = sum c I / N):")
     for i in inv:
         w.append(f"     {i['label']:42s} N = {i['norm']:.6g}")
