@@ -976,9 +976,9 @@ PART T. SO(10)
         126: (6,1,1)            1/3, 0, 0            +0.074     -0.269   at 1.6e+02     at 9.4e-06
         126: (10,3,1)           3, 20/3, 0           -1.680     +2.561   at 0.59        at 1.7
         126: (15,2,2)           16/3, 5, 5           +0.074     -0.269   at 1.6e+02     at 9.4e-06
-        10: (6,1,1)             1/6, 0, 0            +0.037     -0.135   at 2.6e+04     at 8.7e-11
-      All eight within a factor 10.0 of M_GUT: M_I 4e+06 - 5e+15 GeV, M_GUT 9e+13 - 8e+17 GeV,
-      tau_p 2e+27 - 5e+42 years: the heavy spectrum, not the running, decides.
+        10: (6,1,1)             1/3, 0, 0            +0.074     -0.269   at 1.6e+02     at 9.4e-06
+      All eight within a factor 10.0 of M_GUT: M_I 4e+06 - 6e+15 GeV, M_GUT 8e+13 - 9e+17 GeV,
+      tau_p 1e+27 - 7e+42 years: the heavy spectrum, not the running, decides.
   T9. The 210's own potential calculates four of those masses. Invariants: S2, the cubic C, quartics Q1-Q4;
       vev on the Pati-Salam singlet; mass^2/v^2 per multiplet (quartics per 576, cubic per 24, eta in units of v):
         (1,1,1)   eta +0.0000  Q1 +8.0000  Q2 +2.0000  Q3 +1.3333  Q4 +0.6667
@@ -1012,8 +1012,8 @@ PART T. SO(10)
        splitting problem, assumed here as in every SO(10) model.
        With the 10's couplings scanned too (115 jointly viable potentials):
         lighter colour triplet / M_GUT 16-50-84 %: 0.75, 1.42, 2.03
-        proton decay passes 94 %; tau_p 16-50-84 %: 9.0e+34, 5.4e+35, 2.7e+36 years
-        M_I 16-50-84 %: 1.1e+10, 3.6e+10, 1.1e+11 GeV; natural leptogenesis 77 %; stabilizable vacuum 71 %
+        proton decay passes 94 %; tau_p 16-50-84 %: 8.0e+34, 4.8e+35, 2.7e+36 years
+        M_I 16-50-84 %: 1.1e+10, 3.6e+10, 1.2e+11 GeV; natural leptogenesis 77 %; stabilizable vacuum 70 %
         proton decay and natural leptogenesis together: 70 %
        Not included: proton decay through the colour triplets' own Yukawa couplings (scalar exchange), which
        needs the Yukawa matrices at M_GUT.
@@ -1512,9 +1512,9 @@ PART T15. PATI-SALAM WITH THE 126's (15,2,2) NEAR M_I: CAN THE DOUBLETS MIX?
       coupling; residual 0e+00, none outside the box), each heavy multiplet's
       leading-log response recomputed on the PS+15 chain (linear to 6 %
       against a full two-loop solve at the opposite sign).
-      300000 points: 9801 with a viable 210, 384 with the 126 and 10 too; per multiplet, d ln tau / d ln(M_h/M_GUT): 210: (15,1,1) -0.74, 210: (15,3,1) +3.61, 210: (15,1,3) -2.36, 210: (10,2,2) -0.74, 126: (6,1,1) -0.37, 126: (10,3,1) +4.48, 10: (6,1,1) -0.18
-      tau_p (1/6, 1/2, 5/6 of the potentials): 1.5e+33, 6.9e+34, 1.7e+36 years (threshold-free 5.1e+35); ln tau within +-3.5, against T7's box 5e+32-1e+39 (+-7.3); Super-K's 2.4e+34 is passed by 63 % (+0.30 sigma at the median)
-      M_I: 2.5e+10, 1.5e+11, 1.3e+12 GeV (threshold-free 5.7e+10); the vacuum (M_I < mu_0) holds in 33 %, the vacuum and the proton together in 33 %
+      300000 points: 9801 with a viable 210, 384 with the 126 and 10 too; per multiplet, d ln tau / d ln(M_h/M_GUT): 210: (15,1,1) -0.74, 210: (15,3,1) +3.61, 210: (15,1,3) -2.36, 210: (10,2,2) -0.74, 126: (6,1,1) -0.37, 126: (10,3,1) +4.48, 10: (6,1,1) -0.37
+      tau_p (1/6, 1/2, 5/6 of the potentials): 1.4e+33, 6.8e+34, 1.6e+36 years (threshold-free 5.1e+35); ln tau within +-3.5, against T7's box 5e+32-1e+39 (+-7.3); Super-K's 2.4e+34 is passed by 62 % (+0.29 sigma at the median)
+      M_I: 2.4e+10, 1.5e+11, 1.4e+12 GeV (threshold-free 5.7e+10); the vacuum (M_I < mu_0) holds in 33 %, the vacuum and the proton together in 33 %
       The antineutrino channels (Part Q1b): tau(nubar K+)/tau(e+ pi0) = 80,
         tau(nubar pi+)/tau(e+ pi0) = 1.04 (the scale, alpha_GUT, the
         thresholds and, with symmetric Yukawas, every unknown mixing cancel),
@@ -1538,7 +1538,7 @@ PART T15. PATI-SALAM WITH THE 126's (15,2,2) NEAR M_I: CAN THE DOUBLETS MIX?
       with an unknown one-loop threshold (|delta lambda| <= 1/16 pi^2 = 0.0063): m_h >= 123.20 GeV (+2.1 sigma)
       at the measured m_h the same condition reads M_t <= 172.595 GeV (173.64 with the threshold); measured 172.57 +/- 0.29: +0.09 sigma inside
       Part T7's thresholds move M_I over 1.7e+09-1.3e+12 GeV and the bounds with it: m_h >= 122.96-126.43 GeV, M_t <= 173.86-171.91 GeV
-      over the potential's GUT spectrum (Part T15h; M_I at 1/6, 1/2, 5/6): m_h >= 124.72, 125.60, 126.45 GeV; M_t <= 172.84, 172.35, 171.90 GeV; the bound 125.60 +/- 1.29 GeV, measured -0.31 sigma
+      over the potential's GUT spectrum (Part T15h; M_I at 1/6, 1/2, 5/6): m_h >= 124.71, 125.61, 126.45 GeV; M_t <= 172.84, 172.35, 171.89 GeV; the bound 125.61 +/- 1.30 GeV, measured -0.31 sigma
     The (15,2,2) mass: M_I < mu_0 = 6.2e+10 GeV needs M_15 <= 1.38 M_I (mu_0
       over M_t +- 1 sigma, 2.3e+10-2.0e+11 GeV: none to 387.92); the neutrino
       window with the vacuum: r = 1.0 on the scan's grid.
@@ -1548,7 +1548,7 @@ PART T15. PATI-SALAM WITH THE 126's (15,2,2) NEAR M_I: CAN THE DOUBLETS MIX?
     m_h at its lower bound, and the top mass at its upper one. The bound is
     as sharp as M_I: the GUT-scale thresholds and an unknown one-loop
     threshold at M_I are its error. Over the potential's GUT spectrum (Part
-    T15h) the bound rises to 125.60 +/- 1.29 GeV and the measured mass sits
+    T15h) the bound rises to 125.61 +/- 1.30 GeV and the measured mass sits
     -0.31 sigma from it: still inside, but no longer above it.
   Window with |lambda| <= 1 (T9's box): r = 1-18 (working point r = 1, M_I =
     5.7e+10 GeV: every row of the PS+15 chain below is read there). With the
@@ -1686,13 +1686,13 @@ PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
     Higgs mass pass (-0.3 sigma): the vacuum at M_I needs lambda_SM(M_I) > 0 (tree level: lambda_H
       - lambda_HS^2/4 lambda_S, Part T15g), so m_h >= 125.15 +/- 0.96 GeV (123.2 with a one-loop
       threshold); measured 125.2: +0.05 sigma; equivalently M_t <= 172.59 GeV at the measured m_h;
-      over the potential's GUT spectrum (Part T15h) the bound is 125.60 +/- 1.29 GeV: -0.31 sigma
+      over the potential's GUT spectrum (Part T15h) the bound is 125.61 +/- 1.30 GeV: -0.31 sigma
     neutrino masses trade : type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type
       I (+ II) fits (17 unknowns, 13 data) reach the data, and with M_R = Y126 v_R they fit the
       chain's own v_R = 1e+11 GeV for a light-Higgs 126 share f <= 3.4e-05 (the best fit); the
       potential that would fix f is not computed
     proton decay pass (0.3 sigma): p -> e+ pi0 over the potential's GUT spectrum (Part T15h):
-      median 6.9e+34 years (1e+33-2e+36) against 2.4e+34; 63 % of viable potentials pass
+      median 6.8e+34 years (1e+33-2e+36) against 2.4e+34; 62 % of viable potentials pass
     baryon asymmetry trade : M_1 <= 2 sqrt(4 pi) M_I/g_R = 8e+11 GeV covers the natural range (M_1
       >= 2e+10 GeV); M_1 itself is unknown
     strong CP trade : an axion from a PQ singlet (sigma 10 10: f_a = 0.33 v_sigma >= 1e8 GeV, a new
@@ -1773,9 +1773,9 @@ PART M2. ONE CHI^2 PER HYPOTHESIS, OVER EVERY CONDITION
     SO(10) via PS+15: Higgs mass 0.0; proton decay 0.0; M_W 0.7; sin^2 theta_eff -0.7;
       [charged-lepton and neutrino masses: chi^2 1.46e-09, 13 data, 17 unknowns]
   SO(10) via PS+15: its own tests beyond the shared electroweak pair: Higgs
-    mass, m_h >= 125.60 +/- 1.29 GeV (lambda_SM(M_I) > 0 over the potential's
+    mass, m_h >= 125.61 +/- 1.30 GeV (lambda_SM(M_I) > 0 over the potential's
     GUT spectrum, Parts T15g-h), a margin of -0.3 sigma; proton decay, tau =
-    6.9e+34 yr (median over the potential, Part T15h) against 2.4e+34 (90 %
+    6.8e+34 yr (median over the potential, Part T15h) against 2.4e+34 (90 %
     CL); ln tau within +-3.5, a margin of 0.3 sigma.
   RESULT: surviving the joint chi^2 (no hard fail, within 3 sigma with theory
     errors): SO(10) via PS+15. The joint chi^2 and Part U's labels agree on
@@ -1803,7 +1803,7 @@ PART Z. THE LEDGER: EVERY FREE NUMBER AND WHAT THE ALGORITHM DOES WITH IT
         the vacuum at M_I needs lambda_SM(M_I) > 0 (tree level: lambda_H - lambda_HS^2/4 lambda_S,
           Part T15g), so m_h >= 125.15 +/- 0.96 GeV (123.2 with a one-loop threshold); measured
           125.2: +0.05 sigma; equivalently M_t <= 172.59 GeV at the measured m_h; over the
-          potential's GUT spectrum (Part T15h) the bound is 125.60 +/- 1.29 GeV: -0.31 sigma
+          potential's GUT spectrum (Part T15h) the bound is 125.61 +/- 1.30 GeV: -0.31 sigma
     Higgs vacuum value                 1             input
         from G_F
     quark masses                       6             input
@@ -2335,4 +2335,4 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (35 stages, 112 edges)
   93/93 checks pass
 ==============================================================================
-Elapsed: 5419.5 s
+Elapsed: 5677.3 s

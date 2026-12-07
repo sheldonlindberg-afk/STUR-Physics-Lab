@@ -24,8 +24,8 @@
 ## The one hypothesis that fails no tested condition (unified/so10_ps15.py)
 - SO(10) via Pati-Salam with a light (15,2,2) (PS+15): M_I = 5.66e10 GeV, M_GUT = 1.51e16 GeV, tau(p -> e+ pi0) = 5.10e35 yr,
   joint chi^2 1.01 for 4 degrees of freedom.
-- inverse/so10_ps15_inverse.py runs it from the data to the unknowns: the vacuum's ceiling on M_I is a floor of 2.0e35 yr
-  on tau(p -> e+ pi0) at the central M_t (2.9e34 yr at M_t - 1 sigma).
+- inverse/so10_ps15_inverse.py runs it from the data to the unknowns: the vacuum's ceiling on M_I is a floor of 1.8e35 yr
+  on tau(p -> e+ pi0) at the central M_t (2.7e34 yr at M_t - 1 sigma).
 
 ## Files
 - production_v2_2.py: the simulation (Parts A-Z); expected output results/production_v2_2.txt, with proofs in results/production_v2_2_certified.txt
