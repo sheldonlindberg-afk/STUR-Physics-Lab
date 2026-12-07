@@ -15,15 +15,17 @@ phi_ijkl phi_ijmn, E = phi_ijkl phi_mnop S*_ijmnq S_klopq, F = A_lm S*_lopqr S_m
 T11's A_ij H*_i H_j. The couplings are T15h's, in its units: each divided by the largest coefficient it has on a 126
 multiplet at the vacuum (T15h's `scale`), so k = 1 shifts some multiplet's m^2 by v^2; mix is normalized so that at the
 vacuum the colour-triplet mixing entry is mix v^2 (T15h's mix10). mu_126^2 and mu_10^2 are fixed, as in T15h, by the
-126's (10bar,1,3) and the 10's (1,2,2) being light (massless at M_GUT). T15h's tree masses do not depend on F (it is
-the same on every 126 multiplet at the vacuum: 2.4), nor on the two universal couplings k_n, k_10n; the loops do on F.
+126's (10bar,1,3) and the 10's (1,2,2) being light (massless at M_GUT). T15h's tree masses do not depend on F, nor on the two universal couplings k_n, k_10n. F is in fact the 126's
+universal coupling: on self-dual 5-forms A_lm S*_lopqr S_mopqr = (S2/10)-weighted |S|^2, i.e. F(phi)/120 = 2.4 |phi|^2
+(checked in theory/so10_full_potential.py's invariant count), so k_F and k_n are one coupling (k_n = k_F).
 
 The 126 and 10 mix (H with S*), so the field-dependent mass matrix is one Hermitian 136 x 136 matrix on (S, H*):
 
     M(phi) = [[M_126, mix X^dag], [mix X, M_10]],  each complex field two real ones: V_1 = 2/(64 pi^2) Tr f(M, 3/2).
 
 A 210 multiplet's mass^2 gets, from these loops, 2/(64 pi^2) [d^2 Tr f/de^2 - d Tr f/dr] (theory/so10_210_one_loop.py:
-v held at 1, the 210's mass term re-fixed), the universal couplings dropping out exactly (checked). The light states
+v held at 1, the 210's mass term re-fixed). A universal coupling drops out of every multiplet but the radial (1,1,1),
+whose direction is the vev's own (checked). The light states
 (the 126's (10bar,1,3), the 10's doublet) are massless here: a pair of them is taken at the multiplet's momentum,
 B0(m_e^2; 0, 0), as the 210's Goldstones are.
 
@@ -178,7 +180,7 @@ class Portal:
 
     def shifts(self, k126, k10, mix, k_f, m_tree, universal=(0.0, 0.0)):
         """Per 210 multiplet: the 126 + 10 loops' part of the one-loop m^2 (v^2 units). m_tree: the 210's tree m^2 per
-        multiplet (the light pairs' momentum). universal: (k_n, k_10n), which must drop out."""
+        multiplet (the light pairs' momentum). universal: (k_n, k_10n), the |phi|^2 S^dag S and |phi|^2 H^dag H couplings."""
         w, mu126, mu10 = self.couplings(k126, k10, mix, k_f)
         kn, k10n = universal
         uni0 = self._embed(m126=kn * np.eye(N126), m10=k10n * np.eye(N10))
@@ -195,7 +197,9 @@ class Portal:
             if nm == "r":
                 continue
             _, a_e, b_e = self.matrix(w, mu126, mu10, nm)
-            b_e = b_e + 2 * uni0                  # |phi|^2 = 1 + t^2 along a direction orthogonal to the vev
+            e = self.ol.dirs[nm]
+            a_e = a_e + 2 * float(self.ol.phi0 @ e) * uni0      # |phi0 + t e|^2 = 1 + 2 t phi0.e + t^2 e.e
+            b_e = b_e + 2 * float(e @ e) * uni0
             gdd = 2 * math.log(max(abs(m_tree.get(nm, 0.0)), 1e-12) / mu2) - 4
             out[nm] = k * (d2_trace_c(x, v, a_e, b_e, L.C_SCALAR, mu2, light, gdd) - d1r)
         return out, x, light

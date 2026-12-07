@@ -1,0 +1,407 @@
+"""PS+15's whole GUT-scalar potential from the Planck mass down: does the Pati-Salam vacuum survive?
+
+theory/so10_full_potential.py lists every quartic of the 210, the 126 and the complex 10 that SO(10) and PQ allow (28
+real couplings); theory/so10_full_beta.py gives their exact one-loop beta functions (results/theory/so10_full_beta.json).
+Here:
+
+  1. every quartic is drawn in the box |c| <= 1 at M_P (the 210's four in T9's normalization, T15h's portals in its
+     units, the rest normalized to their largest value on unit field directions), and the draws that are bounded below
+     there (on a fixed set of field directions mixing the 210, the 126 and the 10) are run down to M_GUT with the
+     SO(10) coupling; a draw survives if every coupling stays within 4 pi and the potential stays bounded;
+  2. at M_GUT each survivor meets PAIR draws of the cubic couplings (the 210's eta and the 126-10 mixing's real and
+     imaginary parts, uniform in T15h's box; the 126's cubic is fixed by the (15,2,2) being light), the mass terms are
+     fixed by PS+15's light states ((10bar,1,3), the 10's doublet), and the Pati-Salam vacuum is tested as T15h tests
+     it (unified/so10_ps15.py's potential_point, through the couplings that reproduce the vacuum spectrum), at tree
+     level and with the 210's masses at one loop: the 210's and the gauge loops (theory/so10_210_one_loop.py) and the
+     126's and the 10's, now from the whole field-dependent mass matrix (every portal invariant, the new ones included).
+
+Assumed, and stated: one-loop running, no Yukawa couplings (they enter the 126's and the 10's own couplings), no
+threshold between M_GUT and M_P; boundedness tested on a finite set of directions (necessary, not sufficient); the
+126's and the 10's masses at tree level; the global-vacuum test is not applied.
+"""
+import json
+import math
+import os
+import sys
+import time
+
+import numpy as np
+
+import jax
+import jax.numpy as jnp
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..")
+sys.path.insert(0, HERE)
+import ps15_one_loop_masses as OL  # noqa: E402
+import ps15_planck_running as P  # noqa: E402
+import ps15_vacuum_spectrum as VS  # noqa: E402
+import so10_210_one_loop as L  # noqa: E402
+import so10_full_potential as FP  # noqa: E402
+import so10_portal_one_loop as PL  # noqa: E402
+
+U = P.U
+COEF = os.path.join(ROOT, "results", "theory", "so10_full_beta.json")
+N_DRAW = 400000                  # box draws at M_P
+N_DIRS = 1500                    # field directions for the bounded-below test
+PAIR = 20                        # cubic-coupling draws per survivor
+SEED = 20261210
+CHUNK = 20000
+PORTAL_KINDS = ("p2SSc", "p2HHc", "p2SH")
+SH = slice(210, 482)             # the 126's and the 10's real coordinates
+
+
+def load():
+    with open(COEF, encoding="utf-8") as fh:
+        o = json.load(fh)
+    pairs = [tuple(p) for p in o["pairs"]]
+    return o, np.array(o["P"]), pairs, np.array(o["K"]), np.array(o["lin"])
+
+
+def directions(fields, invs, n, seed):
+    """I_k / N_k on n field directions: each block a random unit vector, the blocks weighted by a random point on the
+    positive octant of the sphere (pure-block directions included through small weights)."""
+    rng = np.random.default_rng(seed)
+    zs = []
+    for _ in range(n):
+        w = np.abs(rng.normal(size=3)) ** 2
+        w /= np.linalg.norm(w)
+        z = np.zeros(FP.DIM)
+        for b, wb in zip("psh", w):
+            sl = FP.SL[b]
+            v = rng.normal(size=sl.stop - sl.start)
+            z[sl] = wb * v / np.linalg.norm(v)
+        zs.append(z)
+    zj = jnp.asarray(np.array(zs))
+    out = np.zeros((n, len(invs)))
+    for k, inv in enumerate(invs):
+        f = jax.jit(jax.vmap(inv.fun))
+        out[:, k] = np.concatenate([np.asarray(f(zj[i:i + 100])) for i in range(0, n, 100)])
+    return out
+
+
+def run_down(p, pairs, k4, lin, c_p, g_gut, t_gut, t_p, dirs, bound, steps, b):
+    """All draws from M_P down to M_GUT (RK4 in ln mu); alive where every |c| <= bound and dirs . c > 0 throughout."""
+    c16 = 16 * math.pi ** 2
+    ii = np.array([i for i, _ in pairs])
+    jj = np.array([j for _, j in pairs])
+
+    def g2(t):
+        return 1 / (1 / g_gut ** 2 - 2 * float(b) * (t - t_gut) / c16)
+
+    def rhs(c, t):
+        gg = g2(t)
+        return ((c[:, ii] * c[:, jj]) @ p.T + lin * gg * c + k4 * gg * gg) / c16
+    c = np.array(c_p, dtype=float)
+    alive = np.ones(len(c), dtype=bool)
+    n = int(math.ceil((t_p - t_gut) * steps))
+    h = -(t_p - t_gut) / n
+    t = t_p
+    for i in range(n + 1):
+        bad = (np.max(np.abs(c), axis=1) > bound) | (np.min(c @ dirs.T, axis=1) <= 0)
+        alive &= ~bad
+        c[~alive] = 0.0
+        if i == n:
+            break
+        k1 = rhs(c, t)
+        k2 = rhs(c + h / 2 * k1, t + h / 2)
+        k3 = rhs(c + h / 2 * k2, t + h / 2)
+        k4_ = rhs(c + h * k3, t + h)
+        c = c + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4_)
+        t = t_p + (i + 1) * h
+    return c, alive
+
+
+class SHMatrix:
+    """The 126's and the 10's real mass matrix (272 x 272) as a function of the 210 field, per unit coupling of every
+    portal invariant (and the cubics), along each 210 multiplet direction: M(phi0 + t e) = M0 + t A + t^2/2 B."""
+
+    def __init__(self, fields, ol, invs, pt):
+        self.ol = ol
+        cub = FP.Invariant(fields, "pSSc", ("p", "S", "Sc"), {(0, 1): 2, (0, 2): 2, (1, 2): 3}, "re",
+                           120.0 * pt.scale["cubic"], "cubic")
+        mre = FP.Invariant(fields, "pSH", ("p", "S", "H"), {(0, 1): 4, (1, 2): 1}, "re", pt.s0 / 2, "mix")
+        mim = FP.Invariant(fields, "pSH", ("p", "S", "H"), {(0, 1): 4, (1, 2): 1}, "im", pt.s0 / 2, "mix_im")
+        self.cubics = [cub, mre, mim]
+        self.quart = [(k, inv) for k, inv in enumerate(invs) if inv.kind in PORTAL_KINDS]
+        self.fns = {}
+        self.pieces = {}
+        for nm, e in ol.dirs.items():
+            p0, ej = ol.phi0, e
+            for key, inv in [(("q", k), inv) for k, inv in self.quart] + [(("c", i), inv) for i, inv in enumerate(self.cubics)]:
+                m0 = self.block(inv, p0)
+                me = self.block(inv, ej)
+                if key[0] == "q":
+                    mp = self.block(inv, p0 + ej)
+                    self.pieces[(nm, key)] = (m0, mp - m0 - me, 2 * me)
+                else:
+                    self.pieces[(nm, key)] = (m0, me, np.zeros_like(me))
+
+    def block(self, inv, phi):
+        if inv.label() not in self.fns:
+            def f(zz, vs, inv=inv):
+                def sub(w):
+                    return inv.fun(zz.at[SH].set(w))
+                return jax.vmap(lambda v: jax.jvp(jax.grad(sub), (jnp.zeros(272),), (v,))[1])(vs)
+            self.fns[inv.label()] = jax.jit(f)
+        z = np.zeros(FP.DIM)
+        z[FP.SL["p"]] = phi
+        zj = jnp.asarray(z)
+        eye = np.eye(272)
+        return np.vstack([np.asarray(self.fns[inv.label()](zj, jnp.asarray(eye[i:i + 34]))) for i in range(0, 272, 34)])
+
+    def matrix(self, c, cub, mu126, mu10, nm):
+        """M0, A, B along nm for the couplings c (all 28; the portal ones used) and cub = (cubic, mix, mix_im)."""
+        m0 = np.zeros((272, 272))
+        a = np.zeros((272, 272))
+        b = np.zeros((272, 272))
+        for k, _ in self.quart:
+            p_ = self.pieces[(nm, ("q", k))]
+            m0 += c[k] * p_[0]
+            a += c[k] * p_[1]
+            b += c[k] * p_[2]
+        for i, w in enumerate(cub):
+            p_ = self.pieces[(nm, ("c", i))]
+            m0 += w * p_[0]
+            a += w * p_[1]
+        m0[:252, :252] += mu126 * np.eye(252)
+        m0[252:, 252:] += mu10 * np.eye(20)
+        return m0, a, b
+
+
+def real_dir(u_vec):
+    """A 126 state (complex coefficients on the self-dual basis) as a unit direction of the 272 (x, y, h1, h2)."""
+    d = np.zeros(272)
+    d[:126], d[126:252] = u_vec.real, u_vec.imag
+    return d / np.linalg.norm(d)
+
+
+def h_dir(i):
+    d = np.zeros(272)
+    d[252 + i] = 1.0
+    return d
+
+
+class Vacuum:
+    """The tree spectrum of the 126 and the 10 at the Pati-Salam vacuum, the light conditions, and T15h's equivalent
+    couplings (cubic, D, E; kappa_10; |mix|) that reproduce it."""
+
+    def __init__(self, sh, pt):
+        self.sh, self.pt = sh, pt
+        ub = pt.u
+        a1, a2 = U._selfdual((0, 1, 2, 6, 7)), U._selfdual((0, 1, 2, 8, 9))
+        reps = {"(6,1,1)": U._selfdual((0, 1, 2, 3, 4)), "(15,2,2)": U._selfdual((0, 1, 2, 3, 6)),
+                "(10,3,1)": U._combine(a1, a2, 1), "(10bar,1,3)": U._combine(a1, a2, -1)}
+        self.d = {}
+        for r, v in reps.items():
+            w = np.zeros(252, complex)
+            for k, x in v.items():
+                w[k] = x
+            self.d[r] = real_dir(ub.conj().T @ w)
+        self.d["H6"], self.d["H2"] = h_dir(5), h_dir(6)
+        # the (6,1,1) partner of H_5 (H_i S_i6789): the state e_01234 +- i e_56789; its imaginary partner too
+        u6 = ub.conj().T @ self._vec(reps["(6,1,1)"])
+        self.trip = [self.d["H6"], h_dir(15), real_dir(u6), real_dir(1j * u6)]
+        c126 = pt.c126
+        self.cdiff = np.array([[(c126[r][k] - c126["(10bar,1,3)"][k]) / pt.scale[k] for k in ("cubic", "D", "E")]
+                               for r in ("(6,1,1)", "(15,2,2)", "(10,3,1)")])
+
+    @staticmethod
+    def _vec(v):
+        w = np.zeros(252, complex)
+        for k, x in v.items():
+            w[k] = x
+        return w
+
+    def ray(self, m, r):
+        return float(self.d[r] @ m @ self.d[r])
+
+    def solve(self, c, eta_mix):
+        """mu_126, mu_10 and the 126's cubic from the light conditions; the vacuum matrix; T15h's equivalents."""
+        mix, mix_im = eta_mix
+        base, _, _ = self.sh.matrix(c, (0.0, mix, mix_im), 0.0, 0.0, "r")
+        unit, _, _ = self.sh.matrix(np.zeros(len(c)), (1.0, 0.0, 0.0), 0.0, 0.0, "r")
+        # (15,2,2) light with (10bar,1,3): cubic; then mu_126 sets both to zero; mu_10 the doublet
+        k_c = -(self.ray(base, "(15,2,2)") - self.ray(base, "(10bar,1,3)")) / (
+            self.ray(unit, "(15,2,2)") - self.ray(unit, "(10bar,1,3)"))
+        m0 = base + k_c * unit
+        mu126 = -self.ray(m0, "(10bar,1,3)")
+        mu10 = -self.ray(m0, "H2")
+        m0[:252, :252] += mu126 * np.eye(252)
+        m0[252:, 252:] += mu10 * np.eye(20)
+        m = {r: self.ray(m0, r) for r in ("(6,1,1)", "(15,2,2)", "(10,3,1)", "(10bar,1,3)", "H6", "H2")}
+        t = np.array(self.trip)
+        blk = t @ m0 @ t.T
+        leak = float(np.max(np.abs(m0 @ t.T - t.T @ blk)))
+        ev = np.linalg.eigvalsh(blk)
+        # T15h's equivalents: (cubic, D, E) from the three heavy 126 masses; kappa_10; |mix| from the triplet pair
+        k126 = np.linalg.solve(self.cdiff, np.array([m["(6,1,1)"], m["(15,2,2)"], m["(10,3,1)"]]))
+        k10 = -m["H6"]
+        mix2 = m["H6"] * m["(6,1,1)"] - ev[0] * ev[-1]
+        return {"m0": m0, "mu126": mu126, "mu10": mu10, "k_c": k_c, "m": m, "leak": leak, "trip_ev": ev,
+                "k126": {"cubic": float(k126[0]), "D": float(k126[1]), "E": float(k126[2])}, "k10": k10,
+                "mix10": math.sqrt(max(mix2, 0.0)), "cub": (k_c, mix, mix_im)}
+
+    def shifts(self, c, sol, m_tree):
+        """The 126 + 10 loops' part of each 210 multiplet's one-loop m^2 (real fields: 1/(64 pi^2) Tr f)."""
+        mu2 = self.sh.ol.mu2
+        x, v = np.linalg.eigh(sol["m0"])
+        light = np.abs(x) <= 1e-9 * max(np.max(np.abs(x)), 1e-300)
+        _, a_r, _ = self.sh.matrix(c, sol["cub"], sol["mu126"], sol["mu10"], "r")
+        d1r = L.d1_trace(x, v, a_r, L.C_SCALAR, mu2)
+        k = 1 / (64 * math.pi ** 2)
+        out = {}
+        for nm in self.sh.ol.dirs:
+            if nm == "r":
+                continue
+            _, a_e, b_e = self.sh.matrix(c, sol["cub"], sol["mu126"], sol["mu10"], nm)
+            gdd = 2 * math.log(max(abs(m_tree.get(nm, 0.0)), 1e-12) / mu2) - 4
+            out[nm] = k * (L.d2_trace(x, v, a_e, b_e, L.C_SCALAR, mu2, gold=light, gold_dd=gdd) - d1r)
+        return out
+
+
+def t15h_couplings(idx, k126, k10, k_f, k_10n):
+    """T15h's portals as a 28-vector (its units; F is the 126's universal coupling n)."""
+    c = np.zeros(len(idx))
+    c[idx["D"]], c[idx["E"]], c[idx["10"]] = k126["D"], k126["E"], k10
+    c[idx["n"]], c[idx["10n"]] = k_f, k_10n
+    return c
+
+
+def main():
+    t0 = time.perf_counter()
+    o, p, pairs, k4, lin = load()
+    fields = FP.Fields()
+    invs = [FP.from_record(fields, r) for r in o["invariants"]]
+    idx = {inv.name: k for k, inv in enumerate(invs) if inv.name}
+    lam_i = [idx[q] for q in ("Q1", "Q2", "Q3", "Q4")]
+    b = P.gauge_b()
+    (pts, dirs, t15h, lim), base, args, kw = P.gut_base()
+    m_gut, a_gut = base["M_GUT"], base["alpha_GUT"]
+    g0 = math.sqrt(4 * math.pi * a_gut)
+    t_gut, t_p = math.log(m_gut), math.log(U.planck_units()["E_P_GeV"])
+    steps = int(U.NUMERICS["rg_steps_per_efold"])
+    ol = L.OneLoop(g0)
+    pt = PL.Portal(ol)
+    sh = SHMatrix(fields, ol, invs, pt)
+    vac = Vacuum(sh, pt)
+    vs = VS.Vacua()
+    ctx, draws = P.replay_draws(args[0], args[1], int(kw["points"]))
+    dirs_d1 = [dict(d_, D1=0.0) for d_ in ctx["dirs"]]
+    mt_of = VS.r_curve()
+    lmax, emax = U.num("potential_lambda_max"), U.num("potential_eta_max")
+
+    # the bounded-below directions: mixed ones, and T15h's and the vacuum grid's 210 directions on the 210's couplings
+    dmix = directions(fields, invs, N_DIRS, SEED + 1)
+    d210 = np.zeros((len(dirs) + len(vs.grid), len(invs)))
+    for r_, d_ in enumerate([[d_[q] / d_["S2"] ** 2 for q in U.QUARTICS_210] for d_ in dirs]
+                            + [[inv[q] / inv["S2"] ** 2 for q in U.QUARTICS_210] for _, inv in vs.grid]):
+        d210[r_, lam_i] = d_
+    dall = np.vstack([dmix, d210])
+
+    # checks: the generic (S, H) matrix against theory/so10_portal_one_loop.py on a T15h point
+    q = pts[0]["params"]
+    k_f, k_10n = 0.4, -0.3
+    c_t = t15h_couplings(idx, q["k126"], q["k10"], k_f, k_10n)
+    lam_c = [q["lam"][x] for x in U.QUARTICS_210]
+    o_c, _, _ = ol.masses(lam_c, q["eta"])
+    mt_c = {n_: v[0] for n_, v in o_c.items()}
+    sol_c = vac.solve(c_t, (q["mix10"], 0.0))
+    gen = vac.shifts(c_t, sol_c, mt_c)
+    ref, _, _ = pt.shifts(q["k126"], q["k10"], q["mix10"], k_f, mt_c, universal=(0.0, k_10n))
+    shift_dev = max(abs(gen[n_] - ref[n_]) for n_ in ref)
+    k126_dev = max(abs(sol_c["k126"][k] - q["k126"][k]) for k in ("cubic", "D", "E"))
+    mix_dev = abs(sol_c["mix10"] - abs(q["mix10"])) + abs(sol_c["k10"] - q["k10"])
+
+    # 1. the box at M_P, run down
+    rng = np.random.default_rng(SEED)
+    surv, n_bounded_p = [], 0
+    for c0 in range(0, N_DRAW, CHUNK):
+        c_p = rng.uniform(-1, 1, size=(CHUNK, len(invs)))
+        ok_p = np.min(c_p @ dall.T, axis=1) > 0
+        n_bounded_p += int(ok_p.sum())
+        if ok_p.any():
+            c_g, alive = run_down(p, pairs, k4, lin, c_p[ok_p], g0, t_gut, t_p, dall, P.LOOSE, steps, b)
+            surv.extend(list(c_g[alive]))
+    surv = np.array(surv).reshape(-1, len(invs))
+
+    # 2. the Pati-Salam vacuum at M_GUT
+    rng2 = U._UniformStream(int(U.num("potential_seed")) + 41)
+    rows = []
+    for c in surv:
+        lam = [float(c[i]) for i in lam_i]
+        for _ in range(PAIR):
+            eta = rng2.uniform(-emax, emax)
+            mix, mix_im = rng2.uniform(-emax, emax), rng2.uniform(-emax, emax)
+            sol = vac.solve(c, (mix, mix_im))
+            if abs(sol["k_c"]) > emax:
+                rows.append({"cubic_box": False})
+                continue
+            o1, _, _ = ol.masses(lam, eta)
+            mt = {n_: v[0] for n_, v in o1.items()}
+            dm210 = {n_: v[1] - v[0] for n_, v in o1.items()}
+            shp = vac.shifts(c, sol, mt)
+            args_ = (sol["k126"], sol["k10"], sol["mix10"])
+            p_t = OL.point(ctx, dirs_d1, lam, eta, *args_, args, {})
+            p_1 = OL.point(ctx, dirs_d1, lam, eta, *args_, args, dm210)
+            p_a = OL.point(ctx, dirs_d1, lam, eta, *args_, args, {n_: dm210[n_] + shp[n_] for n_ in dm210})
+            rows.append({"cubic_box": True, "tree": p_t, "one210": p_1, "all": p_a,
+                         "m2": {n_: o1[n_][1] + shp[n_] for n_ in o1}})
+
+    def summ(key):
+        sel = [r_[key] for r_ in rows if r_.get("cubic_box") and r_[key] is not None]
+        return {"n": len(sel), "M_I": P.quantiles([p_["M_I"] for p_ in sel]), "tau": P.quantiles([p_["tau_p"] for p_ in sel]),
+                "superk": sum(p_["tau_p"] > lim for p_ in sel) / len(sel) if sel else math.nan,
+                "M_t": P.quantiles([mt_of(p_["M_I"]) for p_ in sel])}
+    worst = [min(r_["m2"][n_] for n_ in ("(15,1,1)", "(10,2,2)", "(1,1,1)")) for r_ in rows if r_.get("cubic_box")]
+    size = {k: P.quantiles(list(np.abs(surv[:, k]))) if len(surv) else (math.nan,) * 3 for k in range(len(invs))}
+    return {"n_inv": len(invs), "labels": [inv.label() for inv in invs], "n_draw": N_DRAW,
+            "bounded_p": n_bounded_p, "surv": len(surv), "pairs": len(rows),
+            "cubic_box": sum(1 for r_ in rows if r_.get("cubic_box")), "tree": summ("tree"), "one210": summ("one210"),
+            "all": summ("all"), "worst": P.quantiles(worst) if worst else (math.nan,) * 3, "size": size,
+            "shift_dev": shift_dev, "k126_dev": k126_dev, "mix_dev": mix_dev, "leak": sol_c["leak"],
+            "lam_size": P.quantiles(list(np.max(np.abs(surv[:, lam_i]), axis=1))) if len(surv) else (math.nan,) * 3,
+            "elapsed": time.perf_counter() - t0}
+
+
+def _q(v, fmt):
+    return ", ".join(format(x, fmt) for x in v)
+
+
+def report(o):
+    w = ["=" * 78, "PS+15's WHOLE GUT-SCALAR POTENTIAL FROM THE PLANCK MASS DOWN", "=" * 78]
+    w.append(f"  {o['n_inv']} real quartic couplings (theory/so10_full_beta.py), drawn in |c| <= 1 at M_P: {o['n_draw']} draws,"
+             f" {o['bounded_p']} bounded below there, {o['surv']} perturbative (|c| <= 4 pi) and bounded down to M_GUT.")
+    if o["surv"]:
+        w.append(f"  Survivors' largest 210 quartic at M_GUT, 1/6, 1/2, 5/6: {_q(o['lam_size'], '.3f')}.")
+    w.append(f"  The Pati-Salam vacuum at M_GUT ({o['pairs']} survivor x cubic draws; {o['cubic_box']} with the 126's cubic,"
+             " fixed by the light (15,2,2), inside T15h's box):")
+    w.append("     condition                n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t")
+    for nm, k in (("tree", "tree"), ("one loop, 210 + gauge", "one210"), ("one loop, all", "all")):
+        s = o[k]
+        if s["n"]:
+            w.append(f"     {nm:22s} {s['n']:4d}   {_q(s['M_I'], '.1e')}   {_q(s['tau'], '.1e')}   {100 * s['superk']:3.0f} %  "
+                     + _q(s["M_t"], ".2f"))
+        else:
+            w.append(f"     {nm:22s}    0")
+    w.append(f"     the smallest of the (15,1,1), (10,2,2), (1,1,1) m^2 at one loop (v^2), 1/6, 1/2, 5/6: {_q(o['worst'], '+.3f')}")
+    if o["all"]["n"] == 0:
+        w.append("  No Planck-consistent potential of the whole 210 + 126 + 10 system holds PS+15's Pati-Salam vacuum: within"
+                 " this model the 210 vacuum does not survive.")
+    w.append("")
+    checks = [
+        (f"the generic 126 + 10 loops reproduce theory/so10_portal_one_loop.py on T15h's couplings ({o['shift_dev']:.0e} v^2)",
+         o["shift_dev"] < 1e-9),
+        (f"the vacuum spectrum maps back onto T15h's couplings (cubic, D, E to {o['k126_dev']:.0e}; kappa_10, |mix|"
+         f" {o['mix_dev']:.0e})", o["k126_dev"] < 1e-9 and o["mix_dev"] < 1e-9),
+        (f"the colour-triplet block decouples from the rest ({o['leak']:.0e})", o["leak"] < 1e-9),
+    ]
+    for nm, ok in checks:
+        w.append(f"  [{'PASS' if ok else 'FAIL'}] {nm}")
+    w.append(f"  {sum(ok for _, ok in checks)}/{len(checks)} checks pass")
+    w.append(f"Elapsed: {o['elapsed']:.1f} s")
+    return "\n".join(w)
+
+
+if __name__ == "__main__":
+    print(report(main()))

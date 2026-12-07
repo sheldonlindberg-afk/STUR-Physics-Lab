@@ -109,7 +109,7 @@ class Fields:
 class Invariant:
     def __init__(self, fields, kind, slots, pat, part, norm=None, name=None):
         self.kind, self.slots, self.pat, self.part, self.name = kind, slots, pat, part, name
-        self.es = einstr(slots, pat) if pat is not None else None
+        self.es = (pat if isinstance(pat, str) else einstr(slots, pat)) if pat is not None else None
         self.coords = np.concatenate([np.arange(DIM)[SL[f]] for f in sorted({FIELD[s] for s in slots}, key="psh".index)])
         self.norm = norm
         if kind == "p4":                                      # T9's own Q_a (theory/so10_210_betas.py)
@@ -146,6 +146,13 @@ def random_points(n, seed, blocks="psh"):
             z[sl] = rng.normal(size=sl.stop - sl.start)
         out.append(z)
     return out
+
+
+def from_record(fields, rec):
+    """An invariant rebuilt from theory/so10_full_beta.py's record (its contraction string and normalization)."""
+    if rec["kind"] == "p4":
+        return Invariant(fields, "p4", tuple(rec["slots"]), None, "re", rec["norm"], rec["name"])
+    return Invariant(fields, rec["kind"], tuple(rec["slots"]), rec["es"], rec["part"], rec["norm"], rec["name"])
 
 
 def unit_directions(n, seed):

@@ -2,9 +2,9 @@
 
 theory/ps15_one_loop_masses.py and theory/ps15_planck_running.py left out the 126's and the 10's portal couplings.
 This script puts them in (theory/so10_portal_one_loop.py), with T15h's own couplings (the 126's cubic, D and E, the
-10's kappa_10 and the 126-10 mixing) and the three the tree masses never needed: F (equal on every 126 multiplet at
-the vacuum) and the two universal ones (|phi|^2 S^dag S, |phi|^2 H^dag H), each drawn as T15h draws the others,
-uniform in its box.
+10's kappa_10 and the 126-10 mixing) and the two the tree masses never needed: F, which is the 126's universal
+coupling (|phi|^2 S^dag S; F = 0.1 n exactly on the self-dual 126), and the 10's (|phi|^2 H^dag H), each drawn as T15h
+draws the others, uniform in its box. The universal couplings move only the radial (1,1,1).
 
   1. T15h's 384 viable points with the 210's masses at one loop, the 126 and 10 loops now included;
   2. their running up from M_GUT with the portals' part of the 210's beta functions, the portals held at their M_GUT
@@ -94,7 +94,10 @@ def main():
     spec_dev = float(np.max(np.abs(spec - expect)))
     sh_c, _, light_c = pt.shifts(prm["k126"], prm["k10"], prm["mix10"], k_f_c, mt_c)
     sh_u, _, _ = pt.shifts(prm["k126"], prm["k10"], prm["mix10"], k_f_c, mt_c, universal=(0.8, -0.6))
-    uni_dev = max(abs(sh_u[n_] - sh_c[n_]) for n_ in sh_c)
+    uni_dev = max(abs(sh_u[n_] - sh_c[n_]) for n_ in sh_c if n_ != "(1,1,1)")
+    uni_radial = abs(sh_u["(1,1,1)"] - sh_c["(1,1,1)"])
+    sh_n, _, _ = pt.shifts(prm["k126"], prm["k10"], prm["mix10"], 0.0, mt_c, universal=(k_f_c, 0.0))
+    f_is_n = max(abs(sh_n[n_] - sh_c[n_]) for n_ in sh_c)
     gold_dev = abs(sh_c["(6,2,2)"])
     an, fd = PL.fd_check(pt, prm["k126"], prm["k10"], prm["mix10"], k_f_c)
     pcoef, p_res = PL.beta_portal(pt)
@@ -110,9 +113,9 @@ def main():
         o1, _, _ = ol.masses(lam, q["eta"])
         mt = {n_: v[0] for n_, v in o1.items()}
         k_f = rng_f.uniform(-lmax, lmax)
-        k_n, k_10n = rng_u.uniform(-lmax, lmax), rng_u.uniform(-lmax, lmax)
-        extra_draw.append((k_f, k_n, k_10n))
-        sh, _, _ = pt.shifts(q["k126"], q["k10"], q["mix10"], k_f, mt)
+        k_10n = rng_u.uniform(-lmax, lmax)
+        extra_draw.append((k_f, k_10n))
+        sh, _, _ = pt.shifts(q["k126"], q["k10"], q["mix10"], k_f, mt, universal=(0.0, k_10n))
         sh0, _, _ = pt.shifts(q["k126"], q["k10"], q["mix10"], 0.0, mt)
         dm210 = {n_: v[1] - v[0] for n_, v in o1.items()}
         dm_all = {n_: dm210[n_] + sh[n_] for n_ in dm210}
@@ -137,14 +140,14 @@ def main():
     run = PortalRunner(bet, b, dirs_n, grid_n)
     reach = {"none": [], "portal": [], "portal_uni": []}
     ratio = []
-    for p_, (k_f, k_n, k_10n) in zip(pts, extra_draw):
+    for p_, (k_f, k_10n) in zip(pts, extra_draw):
         q = p_["params"]
         lam = [q["lam"][x] for x in U.QUARTICS_210]
         lam_a = np.array(lam)
         quad = np.array([lam_a[i] * lam_a[j] for i, j in bet["pairs"]])
         self_b = bet["M"] @ quad
-        for key, (kn, k10n) in (("none", (None, None)), ("portal", (0.0, 0.0)), ("portal_uni", (k_n, k_10n))):
-            run.extra = np.zeros(4) if kn is None else portal_beta(pcoef, weights(pt, q["k126"], q["k10"], k_f, kn, k10n))
+        for key, (kf, k10n) in (("none", (None, None)), ("portal", (0.0, 0.0)), ("portal_uni", (k_f, k_10n))):
+            run.extra = np.zeros(4) if kf is None else portal_beta(pcoef, weights(pt, q["k126"], q["k10"], kf, 0.0, k10n))
             if key == "portal_uni":
                 ratio.append(float(np.max(np.abs(run.extra)) / np.max(np.abs(self_b))))
             fail, _ = run.run(lam, g0, t_gut, t_p)
@@ -164,10 +167,10 @@ def main():
     resc = {"tested": len(idx), "tree": 0, "one210": 0, "all": 0, "gap": []}
     for c_, i in enumerate(idx):
         _, _, k126, k10, mix10 = draws[c_ % len(draws)]
-        k_f = rng_f.uniform(-lmax, lmax)
+        k_f, k_10n = rng_f.uniform(-lmax, lmax), rng_u.uniform(-lmax, lmax)
         o1, _, _ = ol.masses(list(lam_g[i]), 0.0)
         mt = {n_: v[0] for n_, v in o1.items()}
-        sh, _, _ = pt.shifts(k126, k10, mix10, k_f, mt)
+        sh, _, _ = pt.shifts(k126, k10, mix10, k_f, mt, universal=(0.0, k_10n))
         names = ("(15,1,1)", "(10,2,2)", "(1,1,1)")
         resc["tree"] += all(o1[n_][0] > 0 for n_ in names)
         resc["one210"] += all(o1[n_][1] > 0 for n_ in names)
@@ -193,10 +196,10 @@ def main():
             for _ in range(OL.SAMPLE["pair"]):
                 _, eta, k126, k10, mix10 = draws[cyc % len(draws)]
                 cyc += 1
-                k_f = rng_f.uniform(-lmax, lmax)
+                k_f, k_10n = rng_f.uniform(-lmax, lmax), rng_u.uniform(-lmax, lmax)
                 o1, _, _ = ol.masses(list(lam[i]), eta)
                 mt = {n_: v[0] for n_, v in o1.items()}
-                sh, _, _ = pt.shifts(k126, k10, mix10, k_f, mt)
+                sh, _, _ = pt.shifts(k126, k10, mix10, k_f, mt, universal=(0.0, k_10n))
                 dm210 = {n_: v[1] - v[0] for n_, v in o1.items()}
                 p1 = OL.point(ctx, dirs_d1, lam[i], eta, k126, k10, mix10, args, dm210)
                 p2 = OL.point(ctx, dirs_d1, lam[i], eta, k126, k10, mix10, args,
@@ -212,7 +215,7 @@ def main():
             "M_I": P.wquantiles([p_["M_I"] for p_ in cpts], ws), "tau": P.wquantiles([p_["tau_p"] for p_ in cpts], ws),
             "superk": sum(p_["w"] for p_ in cpts if p_["tau_p"] > lim) / sum(ws) if cpts else math.nan,
             "M_t": P.wquantiles([mt_of(p_["M_I"]) for p_ in cpts], ws)}
-    return {"spec_dev": spec_dev, "uni_dev": uni_dev, "gold_dev": gold_dev, "fd": (an, fd), "p_res": p_res,
+    return {"spec_dev": spec_dev, "uni_dev": uni_dev, "uni_radial": uni_radial, "f_is_n": f_is_n, "gold_dev": gold_dev, "fd": (an, fd), "p_res": p_res,
             "grid_dev": grid_dev, "dims": dims, "pcoef": pcoef, "mix_sv": pt.mix_sv, "n": len(pts), "part1": part1,
             "part2": part2, "rescue": resc, "alive_down": int(alive.sum()), "stats": stats, "cond": cond,
             "t_gut": t_gut, "m_p": math.exp(t_p), "elapsed": time.perf_counter() - t0}
@@ -232,7 +235,8 @@ def _fr(x):
 def report(o):
     w = ["=" * 78, "PS+15: THE 126's AND THE 10's COUPLINGS TO THE 210 IN ITS LOOPS AND ITS RUNNING", "=" * 78]
     w.append("  The 126 (self-dual 5-form) and the complex 10 at S = H = 0: one Hermitian 136 x 136 mass matrix on (S, H*),"
-             " with T15h's couplings (cubic, D, E, kappa_10, mix) and three it never needed: F and the two universal ones.")
+             " with T15h's couplings (cubic, D, E, kappa_10, mix) and two it never needed: F (the 126's universal coupling)"
+             " and the 10's universal one.")
     w.append("  The portals' part of the 210's beta functions, 16 pi^2 delta beta_a = sum P_a[k,l] w_k w_l (w: the couplings"
              " in T15h's units; nonzero entries, Q1..Q4):")
     for (k, l), c in o["pcoef"].items():
@@ -240,17 +244,18 @@ def report(o):
             w.append(f"     {k:3s} {l:3s}  " + ", ".join(f"{_fr(float(x)):>5s}" for x in c))
     w.append("  (the sum is Tr M_126^2 + Tr M_10^2 >= 0: along every 210 direction the portals push the quartic potential up"
              " as mu grows.)")
+    w.append("  (F and n are one coupling, F = 0.1 n on the self-dual 126: in these units their rows coincide; only F is drawn.)")
     w.append("")
     p1 = o["part1"]
-    w.append(f"  1. T15h's {o['n']} viable points, the 210's masses at one loop with the portal loops (F, k_n, k_10n drawn"
-             " uniform in the box; the universal ones drop out of the masses):")
+    w.append(f"  1. T15h's {o['n']} viable points, the 210's masses at one loop with the portal loops (F and the 10's"
+             " universal coupling drawn uniform in the box; they move only the (1,1,1)):")
     w.append("     the portal loops' part of m^2 (v^2), 1/6, 1/2, 5/6, and its size against the 210 + gauge loops' part:")
     for n_, q in p1["portal_shift"].items():
         rel = p1["portal_vs_210"].get(n_)
         w.append(f"       {n_:9s} {_q(q, '+.4f')}" + (f"    |portal| / |210 + gauge|: {_q(rel, '.2f')}" if rel else ""))
     w.append("     condition                n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t")
     for nm, k in (("tree (T15h)", "tree"), ("one loop, 210 + gauge", "one210"), ("+ portal loops", "all"),
-                  ("+ portal loops, F = 0", "allF0")):
+                  ("+ portal loops, no universal", "allF0")):
         s = p1[k]
         w.append(f"     {nm:22s} {s['n']:4d}   {_q(s['M_I'], '.1e')}   {_q(s['tau'], '.1e')}   {100 * s['superk']:3.0f} %  "
                  + _q(s["M_t"], ".2f"))
@@ -261,7 +266,7 @@ def report(o):
     p2 = o["part2"]
     w.append("  2. T15h's points run up from M_GUT, the portals held at their M_GUT values. Where each first leaves the box"
              " (|lambda| <= 1) or 4 pi, or becomes unbounded, 1/6, 1/2, 5/6 (GeV), and how many reach M_P:")
-    for nm, k in (("210 alone", "none"), ("+ T15h's portals and F", "portal"), ("+ the universal ones", "portal_uni")):
+    for nm, k in (("210 alone", "none"), ("+ T15h's portals", "portal"), ("+ the universal ones", "portal_uni")):
         s = p2[k]
         w.append(f"     {nm:24s} box {_q(s['box'], '.2e')} ({s['reach_box']} reach M_P);  4 pi {_q(s['loose'], '.2e')}"
                  f" ({s['reach_loose']})")
@@ -300,7 +305,10 @@ def report(o):
     checks = [
         ("the 136 x 136 tree spectrum reproduces T15h's 126 masses and the 10-126 triplet mixing (< 1e-9)",
          o["spec_dev"] < 1e-9),
-        ("the universal couplings drop out of the one-loop masses (< 1e-12 v^2)", o["uni_dev"] < 1e-12),
+        (f"the universal couplings move only the radial (1,1,1) (others < 1e-12 v^2; the (1,1,1) by {o['uni_radial']:.3f})",
+         o["uni_dev"] < 1e-12 and o["uni_radial"] > 1e-6),
+        (f"F is the 126's universal coupling: k_F and k_n = k_F give the same masses ({o['f_is_n']:.0e} v^2)",
+         o["f_is_n"] < 1e-12),
         ("the Goldstones (6,2,2) stay massless with the portal loops (< 1e-12 v^2)", o["gold_dev"] < 1e-12),
         (f"the complex divided-difference second derivative matches a finite difference ({o['fd'][0]:.5f} vs"
          f" {o['fd'][1]:.5f}; < 1e-4 relative)", abs(o["fd"][0] - o["fd"][1]) < 1e-4 * abs(o["fd"][1])),

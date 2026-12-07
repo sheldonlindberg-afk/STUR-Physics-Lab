@@ -204,6 +204,8 @@ def report(o):
     pcoef, _ = PL.beta_portal(PL.Portal(ol))
     devp = 0.0
     for (k, l), c in pcoef.items():
+        if "F" in (k, l):                      # F is n (F = 0.1 n on the self-dual 126), not a separate invariant
+            continue
         for a_, m in enumerate(lam):
             devp = max(devp, abs(coefficient(o, m, idx[k], idx[l]) - float(c[a_])))
     w.append(f"  The 210's own coefficients (theory/so10_210_betas.py) reproduced to {dev210:.1e}; the gauge-quartic"
