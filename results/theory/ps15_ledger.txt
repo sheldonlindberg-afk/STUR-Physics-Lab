@@ -75,8 +75,13 @@ BANDS
       fixed by: Coleman-Weinberg masses of the 210 (gauge loops lift each multiplet by 0.002-0.006 v^2)
       tested by: Hyper-Kamiokande (p -> e+ pi0)
       note: the one-loop shift barely moves the median; the Planck-consistent vacua are too rare to give a prediction
+  proton lifetime from T15h's GUT spectrum with the 126's and the 10's loops in the 210's masses: tau_p median 8.3e+34 yr (284 of 384 points stay viable)
+      spread: 1/6-5/6: 1.6e+33-9.4e+35 yr; over the Planck-consistent 210 quartics, with T15h's order-one portals, no point is viable
+      fixed by: the 126 + 10 field-dependent mass matrix (136 x 136) at one loop; portals' betas exact
+      tested by: Hyper-Kamiokande (p -> e+ pi0)
+      note: the portal loops lower the 210's masses; the portals' own running (the 126's and the 10's self-couplings) is not computed
 
-  15 entries: 8 fixed by the hypothesis and the measured inputs (predictions, bounds, exclusions), 7 bands that the free couplings fill.
+  16 entries: 8 fixed by the hypothesis and the measured inputs (predictions, bounds, exclusions), 8 bands that the free couplings fill.
   [PASS] every entry was read from an expected output
   [PASS] every computed prediction carries an error or a stated spread
   2/2 checks pass

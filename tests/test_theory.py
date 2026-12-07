@@ -278,7 +278,8 @@ def test_new_theory_outputs_pass_their_checks():
     """The top-mass prediction, the top-mass interpretation rerun, the threshold selection, the multiple-point principle
     and the ledger: each expected output passes its own self-checks."""
     for name in ("ps15_top_mass", "ps15_threshold_selection", "ps15_mpp", "ps15_ledger", "ps15_vacuum_spectrum",
-                 "ps15_planck_running", "ps15_one_loop_masses"):
+                 "ps15_planck_running", "ps15_one_loop_masses",
+                 "ps15_portal_loops"):
         text = _read(os.path.join(ROOT, "results", "theory", f"{name}.txt"))
         m = re.search(r"(\d+)/(\d+) checks pass", text)
         assert m and m.group(1) == m.group(2) and "[FAIL]" not in text, name

@@ -455,8 +455,18 @@ Still open, in order:
       (0.56 v^2 median) is far beyond the gauge lift. Over the
       Planck-consistent prior, 9 of 70000 tested pairs are viable at one loop (3 at tree), n_eff 1.1: a Planck-safe
       210 with T15h's spectrum is a fine-tuned corner, and its proton band is not a prediction.
-- [ ] Open: the 126's and the 10's portal couplings to the 210 (left out of the betas and the loops) are the next
-      thing that could widen the Planck-consistent Pati-Salam region.
+- [x] The 126's and the 10's couplings to the 210 (theory/ps15_portal_loops.py, with theory/so10_portal_one_loop.py):
+      the 126 and the complex 10 as one 136 x 136 field-dependent mass matrix (T15h's couplings plus F and the two
+      universal ones), its loops in the 210's one-loop masses and its exact part of the 210's betas. The portal loops
+      lower the 210's masses (median -0.03 to -0.06 v^2, up to 4x the 210 + gauge part): 284 of T15h's 384 points stay
+      viable, proton median 8.3e34 yr (1/6-5/6 1.6e33-9.4e35). The portals' beta terms are Tr M^2 >= 0 and do not
+      let any T15h point reach M_P. With T15h's order-one portals, none of the Planck-consistent 210 quartics gives
+      the Pati-Salam vacuum (9 without the portal loops); the portals there are not themselves Planck-checked.
+- [ ] Open: the portals' own running needs the 126's and the 10's self-couplings (4 + 2 + 2 + 1 quartics under PQ,
+      and phi phi S H): with them, a Planck-consistent sample of the whole potential decides whether PS+15's 210
+      vacuum survives at all.
+- [ ] Open: T15h's colour triplets are counted as for a real 10 (three real 6's); PS+15's 10 is complex (four real
+      6's, two at each mixed mass). The proton band needs redoing with the complex 10.
 - [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
       Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
 

@@ -39,6 +39,7 @@ SOURCES = {
     "vac": ("results", "theory", "ps15_vacuum_spectrum.txt"),
     "planck": ("results", "theory", "ps15_planck_running.txt"),
     "one_loop": ("results", "theory", "ps15_one_loop_masses.txt"),
+    "portal": ("results", "theory", "ps15_portal_loops.txt"),
 }
 
 _N = r"[-+]?[0-9.]+(?:e[-+]?[0-9]+)?"
@@ -172,6 +173,18 @@ def ledger():
             "the one-loop shift barely moves the median; the Planck-consistent vacua are too rare to give a prediction")
     else:
         missing.append("one_loop")
+    po = flat("portal")
+    if po:
+        n2, t1, t2, t3 = grab(po, rf"\+ portal loops (\d+) {_N}, {_N}, {_N} ({_N}), ({_N}), ({_N})", 4)
+        add("proton lifetime from T15h's GUT spectrum with the 126's and the 10's loops in the 210's masses", "band",
+            f"tau_p median {t2} yr ({n2} of 384 points stay viable)",
+            f"1/6-5/6: {t1}-{t3} yr; over the Planck-consistent 210 quartics, with T15h's order-one portals, no point is"
+            " viable", "the 126 + 10 field-dependent mass matrix (136 x 136) at one loop; portals' betas exact",
+            "Hyper-Kamiokande (p -> e+ pi0)", None,
+            "the portal loops lower the 210's masses; the portals' own running (the 126's and the 10's self-couplings) is"
+            " not computed")
+    else:
+        missing.append("portal")
     return rows, missing
 
 
