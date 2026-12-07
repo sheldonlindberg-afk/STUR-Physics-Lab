@@ -39,6 +39,7 @@ import so10_full_potential as FP  # noqa: E402
 import so10_portal_one_loop as PL  # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "theory", "so10_full_beta.json")
+CKPT = os.path.join(os.environ.get("FULL_BETA_CKPT_DIR", "/tmp"), "so10_full_beta_ckpt.npz")
 N_EXTRA = 14                       # projection points beyond the number of invariants
 SEED = 20261209
 CHUNK = 24                         # Hessian-vector products per batch
@@ -82,7 +83,7 @@ def generators(fields):
     return th, leak
 
 
-CASIMIR = {"p": 12.0, "S": 12.5, "Sc": 12.5, "H": 4.5, "Hc": 4.5}
+CASIMIR = {"p": 12.0, "pd": 12.0, "S": 12.5, "Sc": 12.5, "H": 4.5, "Hc": 4.5}
 
 
 def hessian(inv, z):
@@ -124,7 +125,17 @@ def main():
     tgt = np.zeros((len(pts), len(pairs)))
     g4 = np.zeros(len(pts))
     lin_num = np.zeros((len(pts), n))
+    # each point's traces are kept in a checkpoint (scratch, not an output), so an interrupted run resumes
+    labels = [inv.label() for inv in invs]
+    done = 0
+    if os.path.exists(CKPT):
+        ck = np.load(CKPT, allow_pickle=False)
+        if list(ck["labels"]) == labels and ck["a"].shape == a.shape:
+            done = int(ck["done"])
+            a[:done], tgt[:done], g4[:done], lin_num[:done] = ck["a"][:done], ck["tgt"][:done], ck["g4"][:done], ck["lin_num"][:done]
     for ip, z in enumerate(pts):
+        if ip < done:
+            continue
         zj = jnp.asarray(z)
         hs = []
         for k, inv in enumerate(invs):
@@ -144,6 +155,7 @@ def main():
         u = np.einsum("Aab,b->Aa", th, z)
         gram = u @ u.T
         g4[ip] = 1.5 * float(np.sum(gram * gram))
+        np.savez(CKPT, labels=np.array(labels), a=a, tgt=tgt, g4=g4, lin_num=lin_num, done=ip + 1)
         print(f"  point {ip + 1}/{len(pts)}  {time.perf_counter() - t0:.0f} s", file=sys.stderr, flush=True)
     sc = np.max(np.abs(a), axis=0)
     an = a / sc
