@@ -39,28 +39,28 @@ I3. THE WINDOW PULLED BACK THROUGH THE POTENTIAL -> THE PROTON LIFETIME
     floor, stated with each row.
   T9-T11's potential with the (15,2,2) light (the cubic coupling fixed), couplings |lambda| <= 1, |eta| <= 1: 300000 points, 384 viable, 128 inside the data's window.
     m2_min >=   window   points   tau_p min (yr)   M_I there   tau_p max (yr)   [scan: min, max]
-       1e-01   data         49       2.46e+35    6.20e+10       2.49e+37   [3.0e+35, 5.9e+36]
-       1e-01   M_t-1s       88       3.54e+34    1.98e+11       2.49e+37   [3.9e+34, 5.9e+36]
-       1e-01   none        103       7.95e+32    1.65e+12       2.49e+37   [2.7e+33, 5.9e+36]
-       1e-02   data        115       1.97e+35    6.20e+10       9.07e+38   [2.2e+35, 1.7e+38]
-       1e-02   M_t-1s      198       2.88e+34    1.98e+11       9.07e+38   [3.5e+34, 1.7e+38]
-       1e-02   none        338       6.76e+28    3.01e+14       9.07e+38   [5.7e+30, 1.7e+38]
-       1e-03   data        128       1.97e+35    6.20e+10       1.83e+40   [2.2e+35, 1.2e+39]
-       1e-03   M_t-1s      212       2.88e+34    1.98e+11       1.83e+40   [3.5e+34, 1.2e+39]
-       1e-03   none        377       8.73e+24    4.27e+16       1.83e+40   [2.8e+30, 1.2e+39]
-  Inside the window the scan's tau_p is 4.5e+35, 1.7e+36, 1.1e+37 years at 1/6, 1/2, 5/6 of the points (all viable points: 6.9e+34 at the median); 100 % pass Super-K's 2.4e+34.
+       1e-01   data         48       2.34e+35    6.20e+10       2.41e+37   [2.7e+35, 5.5e+36]
+       1e-01   M_t-1s       88       3.43e+34    1.98e+11       2.41e+37   [3.4e+34, 5.5e+36]
+       1e-01   none        103       6.82e+32    1.73e+12       2.41e+37   [2.4e+33, 5.5e+36]
+       1e-02   data        115       1.82e+35    6.17e+10       1.12e+39   [1.9e+35, 1.6e+38]
+       1e-02   M_t-1s      198       2.67e+34    1.98e+11       1.12e+39   [3.2e+34, 1.6e+38]
+       1e-02   none        338       5.79e+28    3.16e+14       1.12e+39   [5.5e+30, 1.6e+38]
+       1e-03   data        128       1.82e+35    6.17e+10       2.68e+40   [1.9e+35, 1.3e+39]
+       1e-03   M_t-1s      212       2.67e+34    1.98e+11       2.68e+40   [3.2e+34, 1.3e+39]
+       1e-03   none        377       7.48e+24    4.48e+16       2.68e+40   [2.8e+30, 1.3e+39]
+  Inside the window the scan's tau_p is 4.7e+35, 1.6e+36, 1.2e+37 years at 1/6, 1/2, 5/6 of the points (all viable points: 6.8e+34 at the median); 100 % pass Super-K's 2.4e+34.
   Hyper-K (one tank, 10 years) reaches 7.8e+34 years in e+ pi0 and 3.2e+34 in nubar K+ (90 % CL): inside the window 100 % of the scan's potentials lie beyond its e+ pi0 reach.
   RESULT (I3): the measured gauge couplings, Higgs and top masses and baryon
-    asymmetry need tau(p -> e+ pi0) >= 2.0e+35 years at the central M_t
-    (above Hyper-K's reach) and >= 2.9e+34 at M_t - 1 sigma (above Super-K's
+    asymmetry need tau(p -> e+ pi0) >= 1.8e+35 years at the central M_t
+    (above Hyper-K's reach) and >= 2.7e+34 at M_t - 1 sigma (above Super-K's
     limit, within Hyper-K's reach), down to a heavy mass^2 of 1e-03 of the
-    box; without the data's window the same potentials reach 9e+24. The
+    box; without the data's window the same potentials reach 7e+24. The
     prediction is a floor, not a value, and the top mass sets it: the
     couplings the data leave free span the rest.
 
 I4. THE THREE CHANNELS (dimension six, SO(10)'s (X, Y) and (X', Y'))
 ------------------------------------------------------------------------------
-  p -> e+ pi0     tau = 5.12e+35 yr at the solution, 1.7e+36 at the window's median (limit 2.4e+34)
+  p -> e+ pi0     tau = 5.12e+35 yr at the solution, 1.6e+36 at the window's median (limit 2.4e+34)
   p -> nubar K+   tau = 4.09e+37 yr at the solution, 1.3e+38 at the window's median (limit 5.9e+33); ratio 79.7 +/- 19 (lattice, CKM), 79.31-80.01 over the heavy spectrum
   p -> nubar pi+  tau = 5.35e+35 yr at the solution, 1.7e+36 at the window's median (limit 3.9e+32); ratio 1.04 +/- 0.28 (lattice, CKM), 1.039-1.048 over the heavy spectrum
   With symmetric Yukawas the nubar K+ rate depends on k1 = g_GUT/sqrt2 M_GUT,
@@ -81,11 +81,11 @@ I5. THE FERMION MASSES -> THE YUKAWAS (Part Y at the solution's M_I)
 
 PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED
 ------------------------------------------------------------------------------
-  tau(p -> e+ pi0), M_t central: >= 2.5e+35, >= 2.0e+35, >= 2.0e+35 yr for heavy masses^2 >= 1e-01, 1e-02, 1e-03 of the box
+  tau(p -> e+ pi0), M_t central: >= 2.3e+35, >= 1.8e+35, >= 1.8e+35 yr for heavy masses^2 >= 1e-01, 1e-02, 1e-03 of the box
       fixed by: alpha_i(M_Z), m_h, M_t, eta_B through the window in M_I (I1-I3); still depends on:
         how far a heavy mass may be tuned below its natural value; |couplings| <= 1; alpha_s moves
         ln tau by +/- 0.42
-  tau(p -> e+ pi0), M_t - 1 sigma: >= 3.5e+34, >= 2.9e+34, >= 2.9e+34 yr for heavy masses^2 >= 1e-01, 1e-02, 1e-03 of the box
+  tau(p -> e+ pi0), M_t - 1 sigma: >= 3.4e+34, >= 2.7e+34, >= 2.7e+34 yr for heavy masses^2 >= 1e-01, 1e-02, 1e-03 of the box
       fixed by: alpha_i(M_Z), m_h, M_t, eta_B through the window in M_I (I1-I3); still depends on:
         how far a heavy mass may be tuned below its natural value; |couplings| <= 1; alpha_s moves
         ln tau by +/- 0.42
@@ -135,4 +135,4 @@ SELF-CHECKS
 ==============================================================================
   14/14 checks pass
 ==============================================================================
-Elapsed: 1001.6 s
+Elapsed: 2133.2 s

@@ -25,7 +25,7 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
 ------------------------------------------------------------------------------
   p -> e+ pi0: tau = 5.1e+35 years at M_I (working point: 5.1e+35), against Super-K's 2.4e+34 (A_L = 1.250, two loops).
   With SO(10)'s (X', Y') vectors (Part Q1b); p -> nubar K+ and nubar pi+ at 80 and 1.04 times tau(e+ pi0), against Super-K's 5.9e+33 and 3.9e+32.
-  Over the potential's GUT spectrum (Part T15h, section 5): median 6.9e+34 years (1e+33-2e+36), 63 % of viable potentials above Super-K.
+  Over the potential's GUT spectrum (Part T15h, section 5): median 6.8e+34 years (1e+33-2e+36), 62 % of viable potentials above Super-K.
 
 4. THE FERMION MASSES (Part Y at M_I)
 ------------------------------------------------------------------------------
@@ -67,9 +67,9 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
       coupling; residual 0e+00, none outside the box), each heavy multiplet's
       leading-log response recomputed on the PS+15 chain (linear to 6 %
       against a full two-loop solve at the opposite sign).
-      300000 points: 9801 with a viable 210, 384 with the 126 and 10 too; per multiplet, d ln tau / d ln(M_h/M_GUT): 210: (15,1,1) -0.74, 210: (15,3,1) +3.61, 210: (15,1,3) -2.36, 210: (10,2,2) -0.74, 126: (6,1,1) -0.37, 126: (10,3,1) +4.48, 10: (6,1,1) -0.18
-      tau_p (1/6, 1/2, 5/6 of the potentials): 1.5e+33, 6.9e+34, 1.7e+36 years (threshold-free 5.1e+35); ln tau within +-3.5, against T7's box 5e+32-1e+39 (+-7.3); Super-K's 2.4e+34 is passed by 63 % (+0.30 sigma at the median)
-      M_I: 2.5e+10, 1.5e+11, 1.3e+12 GeV (threshold-free 5.7e+10); the vacuum (M_I < mu_0) holds in 33 %, the vacuum and the proton together in 33 %
+      300000 points: 9801 with a viable 210, 384 with the 126 and 10 too; per multiplet, d ln tau / d ln(M_h/M_GUT): 210: (15,1,1) -0.74, 210: (15,3,1) +3.61, 210: (15,1,3) -2.36, 210: (10,2,2) -0.74, 126: (6,1,1) -0.37, 126: (10,3,1) +4.48, 10: (6,1,1) -0.37
+      tau_p (1/6, 1/2, 5/6 of the potentials): 1.4e+33, 6.8e+34, 1.6e+36 years (threshold-free 5.1e+35); ln tau within +-3.5, against T7's box 5e+32-1e+39 (+-7.3); Super-K's 2.4e+34 is passed by 62 % (+0.29 sigma at the median)
+      M_I: 2.4e+10, 1.5e+11, 1.4e+12 GeV (threshold-free 5.7e+10); the vacuum (M_I < mu_0) holds in 33 %, the vacuum and the proton together in 33 %
       The antineutrino channels (Part Q1b): tau(nubar K+)/tau(e+ pi0) = 80,
         tau(nubar pi+)/tau(e+ pi0) = 1.04 (the scale, alpha_GUT, the
         thresholds and, with symmetric Yukawas, every unknown mixing cancel),
@@ -93,7 +93,7 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
       with an unknown one-loop threshold (|delta lambda| <= 1/16 pi^2 = 0.0063): m_h >= 123.20 GeV (+2.1 sigma)
       at the measured m_h the same condition reads M_t <= 172.595 GeV (173.64 with the threshold); measured 172.57 +/- 0.29: +0.09 sigma inside
       Part T7's thresholds move M_I over 1.7e+09-1.3e+12 GeV and the bounds with it: m_h >= 122.96-126.43 GeV, M_t <= 173.86-171.91 GeV
-      over the potential's GUT spectrum (Part T15h; M_I at 1/6, 1/2, 5/6): m_h >= 124.72, 125.60, 126.45 GeV; M_t <= 172.84, 172.35, 171.90 GeV; the bound 125.60 +/- 1.29 GeV, measured -0.31 sigma
+      over the potential's GUT spectrum (Part T15h; M_I at 1/6, 1/2, 5/6): m_h >= 124.71, 125.61, 126.45 GeV; M_t <= 172.84, 172.35, 171.89 GeV; the bound 125.61 +/- 1.30 GeV, measured -0.31 sigma
     The (15,2,2) mass: M_I < mu_0 = 6.2e+10 GeV needs M_15 <= 1.38 M_I (mu_0
       over M_t +- 1 sigma, 2.3e+10-2.0e+11 GeV: none to 387.92); the neutrino
       window with the vacuum: r = 1.0 on the scan's grid.
@@ -103,7 +103,7 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
     m_h at its lower bound, and the top mass at its upper one. The bound is
     as sharp as M_I: the GUT-scale thresholds and an unknown one-loop
     threshold at M_I are its error. Over the potential's GUT spectrum (Part
-    T15h) the bound rises to 125.60 +/- 1.29 GeV and the measured mass sits
+    T15h) the bound rises to 125.61 +/- 1.30 GeV and the measured mass sits
     -0.31 sigma from it: still inside, but no longer above it.
   Cancellations at the working point (assumed): doublet 3e-28, (15,2,2) 1e-11, inert doublet 1e-16.
 
@@ -163,13 +163,13 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
   Higgs mass pass (-0.3 sigma): the vacuum at M_I needs lambda_SM(M_I) > 0 (tree level: lambda_H -
     lambda_HS^2/4 lambda_S, Part T15g), so m_h >= 125.15 +/- 0.96 GeV (123.2 with a one-loop
     threshold); measured 125.2: +0.05 sigma; equivalently M_t <= 172.59 GeV at the measured m_h;
-    over the potential's GUT spectrum (Part T15h) the bound is 125.60 +/- 1.29 GeV: -0.31 sigma
+    over the potential's GUT spectrum (Part T15h) the bound is 125.61 +/- 1.30 GeV: -0.31 sigma
   neutrino masses trade : type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type I
     (+ II) fits (17 unknowns, 13 data) reach the data, and with M_R = Y126 v_R they fit the chain's
     own v_R = 1e+11 GeV for a light-Higgs 126 share f <= 3.4e-05 (the best fit); the potential that
     would fix f is not computed
   proton decay pass (0.3 sigma): p -> e+ pi0 over the potential's GUT spectrum (Part T15h): median
-    6.9e+34 years (1e+33-2e+36) against 2.4e+34; 63 % of viable potentials pass
+    6.8e+34 years (1e+33-2e+36) against 2.4e+34; 62 % of viable potentials pass
   baryon asymmetry trade : M_1 <= 2 sqrt(4 pi) M_I/g_R = 8e+11 GeV covers the natural range (M_1 >=
     2e+10 GeV); M_1 itself is unknown
   strong CP trade : an axion from a PQ singlet (sigma 10 10: f_a = 0.33 v_sigma >= 1e8 GeV, a new
@@ -186,9 +186,9 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
   fermion masses trade : M_e = c1 M_d + c2 M_u at M_I (the (15,2,2) lets the doublets mix, Part
     T15) reaches the lepton masses (8 unknowns, 3 masses)
   Joint chi^2: tests Higgs mass, proton decay, M_W, sin^2 theta_eff; chi^2 = 1.11 (inputs), 1.01 (with theory) for 4 degrees of freedom: 0.1 sigma; hard fails: none.
-  Its own tests beyond the shared electroweak pair: Higgs mass, m_h >= 125.60
-    +/- 1.29 GeV (lambda_SM(M_I) > 0 over the potential's GUT spectrum, Parts
-    T15g-h), a margin of -0.3 sigma; proton decay, tau = 6.9e+34 yr (median
+  Its own tests beyond the shared electroweak pair: Higgs mass, m_h >= 125.61
+    +/- 1.30 GeV (lambda_SM(M_I) > 0 over the potential's GUT spectrum, Parts
+    T15g-h), a margin of -0.3 sigma; proton decay, tau = 6.8e+34 yr (median
     over the potential, Part T15h) against 2.4e+34 (90 % CL); ln tau within
     +-3.5, a margin of 0.3 sigma.
   RESULT: the hypothesis fails no condition; 7 conditions are traded for
@@ -211,7 +211,7 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
       the vacuum at M_I needs lambda_SM(M_I) > 0 (tree level: lambda_H - lambda_HS^2/4 lambda_S,
         Part T15g), so m_h >= 125.15 +/- 0.96 GeV (123.2 with a one-loop threshold); measured
         125.2: +0.05 sigma; equivalently M_t <= 172.59 GeV at the measured m_h; over the
-        potential's GUT spectrum (Part T15h) the bound is 125.60 +/- 1.29 GeV: -0.31 sigma
+        potential's GUT spectrum (Part T15h) the bound is 125.61 +/- 1.30 GeV: -0.31 sigma
   Higgs vacuum value                 1             input
       from G_F
   quark masses                       6             input
@@ -335,4 +335,4 @@ SELF-CHECKS
 ==============================================================================
   41/41 checks pass
 ==============================================================================
-Elapsed: 1259.9 s
+Elapsed: 2349.4 s
