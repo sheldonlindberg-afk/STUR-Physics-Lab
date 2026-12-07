@@ -3417,7 +3417,7 @@ def so10_decomposition_index(rep: int) -> List[Fr]:
 PS_GUT_HEAVY = (("210: (15,1,1)", (15, 1, 1), "real"), ("210: (15,3,1)", (15, 3, 1), "real"),
                 ("210: (15,1,3)", (15, 1, 3), "real"), ("210: (10,2,2) + conj.", (10, 2, 2), "complex"),
                 ("126: (6,1,1)", (6, 1, 1), "complex"), ("126: (10,3,1)", (10, 3, 1), "complex"),
-                ("126: (15,2,2)", (15, 2, 2), "complex"), ("10: (6,1,1)", (6, 1, 1), "real"))
+                ("126: (15,2,2)", (15, 2, 2), "complex"), ("10: (6,1,1)", (6, 1, 1), "complex"))
 
 
 def heavy_b(rep: Tuple[int, int, int], kind: str) -> List[Fr]:
@@ -3744,18 +3744,18 @@ def potential_point(ctx: Dict[str, Any], lam: Dict[str, float], eta: float, k126
     dtau2 = dtau + sum(resp[names126[r_]]["dlntau"] * ell2[r_] for r_ in names126)
     dmi2 = dmi + sum(resp[names126[r_]]["dlnMI"] * ell2[r_] for r_ in names126)
     p2 = {"ell": ell2, "tau_p": tau0 * math.exp(dtau2), "M_I": m_i0 * math.exp(dmi2)}
-    # the 10: doublet light, so m^2(6,1,1)_10 = kappa_10 * split10 v^2; it mixes (cubic, mix10 v^2) with one
-    # real component of the 126's (6,1,1); the other real component keeps m126["(6,1,1)"]
+    # the 10 (complex, Part V2): doublet light, so m^2(6,1,1)_10 = kappa_10 * split10 v^2; the cubic H S phi (mix10 v^2)
+    # mixes its (6,1,1) with the 126's (6,1,1): two complex colour-triplet 6's at the eigenvalues of the 2 x 2 matrix
     m_h6, m_s6 = k10 * ctx["split10"], m126["(6,1,1)"]
     tr_, det_ = m_h6 + m_s6, m_h6 * m_s6 - mix10 ** 2
     if det_ <= 0 or tr_ <= 0:
         return p1, p2, None
     root = math.sqrt(max(tr_ * tr_ / 4 - det_, 0))
-    eig = (tr_ / 2 - root, tr_ / 2 + root, m_s6)                   # three real colour-triplet 6's
-    r6 = resp["10: (6,1,1)"]                                         # the response of one real 6
+    eig = (tr_ / 2 - root, tr_ / 2 + root)                         # two complex colour-triplet 6's
+    r6 = resp["10: (6,1,1)"]                                         # the response of one complex 6
     old6 = resp["126: (6,1,1)"]
     ell6 = [math.log(math.sqrt(2 * e_ / g2)) for e_ in eig]
-    # replace the 126's (6,1,1) term (two real 6's at m126) by the three eigenstates
+    # replace the 126's (6,1,1) term (one complex 6 at m126) by the two eigenstates
     dtau3 = dtau2 - old6["dlntau"] * ell2["(6,1,1)"] + r6["dlntau"] * sum(ell6)
     dmi3 = dmi2 - old6["dlnMI"] * ell2["(6,1,1)"] + r6["dlnMI"] * sum(ell6)
     p3 = {"tau_p": tau0 * math.exp(dtau3), "M_I": m_i0 * math.exp(dmi3),
