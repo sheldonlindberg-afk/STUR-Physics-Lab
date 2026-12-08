@@ -40,6 +40,7 @@ SOURCES = {
     "planck": ("results", "theory", "ps15_planck_running.txt"),
     "one_loop": ("results", "theory", "ps15_one_loop_masses.txt"),
     "portal": ("results", "theory", "ps15_portal_loops.txt"),
+    "full": ("results", "theory", "ps15_full_planck.txt"),
 }
 
 _N = r"[-+]?[0-9.]+(?:e[-+]?[0-9]+)?"
@@ -181,10 +182,21 @@ def ledger():
             f"1/6-5/6: {t1}-{t3} yr; over the Planck-consistent 210 quartics, with T15h's order-one portals, no point is"
             " viable", "the 126 + 10 field-dependent mass matrix (136 x 136) at one loop; portals' betas exact",
             "Hyper-Kamiokande (p -> e+ pi0)", None,
-            "the portal loops lower the 210's masses; the portals' own running (the 126's and the 10's self-couplings) is"
-            " not computed")
+            "the portal loops lower the 210's masses; the portals' own running is in the whole-potential row")
     else:
         missing.append("portal")
+    fu = flat("full")
+    if fu:
+        n3, m1, m2, m3, t1, t2, t3, sk = grab(fu, rf"one loop, all (\d+) ({_N}), ({_N}), ({_N}) ({_N}), ({_N}), ({_N}) +(\d+) %", 8)
+        npair = grab(fu, r"Over all shells, (\d+) survivor")
+        add("PS+15 with its whole GUT-scalar potential (210 + 126 + 10) perturbative and bounded up to M_P", "excluded",
+            f"tau_p median {t2} yr, {sk} % of the {n3} viable points above Super-K",
+            f"{n3} of {npair} Planck-consistent pairs hold the Pati-Salam vacuum at one loop; M_I {m1}-{m3} GeV, tau_p"
+            f" {t1}-{t3} yr (1/6-5/6)", "the 29 quartics' exact one-loop betas; no fixed ratio, so only |c| <~ 0.005 at"
+            " M_GUT reaches M_P", "Super-Kamiokande (p -> e+ pi0)", None,
+            "assumes no Yukawa couplings above M_GUT: the 10's top Yukawa and the 126's Majorana Yukawa are the loophole")
+    else:
+        missing.append("full")
     return rows, missing
 
 

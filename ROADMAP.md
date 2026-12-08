@@ -462,9 +462,18 @@ Still open, in order:
       viable, proton median 7.8e34 yr (1/6-5/6 1.5e33-8.9e35; with the complex-10 triplets). The portals' beta terms are Tr M^2 >= 0 and do not
       let any T15h point reach M_P. With T15h's order-one portals, none of the Planck-consistent 210 quartics gives
       the Pati-Salam vacuum (9 without the portal loops); the portals there are not themselves Planck-checked.
-- [ ] Open: the portals' own running needs the 126's and the 10's self-couplings (4 + 2 + 2 + 1 quartics under PQ,
-      and phi phi S H): with them, a Planck-consistent sample of the whole potential decides whether PS+15's 210
-      vacuum survives at all.
+- [x] The whole 210 + 126 + 10 potential up to the Planck mass (theory/ps15_full_planck.py, with
+      theory/so10_full_potential.py and theory/so10_full_beta.py): 29 real quartics under SO(10) and PQ (the one
+      parity-odd invariant included), their exact one-loop betas (6/6 checks, closure 2e-14). No potential stays
+      perturbative at every scale (the 29 fixed-ratio equations c = x g^2 have no real root); the gauge loops drive
+      the quartics negative below M_P, so drawing at M_P finds nothing, and drawing at M_GUT and running up, only
+      |c| <~ 0.005 at M_GUT reaches M_P (all at 5e-4, 51 % at 2e-3, none at 7e-3). There the Pati-Salam vacuum needs
+      cubics far below T15h's box (|eta/v| median 6e-5): 13 of 1230 tested pairs are viable at one loop (2 at tree),
+      M_I 2.8e12-3.9e13 GeV (median 7.6e12) and tau_p 2.1e31-1.4e33 yr (median 4.2e32), none above Super-K.
+      Assumed: one-loop running, no Yukawa couplings above M_GUT (the 10's top Yukawa and the 126's Majorana Yukawa
+      would add -y^4 terms that let larger quartics reach M_P), no threshold below M_P, boundedness on a finite set of
+      directions. Under these, a Planck-consistent PS+15 is excluded by proton decay; the Yukawa terms are the open
+      loophole.
 - [x] T15h's colour triplets with the complex 10 (sims/so10_flavour.py, built into the unified and inverse sims):
       the 10's (6,1,1) and the 126's mix through H S phi into two complex 6's at the mixed eigenvalues (was three
       real 6's). T15h's band: tau_p 1.4e33, 6.8e34, 1.6e36 yr (1/6, 1/2, 5/6), 62 % above Super-K. production_v2_2.py

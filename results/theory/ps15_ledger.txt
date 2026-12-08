@@ -13,15 +13,15 @@ PREDICTIONS
       tested by: Hyper-Kamiokande
       note: both channels at nearly the same rate
   top pole mass (R at M_I with the doublet): M_t = 172.67 GeV
-      spread: +/- 0.36 (inputs) +/- 0.22 (theory) at unification's M_I; over the GUT spectrum with the Pati-Salam vacuum global, 1/6-5/6 172.10-172.77 GeV (median 172.46)
+      spread: +/- 0.36 (inputs) +/- 0.22 (theory) at unification's M_I; over the GUT spectrum with the Pati-Salam vacuum global, 1/6-5/6 172.09-172.77 GeV (median 172.45)
       fixed by: R at M_I, the measured m_h, the gauge-only doublet (AA3's)
       tested by: FCC-ee top threshold scan (reach about 0.05: FCC-ee top threshold scan, GeV (pole-type mass, statistical and theory))
       note: the measured direct (generator) mass is 172.57 +/- 0.29
-  intermediate scale M_I from R and the measured top mass: M_I = 9.11e+10 GeV
-      spread: 2 sigma today: 3.7e+09-4.3e+13 GeV (R's M_t is flat above ~1e11 GeV); with a 0.1 GeV total error on M_t: 4.1e+10-2.1e+11 GeV
+  intermediate scale M_I from R and the measured top mass: M_I = 9.13e+10 GeV
+      spread: 2 sigma today: 3.8e+09-4.9e+13 GeV (R's M_t is flat above ~1e11 GeV); with a 0.1 GeV total error on M_t: 4.1e+10-2.1e+11 GeV
       fixed by: R at M_I with the gauge-only doublet, the measured m_h and M_t
       tested by: FCC-ee (M_t), with alpha_s and the theory errors improved (reach about 0.05: FCC-ee top threshold scan, GeV (pole-type mass, statistical and theory))
-      note: at that precision the proton band narrows to 6.0e+34-4.0e+35 yr (median 1.6e+35)
+      note: at that precision the proton band narrows to 6.2e+34-4.2e+35 yr (median 1.7e+35)
 BOUNDS
   Higgs mass (R at M_I, with the doublet): m_h <= 125.01 GeV
       spread: measured 125.20: +0.2 sigma above (inputs; M_t dominates)
@@ -42,12 +42,17 @@ EXCLUSIONS
       fixed by: the 210's one-loop quartic betas (1744 l1^2; 108 g^4 on l3, l4)
       tested by: consistency (no experiment)
       note: the Planck-consistent quartics are small; the proton band over them is set by the prior, not computed
+  PS+15 with its whole GUT-scalar potential (210 + 126 + 10) perturbative and bounded up to M_P: tau_p median 4.2e+32 yr, 0 % of the 13 viable points above Super-K
+      spread: 13 of 1230 Planck-consistent pairs hold the Pati-Salam vacuum at one loop; M_I 2.8e+12-3.9e+13 GeV, tau_p 2.1e+31-1.4e+33 yr (1/6-5/6)
+      fixed by: the 29 quartics' exact one-loop betas; no fixed ratio, so only |c| <~ 0.005 at M_GUT reaches M_P
+      tested by: Super-Kamiokande (p -> e+ pi0)
+      note: assumes no Yukawa couplings above M_GUT: the 10's top Yukawa and the 126's Majorana Yukawa are the loophole
 BANDS
   tau(p -> e+ pi0): 5.1e+35 yr (no GUT thresholds)
-      spread: 6.9e+34 yr median over the potential's GUT spectrum, 1/6-5/6: 1e+33-2e+36; with the Pati-Salam vacuum the global minimum: 3.2e+33-7.4e+35 (median 7.5e+34); any thresholds |d| <= 1: 5e+32-1e+39
+      spread: 6.8e+34 yr median over the potential's GUT spectrum, 1/6-5/6: 1e+33-2e+36; with the Pati-Salam vacuum the global minimum: 2.8e+33-6.6e+35 (median 7.2e+34); any thresholds |d| <= 1: 5e+32-1e+39
       fixed by: M_GUT and alpha_GUT (two-loop unification); the heavy spectrum sets the spread
       tested by: Hyper-Kamiokande (reach about 7.8e+34: Hyper-Kamiokande, 10 years, 90 % CL (design report, 2018))
-      note: 63 % of viable potentials pass Super-K today
+      note: 62 % of viable potentials pass Super-K today
   dark-matter mass (inert doublet): 573-1776 GeV
       spread: freeze-out fixes it for each lambda_3, lambda_4; gauge-only gives the floor
       fixed by: the relic density (Omega_c h^2) and the doublet's quartics
@@ -75,13 +80,13 @@ BANDS
       fixed by: Coleman-Weinberg masses of the 210 (gauge loops lift each multiplet by 0.002-0.006 v^2)
       tested by: Hyper-Kamiokande (p -> e+ pi0)
       note: the one-loop shift barely moves the median; the Planck-consistent vacua are too rare to give a prediction
-  proton lifetime from T15h's GUT spectrum with the 126's and the 10's loops in the 210's masses: tau_p median 8.3e+34 yr (284 of 384 points stay viable)
-      spread: 1/6-5/6: 1.6e+33-9.4e+35 yr; over the Planck-consistent 210 quartics, with T15h's order-one portals, no point is viable
+  proton lifetime from T15h's GUT spectrum with the 126's and the 10's loops in the 210's masses: tau_p median 7.8e+34 yr (284 of 384 points stay viable)
+      spread: 1/6-5/6: 1.5e+33-8.9e+35 yr; over the Planck-consistent 210 quartics, with T15h's order-one portals, no point is viable
       fixed by: the 126 + 10 field-dependent mass matrix (136 x 136) at one loop; portals' betas exact
       tested by: Hyper-Kamiokande (p -> e+ pi0)
-      note: the portal loops lower the 210's masses; the portals' own running (the 126's and the 10's self-couplings) is not computed
+      note: the portal loops lower the 210's masses; the portals' own running is in the whole-potential row
 
-  16 entries: 8 fixed by the hypothesis and the measured inputs (predictions, bounds, exclusions), 8 bands that the free couplings fill.
+  17 entries: 9 fixed by the hypothesis and the measured inputs (predictions, bounds, exclusions), 8 bands that the free couplings fill.
   [PASS] every entry was read from an expected output
   [PASS] every computed prediction carries an error or a stated spread
   2/2 checks pass

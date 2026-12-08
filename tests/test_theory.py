@@ -279,12 +279,25 @@ def test_new_theory_outputs_pass_their_checks():
     and the ledger: each expected output passes its own self-checks."""
     for name in ("ps15_top_mass", "ps15_threshold_selection", "ps15_mpp", "ps15_ledger", "ps15_vacuum_spectrum",
                  "ps15_planck_running", "ps15_one_loop_masses",
-                 "ps15_portal_loops"):
+                 "ps15_portal_loops", "so10_full_beta", "ps15_full_planck"):
         text = _read(os.path.join(ROOT, "results", "theory", f"{name}.txt"))
         m = re.search(r"(\d+)/(\d+) checks pass", text)
         assert m and m.group(1) == m.group(2) and "[FAIL]" not in text, name
     text = _read(os.path.join(ROOT, "results", "theory", "resistance_mt_interpretation.txt"))
     assert "the sim's self-checks FAIL" not in text and "survivors" in text
+
+
+def test_roadmap_quotes_the_full_planck_sample():
+    """The whole-potential Planck sample: the ROADMAP quotes its viable count, M_I and proton medians."""
+    text = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_full_planck.txt")))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    m = re.search(r"one loop, all (\d+) ([0-9.e+]+), ([0-9.e+]+), ([0-9.e+]+) ([0-9.e+]+), ([0-9.e+]+), ([0-9.e+]+) +(\d+) %", text)
+    n, mi_lo, mi_med, mi_hi, t_lo, t_med, t_hi, sk = m.groups()
+    pairs = re.search(r"Over all shells, (\d+) survivor", text).group(1)
+    assert f"{n} of {pairs} tested pairs are viable at one loop" in road
+    for x in (mi_lo, mi_med, mi_hi, t_lo, t_med, t_hi):
+        assert x.replace("e+", "e") in road, x
+    assert sk == "0" and "none above Super-K" in road
 
 
 def test_ledger_reproduces_from_the_expected_outputs():
