@@ -114,7 +114,7 @@ def couplings(fields=None):
     om = om - om.T
     sig = sum(0.5 * om[i, j] * sp.generator(i, j) for i in range(10) for j in range(10) if i != j)
     k = sp.k10
-    var = sig.T[None] @ k + k @ sig[None] + np.einsum("ij,jab->iab", om, k)
+    var = sig.T[None] @ k + k @ sig[None] + np.einsum("ji,jab->iab", om, k)
     info["inv10"] = float(np.max(np.abs(var)) / np.max(np.abs(k)))
     return a10, a126, info
 
@@ -270,6 +270,9 @@ class Running:
             a, b = self.beta(y_, f_, g2_of(t_))
             return a / k16, b / k16
         for _ in range(2 * n):
+            if max(abs(y), abs(f)) > 1e3:                 # past a Landau pole: the rest is infinite
+                ys.extend([(math.inf, math.inf)] * (2 * n + 1 - len(ys)))
+                break
             k1 = rhs(y, f, t)
             k2 = rhs(y + hh / 2 * k1[0], f + hh / 2 * k1[1], t + hh / 2)
             k3 = rhs(y + hh / 2 * k2[0], f + hh / 2 * k2[1], t + hh / 2)
