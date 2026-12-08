@@ -468,12 +468,14 @@ Still open, in order:
       perturbative at every scale (the 29 fixed-ratio equations c = x g^2 have no real root); the gauge loops drive
       the quartics negative below M_P, so drawing at M_P finds nothing, and drawing at M_GUT and running up, only
       |c| <~ 0.005 at M_GUT reaches M_P (all at 5e-4, 51 % at 2e-3, none at 7e-3). There the Pati-Salam vacuum needs
-      cubics far below T15h's box (|eta/v| median 6e-5): 13 of 1230 tested pairs are viable at one loop (2 at tree),
-      M_I 2.8e12-3.9e13 GeV (median 7.6e12) and tau_p 2.1e31-1.4e33 yr (median 4.2e32), none above Super-K.
-      Assumed: one-loop running, no Yukawa couplings above M_GUT (the 10's top Yukawa and the 126's Majorana Yukawa
-      would add -y^4 terms that let larger quartics reach M_P), no threshold below M_P, boundedness on a finite set of
-      directions. Under these, a Planck-consistent PS+15 is excluded by proton decay; the Yukawa terms are the open
-      loophole.
+      cubics far below T15h's box (|eta/v| median 5e-5): 15 of 1230 tested pairs are viable at one loop (3 at tree),
+      M_I 1.7e12-3.9e13 GeV (median 9.8e12) and tau_p 2.1e31-8.2e33 yr (median 2.5e32), none above Super-K.
+      The Yukawas are in the running (theory/so10_yukawa.py, third generation; the SM's Yukawa betas reproduced
+      exactly): the 10's top Yukawa (0.35 at M_GUT) and the 126's Majorana Yukawa (0.5, assumed) stay perturbative to
+      M_P only for y10 <= 1.01, f <= 0.75, and their fermion box lowers only the 10's and the 126's own quartics, so
+      they do not widen the window; past y10 ~ 0.5 they leave the 10's direction unbounded and shrink it.
+      Assumed: one-loop running, no threshold below M_P, boundedness on a finite set of directions. Under these, a
+      Planck-consistent PS+15 is excluded by proton decay, Yukawas included.
 - [x] T15h's colour triplets with the complex 10 (sims/so10_flavour.py, built into the unified and inverse sims):
       the 10's (6,1,1) and the 126's mix through H S phi into two complex 6's at the mixed eigenvalues (was three
       real 6's). T15h's band: tau_p 1.4e33, 6.8e34, 1.6e36 yr (1/6, 1/2, 5/6), 62 % above Super-K. production_v2_2.py

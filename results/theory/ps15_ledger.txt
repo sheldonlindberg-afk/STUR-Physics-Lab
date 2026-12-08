@@ -42,11 +42,11 @@ EXCLUSIONS
       fixed by: the 210's one-loop quartic betas (1744 l1^2; 108 g^4 on l3, l4)
       tested by: consistency (no experiment)
       note: the Planck-consistent quartics are small; the proton band over them is set by the prior, not computed
-  PS+15 with its whole GUT-scalar potential (210 + 126 + 10) perturbative and bounded up to M_P: tau_p median 4.2e+32 yr, 0 % of the 13 viable points above Super-K
-      spread: 13 of 1230 Planck-consistent pairs hold the Pati-Salam vacuum at one loop; M_I 2.8e+12-3.9e+13 GeV, tau_p 2.1e+31-1.4e+33 yr (1/6-5/6)
+  PS+15 with its whole GUT-scalar potential (210 + 126 + 10) perturbative and bounded up to M_P: tau_p median 2.5e+32 yr, 0 % of the 15 viable points above Super-K
+      spread: 15 of 1230 Planck-consistent pairs hold the Pati-Salam vacuum at one loop; M_I 1.7e+12-3.9e+13 GeV, tau_p 2.1e+31-8.2e+33 yr (1/6-5/6)
       fixed by: the 29 quartics' exact one-loop betas; no fixed ratio, so only |c| <~ 0.005 at M_GUT reaches M_P
       tested by: Super-Kamiokande (p -> e+ pi0)
-      note: assumes no Yukawa couplings above M_GUT: the 10's top Yukawa and the 126's Majorana Yukawa are the loophole
+      note: includes the 10's top Yukawa (0.35 at M_GUT) and the 126's Majorana Yukawa (0.5, assumed), which do not widen the window; assumes one loop and no threshold below M_P
 BANDS
   tau(p -> e+ pi0): 5.1e+35 yr (no GUT thresholds)
       spread: 6.8e+34 yr median over the potential's GUT spectrum, 1/6-5/6: 1e+33-2e+36; with the Pati-Salam vacuum the global minimum: 2.8e+33-6.6e+35 (median 7.2e+34); any thresholds |d| <= 1: 5e+32-1e+39

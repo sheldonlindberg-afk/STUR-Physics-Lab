@@ -194,7 +194,8 @@ def ledger():
             f"{n3} of {npair} Planck-consistent pairs hold the Pati-Salam vacuum at one loop; M_I {m1}-{m3} GeV, tau_p"
             f" {t1}-{t3} yr (1/6-5/6)", "the 29 quartics' exact one-loop betas; no fixed ratio, so only |c| <~ 0.005 at"
             " M_GUT reaches M_P", "Super-Kamiokande (p -> e+ pi0)", None,
-            "assumes no Yukawa couplings above M_GUT: the 10's top Yukawa and the 126's Majorana Yukawa are the loophole")
+            "includes the 10's top Yukawa (0.35 at M_GUT) and the 126's Majorana Yukawa (0.5, assumed), which do not widen"
+            " the window; assumes one loop and no threshold below M_P")
     else:
         missing.append("full")
     return rows, missing
