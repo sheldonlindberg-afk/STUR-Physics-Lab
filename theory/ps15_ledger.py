@@ -149,7 +149,7 @@ def ledger():
         missing.append("thr_sel")
     edge = grab(b, rf"have an edge below M_P, the earliest at ({_N}) GeV")
     add("intermediate scale M_I", "band", "5.66e10 GeV (unification, no thresholds)",
-        f"GUT thresholds 2.5e10-1.3e12 (potential); a vacuum edge needs M_I >= {edge} GeV",
+        f"GUT thresholds 2.4e10-1.4e12 (potential); a vacuum edge needs M_I >= {edge} GeV",
         "two-loop unification; the heavy spectrum", "indirectly: proton decay, the Higgs and top masses")
     pl = flat("planck")
     if pl:

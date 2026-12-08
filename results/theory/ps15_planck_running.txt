@@ -11,7 +11,7 @@ PS+15's GUT SPECTRUM WITH THE 210 PERTURBATIVE AND BOUNDED UP TO THE PLANCK MASS
   failing first by the box: 384, by boundedness: 0.
   Kept:
     condition                          n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t
-    all viable                         384   2.5e+10, 1.5e+11, 1.3e+12   1.5e+33, 6.9e+34, 1.7e+36    63 %  172.01, 172.45, 172.95
+    all viable                         384   2.4e+10, 1.5e+11, 1.4e+12   1.4e+33, 6.8e+34, 1.6e+36    62 %  172.01, 172.45, 172.95
     to M_P/sqrt(8 pi)                    0
     to M_P                               0
     to M_P, |lambda| <= 4 pi             0
@@ -25,7 +25,7 @@ PS+15's GUT SPECTRUM WITH THE 210 PERTURBATIVE AND BOUNDED UP TO THE PLANCK MASS
     |lambda| <= 4 pi at every scale (no Landau pole): 6320 draws stay perturbative and bounded down to M_GUT (2.1 %).
       their quartics at M_GUT, 1/6, 1/2, 5/6: l1 -0.044, -0.003, +0.042; l2 -0.940, -0.350, +0.250; l3 +0.424, +1.111, +1.621; l4 -0.908, -0.006, +1.233 (l1 within -0.086..+0.123)
     condition                          n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t
-    T15h (box at M_GUT)                384   2.5e+10, 1.5e+11, 1.3e+12   1.5e+33, 6.9e+34, 1.7e+36    63 %  172.01, 172.45, 172.95
+    T15h (box at M_GUT)                384   2.4e+10, 1.5e+11, 1.4e+12   1.4e+33, 6.8e+34, 1.6e+36    62 %  172.01, 172.45, 172.95
     box at M_P, |lambda| <= 1            0
       and the vacuum global              0
     box at M_P, |lambda| <= 4 pi         0
@@ -53,11 +53,11 @@ PS+15's GUT SPECTRUM WITH THE 210 PERTURBATIVE AND BOUNDED UP TO THE PLANCK MASS
           1     759628     150946         62          3       3 (3)
       weight by shell (viable): 0.02: 0 %, 0.05: 0 %, 0.1: 1 %, 0.2: 5 %, 0.4: 16 %, 0.7: 19 %, 1: 59 %
     condition                          n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t
-    T15h (box at M_GUT)                384   2.5e+10, 1.5e+11, 1.3e+12   1.5e+33, 6.9e+34, 1.7e+36    63 %  172.01, 172.45, 172.95
-    T15h's prior, 4 pi to M_P          160   2.5e+10, 2.7e+10, 8.0e+11   5.6e+33, 1.7e+36, 2.3e+36    79 %  172.10, 172.89, 172.93
-      and the vacuum global            103   2.5e+10, 2.5e+10, 4.5e+11   1.5e+34, 2.3e+36, 2.3e+36    80 %  172.20, 172.93, 172.93
-    T15h's prior, box to M_P           140   1.3e+10, 9.4e+10, 2.2e+11   4.9e+34, 3.3e+35, 9.3e+36    85 %  172.36, 172.56, 173.14
-      and the vacuum global             88   1.3e+10, 9.4e+10, 2.2e+11   4.9e+34, 3.3e+35, 9.3e+36    90 %  172.36, 172.56, 173.14
+    T15h (box at M_GUT)                384   2.4e+10, 1.5e+11, 1.4e+12   1.4e+33, 6.8e+34, 1.6e+36    62 %  172.01, 172.45, 172.95
+    T15h's prior, 4 pi to M_P          160   2.5e+10, 2.7e+10, 8.0e+11   6.1e+33, 1.6e+36, 2.1e+36    79 %  172.10, 172.90, 172.92
+      and the vacuum global            103   2.5e+10, 2.5e+10, 4.7e+11   1.3e+34, 2.1e+36, 2.1e+36    81 %  172.19, 172.92, 172.92
+    T15h's prior, box to M_P           140   1.2e+10, 9.4e+10, 2.2e+11   4.4e+34, 3.4e+35, 1.2e+37    85 %  172.35, 172.56, 173.18
+      and the vacuum global             88   1.2e+10, 9.4e+10, 2.2e+11   4.4e+34, 3.4e+35, 1.2e+37    90 %  172.35, 172.56, 173.18
     (effective sample sizes, (sum w)^2/sum w^2: 4 pi 7.3, global 5.0; box 7.9, global 5.4)
   These bands are not a prediction: their effective sample sizes are 5.0 and up, and the weight sits in the outer shells,
   on the few quartic sets near the box's edge that still reach M_P. Under T15h's prior the Planck-consistent distribution is set by the prior's edge, not by the physics.
@@ -70,4 +70,4 @@ PS+15's GUT SPECTRUM WITH THE 210 PERTURBATIVE AND BOUNDED UP TO THE PLANCK MASS
   [PASS] the replayed scan reproduces Part T15h's quantiles
   [PASS] T15h's draws replayed in order, with the quartics at M_GUT, give its 384 viable points and quantiles
   6/6 checks pass
-Elapsed: 3258.3 s
+Elapsed: 9897.0 s

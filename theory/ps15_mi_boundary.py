@@ -1,7 +1,7 @@
 """A theory sim: can a boundary principle fix PS+15's intermediate scale M_I?
 
 In PS+15, M_I = 5.66e10 GeV comes out of two-loop unification, but only up to the GUT-scale thresholds (Part T7: 1.7e9
-to 1.3e12 GeV; Part T15h's potentials: 2.5e10 to 1.3e12 GeV, 1/6 to 5/6). Unification spends its three conditions
+to 1.3e12 GeV; Part T15h's potentials: 2.4e10 to 1.4e12 GeV, 1/6 to 5/6). Unification spends its three conditions
 on M_I, M_GUT and alpha_GUT, so it predicts nothing (ROADMAP, Round 6, item 2). A principle that fixes M_I by
 itself would be a fourth condition: it would pick the thresholds and make the proton lifetime a prediction.
 The candidate the repository points at is the vacuum: the SM's lambda turns negative at mu_0 = 6.2e10 GeV, next to

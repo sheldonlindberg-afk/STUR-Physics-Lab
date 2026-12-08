@@ -72,11 +72,11 @@ BANDS
       fixed by: the fits; leptogenesis needs >= 6e8 GeV
       tested by: not directly (leptogenesis, indirectly)
   intermediate scale M_I: 5.66e10 GeV (unification, no thresholds)
-      spread: GUT thresholds 2.5e10-1.3e12 (potential); a vacuum edge needs M_I >= 8.4e+10 GeV
+      spread: GUT thresholds 2.4e10-1.4e12 (potential); a vacuum edge needs M_I >= 8.4e+10 GeV
       fixed by: two-loop unification; the heavy spectrum
       tested by: indirectly: proton decay, the Higgs and top masses
   proton lifetime from T15h's GUT spectrum with the 210's masses at one loop: tau_p median 6.8e+34 yr (356 of 384 points stay viable)
-      spread: 1/6-5/6: 1.6e+33-1.0e+36 yr; the Planck-consistent region holds 9 viable points at one loop (n_eff 1.1): no band there
+      spread: 1/6-5/6: 1.5e+33-1.0e+36 yr; the Planck-consistent region holds 9 viable points at one loop (n_eff 1.1): no band there
       fixed by: Coleman-Weinberg masses of the 210 (gauge loops lift each multiplet by 0.002-0.006 v^2)
       tested by: Hyper-Kamiokande (p -> e+ pi0)
       note: the one-loop shift barely moves the median; the Planck-consistent vacua are too rare to give a prediction

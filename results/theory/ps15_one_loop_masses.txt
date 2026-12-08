@@ -11,9 +11,9 @@ PS+15's GUT SPECTRUM WITH THE 210's MASSES AT ONE LOOP
        (15,1,3)  -0.009, +0.236, +0.583
        (10,2,2)  +0.011, +0.231, +0.531
      condition                n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t
-     tree (T15h)             384   2.5e+10, 1.5e+11, 1.3e+12   1.5e+33, 6.9e+34, 1.7e+36    63 %  172.01, 172.45, 172.95
-     one loop                356   3.0e+10, 1.5e+11, 1.2e+12   1.6e+33, 6.8e+34, 1.0e+36    62 %  172.03, 172.45, 172.86
-     ln tau's 1/6-5/6 width 7.05 -> 6.43, median 6.9e+34 -> 6.8e+34 yr.
+     tree (T15h)             384   2.4e+10, 1.5e+11, 1.4e+12   1.4e+33, 6.8e+34, 1.6e+36    62 %  172.01, 172.45, 172.95
+     one loop                356   3.0e+10, 1.5e+11, 1.2e+12   1.5e+33, 6.8e+34, 1.0e+36    60 %  172.03, 172.45, 172.86
+     ln tau's 1/6-5/6 width 7.06 -> 6.51, median 6.8e+34 -> 6.8e+34 yr.
 
   2. The box at M_P (theory/ps15_planck_running.py): of 6320 draws perturbative down to M_GUT, the first 6320 at eta = 0:
      (15,1,1), (10,2,2) and (1,1,1) all non-tachyonic: 87 at tree level, 97 at one loop; the larger of the (15,1,1) and (10,2,2) shortfalls, 1/6, 1/2, 5/6: 0.282, 0.559, 0.729 v^2,
@@ -30,8 +30,8 @@ PS+15's GUT SPECTRUM WITH THE 210's MASSES AT ONE LOOP
            1            888          10000              0              0
      viable at one loop but not at tree level: 6.
      condition                n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t   n_eff
-     one loop                  9   5.9e+11, 5.9e+11, 5.9e+11   5.8e+33, 5.8e+33, 5.8e+33     1 %  172.15, 172.15, 172.15   1.1
-     one loop and tree         3   5.9e+11, 5.9e+11, 5.9e+11   5.8e+33, 5.8e+33, 5.8e+33     1 %  172.15, 172.15, 172.15   1.0
+     one loop                  9   6.2e+11, 6.2e+11, 6.2e+11   5.1e+33, 5.1e+33, 5.1e+33     1 %  172.15, 172.15, 172.15   1.1
+     one loop and tree         3   6.2e+11, 6.2e+11, 6.2e+11   5.1e+33, 5.1e+33, 5.1e+33     1 %  172.15, 172.15, 172.15   1.0
      As at tree level, the weighted bands rest on a few points near the box's edge (n_eff above): they are set by the prior, not a prediction.
 
   [PASS] the tree masses equal T9's curvatures at a T15h point (largest deviation < 1e-9)
@@ -40,4 +40,4 @@ PS+15's GUT SPECTRUM WITH THE 210's MASSES AT ONE LOOP
   [PASS] the divided-difference second derivative matches a finite difference (968.73723 vs 968.73611; < 1e-4 relative)
   [PASS] with no one-loop shift the patched potential_point reproduces T15h's 384 points exactly
   5/5 checks pass
-Elapsed: 6028.4 s
+Elapsed: 13969.8 s

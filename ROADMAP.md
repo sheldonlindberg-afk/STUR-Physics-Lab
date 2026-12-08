@@ -279,7 +279,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       the quartic running).
 - [x] The GUT-scale thresholds from the potential (T15h): T9-T11's couplings with the (15,2,2) tuned light (fixes the
       126's cubic); 384 viable of 300000. tau_p 1.4e33 / 6.8e34 / 1.6e36 yr (complex-10 triplets) (1/6, 1/2, 5/6), +-3.5 in ln tau (T7: +-7.3),
-      63 % pass Super-K (+0.30 sigma). M_I rises (median 1.5e11 GeV): vacuum in 33 %, all of them also pass the proton;
+      62 % pass Super-K (+0.30 sigma). M_I rises (median 1.5e11 GeV): vacuum in 33 %, all of them also pass the proton;
       the Higgs bound becomes 125.60 +/- 1.29 GeV (measured -0.31 sigma). Two-loop A_L (Nihei-Arafune): 1.250.
 - [x] p -> nubar K+ and nubar pi+ against p -> e+ pi0 (Part Q1b, Nath and Fileviez Perez 2007). Found on the way: Part
       Q's e+ pi0 formula lacked SO(10)'s (X', Y'); with them every SO(10) tau_p falls by a third (PS+15 5.1e35 yr).
@@ -450,7 +450,7 @@ Still open, in order:
 - [x] The 210's masses at one loop (theory/ps15_one_loop_masses.py, with theory/so10_210_one_loop.py): Coleman-Weinberg
       in Landau gauge at mu = M_V, the Goldstone bubble at the multiplet's own momentum. The gauge loops lift every
       multiplet by 0.002-0.006 v^2 whatever the quartics. T15h's band barely moves: 356 of 384 points stay viable,
-      the proton median 6.9e34 -> 6.8e34 yr, the 1/6-5/6 range 1.6e33-1.0e36 yr. Of the 6320 box-at-M_P draws, the
+      the proton median 6.8e34 yr at tree and at one loop, the 1/6-5/6 range 1.5e33-1.0e36 yr. Of the 6320 box-at-M_P draws, the
       ones with no tachyonic (15,1,1), (10,2,2) or (1,1,1) go from 87 to 97 at one loop; the typical shortfall
       (0.56 v^2 median) is far beyond the gauge lift. Over the
       Planck-consistent prior, 9 of 70000 tested pairs are viable at one loop (3 at tree), n_eff 1.1: a Planck-safe

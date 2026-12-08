@@ -1,7 +1,7 @@
 """What R and the measured top mass say about PS+15's GUT-scale thresholds, and so about the proton.
 
 PS+15's M_I is fixed by unification only up to its heavy spectrum: over the viable potentials of Part T15h it spreads
-over 2.5e10-1.3e12 GeV (1/6-5/6), and the proton lifetime with it over three decades. R at M_I with the gauge-only
+over 2.4e10-1.4e12 GeV (1/6-5/6), and the proton lifetime with it over three decades. R at M_I with the gauge-only
 dark-matter doublet (theory/ps15_top_mass.py) ties M_I to the top pole mass: M_t falls as M_I rises. So the measured
 M_t, read through R, is a measurement of M_I, and it selects among the potentials. This script:
 
