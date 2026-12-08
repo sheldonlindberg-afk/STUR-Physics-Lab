@@ -22,8 +22,11 @@ Here:
      level and with the 210's masses at one loop: the 210's and the gauge loops (theory/so10_210_one_loop.py) and the
      126's and the 10's, now from the whole field-dependent mass matrix (every portal invariant, the new ones included).
 
-Assumed, and stated: one-loop running, no Yukawa couplings (they enter the 126's and the 10's own couplings), no
-threshold between M_GUT and M_P; boundedness tested on a finite set of directions (necessary, not sufficient); the
+  3. the Yukawas (theory/so10_yukawa.py: 16 16 10 and 16 16 126*, the third generation dominant) run with the
+     quartics: their bound from their own perturbativity, a grid of their values at M_GUT against the survivors per
+     shell, and the shells above at the top's y10 (Y10_GUT) and an assumed f (F_GUT).
+
+Assumed, and stated: one-loop running, the third generation's Yukawas only, no threshold between M_GUT and M_P; boundedness tested on a finite set of directions (necessary, not sufficient); the
 126's and the 10's masses at tree level; the global-vacuum test is not applied.
 """
 import json
@@ -46,6 +49,7 @@ import ps15_vacuum_spectrum as VS  # noqa: E402
 import so10_210_one_loop as L  # noqa: E402
 import so10_full_potential as FP  # noqa: E402
 import so10_portal_one_loop as PL  # noqa: E402
+import so10_yukawa as YK  # noqa: E402
 
 U = P.U
 COEF = os.path.join(ROOT, "results", "theory", "so10_full_beta.json")
@@ -57,6 +61,11 @@ N_FIXED = 40                     # least-squares starts for the fixed-ratio equa
 N_TEST = 60                      # survivors per shell taken to the vacuum test
 PAIR = 5                         # cubic-coupling draws per survivor
 CUBIC_DECADES = 5                # |eta/v|, |mix/v^2| drawn log-uniform over this many decades below T15h's box edge
+Y10_GUT = 0.35                   # the 10's Yukawa at M_GUT: the top's (0.515 at M_I, Pati-Salam one loop to M_GUT)
+F_GUT = 0.5                      # the 126's Majorana Yukawa at M_GUT (assumed; its own Planck bound is near 0.6)
+YUK_GRID = ((0.0, 0.0), (0.3, 0.0), (0.5, 0.0), (0.5, 0.3), (0.5, 0.5), (0.3, 0.55), (0.7, 0.4))
+YUK_SHELLS = (0.001, 0.003, 0.005, 0.01)
+N_YUK = 5000                     # draws per grid shell
 SEED = 20261210
 CHUNK = 20000
 PORTAL_KINDS = ("p2SSc", "p2HHc", "p2HHcodd", "p2SH")
@@ -111,8 +120,9 @@ def fixed_ratio(p, pairs, k4, lin, b, n_start, seed):
     return best, float(np.linalg.norm(k4))
 
 
-def run_up(p, pairs, k4, lin, c_g, g_gut, t_gut, t_p, dirs, bound, steps, b):
-    """All draws from M_GUT up to M_P (RK4 in ln mu); alive where every |c| <= bound and dirs . c > 0 throughout."""
+def run_up(p, pairs, k4, lin, c_g, g_gut, t_gut, t_p, dirs, bound, steps, b, yuk=None):
+    """All draws from M_GUT up to M_P (RK4 in ln mu); alive where every |c| <= bound and dirs . c > 0 throughout.
+    yuk = (so10_yukawa.Running, its (y10, f) table on the half-step nodes): the Yukawas' legs and box added."""
     c16 = 16 * math.pi ** 2
     ii = np.array([i for i, _ in pairs])
     jj = np.array([j for _, j in pairs])
@@ -120,9 +130,13 @@ def run_up(p, pairs, k4, lin, c_g, g_gut, t_gut, t_p, dirs, bound, steps, b):
     def g2(t):
         return 1 / (1 / g_gut ** 2 - 2 * float(b) * (t - t_gut) / c16)
 
-    def rhs(c, t):
+    def rhs(c, t, node):
         gg = g2(t)
-        return ((c[:, ii] * c[:, jj]) @ p.T + lin * gg * c + k4 * gg * gg) / c16
+        out = (c[:, ii] * c[:, jj]) @ p.T + lin * gg * c + k4 * gg * gg
+        if yuk is not None:
+            ly, bx = yuk[0].quartic_terms(*yuk[1][node])
+            out = out + ly * c - bx
+        return out / c16
     c = np.array(c_g, dtype=float)
     alive = np.ones(len(c), dtype=bool)
     n = int(math.ceil((t_p - t_gut) * steps))
@@ -134,10 +148,10 @@ def run_up(p, pairs, k4, lin, c_g, g_gut, t_gut, t_p, dirs, bound, steps, b):
         c[~alive] = 0.0
         if i == n:
             break
-        k1 = rhs(c, t)
-        k2 = rhs(c + h / 2 * k1, t + h / 2)
-        k3 = rhs(c + h / 2 * k2, t + h / 2)
-        k4_ = rhs(c + h * k3, t + h)
+        k1 = rhs(c, t, 2 * i)
+        k2 = rhs(c + h / 2 * k1, t + h / 2, 2 * i + 1)
+        k3 = rhs(c + h / 2 * k2, t + h / 2, 2 * i + 1)
+        k4_ = rhs(c + h * k3, t + h, 2 * i + 2)
         c = c + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4_)
         t = t_gut + (i + 1) * h
     return c, alive
@@ -381,6 +395,37 @@ def main():
 
     fr_min, fr_k = fixed_ratio(p, pairs, k4, lin, b, N_FIXED, SEED + 3)
 
+    # the Yukawas: their own Planck bounds, the survival grid, and the table at (Y10_GUT, F_GUT)
+    yr = YK.Running(invs, fields)
+    sm = YK.sm_check()
+    c16 = 16 * math.pi ** 2
+    n_rk = int(math.ceil((t_p - t_gut) * steps))
+
+    def g2_of(t):
+        return 1 / (1 / g0 ** 2 - 2 * float(b) * (t - t_gut) / c16)
+
+    def y_bound(which):
+        lo, hi = 0.0, 3.0
+        for _ in range(30):
+            mid = (lo + hi) / 2
+            tab_ = yr.table(mid if which == 0 else 0.0, mid if which == 1 else 0.0, g2_of, t_gut, t_p, n_rk)
+            ok_ = np.all(np.isfinite(tab_)) and np.max(np.abs(tab_)) < math.sqrt(4 * math.pi)
+            lo, hi = (mid, hi) if ok_ else (lo, mid)
+        return lo
+    y_max, f_max = y_bound(0), y_bound(1)
+    grid = []
+    rng_y = np.random.default_rng(SEED + 4)
+    draws_y = {s_: s_ * rng_y.uniform(-1, 1, size=(N_YUK, len(invs))) for s_ in YUK_SHELLS}
+    for y0, f0 in YUK_GRID:
+        tab_ = yr.table(y0, f0, g2_of, t_gut, t_p, n_rk)
+        row = {"y": y0, "f": f0, "at_p": tuple(tab_[-1]), "n": []}
+        for s_ in YUK_SHELLS:
+            cg = draws_y[s_][np.min(draws_y[s_] @ dall.T, axis=1) > 0]
+            _, al = run_up(p, pairs, k4, lin, cg, g0, t_gut, t_p, dall, P.LOOSE, steps, b, (yr, tab_))
+            row["n"].append((int(al.sum()), len(cg)))
+        grid.append(row)
+    yuk = (yr, yr.table(Y10_GUT, F_GUT, g2_of, t_gut, t_p, n_rk))
+
     # 1. the shells at M_GUT, run up
     rng = np.random.default_rng(SEED)
     shells, surv_all, rows = [], [], []
@@ -392,7 +437,7 @@ def main():
             ok_g = np.min(c_g @ dall.T, axis=1) > 0
             n_bounded_p += int(ok_g.sum())
             if ok_g.any():
-                c_p, alive = run_up(p, pairs, k4, lin, c_g[ok_g], g0, t_gut, t_p, dall, P.LOOSE, steps, b)
+                c_p, alive = run_up(p, pairs, k4, lin, c_g[ok_g], g0, t_gut, t_p, dall, P.LOOSE, steps, b, yuk)
                 surv.extend(list(c_g[ok_g][alive]))
                 at_p.extend(list(np.max(np.abs(c_p[alive]), axis=1)))
         surv = np.array(surv).reshape(-1, len(invs))
@@ -420,6 +465,9 @@ def main():
             "surv": len(surv), "pairs": len(rows),
             "cubic_box": sum(1 for r_ in rows if r_.get("cubic_box")), "tree": summ("tree"), "one210": summ("one210"),
             "all": summ("all"), "worst": P.quantiles(worst) if worst else (math.nan,) * 3, "size": size,
+            "yuk": {"y_max": y_max, "f_max": f_max, "grid": grid, "y10": Y10_GUT, "f": F_GUT, "ca": tuple(yr.ca),
+                    "cb": tuple(yr.cb), "g10": yr.g10, "g126": yr.g126, "box_res": yr.box_res, "proj_res": yr.proj_res,
+                    "inv10": yr.info["inv10"], "s_vs_sc": yr.info["s_vs_sc"], "sm": sm},
             "fr_min": fr_min, "fr_k": fr_k, "n_fixed": N_FIXED, "cub_viable": cub_viable, "decades": CUBIC_DECADES, "shift_dev": shift_dev, "k126_dev": k126_dev, "mix_dev": mix_dev, "leak": sol_c["leak"],
             "lam_size": P.quantiles(list(np.max(np.abs(surv[:, lam_i]), axis=1))) if len(surv) else (math.nan,) * 3,
             "elapsed": time.perf_counter() - t0}
@@ -444,6 +492,20 @@ def report(o):
              f" (|K| = {o['fr_k']:.3g}): "
              + ("no real root, so no potential stays perturbative at every scale." if o["fr_min"] > 1e-6 * o["fr_k"]
                 else "a real root: a potential that stays perturbative at every scale exists."))
+    y = o["yuk"]
+    w.append(f"  The Yukawas (theory/so10_yukawa.py; third generation): 16 pi^2 beta(y10) = y10 ({y['ca'][0]:.2f} y10^2 +"
+             f" {y['ca'][1]:.2f} f^2 - 33.75 g^2), 16 pi^2 beta(f) = f ({y['cb'][0]:.2f} f^2 + {y['cb'][1]:.2f} y10^2 -"
+             f" 33.75 g^2); each 10 leg gains {y['g10']:.2f} y10^2, each 126 leg {y['g126']:.2f} f^2, and the fermion box"
+             " -Tr[(M+ M)^2] lowers the 10's and the 126's own quartics.")
+    w.append(f"     perturbative to M_P on their own: y10 <= {y['y_max']:.2f}, f <= {y['f_max']:.2f} at M_GUT (the top's"
+             f" y10 there is {y['y10']:.2f}). Planck-consistent draws per shell with the Yukawas at M_GUT:")
+    w.append("        y10     f    at M_P      " + "".join(f"{s_:>12g}" for s_ in YUK_SHELLS))
+    for r in y["grid"]:
+        w.append(f"       {r['y']:4.2f}  {r['f']:4.2f}   {r['at_p'][0]:4.2f} {r['at_p'][1]:4.2f}  "
+                 + "".join(f"{a:>7d}/{b_:<4d}" for a, b_ in r["n"]))
+    w.append(f"     the Yukawas' box does not widen the window: it falls on the 10's and the 126's own quartics, and past"
+             " the gauge loops' lift (y10 ~ 0.5) leaves the 10's direction unbounded. The shells above run with"
+             f" y10 = {y['y10']:.2f}, f = {y['f']:.2f}.")
     w.append(f"  Over all shells, {o['pairs']} survivor x cubic draws, {o['cubic_box']} with the 126's cubic (fixed by the"
              " light (15,2,2)) inside T15h's box:")
     w.append("     condition                n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t")
@@ -467,6 +529,15 @@ def report(o):
         (f"the vacuum spectrum maps back onto T15h's couplings (cubic, D, E to {o['k126_dev']:.0e}; kappa_10, |mix|"
          f" {o['mix_dev']:.0e})", o["k126_dev"] < 1e-9 and o["mix_dev"] < 1e-9),
         (f"the colour-triplet block decouples from the rest ({o['leak']:.0e})", o["leak"] < 1e-9),
+        (f"the Yukawa formulas on the SM: beta(y_t)/y_t {y['sm']['bt']:.4f} (expected {y['sm']['bt_exp']:.4f}),"
+         f" beta(y_b)/y_b {y['sm']['bb']:.4f} ({y['sm']['bb_exp']:.4f}), gamma_H {y['sm']['gamma']:.4f}"
+         f" ({y['sm']['gamma_exp']:.4f}), the box -6(y_t^4 + y_b^4) to {y['sm']['box_dev']:.0e}",
+         max(abs(y['sm']['bt'] - y['sm']['bt_exp']), abs(y['sm']['bb'] - y['sm']['bb_exp']),
+             abs(y['sm']['gamma'] - y['sm']['gamma_exp']), y['sm']['box_dev']) < 1e-9),
+        (f"16 16 S vanishes and 16 16 S* does not (PQ: |S| {y['s_vs_sc'][0]:.0e}, |S*| {y['s_vs_sc'][1]:.0f}); the 10's"
+         f" coupling SO(10)-invariant to {y['inv10']:.0e}", y["s_vs_sc"][0] < 1e-9 < y["s_vs_sc"][1] and y["inv10"] < 1e-9),
+        (f"the Yukawa betas project onto y10 and f ({y['proj_res']:.0e}) and the box closes on the quartics"
+         f" ({y['box_res']:.0e})", y["proj_res"] < 1e-9 and y["box_res"] < 1e-8),
     ]
     for nm, ok in checks:
         w.append(f"  [{'PASS' if ok else 'FAIL'}] {nm}")
