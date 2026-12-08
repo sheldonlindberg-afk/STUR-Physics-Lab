@@ -4,12 +4,15 @@ theory/so10_full_potential.py lists every quartic of the 210, the 126 and the co
 real couplings); theory/so10_full_beta.py gives their exact one-loop beta functions (results/theory/so10_full_beta.json).
 Here:
 
-  1. every quartic is drawn in a shell |c| <= s at M_P, s from 0.02 to 1 (the 210's four in T9's normalization, T15h's
-     portals in its units, the rest normalized to their largest value on unit field directions), and the draws that
-     are bounded below there (on fixed field directions: mixing the 210, the 126 and the 10, pure 126, pure 10, and
-     T15h's 210 directions) are run down to M_GUT with the SO(10) coupling; a draw survives if every coupling stays
-     within 4 pi and the potential stays bounded (with 482 real fields order-one couplings run by order one per
-     e-fold, so the shell says how much of the potential at M_GUT is the gauge loops' own);
+  1. every quartic is drawn in a shell |c| <= s at M_GUT (the 210's four in T9's normalization, T15h's portals in its
+     units, the rest normalized to their largest value on unit field directions), and the draws that are bounded
+     below there (on fixed field directions: mixing the 210, the 126 and the 10, pure 126, pure 10, and T15h's 210
+     directions) are run up to M_P with the SO(10) coupling; a draw is Planck-consistent if every coupling stays
+     within 4 pi and the potential stays bounded all the way. Drawing at M_P and running down finds nothing: the
+     gauge loops drive the quartics negative below M_P, and with 482 real fields order-one couplings run by order
+     one per e-fold, so the flow squeezes the viable set into a sliver no uniform draw at M_P hits; running up
+     samples the same set directly. The 29 fixed-ratio equations c = x g^2 have no real root (no potential stays
+     perturbative for ever), so only small couplings at M_GUT reach M_P, and the shells scan that edge;
   2. at M_GUT the first N_TEST survivors of each shell meet PAIR draws of the cubic couplings (the 210's eta and the 126-10 mixing's real and
      imaginary parts, uniform in T15h's box; the 126's cubic is fixed by the (15,2,2) being light), the mass terms are
      fixed by PS+15's light states ((10bar,1,3), the 10's doublet), and the Pati-Salam vacuum is tested as T15h tests
@@ -44,10 +47,11 @@ import so10_portal_one_loop as PL  # noqa: E402
 
 U = P.U
 COEF = os.path.join(ROOT, "results", "theory", "so10_full_beta.json")
-SHELLS = (0.02, 0.05, 0.1, 0.2, 0.4, 0.7, 1.0)   # |c| <= shell for every quartic at M_P
-N_DRAW = 40000                   # draws per shell
+SHELLS = (0.0005, 0.001, 0.002, 0.003, 0.005, 0.007, 0.01)   # |c| <= shell for every quartic at M_GUT
+N_DRAW = 20000                   # draws per shell
 N_DIRS = 1500                    # mixed field directions for the bounded-below test
 N_PURE = 100                     # pure-126 and pure-10 directions
+N_FIXED = 40                     # least-squares starts for the fixed-ratio equations
 N_TEST = 60                      # survivors per shell taken to the vacuum test
 PAIR = 5                         # cubic-coupling draws per survivor
 SEED = 20261210
@@ -85,8 +89,27 @@ def directions(fields, invs, n, seed):
     return out
 
 
-def run_down(p, pairs, k4, lin, c_p, g_gut, t_gut, t_p, dirs, bound, steps, b):
-    """All draws from M_P down to M_GUT (RK4 in ln mu); alive where every |c| <= bound and dirs . c > 0 throughout."""
+def fixed_ratio(p, pairs, k4, lin, b, n_start, seed):
+    """The smallest |F(x)| over n_start least-squares starts, F(x) = P(x, x) + (lin - 2b) x + K: a real root x would be
+    a potential c = x g^2 that stays perturbative at every scale (the gauge coupling is asymptotically free)."""
+    from scipy.optimize import least_squares
+    ii = np.array([i for i, _ in pairs])
+    jj = np.array([j for _, j in pairs])
+    a = lin - 2 * float(b)
+
+    def f(x):
+        return (x[ii] * x[jj]) @ p.T + a * x + k4
+    rng = np.random.default_rng(seed)
+    best = math.inf
+    for _ in range(n_start):
+        x0 = rng.normal(size=len(k4)) * 10 ** rng.uniform(-1, 1.5)
+        r = least_squares(f, x0, xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=2000)
+        best = min(best, float(np.linalg.norm(r.fun)))
+    return best, float(np.linalg.norm(k4))
+
+
+def run_up(p, pairs, k4, lin, c_g, g_gut, t_gut, t_p, dirs, bound, steps, b):
+    """All draws from M_GUT up to M_P (RK4 in ln mu); alive where every |c| <= bound and dirs . c > 0 throughout."""
     c16 = 16 * math.pi ** 2
     ii = np.array([i for i, _ in pairs])
     jj = np.array([j for _, j in pairs])
@@ -97,11 +120,11 @@ def run_down(p, pairs, k4, lin, c_p, g_gut, t_gut, t_p, dirs, bound, steps, b):
     def rhs(c, t):
         gg = g2(t)
         return ((c[:, ii] * c[:, jj]) @ p.T + lin * gg * c + k4 * gg * gg) / c16
-    c = np.array(c_p, dtype=float)
+    c = np.array(c_g, dtype=float)
     alive = np.ones(len(c), dtype=bool)
     n = int(math.ceil((t_p - t_gut) * steps))
-    h = -(t_p - t_gut) / n
-    t = t_p
+    h = (t_p - t_gut) / n
+    t = t_gut
     for i in range(n + 1):
         bad = (np.max(np.abs(c), axis=1) > bound) | (np.min(c @ dirs.T, axis=1) <= 0)
         alive &= ~bad
@@ -113,7 +136,7 @@ def run_down(p, pairs, k4, lin, c_p, g_gut, t_gut, t_p, dirs, bound, steps, b):
         k3 = rhs(c + h / 2 * k2, t + h / 2)
         k4_ = rhs(c + h * k3, t + h)
         c = c + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4_)
-        t = t_p + (i + 1) * h
+        t = t_gut + (i + 1) * h
     return c, alive
 
 
@@ -336,7 +359,7 @@ def main():
             z[sl] = v / np.linalg.norm(v)
             pure.append(z)
     pj = jnp.asarray(np.array(pure))
-    dpure = np.array([[float(inv.fun(z)) for inv in invs] for z in pj])
+    dpure = np.array([np.asarray(jax.jit(jax.vmap(inv.fun))(pj)) for inv in invs]).T
     dall = np.vstack([dmix, dpure, d210])
 
     # checks: the generic (S, H) matrix against theory/so10_portal_one_loop.py on a T15h point
@@ -353,19 +376,22 @@ def main():
     k126_dev = max(abs(sol_c["k126"][k] - q["k126"][k]) for k in ("cubic", "D", "E"))
     mix_dev = abs(sol_c["mix10"] - abs(q["mix10"])) + abs(sol_c["k10"] - q["k10"])
 
-    # 1. the shells at M_P, run down
+    fr_min, fr_k = fixed_ratio(p, pairs, k4, lin, b, N_FIXED, SEED + 3)
+
+    # 1. the shells at M_GUT, run up
     rng = np.random.default_rng(SEED)
     shells, surv_all, rows = [], [], []
     rng2 = U._UniformStream(int(U.num("potential_seed")) + 41)
     for sh_ in SHELLS:
-        surv, n_bounded_p = [], 0
+        surv, n_bounded_p, at_p = [], 0, []
         for c0 in range(0, N_DRAW, CHUNK):
-            c_p = sh_ * rng.uniform(-1, 1, size=(CHUNK, len(invs)))
-            ok_p = np.min(c_p @ dall.T, axis=1) > 0
-            n_bounded_p += int(ok_p.sum())
-            if ok_p.any():
-                c_g, alive = run_down(p, pairs, k4, lin, c_p[ok_p], g0, t_gut, t_p, dall, P.LOOSE, steps, b)
-                surv.extend(list(c_g[alive]))
+            c_g = sh_ * rng.uniform(-1, 1, size=(CHUNK, len(invs)))
+            ok_g = np.min(c_g @ dall.T, axis=1) > 0
+            n_bounded_p += int(ok_g.sum())
+            if ok_g.any():
+                c_p, alive = run_up(p, pairs, k4, lin, c_g[ok_g], g0, t_gut, t_p, dall, P.LOOSE, steps, b)
+                surv.extend(list(c_g[ok_g][alive]))
+                at_p.extend(list(np.max(np.abs(c_p[alive]), axis=1)))
         surv = np.array(surv).reshape(-1, len(invs))
         surv_all.extend(list(surv))
         n_rows0 = len(rows)
@@ -375,6 +401,7 @@ def main():
         shells.append({"shell": sh_, "bounded": n_bounded_p, "surv": len(surv), "pairs": len(mine),
                        "cubic_box": sum(1 for r_ in mine if r_.get("cubic_box")),
                        **{k: sum(1 for r_ in mine if r_.get("cubic_box") and r_[k] is not None) for k in ("tree", "one210", "all")},
+                       "at_p": P.quantiles(at_p) if at_p else (math.nan,) * 3,
                        "lam": P.quantiles(list(np.max(np.abs(surv[:, lam_i]), axis=1))) if len(surv) else (math.nan,) * 3})
     surv = np.array(surv_all).reshape(-1, len(invs))
     def summ(key):
@@ -388,7 +415,7 @@ def main():
             "surv": len(surv), "pairs": len(rows),
             "cubic_box": sum(1 for r_ in rows if r_.get("cubic_box")), "tree": summ("tree"), "one210": summ("one210"),
             "all": summ("all"), "worst": P.quantiles(worst) if worst else (math.nan,) * 3, "size": size,
-            "shift_dev": shift_dev, "k126_dev": k126_dev, "mix_dev": mix_dev, "leak": sol_c["leak"],
+            "fr_min": fr_min, "fr_k": fr_k, "n_fixed": N_FIXED, "shift_dev": shift_dev, "k126_dev": k126_dev, "mix_dev": mix_dev, "leak": sol_c["leak"],
             "lam_size": P.quantiles(list(np.max(np.abs(surv[:, lam_i]), axis=1))) if len(surv) else (math.nan,) * 3,
             "elapsed": time.perf_counter() - t0}
 
@@ -398,14 +425,19 @@ def _q(v, fmt):
 
 
 def report(o):
-    w = ["=" * 78, "PS+15's WHOLE GUT-SCALAR POTENTIAL FROM THE PLANCK MASS DOWN", "=" * 78]
-    w.append(f"  {o['n_inv']} real quartic couplings (theory/so10_full_beta.py), drawn in shells |c| <= s at M_P ({o['n_draw']}"
-             " per shell), run down to M_GUT; the first survivors of each shell meet the 126-10 cubic draws at M_GUT:")
-    w.append("     shell   bounded at M_P   perturbative + bounded to M_GUT   largest 210 quartic there 1/6, 1/2, 5/6"
-             "   pairs (cubic in box)   viable: tree, 210 + gauge, all")
+    w = ["=" * 78, "PS+15's WHOLE GUT-SCALAR POTENTIAL, CONSISTENT UP TO THE PLANCK MASS", "=" * 78]
+    w.append(f"  {o['n_inv']} real quartic couplings (theory/so10_full_beta.py), drawn in shells |c| <= s at M_GUT ({o['n_draw']}"
+             " per shell), run up to M_P; the first survivors of each shell meet the 126-10 cubic draws at M_GUT:")
+    w.append("     shell    bounded at M_GUT   perturbative + bounded to M_P   largest |c| at M_P 1/6, 1/2, 5/6"
+             "   largest 210 quartic at M_GUT   pairs (cubic in box)   viable: tree, 210 + gauge, all")
     for r in o["shells"]:
-        w.append(f"     {r['shell']:5g}   {r['bounded']:14d}   {r['surv']:31d}   {_q(r['lam'], '.3f'):>37s}"
+        w.append(f"     {r['shell']:6g}   {r['bounded']:16d}   {r['surv']:29d}   {_q(r['at_p'], '.2f'):>32s}"
+                 f"   {_q(r['lam'], '.4f'):>28s}"
                  f"   {r['pairs']:5d} ({r['cubic_box']:5d})        {r['tree']:4d}, {r['one210']:4d}, {r['all']:4d}")
+    w.append(f"  The fixed-ratio equations c = x g^2 (29 real): smallest |F| over {o['n_fixed']} starts {o['fr_min']:.3g}"
+             f" (|K| = {o['fr_k']:.3g}): "
+             + ("no real root, so no potential stays perturbative at every scale." if o["fr_min"] > 1e-6 * o["fr_k"]
+                else "a real root: a potential that stays perturbative at every scale exists."))
     w.append(f"  Over all shells, {o['pairs']} survivor x cubic draws, {o['cubic_box']} with the 126's cubic (fixed by the"
              " light (15,2,2)) inside T15h's box:")
     w.append("     condition                n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t")
