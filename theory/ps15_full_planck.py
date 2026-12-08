@@ -14,7 +14,9 @@ Here:
      samples the same set directly. The 29 fixed-ratio equations c = x g^2 have no real root (no potential stays
      perturbative for ever), so only small couplings at M_GUT reach M_P, and the shells scan that edge;
   2. at M_GUT the first N_TEST survivors of each shell meet PAIR draws of the cubic couplings (the 210's eta and the 126-10 mixing's real and
-     imaginary parts, uniform in T15h's box; the 126's cubic is fixed by the (15,2,2) being light), the mass terms are
+     imaginary parts, log-uniform over CUBIC_DECADES decades below T15h's box edge with random signs: the cubics do
+     not enter the quartics' running, so Planck consistency leaves their size free, and quartics near 1e-3 need
+     cubics far below the box edge; the 126's cubic is fixed by the (15,2,2) being light), the mass terms are
      fixed by PS+15's light states ((10bar,1,3), the 10's doublet), and the Pati-Salam vacuum is tested as T15h tests
      it (unified/so10_ps15.py's potential_point, through the couplings that reproduce the vacuum spectrum), at tree
      level and with the 210's masses at one loop: the 210's and the gauge loops (theory/so10_210_one_loop.py) and the
@@ -54,6 +56,7 @@ N_PURE = 100                     # pure-126 and pure-10 directions
 N_FIXED = 40                     # least-squares starts for the fixed-ratio equations
 N_TEST = 60                      # survivors per shell taken to the vacuum test
 PAIR = 5                         # cubic-coupling draws per survivor
+CUBIC_DECADES = 5                # |eta/v|, |mix/v^2| drawn log-uniform over this many decades below T15h's box edge
 SEED = 20261210
 CHUNK = 20000
 PORTAL_KINDS = ("p2SSc", "p2HHc", "p2HHcodd", "p2SH")
@@ -302,8 +305,8 @@ def test_pairs(surv, rows, rng2, vac, ol, ctx, dirs_d1, args, lam_i, emax):
     for c in surv:
         lam = [float(c[i]) for i in lam_i]
         for _ in range(PAIR):
-            eta = rng2.uniform(-emax, emax)
-            mix, mix_im = rng2.uniform(-emax, emax), rng2.uniform(-emax, emax)
+            eta, mix, mix_im = [(1 if rng2.uniform(0, 1) < 0.5 else -1) * emax * 10 ** (-CUBIC_DECADES * rng2.uniform(0, 1))
+                                for _ in range(3)]
             sol = vac.solve(c, (mix, mix_im))
             if abs(sol["k_c"]) > emax:
                 rows.append({"cubic_box": False})
@@ -316,7 +319,7 @@ def test_pairs(surv, rows, rng2, vac, ol, ctx, dirs_d1, args, lam_i, emax):
             p_t = OL.point(ctx, dirs_d1, lam, eta, *args_, args, {})
             p_1 = OL.point(ctx, dirs_d1, lam, eta, *args_, args, dm210)
             p_a = OL.point(ctx, dirs_d1, lam, eta, *args_, args, {n_: dm210[n_] + shp[n_] for n_ in dm210})
-            rows.append({"cubic_box": True, "tree": p_t, "one210": p_1, "all": p_a,
+            rows.append({"cubic_box": True, "eta": eta, "mix": math.hypot(mix, mix_im), "tree": p_t, "one210": p_1, "all": p_a,
                          "m2": {n_: o1[n_][1] + shp[n_] for n_ in o1}})
 
 
@@ -409,13 +412,15 @@ def main():
         return {"n": len(sel), "M_I": P.quantiles([p_["M_I"] for p_ in sel]), "tau": P.quantiles([p_["tau_p"] for p_ in sel]),
                 "superk": sum(p_["tau_p"] > lim for p_ in sel) / len(sel) if sel else math.nan,
                 "M_t": P.quantiles([mt_of(p_["M_I"]) for p_ in sel])}
+    vi = [r_ for r_ in rows if r_.get("cubic_box") and r_["all"] is not None]
+    cub_viable = (P.quantiles([abs(r_["eta"]) for r_ in vi]), P.quantiles([r_["mix"] for r_ in vi])) if vi else None
     worst = [min(r_["m2"][n_] for n_ in ("(15,1,1)", "(10,2,2)", "(1,1,1)")) for r_ in rows if r_.get("cubic_box")]
     size = {k: P.quantiles(list(np.abs(surv[:, k]))) if len(surv) else (math.nan,) * 3 for k in range(len(invs))}
     return {"n_inv": len(invs), "labels": [inv.label() for inv in invs], "n_draw": N_DRAW, "shells": shells,
             "surv": len(surv), "pairs": len(rows),
             "cubic_box": sum(1 for r_ in rows if r_.get("cubic_box")), "tree": summ("tree"), "one210": summ("one210"),
             "all": summ("all"), "worst": P.quantiles(worst) if worst else (math.nan,) * 3, "size": size,
-            "fr_min": fr_min, "fr_k": fr_k, "n_fixed": N_FIXED, "shift_dev": shift_dev, "k126_dev": k126_dev, "mix_dev": mix_dev, "leak": sol_c["leak"],
+            "fr_min": fr_min, "fr_k": fr_k, "n_fixed": N_FIXED, "cub_viable": cub_viable, "decades": CUBIC_DECADES, "shift_dev": shift_dev, "k126_dev": k126_dev, "mix_dev": mix_dev, "leak": sol_c["leak"],
             "lam_size": P.quantiles(list(np.max(np.abs(surv[:, lam_i]), axis=1))) if len(surv) else (math.nan,) * 3,
             "elapsed": time.perf_counter() - t0}
 
@@ -427,7 +432,8 @@ def _q(v, fmt):
 def report(o):
     w = ["=" * 78, "PS+15's WHOLE GUT-SCALAR POTENTIAL, CONSISTENT UP TO THE PLANCK MASS", "=" * 78]
     w.append(f"  {o['n_inv']} real quartic couplings (theory/so10_full_beta.py), drawn in shells |c| <= s at M_GUT ({o['n_draw']}"
-             " per shell), run up to M_P; the first survivors of each shell meet the 126-10 cubic draws at M_GUT:")
+             " per shell), run up to M_P; the first survivors of each shell meet the cubic draws at M_GUT"
+             f" (eta and the 126-10 mixing log-uniform over {o['decades']} decades below T15h's box edge):")
     w.append("     shell    bounded at M_GUT   perturbative + bounded to M_P   largest |c| at M_P 1/6, 1/2, 5/6"
              "   largest 210 quartic at M_GUT   pairs (cubic in box)   viable: tree, 210 + gauge, all")
     for r in o["shells"]:
@@ -448,6 +454,8 @@ def report(o):
                      + _q(s["M_t"], ".2f"))
         else:
             w.append(f"     {nm:22s}    0")
+    if o["cub_viable"]:
+        w.append(f"     the viable points' |eta/v| {_q(o['cub_viable'][0], '.1e')}; |126-10 mixing| {_q(o['cub_viable'][1], '.1e')}")
     w.append(f"     the smallest of the (15,1,1), (10,2,2), (1,1,1) m^2 at one loop (v^2), 1/6, 1/2, 5/6: {_q(o['worst'], '+.3f')}")
     if o["all"]["n"] == 0 and o["cubic_box"]:
         w.append("  No Planck-consistent potential of the whole 210 + 126 + 10 system tested holds PS+15's Pati-Salam vacuum"
