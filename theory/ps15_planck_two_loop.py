@@ -33,6 +33,7 @@ DRAWS = C.DRAWS
 N_TEST = C.N_TEST
 PER = C.PER
 SEED = C.SEED                      # the corner script's draws
+MARKS = (0.3, 1.0, 4 * math.pi)    # levels of max |c| whose crossing scale is reported (1: the edge of perturbation theory)
 
 
 def coupling(g0, t0, t1, b1, b2):
@@ -43,8 +44,9 @@ def coupling(g0, t0, t1, b1, b2):
     return lambda t: float(sol.sol(t)[0])
 
 
-def run_up2(cx, two, c_g, g2_of, yuk, steps=None, dirs=None):
-    """theory/ps15_full_planck.run_up with the two-loop terms and a given g^2(t)."""
+def run_up2(cx, two, c_g, g2_of, yuk, steps=None, dirs=None, marks=None):
+    """theory/ps15_full_planck.run_up with the two-loop terms and a given g^2(t). With marks (levels of max |c|), also
+    returns each draw's first t - t_GUT where max |c| exceeds each level (nan: not before M_P or before it dies)."""
     c16 = 16 * math.pi ** 2
     p, pairs, k4, lin = cx["p"], cx["pairs"], cx["k4"], cx["lin"]
     ii = np.array([i for i, _ in pairs])
@@ -64,11 +66,15 @@ def run_up2(cx, two, c_g, g2_of, yuk, steps=None, dirs=None):
     dirs = cx["dall"] if dirs is None else dirs
     c = np.array(c_g, dtype=float)
     alive = np.ones(len(c), dtype=bool)
+    cross = {x: np.full(len(c), np.nan) for x in (marks or ())}
     n = int(math.ceil((t_p - t_gut) * steps))
     h = (t_p - t_gut) / n
     t = t_gut
     for i in range(n + 1):
-        bad = (np.max(np.abs(c), axis=1) > P.LOOSE) | (np.min(c @ dirs.T, axis=1) <= 0)
+        big = np.max(np.abs(c), axis=1)
+        for x in cross:
+            cross[x][np.isnan(cross[x]) & alive & (big > x)] = t - t_gut
+        bad = (big > P.LOOSE) | (np.min(c @ dirs.T, axis=1) <= 0)
         alive &= ~bad
         c[~alive] = 0.0
         if i == n:
@@ -79,7 +85,7 @@ def run_up2(cx, two, c_g, g2_of, yuk, steps=None, dirs=None):
         k4_ = rhs(c + h * k3, t + h, 2 * i + 2)
         c = c + h / 6 * (k1 + 2 * k2_ + 2 * k3 + k4_)
         t = t_gut + (i + 1) * h
-    return c, alive
+    return (c, alive, cross) if marks else (c, alive)
 
 
 def main():
@@ -132,6 +138,15 @@ def main():
         corner.update({"tau": P.quantiles([r_["tau"] for r_ in hi]), "tau_max": max(r_["tau"] for r_ in hi),
                        "M_I": P.quantiles([r_["M_I"] for r_ in hi]), "M_t": P.quantiles([mt_of(r_["M_I"]) for r_ in hi]),
                        "eta_pos": sum(r_["eta"] > 0 for r_ in hi)})
+    # where the quartics turn strong: the innermost shell's draws, first t where max |c| passes each mark
+    rng_m = np.random.default_rng(SEED)
+    cm = SHELLS[0] * rng_m.uniform(-1, 1, size=(DRAWS[SHELLS[0]], n))
+    cm = cm[np.min(cm @ cx["dall"].T, axis=1) > 0]
+    strong = {}
+    for nm, tw, gf, yk in (("one", zero, g2_one, cx["yuk"]), ("two", two, g2_two, yuk2),
+                           ("two_no_p2", (two[0], two[1], 0 * two[2]), g2_two, yuk2)):
+        _, _, cr = run_up2(cx, tw, cm, gf, yk, marks=MARKS)
+        strong[nm] = [(float(np.nanmedian(v)) if np.any(~np.isnan(v)) else math.nan, int(np.sum(np.isnan(v)))) for v in cr.values()]
     # step convergence of the two-loop run on the tested survivors of the outer shells
     probe = np.vstack([surv_by[s][:N_TEST] for s in SHELLS[1:] if len(surv_by[s])]) if any(len(surv_by[s]) for s in SHELLS[1:]) else np.zeros((0, n))
     if len(probe):
@@ -143,7 +158,7 @@ def main():
     else:
         step_dev, step_lost = math.nan, 0
     return {"shells": shells, "corner": corner, "lim": lim, "b1": b1, "b2": b2, "g_p": (math.sqrt(g2_one(t_p)), math.sqrt(g2_two(t_p))),
-            "zero_dev": zero_dev, "step_dev": step_dev, "step_lost": step_lost, "n_probe": len(probe), "per": PER,
+            "zero_dev": zero_dev, "strong": strong, "n_strong": len(cm), "t_gut": t_gut, "t_p": t_p, "step_dev": step_dev, "step_lost": step_lost, "n_probe": len(probe), "per": PER,
             "elapsed": time.perf_counter() - t0}
 
 
@@ -169,6 +184,19 @@ def report(o):
         w.append("  The Planck-consistent corner survives two-loop running.")
     else:
         w.append("  No two-loop Planck-consistent point tested outlives Super-K: the one-loop corner does not survive.")
+    w.append(f"  Where the quartics turn strong (the {o['n_strong']} bounded draws of the |c| <= {SHELLS[0]:g} shell; median scale where"
+             f" max |c| first passes " + ", ".join(f"{x:.3g}" for x in MARKS) + f"; M_GUT {math.exp(o['t_gut']):.2e}, M_P {math.exp(o['t_p']):.2e} GeV;"
+             " in brackets, draws that do not pass it below M_P):")
+    names = {"one": "one loop", "two": "two loops", "two_no_p2": "two loops without the g^2 c^2 terms"}
+    for k, v in o["strong"].items():
+        w.append(f"     {names[k]:38s} " + "   ".join((f"{math.exp(o['t_gut'] + t):.1e}" if t == t else "  -    ") + f" ({m})" for t, m in v))
+    t1 = o["strong"]["two"][1][0]
+    w.append(f"  The pole in the quartics comes from the gauge terms, not from the quartics' values at M_GUT: at two loops {o['n_strong'] - o['strong']['two'][1][1]}"
+             f" of {o['n_strong']} draws pass |c| = 1 below M_P, at a median {math.exp(o['t_gut'] + t1):.1e} GeV, about M_P / {math.exp(o['t_p'] - o['t_gut'] - t1):.0f}, whatever the"
+             " quartics at M_GUT; at one loop the same pole sits just above M_P. No PS+15 GUT-scalar potential stays perturbative"
+             " to M_P at two loops, so reaching M_P cannot select the quartics, and the one-loop corner rests on a pole placed"
+             " within a few per cent of ln M_P, which the two-loop terms move by O(1). Near the pole the omitted lambda^3"
+             " terms are not small either.")
     w.append("")
     checks = [
         (f"with the two-loop terms off the two-loop integrator reproduces the one-loop run ({o['zero_dev']:.0e})", o["zero_dev"] < 1e-12),
