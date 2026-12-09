@@ -279,7 +279,8 @@ def test_new_theory_outputs_pass_their_checks():
     and the ledger: each expected output passes its own self-checks."""
     for name in ("ps15_top_mass", "ps15_threshold_selection", "ps15_mpp", "ps15_ledger", "ps15_vacuum_spectrum",
                  "ps15_planck_running", "ps15_one_loop_masses",
-                 "ps15_portal_loops", "so10_full_beta", "ps15_full_planck", "ps15_planck_corner"):
+                 "ps15_portal_loops", "so10_full_beta", "ps15_full_planck", "ps15_planck_corner",
+                 "so10_full_beta2", "ps15_planck_two_loop"):
         text = _read(os.path.join(ROOT, "results", "theory", f"{name}.txt"))
         m = re.search(r"(\d+)/(\d+) checks pass", text)
         assert m and m.group(1) == m.group(2) and "[FAIL]" not in text, name
@@ -312,7 +313,27 @@ def test_roadmap_quotes_the_planck_corner():
         return x.replace("e+", "e")
     assert f"tau_p {short(c[0])} / {short(c[1])} / {short(c[2])} yr" in road
     assert f"M_I {short(c[3])}-{short(c[4])}" in road and f"R's M_t {c[5]}-{c[6]} GeV" in road
-    assert "Planck-consistent PS+15 is not excluded" in road
+    assert "at one loop a Planck-consistent PS+15 is not excluded" in road
+
+
+def test_roadmap_quotes_the_two_loop_potential():
+    """The whole potential at two loops: the ROADMAP quotes b2, g at M_P, where the quartics turn strong and the counts."""
+    beta2 = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "so10_full_beta2.txt")))
+    text = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_planck_two_loop.txt")))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    b2 = re.search(r"g\^5 \(\+([0-9.]+)\)", beta2).group(1)
+    assert f"b2 = +{round(float(b2))}" in road
+    g1, g2 = re.search(r"g at M_P ([0-9.]+) at one loop, ([0-9.]+) at two", text).groups()
+    assert f"g grows to {g2} at M_P ({g1} at one loop)" in road
+    rows = re.findall(r" 0\.00\d (\d+) (\d+) (\d+) \d+ ", text)
+    assert f"{sum(int(r[0]) for r in rows)} bounded draws reaches M_P at two loops ({sum(int(r[1]) for r in rows)} at one" in road
+    assert sum(int(r[2]) for r in rows) == 0
+    one = re.search(r"one loop ([0-9.e+]+) \(\d+\)", text).group(1)
+    two = re.search(r"two loops ([0-9.e+]+) \(\d+\) ([0-9.e+]+) \(\d+\)", text).groups()
+    nop2 = re.search(r"without the g\^2 c\^2 terms ([0-9.e+]+) \(\d+\) ([0-9.e+]+)", text).group(2)
+    short = lambda x: x.replace("e+", "e")  # noqa: E731
+    assert f"passes 0.3 at {short(one)} GeV" in road and f"passes 1 at {short(two[1])} GeV" in road
+    assert f"({short(nop2)} without them)" in road
 
 
 def test_ledger_reproduces_from_the_expected_outputs():

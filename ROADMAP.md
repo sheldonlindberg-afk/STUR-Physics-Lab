@@ -486,9 +486,21 @@ Still open, in order:
       heavy (15,3,1) and a light (15,1,3). There tau_p 2.95e34 / 5.65e34 / 1.39e35 yr (1/6, 1/2, 5/6), M_I 2.50e11-6.08e11
       GeV, R's M_t 172.15-172.33 GeV (measured 172.57 +- 0.29; R and the measured M_t put M_I at 9.1e10, 2 sigma
       3.8e9-4.9e13). The log prior finds the same corner (6 of 148). Robust: all 13 corner sets reach M_P at half the
-      step, 12 stay bounded on 3000 fresh directions. So a Planck-consistent PS+15 is not excluded; it predicts a
-      proton Hyper-Kamiokande reaches (7.8e34 in 10 years) and an M_I that FCC-ee's top mass tests (0.1 GeV puts it at
-      4.1e10-2.1e11). Assumed as above, and the cubic prior.
+      step, 12 stay bounded on 3000 fresh directions. So at one loop a Planck-consistent PS+15 is not excluded; it
+      predicts a proton Hyper-Kamiokande reaches (7.8e34 in 10 years) and an M_I that FCC-ee's top mass tests (0.1 GeV
+      puts it at 4.1e10-2.1e11). Assumed as above, and the cubic prior. Two loops undo the selection (next item).
+- [x] The whole potential at two loops (theory/two_loop_contracted.py, theory/so10_full_beta2.py,
+      theory/ps15_planck_two_loop.py): theory/general_rge.py's two-loop gauge and gauge-scalar terms contracted with
+      a field point (no 482^4 tensor; term by term against the full tensors on an SU(2) model to 8e-16; the SM's
+      two-loop gauge coefficients), projected onto the 29 invariants (6/6 checks, closure 3e-14). SO(10)'s b2 =
+      +3011 against b1 = -10/3, so g grows to 0.660 at M_P (0.583 at one loop). At one loop the quartics' pole,
+      driven by the gauge terms whatever the quartics at M_GUT, sits just above M_P (|c| passes 0.3 at 8.4e18 GeV);
+      at two loops |c| passes 1 at 2.1e18 GeV, about M_P / 6, for every draw, mostly through the g^2 c^2 terms
+      (4.0e18 without them). None of the corner script's 4122 bounded draws reaches M_P at two loops (457 at one
+      loop), so none is tested for the vacuum. No PS+15 GUT-scalar potential stays perturbative to M_P beyond one
+      loop: reaching M_P cannot select the quartics, and the corner's proton band rests on a pole placed within a
+      few per cent of ln M_P that the two-loop terms move by O(1). Left out: the lambda^3 and the two-loop Yukawa
+      terms (near the pole the lambda^3 terms are not small), two-loop matching at M_GUT.
 - [x] T15h's colour triplets with the complex 10 (sims/so10_flavour.py, built into the unified and inverse sims):
       the 10's (6,1,1) and the 126's mix through H S phi into two complex 6's at the mixed eigenvalues (was three
       real 6's). T15h's band: tau_p 1.4e33, 6.8e34, 1.6e36 yr (1/6, 1/2, 5/6), 62 % above Super-K. production_v2_2.py

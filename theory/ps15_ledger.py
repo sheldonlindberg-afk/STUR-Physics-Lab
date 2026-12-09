@@ -42,6 +42,7 @@ SOURCES = {
     "portal": ("results", "theory", "ps15_portal_loops.txt"),
     "full": ("results", "theory", "ps15_full_planck.txt"),
     "corner": ("results", "theory", "ps15_planck_corner.txt"),
+    "two_loop": ("results", "theory", "ps15_planck_two_loop.txt"),
 }
 
 _N = r"[-+]?[0-9.]+(?:e[-+]?[0-9]+)?"
@@ -196,14 +197,24 @@ def ledger():
             c_t = grab(co, rf"The corner \(shell prior; .*?\): tau_p ({_N}), ({_N}), ({_N}) yr", 3)
             c_mi = grab(co, rf"The corner \(shell prior; .*?M_I ({_N}), {_N}, ({_N}) GeV", 2)
             c_mt = grab(co, rf"The corner \(shell prior; .*?R's M_t ({_N}), ({_N}), ({_N}) GeV", 3)
-            add("proton lifetime of a Planck-consistent PS+15 (whole 210 + 126 + 10 potential to M_P)", "band",
+            tl = flat("two_loop")
+            if tl:
+                n_two = sum(int(x) for x in re.findall(r" 0\.00\d \d+ \d+ (\d+) \d+ ", tl))
+                s_two = grab(tl, rf"two loops +({_N}) \(\d+\) +({_N}) \(\d+\)", 2)
+                two_note = (f"; at two loops (gauge and gauge-scalar terms) {n_two} of these draws reach M_P: the quartics"
+                            f" turn strong (|c| = 1) at {s_two[1]} GeV whatever their values at M_GUT, so the Planck"
+                            " selection behind this band holds at one loop only")
+            else:
+                two_note = "; assumes one loop"
+                missing.append("two_loop")
+            add("proton lifetime of a Planck-consistent PS+15 (whole 210 + 126 + 10 potential to M_P, one loop)", "band",
                 f"tau_p {c_t[0]}-{c_t[2]} yr (median {c_t[1]}) where it outlives Super-K",
                 f"{nh} of {nv} viable points ({nsets} quartic sets) at the Planck window's edge (|c| 2-4e-3 at M_GUT), a"
                 f" positive 210 cubic of the quartics' size; there M_I {c_mi[0]}-{c_mi[1]} GeV and R's M_t {c_mt[0]}-{c_mt[2]} GeV",
                 "the 29 quartics' exact one-loop betas with the Yukawas; the cubics drawn in the quartics' shell",
                 "Super-Kamiokande now; Hyper-Kamiokande (p -> e+ pi0)", "tau_e_pi0",
                 f"the bulk of the window is excluded ({n3} of {npair} viable in the log-prior sample, none above Super-K);"
-                " assumes one loop and no threshold below M_P")
+                " assumes no threshold below M_P" + two_note)
         else:
             missing.append("corner")
     else:
