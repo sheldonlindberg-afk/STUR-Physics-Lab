@@ -1,0 +1,16 @@
+==============================================================================
+TWO-LOOP BETAS OF PS+15's WHOLE GUT-SCALAR POTENTIAL (gauge and gauge-scalar terms)
+==============================================================================
+  SO(10) coupling: 16 pi^2 beta(g) = g^3 (-3.333) + g^5 (+3011.2) / 16 pi^2; at g^2 = 0.375 the two-loop term is -2.15 times the one-loop one.
+  S2(S) 132 (real fields), S2(F) 12 (Weyl, doubled), C2(G) 8.
+  The gauge driving term, two loop over one loop at g^2 = 0.375 (g^2 K2 / (16 pi^2 K)): the largest one-loop entry (Q4) -0.320; over the entries 1/6, 1/2, 5/6: -0.367, -0.320, -0.121
+  The g^4 c terms, two loop over one loop on the diagonal (g^2 L2_kk / (16 pi^2 lin_k)) 1/6, 1/2, 5/6: -0.150, -0.057, -0.046
+
+  [PASS] the contracted formulas reproduce theory/general_rge.py's full tensors on SU(2) with a triplet and a doublet (one loop 2e-15, two loops 8e-16, Euler 2e-16)
+  [PASS] the SM's two-loop gauge coefficients: SU(2) 5.8333 (35/6), SU(3) -26.0000 (-26)
+  [PASS] the two-loop betas close on the 29 invariants (relative residual 3e-14; 25 pair columns below 1e-12 of the largest entry taken as exact zeros)
+  [PASS] the same pipeline's one-loop pieces reproduce results/theory/so10_full_beta.json (3e-13)
+  [PASS] Euler's (C z) . grad H against the direct derivative on the full model (8e-16)
+  [PASS] the one-loop b matches theory/ps15_planck_running.gauge_b (-3.3333, -10/3)
+  6/6 checks pass
+Elapsed: 436.4 s
