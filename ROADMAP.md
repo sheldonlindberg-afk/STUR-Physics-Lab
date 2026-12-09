@@ -474,8 +474,21 @@ Still open, in order:
       exactly): the 10's top Yukawa (0.35 at M_GUT) and the 126's Majorana Yukawa (0.5, assumed) stay perturbative to
       M_P only for y10 <= 1.01, f <= 0.75, and their fermion box lowers only the 10's and the 126's own quartics, so
       they do not widen the window; past y10 ~ 0.5 they leave the 10's direction unbounded and shrink it.
-      Assumed: one-loop running, no threshold below M_P, boundedness on a finite set of directions. Under these, a
-      Planck-consistent PS+15 is excluded by proton decay, Yukawas included.
+      Assumed: one-loop running, no threshold below M_P, boundedness on a finite set of directions. This sample (cubics
+      log-uniform over five decades) finds no point above Super-K; the dense sample of the window's edge below does.
+- [x] The Planck-consistent corner (theory/ps15_planck_corner.py): ln tau = ln tau_0 + sum r_h ln(M_h/M_V) with the
+      (15,3,1) and the 126's (10,3,1) lengthening the proton when heavy (r = +3.6, +4.5) and the (15,1,3) when light
+      (r = -2.4); Planck consistency puts every heavy state near 0.1-0.2 M_V, so tau_p drops about e^-6 below tau_0
+      unless the 210's cubic eta splits the left and right adjoints. Sampling the window's edge densely (shells
+      1e-3 to 4e-3, about 100 Planck-consistent quartic sets each, 40 cubic draws per set and prior): with the cubics
+      in the quartics' shell (T9's box treats |lambda| and |eta/v| alike), 62 of 1124 viable points (12 quartic sets)
+      outlive Super-K: none at |c| <= 1e-3, 12 % at 2e-3, 77 % at 4e-3; all with eta > 0 (about 0.7 of the shell), a
+      heavy (15,3,1) and a light (15,1,3). There tau_p 2.95e34 / 5.65e34 / 1.39e35 yr (1/6, 1/2, 5/6), M_I 2.50e11-6.08e11
+      GeV, R's M_t 172.15-172.33 GeV (measured 172.57 +- 0.29; R and the measured M_t put M_I at 9.1e10, 2 sigma
+      3.8e9-4.9e13). The log prior finds the same corner (6 of 148). Robust: all 13 corner sets reach M_P at half the
+      step, 12 stay bounded on 3000 fresh directions. So a Planck-consistent PS+15 is not excluded; it predicts a
+      proton Hyper-Kamiokande reaches (7.8e34 in 10 years) and an M_I that FCC-ee's top mass tests (0.1 GeV puts it at
+      4.1e10-2.1e11). Assumed as above, and the cubic prior.
 - [x] T15h's colour triplets with the complex 10 (sims/so10_flavour.py, built into the unified and inverse sims):
       the 10's (6,1,1) and the 126's mix through H S phi into two complex 6's at the mixed eigenvalues (was three
       real 6's). T15h's band: tau_p 1.4e33, 6.8e34, 1.6e36 yr (1/6, 1/2, 5/6), 62 % above Super-K. production_v2_2.py

@@ -279,7 +279,7 @@ def test_new_theory_outputs_pass_their_checks():
     and the ledger: each expected output passes its own self-checks."""
     for name in ("ps15_top_mass", "ps15_threshold_selection", "ps15_mpp", "ps15_ledger", "ps15_vacuum_spectrum",
                  "ps15_planck_running", "ps15_one_loop_masses",
-                 "ps15_portal_loops", "so10_full_beta", "ps15_full_planck"):
+                 "ps15_portal_loops", "so10_full_beta", "ps15_full_planck", "ps15_planck_corner"):
         text = _read(os.path.join(ROOT, "results", "theory", f"{name}.txt"))
         m = re.search(r"(\d+)/(\d+) checks pass", text)
         assert m and m.group(1) == m.group(2) and "[FAIL]" not in text, name
@@ -298,6 +298,21 @@ def test_roadmap_quotes_the_full_planck_sample():
     for x in (mi_lo, mi_med, mi_hi, t_lo, t_med, t_hi):
         assert x.replace("e+", "e") in road, x
     assert sk == "0" and "none above Super-K" in road
+
+
+def test_roadmap_quotes_the_planck_corner():
+    """The Planck-consistent corner: the ROADMAP quotes its count above Super-K and the corner's proton band, M_I, M_t."""
+    text = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_planck_corner.txt")))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    nv, nh, sets = re.search(r"shell all (\d+) (\d+) \( ?[0-9.]+\) +\d+, +(\d+)", text).groups()
+    assert f"{nh} of {nv} viable points ({sets} quartic sets)" in road
+    c = re.search(r"The corner \(shell prior; .*?tau_p ([0-9.e+]+), ([0-9.e+]+), ([0-9.e+]+) yr .*?M_I ([0-9.e+]+), "
+                  r"[0-9.e+]+, ([0-9.e+]+) GeV .*?R's M_t ([0-9.]+), [0-9.]+, ([0-9.]+) GeV", text).groups()
+    def short(x):
+        return x.replace("e+", "e")
+    assert f"tau_p {short(c[0])} / {short(c[1])} / {short(c[2])} yr" in road
+    assert f"M_I {short(c[3])}-{short(c[4])}" in road and f"R's M_t {c[5]}-{c[6]} GeV" in road
+    assert "Planck-consistent PS+15 is not excluded" in road
 
 
 def test_ledger_reproduces_from_the_expected_outputs():

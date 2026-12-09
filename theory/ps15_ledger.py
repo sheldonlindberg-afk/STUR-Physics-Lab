@@ -41,6 +41,7 @@ SOURCES = {
     "one_loop": ("results", "theory", "ps15_one_loop_masses.txt"),
     "portal": ("results", "theory", "ps15_portal_loops.txt"),
     "full": ("results", "theory", "ps15_full_planck.txt"),
+    "corner": ("results", "theory", "ps15_planck_corner.txt"),
 }
 
 _N = r"[-+]?[0-9.]+(?:e[-+]?[0-9]+)?"
@@ -189,13 +190,22 @@ def ledger():
     if fu:
         n3, m1, m2, m3, t1, t2, t3, sk = grab(fu, rf"one loop, all (\d+) ({_N}), ({_N}), ({_N}) ({_N}), ({_N}), ({_N}) +(\d+) %", 8)
         npair = grab(fu, r"Over all shells, (\d+) survivor")
-        add("PS+15 with its whole GUT-scalar potential (210 + 126 + 10) perturbative and bounded up to M_P", "excluded",
-            f"tau_p median {t2} yr, {sk} % of the {n3} viable points above Super-K",
-            f"{n3} of {npair} Planck-consistent pairs hold the Pati-Salam vacuum at one loop; M_I {m1}-{m3} GeV, tau_p"
-            f" {t1}-{t3} yr (1/6-5/6)", "the 29 quartics' exact one-loop betas; no fixed ratio, so only |c| <~ 0.005 at"
-            " M_GUT reaches M_P", "Super-Kamiokande (p -> e+ pi0)", None,
-            "includes the 10's top Yukawa (0.35 at M_GUT) and the 126's Majorana Yukawa (0.5, assumed), which do not widen"
-            " the window; assumes one loop and no threshold below M_P")
+        co = flat("corner")
+        if co:
+            nv, nh, nsets = grab(co, r"shell all (\d+) (\d+) \( ?[0-9.]+\) +\d+, +(\d+)", 3)
+            c_t = grab(co, rf"The corner \(shell prior; .*?\): tau_p ({_N}), ({_N}), ({_N}) yr", 3)
+            c_mi = grab(co, rf"The corner \(shell prior; .*?M_I ({_N}), {_N}, ({_N}) GeV", 2)
+            c_mt = grab(co, rf"The corner \(shell prior; .*?R's M_t ({_N}), ({_N}), ({_N}) GeV", 3)
+            add("proton lifetime of a Planck-consistent PS+15 (whole 210 + 126 + 10 potential to M_P)", "band",
+                f"tau_p {c_t[0]}-{c_t[2]} yr (median {c_t[1]}) where it outlives Super-K",
+                f"{nh} of {nv} viable points ({nsets} quartic sets) at the Planck window's edge (|c| 2-4e-3 at M_GUT), a"
+                f" positive 210 cubic of the quartics' size; there M_I {c_mi[0]}-{c_mi[1]} GeV and R's M_t {c_mt[0]}-{c_mt[2]} GeV",
+                "the 29 quartics' exact one-loop betas with the Yukawas; the cubics drawn in the quartics' shell",
+                "Super-Kamiokande now; Hyper-Kamiokande (p -> e+ pi0)", "tau_e_pi0",
+                f"the bulk of the window is excluded ({n3} of {npair} viable in the log-prior sample, none above Super-K);"
+                " assumes one loop and no threshold below M_P")
+        else:
+            missing.append("corner")
     else:
         missing.append("full")
     return rows, missing

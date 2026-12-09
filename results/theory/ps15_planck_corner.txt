@@ -1,0 +1,30 @@
+==============================================================================
+PS+15's PLANCK-CONSISTENT CORNER: THE PROTON ABOVE SUPER-K
+==============================================================================
+  The whole 210 + 126 + 10 potential drawn in shells |c| <= s at M_GUT, run up to M_P (one loop, y10 = 0.35, f = 0.50); each tested survivor meets 40 cubic draws per prior: 'shell' uniform with |eta/v|, |mix/v^2| <= s, 'log' log-uniform over 5 decades below T15h's box edge. Super-K: tau_p > 2.4e+34 yr.
+     shell    draws   bounded   reach M_P   tested
+     0.001     3000       103         101      100
+     0.002     8000       333         160      100
+     0.003    20000       723          87       87
+     0.004    80000      2963         109      100
+     prior  shell   viable   above SK (share)   quartic sets: viable, above SK   tau_p (yr) 1/6, 1/2, 5/6
+     shell  0.001      680        0 ( 0.000)               19,    0           6.5e+31, 8.2e+32, 2.5e+33
+     shell  0.002      394       46 ( 0.117)               12,    8           6.7e+32, 2.8e+33, 1.6e+34
+     shell  0.003       37        6 ( 0.162)                2,    2           2.0e+32, 3.3e+33, 1.9e+34
+     shell  0.004       13       10 ( 0.769)                2,    2           2.2e+34, 6.2e+34, 5.0e+35
+     shell    all     1124       62 ( 0.055)               35,   12           1.7e+32, 1.2e+33, 5.1e+33
+     log    0.001       74        1 ( 0.014)               19,    1           4.4e+31, 1.2e+33, 2.0e+33
+     log    0.002       59        3 ( 0.051)               12,    2           1.2e+33, 4.4e+33, 8.7e+33
+     log    0.003        8        0 ( 0.000)                2,    0           5.4e+32, 6.8e+32, 2.1e+33
+     log    0.004        7        2 ( 0.286)                2,    1           1.0e+34, 1.7e+34, 2.5e+34
+     log      all      148        6 ( 0.041)               35,    4           2.5e+32, 1.6e+33, 7.0e+33
+  The corner (shell prior; the points above Super-K, 1/6, 1/2, 5/6): tau_p 2.95e+34, 5.65e+34, 1.39e+35 yr (largest 5.6e+36); M_I 2.50e+11, 4.56e+11, 6.08e+11 GeV (all 2.3e+10-9.0e+11); R's M_t 172.15, 172.20, 172.33 GeV; eta/(v s) +0.40, +0.73, +0.90 (62 of 62 positive); m^2 (v^2) of the (15,3,1) 0.0071, 0.0085, 0.0098, of the (15,1,3) 0.0013, 0.0024, 0.0038.
+  The corner (log prior; the points above Super-K, 1/6, 1/2, 5/6): tau_p 2.64e+34, 5.80e+34, 1.51e+35 yr (largest 1.5e+35); M_I 3.91e+11, 4.60e+11, 6.53e+11 GeV (all 2.8e+11-6.5e+11); R's M_t 172.14, 172.21, 172.30 GeV; eta/(v s) +0.11, +0.87, +2.30 (5 of 6 positive); m^2 (v^2) of the (15,3,1) 0.0059, 0.0087, 0.0110, of the (15,1,3) 0.0017, 0.0025, 0.0054.
+  Every viable point (shell prior): m^2 of the (15,3,1) 0.0042, 0.0059, 0.0076, of the (15,1,3) 0.0043, 0.0058, 0.0076; M_I 1.74e+12, 3.82e+12, 1.24e+13 GeV.
+  The corner's 13 quartic sets: 13 reach M_P at half the RK4 step (largest coupling at M_P moves 2e-04), 12 stay bounded on 3000 fresh mixed directions.
+  A Planck-consistent PS+15 is not excluded: at the window's edge a positive 210 cubic of the quartics' size lifts the (15,3,1) above the (15,1,3), and the proton outlives Super-K with M_I near 1e11-1e12 GeV.
+
+  [PASS] the generic 126 + 10 loops reproduce theory/so10_portal_one_loop.py on T15h's couplings (2e-15 v^2)
+  [PASS] the corner's running converges in the step (largest change at M_P 2e-04)
+  2/2 checks pass
+Elapsed: 5538.4 s

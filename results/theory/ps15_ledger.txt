@@ -42,11 +42,6 @@ EXCLUSIONS
       fixed by: the 210's one-loop quartic betas (1744 l1^2; 108 g^4 on l3, l4)
       tested by: consistency (no experiment)
       note: the Planck-consistent quartics are small; the proton band over them is set by the prior, not computed
-  PS+15 with its whole GUT-scalar potential (210 + 126 + 10) perturbative and bounded up to M_P: tau_p median 2.5e+32 yr, 0 % of the 15 viable points above Super-K
-      spread: 15 of 1230 Planck-consistent pairs hold the Pati-Salam vacuum at one loop; M_I 1.7e+12-3.9e+13 GeV, tau_p 2.1e+31-8.2e+33 yr (1/6-5/6)
-      fixed by: the 29 quartics' exact one-loop betas; no fixed ratio, so only |c| <~ 0.005 at M_GUT reaches M_P
-      tested by: Super-Kamiokande (p -> e+ pi0)
-      note: includes the 10's top Yukawa (0.35 at M_GUT) and the 126's Majorana Yukawa (0.5, assumed), which do not widen the window; assumes one loop and no threshold below M_P
 BANDS
   tau(p -> e+ pi0): 5.1e+35 yr (no GUT thresholds)
       spread: 6.8e+34 yr median over the potential's GUT spectrum, 1/6-5/6: 1e+33-2e+36; with the Pati-Salam vacuum the global minimum: 2.8e+33-6.6e+35 (median 7.2e+34); any thresholds |d| <= 1: 5e+32-1e+39
@@ -85,8 +80,13 @@ BANDS
       fixed by: the 126 + 10 field-dependent mass matrix (136 x 136) at one loop; portals' betas exact
       tested by: Hyper-Kamiokande (p -> e+ pi0)
       note: the portal loops lower the 210's masses; the portals' own running is in the whole-potential row
+  proton lifetime of a Planck-consistent PS+15 (whole 210 + 126 + 10 potential to M_P): tau_p 2.95e+34-1.39e+35 yr (median 5.65e+34) where it outlives Super-K
+      spread: 62 of 1124 viable points (12 quartic sets) at the Planck window's edge (|c| 2-4e-3 at M_GUT), a positive 210 cubic of the quartics' size; there M_I 2.50e+11-6.08e+11 GeV and R's M_t 172.15-172.33 GeV
+      fixed by: the 29 quartics' exact one-loop betas with the Yukawas; the cubics drawn in the quartics' shell
+      tested by: Super-Kamiokande now; Hyper-Kamiokande (p -> e+ pi0) (reach about 7.8e+34: Hyper-Kamiokande, 10 years, 90 % CL (design report, 2018))
+      note: the bulk of the window is excluded (15 of 1230 viable in the log-prior sample, none above Super-K); assumes one loop and no threshold below M_P
 
-  17 entries: 9 fixed by the hypothesis and the measured inputs (predictions, bounds, exclusions), 8 bands that the free couplings fill.
+  17 entries: 8 fixed by the hypothesis and the measured inputs (predictions, bounds, exclusions), 9 bands that the free couplings fill.
   [PASS] every entry was read from an expected output
   [PASS] every computed prediction carries an error or a stated spread
   2/2 checks pass
