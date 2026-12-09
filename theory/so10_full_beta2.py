@@ -42,6 +42,7 @@ import two_loop_contracted as TL  # noqa: E402
 OUT = os.path.join(ROOT, "results", "theory", "so10_full_beta2.json")
 ONE = os.path.join(ROOT, "results", "theory", "so10_full_beta.json")
 CKPT = os.path.join(os.environ.get("FULL_BETA_CKPT_DIR", "/tmp"), "so10_full_beta2_ckpt.npz")
+ZERO_TOL = 1e-12                   # columns below this fraction of the largest entry are roundoff of exact zeros
 N_EXTRA = 14                       # projection points beyond the number of invariants
 SEED = 20261210
 C2G = 8.0                          # SO(10)'s adjoint Casimir (index 1 on the 10)
@@ -131,9 +132,15 @@ def main():
     sc = np.max(np.abs(a), axis=0)
     an = a / sc
     res = {"two": 0.0, "one": 0.0}
+    zeroed = {"two": 0, "one": 0}
+    scale = {"two": max(np.max(np.abs(k2)), np.max(np.abs(l2)), np.max(np.abs(p2))),
+             "one": max(np.max(np.abs(o4)), np.max(np.abs(o2)), np.max(np.abs(oq)))}
 
     def proj(y, key):
-        if np.max(np.abs(y)) == 0:
+        # a column below ZERO_TOL of its loop order's largest entry is roundoff of a term that vanishes identically
+        # (e.g. two invariants whose legs cannot pair, such as (p p S Sc) with (S S H H)): it is set to zero, and counted
+        if np.max(np.abs(y)) <= ZERO_TOL * scale[key]:
+            zeroed[key] += int(np.max(np.abs(y)) > 0)
             return np.zeros(n)
         coef, *_ = np.linalg.lstsq(an, y, rcond=None)
         res[key] = max(res[key], float(np.max(np.abs(an @ coef - y)) / np.max(np.abs(y))))
@@ -153,7 +160,7 @@ def main():
     chk = TL.check_model()
     sm = TL.sm_b2()
     out = {"labels": labels, "pairs": pairs, "K2": K2.tolist(), "L2": L2.tolist(), "P2": P2.tolist(), "b1": b1, "b2": b2,
-           "s2s": s2s, "s2f": s2f, "c2g": C2G, "residual": res, "one_dev": one_dev, "euler_dev": euler_dev,
+           "s2s": s2s, "s2f": s2f, "c2g": C2G, "residual": res, "zeroed": zeroed, "one_dev": one_dev, "euler_dev": euler_dev,
            "check": chk, "sm_b2": list(sm), "n_points": len(pts)}
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1)
@@ -187,7 +194,8 @@ def report(o):
          max(ch["one"], ch["two"], ch["euler"]) < 1e-12),
         (f"the SM's two-loop gauge coefficients: SU(2) {o['sm_b2'][0]:.4f} (35/6), SU(3) {o['sm_b2'][1]:.4f} (-26)",
          abs(o["sm_b2"][0] - 35 / 6) < 1e-12 and abs(o["sm_b2"][1] + 26) < 1e-12),
-        (f"the two-loop betas close on the 29 invariants (relative residual {o['residual']['two']:.0e})",
+        (f"the two-loop betas close on the 29 invariants (relative residual {o['residual']['two']:.0e}; "
+         f"{o['zeroed']['two']} pair columns below {ZERO_TOL:.0e} of the largest entry taken as exact zeros)",
          o["residual"]["two"] < 1e-8),
         (f"the same pipeline's one-loop pieces reproduce results/theory/so10_full_beta.json ({o['one_dev']:.0e})",
          o["one_dev"] < 1e-8),
