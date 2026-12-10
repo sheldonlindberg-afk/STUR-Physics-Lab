@@ -3,22 +3,23 @@ A PRINCIPLE FOR THE WINO: ONE GAUGINO MASS AT M_GUT (split SUSY, T17's R curve)
 ==============================================================================
   Higgsino dark matter 1183 GeV, tan(beta) = 1, M_HC = M_GUT (T17). Along R's curve, and the ratio M_g / M_W (pole masses) each principle gives there:
      M_W (GeV)  M_g (GeV)   M_S (GeV)   M_GUT (GeV)  d6 tau (yr)  M_g/M_W  universal [at M_S]  anomaly
-      1.18e+03   2.46e+03    4.52e+07     1.81e+16    1.92e+36    2.078    3.139 [1.671]    9.230
-      2.37e+03    5.2e+03    5.23e+07     1.51e+16    9.32e+35    2.199    2.868 [1.646]    8.442
-      5.92e+03   1.42e+04     6.7e+07     1.17e+16    3.57e+35    2.407    2.573 [1.612]    7.583
-      1.18e+04   3.08e+04    8.37e+07     9.73e+15    1.72e+35    2.603    2.386 [1.585]    7.041
-      2.37e+04   6.71e+04    1.06e+08     8.06e+15    8.32e+34    2.836    2.226 [1.559]    6.573
-      5.92e+04   1.89e+05    1.49e+08     6.28e+15    3.17e+34    3.203    2.045 [1.524]    6.046
-      1.18e+05   4.18e+05    1.94e+08     5.21e+15    1.53e+34    3.531    1.927 [1.499]    5.704
-      2.37e+05   9.26e+05    2.56e+08     4.31e+15    7.40e+33    3.913    1.824 [1.475]    5.402
-  One gaugino mass at M_GUT: the curves cross at M_W = 7.99e+03 GeV, M_g = 1.99e+04 GeV (ratio 2.487), M_S = 7.35e+07 GeV, M_GUT = 1.08e+16 GeV, 1/alpha_GUT = 29.29, tau_p(e+ pi0) = 2.60e+35 yr (Super-K 2.4e+34); the bino at 3.99e+03 GeV (0.67 M_2 at M_S), the Higgsino stays the lightest.
-     error on the ratio (ln): gaugino Yukawas 0.022, the top term with |A_t| <= m_1/2 0.002; with it (linearized, gap slope 0.220 per e-fold of M_W; crossing residual -4e-04) M_W 7.21e+03-8.85e+03 GeV, M_g 1.77e+04-2.23e+04 GeV, tau_p 2.34e+35-2.90e+35 yr.
+      1.18e+03   2.46e+03    4.52e+07     1.81e+16    1.92e+36    2.078    3.335 [1.676]    9.808
+      2.37e+03    5.2e+03    5.23e+07     1.51e+16    9.32e+35    2.199    2.959 [1.651]    8.709
+      5.92e+03   1.42e+04     6.7e+07     1.17e+16    3.57e+35    2.407    2.607 [1.617]    7.683
+      1.18e+04   3.08e+04    8.37e+07     9.73e+15    1.72e+35    2.603    2.405 [1.590]    7.095
+      2.37e+04   6.71e+04    1.06e+08     8.06e+15    8.32e+34    2.836    2.237 [1.563]    6.607
+      5.92e+04   1.89e+05    1.49e+08     6.28e+15    3.17e+34    3.203    2.052 [1.529]    6.069
+      1.18e+05   4.18e+05    1.94e+08     5.21e+15    1.53e+34    3.531    1.934 [1.504]    5.723
+      2.37e+05   9.26e+05    2.56e+08     4.31e+15    7.40e+33    3.913    1.830 [1.479]    5.419
+  One gaugino mass at M_GUT: the curves cross at M_W = 8.37e+03 GeV, M_g = 2.09e+04 GeV (ratio 2.502), M_S = 7.48e+07 GeV, M_GUT = 1.07e+16 GeV, 1/alpha_GUT = 29.31, tau_p(e+ pi0) = 2.48e+35 yr (Super-K 2.4e+34); the bino at 4.18e+03 GeV (0.67 M_2 at M_S), the Higgsino stays the lightest.
+     error on the ratio (ln): gaugino Yukawas 0.022, the top term with |A_t| <= m_1/2 0.002, the GUT B-terms 0.016; computed and included: the M_S matching +0.0030 in ln(ratio), the Higgsino-Higgs loop -0.0070 of the wino, -0.0050 of the bino; with it (linearized, gap slope 0.228 per e-fold of M_W; crossing residual 5e-04) M_W 7.42e+03-9.46e+03 GeV, M_g 1.83e+04-2.4e+04 GeV, tau_p 2.18e+35-2.81e+35 yr.
   Anomaly mediation: no crossing on the scanned wino range (1.18e+03-2.37e+05 GeV).
-  The Higgsino LSP with mu > 0 against M_1, M_2 (tan beta = 1): m = 1181.4 GeV, neutral splitting 1647 MeV, h coupling -1.34e-02; sigma_SI = 1.04e-46 cm^2 against LZ 2024's 3.54e-47: excluded (2.9 of the limit).
-  The Higgsino LSP with mu < 0 against M_1, M_2 (tan beta = 1): m = 1183.0 GeV, neutral splitting 1081 MeV, h coupling -4.16e-11; sigma_SI = 1.00e-63 cm^2 against LZ 2024's 3.54e-47: allowed (2.8e-17 of the limit).
+  The Higgsino LSP with mu > 0 against M_1, M_2 (tan beta = 1): m = 1181.5 GeV, neutral splitting 1543 MeV, h coupling -1.25e-02; sigma_SI = 9.12e-47 cm^2 against LZ 2024's 3.54e-47: excluded (2.6 of the limit).
+  The Higgsino LSP with mu < 0 against M_1, M_2 (tan beta = 1): m = 1183.0 GeV, neutral splitting 1035 MeV, h coupling -1.85e-11; sigma_SI = 1.98e-64 cm^2 against LZ 2024's 3.54e-47: allowed (5.6e-18 of the limit).
 
   [PASS] T17's central point is reproduced (wino at the Higgsino mass: M_g 2458.4 GeV, the sim's S1 2459.7-2460.0)
-  [PASS] the two-loop MSSM gaugino masses reduce to M_i / alpha_i fixed at one loop within the two-loop size (0.020)
+  [PASS] the two-loop MSSM gaugino masses reduce to M_i / alpha_i fixed at one loop within the two-loop size (0.023)
   [PASS] the curve's ratio M_g / M_W rises monotonically with the wino (one crossing at most per principle)
-  3/3 checks pass
-Elapsed: 1923.9 s
+  [PASS] the Higgsino-Higgs loop at zero momentum reproduces Gherghetta-Giudice-Wells' form (3.0e-12)
+  4/4 checks pass
+Elapsed: 2971.7 s

@@ -525,22 +525,25 @@ Still open, in order:
 - [x] A principle for the wino mass (theory/split_gaugino_unification.py): one gaugino mass at M_GUT, as one gauge
       coupling (a supersymmetry-breaking spurion that is an SU(5) singlet; split SUSY's R-symmetry keeps the A-terms of
       the gauginos' size). No new number: the MSSM's two-loop gaugino-mass running down to M_S, the split running of a
-      fermion's mass below it (18 g3^2, 12 g2^2) and the one-loop pole masses give M_g / M_W at the two masses, which
-      falls from 3.14 to 1.82 along T17's curve while the curve's own ratio rises from 2.08 to 3.91. They cross once:
-      wino 7.99e3 GeV (7.21e3-8.85e3), gluino 1.99e4 GeV (1.77e4-2.23e4), bino 3.99e3 GeV, M_S 7.35e7 GeV, M_GUT
-      1.08e16 GeV, tau_p(e+ pi0) 2.60e35 yr (2.34e35-2.90e35); the error is the principle's own (the gaugino Yukawas,
-      the top term with |A_t| <= m_1/2), M_t and alpha_s not propagated (they move T17's central gluino by 26 %). The
+      fermion's mass below it (18 g3^2, 12 g2^2), the one-loop matching at M_S (the scalars' loops and the DR-bar to
+      MS-bar shift, C2 - S/2: 0 for the gluino, -1.25 alpha_2/4pi for the wino; the Higgsino-Higgs loop with exact B0
+      at the pole momentum, -0.7 % of the wino, which is Gherghetta-Giudice-Wells' form at zero momentum) and the
+      one-loop pole masses give M_g / M_W at the two masses, which falls from 3.34 to 1.83 along T17's curve while the curve's own ratio rises from 2.08 to 3.91. They cross once:
+      wino 8.37e3 GeV (7.42e3-9.46e3), gluino 2.09e4 GeV (1.83e4-2.4e4), bino 4.18e3 GeV, M_S 7.48e7 GeV, M_GUT
+      1.07e16 GeV, tau_p(e+ pi0) 2.48e35 yr (2.18e35-2.81e35); the error is the principle's own (the gaugino Yukawas,
+      the top term with |A_t| <= m_1/2, and the one-loop matching at M_GUT bounded: the heavy fields' B-terms break
+      the gauginos' R-symmetry, so |B| <= m_1/2, 0.016 in ln of the ratio), M_t and alpha_s not propagated (they move T17's central gluino by 26 %). The
       Higgsino stays the lightest state, now mixed with gauginos a few TeV away: at tan beta = 1 its Higgs exchange
-      is maximal for mu of the gauginos' sign (sigma_SI 1.04e-46 cm^2, 2.9 times LZ 2024's limit: excluded) and
-      vanishes for the opposite sign (tree-level blind spot; neutral splittings 1.1-1.6 GeV, so no inelastic Z
+      is maximal for mu of the gauginos' sign (sigma_SI 9.12e-47 cm^2, 2.6 times LZ 2024's limit: excluded) and
+      vanishes for the opposite sign (tree-level blind spot; neutral splittings 1.0-1.5 GeV, so no inelastic Z
       exchange). So the principle also fixes sign(mu M_1/2) < 0. Anomaly mediation (no singlet) gives M_g / M_W of
-      5.40-9.23 on the curve and never meets it where the proton is allowed. Tests: a gluino near 20 TeV, beyond the
+      5.42-9.81 on the curve and never meets it where the proton is allowed. Tests: a gluino near 20 TeV, beyond the
       LHC; a proton beyond Hyper-K's ten-year reach; dark matter in the blind spot. Left open: the colour-triplet
-      Higgs mass (M_HC = M_GUT assumed, as in T17), the one-loop gaugino matching at M_GUT and M_S.
+      Higgs mass (M_HC = M_GUT assumed, as in T17; see the hypothesis H_T below).
 
 ## Later
 - GUT and superpartner thresholds beyond tree level: the heavy vectors' MS-bar constants are in (T5c, T17); the
-  two-loop GUT thresholds and the one-loop gaugino matching are kind B below.
+  two-loop GUT thresholds are kind B below; the one-loop gaugino matching is in the wino item above.
 
 ## Open items, triaged (December 2026)
 Every "Open" note above was sorted into one of four kinds. Items closed by an existing Part now say so where they stand.
@@ -646,7 +649,7 @@ sector; several light doublets; non-abelian family symmetries (A4, S4, Delta(27)
 broken higher; two-loop GUT thresholds and the one-loop potential; leptogenesis with flavour effects and scatterings;
 the full potential's boundedness on every direction (A8); the lambda^3 and two-loop Yukawa terms of PS+15's whole
 GUT-scalar potential (its quartics turn strong at the gravity scale at one and at two loops, so they refine where,
-not whether); the one-loop gaugino matching at M_GUT and M_S for split SUSY's gaugino prediction.
+not whether).
 
 **C. Moot for the survivor (they concern an excluded hypothesis or a piece PS+15 does not use).** The dimension-five
 debug items of minimal SUSY SU(5) (1b); the axion's string yield and lattice chi(T) (the axion is at most 9e-7 of the
