@@ -43,7 +43,7 @@ F, T, B2, P, U, FP = SS.F, SS.T, SS.B2, SS.P, SS.U, SS.FP
 
 SEED = 20261212
 REF_LEVELS = (0.1, 0.3, 1.0)  # max |c| at which the lambda^3 beta is computed along the two-loop trajectory
-MAP_LEVELS = (0.003, 0.01, 0.03, 0.1, 0.3, 1.0)   # levels whose scales map max |c| to mu along the trajectory
+MAP_LEVELS = (0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 4 * math.pi)   # levels whose scales map max |c| to mu
 OUT = os.path.join(ROOT, "results", "theory", "ps15_lambda3.json")
 N_POINTS = 40                 # field points per projection (29 invariants + 11 for the chi^2)
 N_SAMPLES = 16                # sign-vector pairs per field point
@@ -176,7 +176,8 @@ def main():
         two_here = gg ** 3 * k2 + gg ** 2 * l2 @ c_ref + gg * p2 @ quad
         one_here = run.p @ quad + run.lin * gg * c_ref + run.k4 * gg * gg
         c16 = 16 * math.pi ** 2
-        # the ratio of lambda^3 to the whole one-loop beta as functions on the field points (no projection)
+        # the ratio of lambda^3 to the whole one-loop beta as functions on the field points (no projection: the
+        # coefficient norm |T| is inflated by the projection's noise along nearly degenerate invariant directions)
         one_pts = pr["a"] @ (one_here * c16)
         rho = float(np.sqrt(np.mean(pr["y"] ** 2) / np.mean(one_pts ** 2)))
         rho_err = float(rho * np.sqrt(np.sum((pr["y"] * pr["e"]) ** 2)) / np.sum(pr["y"] ** 2))
@@ -191,7 +192,7 @@ def main():
     sl, ic = np.polyfit(ll, lr, 1)
     lev_eq = math.exp(-ic / sl)
     mp = sorted((lv, snaps[lv][1]) for lv in MAP_LEVELS if lv in snaps)
-    dt_eq = float(np.interp(math.log(lev_eq), [math.log(a) for a, _ in mp], [b for _, b in mp], left=math.nan))
+    dt_eq = float(np.interp(math.log(lev_eq), [math.log(a) for a, _ in mp], [b for _, b in mp], left=math.nan, right=math.nan))
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump({"levels": list(REF_LEVELS), "labels": two["labels"],
                    "refs": [{"level": r["level"], "c": r["c"].tolist(), "T": r["T"].tolist(), "cov": r["cov"].tolist(),
