@@ -71,6 +71,11 @@ def mssm_masses(run, t_s, t_gut, b1, b2, a_top=0.0, y_top=0.0):
     return m
 
 
+def pole_w(run, m_w):
+    """The wino's pole over running mass, 1 + 8 alpha_2 / 4 pi."""
+    return 1 + 8 * alphas(run, math.log(m_w))[1] / (4 * math.pi)
+
+
 def gauge_exponent(run, i, c2, t_lo, t_hi):
     """int_{t_lo}^{t_hi} 6 C2 alpha_i / 4 pi dt (Simpson): M(t_lo) = M(t_hi) exp(this)."""
     if t_hi <= t_lo:
@@ -103,7 +108,47 @@ def predicted_ratio(x, m_dm, r, m_w, mode, y_top):
     err = math.hypot(YUK_FRACTION * e2, max(abs(math.log(v)) for v in top_rng))    # in ln(ratio)
     return {"ratio": ratio, "at_MS": at_s, "one_loop_at_MS": one_loop, "e3": e3, "e2": e2, "pole": pole,
             "err_ln": err, "top_ln": max(abs(math.log(v)) for v in top_rng), "yuk_ln": YUK_FRACTION * e2,
-            "bino_over_wino_MS": (ms[0] / ms[1] if mode == "universal" else abs(b1[0] * a_s[0] / (b1[1] * a_s[1])))}
+            "bino_over_wino_MS": (ms[0] / ms[1] if mode == "universal" else abs(b1[0] * a_s[0] / (b1[1] * a_s[1]))),
+            # the bino does not run below M_S at one loop (no gauge charge); the wino's running mass at its own scale
+            "M1": (ms[0] / ms[1] if mode == "universal" else abs(b1[0] * a_s[0] / (b1[1] * a_s[1]))) * m_w / pole_w(run, m_w) * math.exp(-e2),
+            "M2_run": m_w / pole_w(run, m_w)}
+
+
+def lz_limit(m):
+    """LZ 2024's 90 % CL limit (cm^2), log-log through its points at 508, 1008, 2000 GeV (sims/so10_flavour.lz_limit)."""
+    pts = [(float(k), S._comparison(f"sigma_SI_LZ_{k}")[0]) for k in (508, 1008, 2000)]
+    (m1, s1), (m2, s2) = pts[:2] if m < pts[1][0] else pts[1:]
+    return math.exp(math.log(s1) + (math.log(m) - math.log(m1)) * (math.log(s2) - math.log(s1)) / (math.log(m2) - math.log(m1)))
+
+
+def neutralinos(m1, m2, mu, tan_beta, m_z, s2w):
+    """|eigenvalues| of the tree-level neutralino mass matrix (B~, W~0, H~d, H~u), ascending."""
+    import numpy as np
+    sb, cb = tan_beta / math.sqrt(1 + tan_beta ** 2), 1 / math.sqrt(1 + tan_beta ** 2)
+    sw, cw = math.sqrt(s2w), math.sqrt(1 - s2w)
+    mat = np.array([[m1, 0, -cb * sw * m_z, sb * sw * m_z], [0, m2, cb * cw * m_z, -sb * cw * m_z],
+                    [-cb * sw * m_z, cb * cw * m_z, 0, -mu], [sb * sw * m_z, -sb * cw * m_z, -mu, 0]])
+    return sorted(abs(float(e)) for e in np.linalg.eigvalsh(mat))
+
+
+def direct_detection(x, m_dm, m1, m2, sign):
+    """The Higgsino-like LSP's tree-level Higgs exchange with nuclei at tan beta = 1 and mu = sign m_dm (M_1, M_2 > 0, one
+    sign under universality): its h coupling from the low-energy theorem c = d m_chi / d v (decoupling limit, m_Z = g_Z v/2),
+    sigma_SI = c^2 f_N^2 mu_N^2 m_N^2 / (pi v^2 m_h^4) for a Majorana fermion; and the neutral splitting (Z exchange is
+    inelastic, and so absent, only if it exceeds the recoil's ~ 200 keV)."""
+    v = S.FlavourRunner(x, int(S.num("rg_steps_per_efold"))).v
+    m_z, s2w, m_h = x["M_Z"], x["s2_hat_Z"], S._comparison("m_h")[0]
+    eps = 1e-4
+    lo = neutralinos(m1, m2, sign * m_dm, 1.0, m_z * (1 - eps), s2w)[0]
+    hi = neutralinos(m1, m2, sign * m_dm, 1.0, m_z * (1 + eps), s2w)[0]
+    c = (hi - lo) / (2 * eps * v)                    # d m / d v = (d m / d ln m_Z) / v
+    ev = neutralinos(m1, m2, sign * m_dm, 1.0, m_z, s2w)
+    gev = x["e_charge"] * 10 ** 9
+    m_n = (x["m_p"] + x["m_n"]) / 2 * x["c"] ** 2 / gev
+    hbar_c_cm = x["h"] / (2 * math.pi) * x["c"] / gev * 100
+    mu_n = ev[0] * m_n / (ev[0] + m_n)
+    sig = c ** 2 * x["f_N_higgs"] ** 2 * mu_n ** 2 * m_n ** 2 / (math.pi * v ** 2 * m_h ** 4) * hbar_c_cm ** 2
+    return {"sign": sign, "m_lsp": ev[0], "split_MeV": (ev[1] - ev[0]) * 1e3, "c_h": c, "sigma": sig, "lz": lz_limit(ev[0])}
 
 
 def main():
@@ -139,6 +184,10 @@ def main():
                 sol = solve(curve, x, m_dm, mode, la, lb, fa, fb)
                 break
         out["solutions"][mode] = sol
+    su = out["solutions"]["universal"]
+    if su:
+        c = su["central"]
+        out["dd"] = [direct_detection(x, m_dm, c["pred"]["M1"], c["pred"]["M2_run"], sg) for sg in (1, -1)]
     out["elapsed"] = time.perf_counter() - t0
     return out
 
@@ -211,12 +260,17 @@ def report(o):
         p = c["pred"]
         w.append(f"  {nm}: the curves cross at M_W = {c['M_W']:.3g} GeV, M_g = {c['M_g']:.3g} GeV (ratio {c['M_g'] / c['M_W']:.3f}),"
                  f" M_S = {c['M_S']:.3g} GeV, M_GUT = {c['M_GUT']:.3g} GeV, 1/alpha_GUT = {c['inv_alpha_GUT']:.2f},"
-                 f" tau_p(e+ pi0) = {c['tau6']:.2e} yr (Super-K {o['lim6']:.1e}); the bino at {p['bino_over_wino_MS']:.2f} M_W"
-                 f" (M_S), the Higgsino stays the lightest.")
+                 f" tau_p(e+ pi0) = {c['tau6']:.2e} yr (Super-K {o['lim6']:.1e}); the bino at {p['M1']:.3g} GeV"
+                 f" ({p['bino_over_wino_MS']:.2f} M_2 at M_S), the Higgsino stays the lightest.")
         w.append(f"     error on the ratio (ln): gaugino Yukawas {p['yuk_ln']:.3f}, the top term with |A_t| <= m_1/2"
                  f" {p['top_ln']:.3f}; with it (linearized, gap slope {s['slope']:.3f} per e-fold of M_W; crossing residual"
                  f" {s['residual']:.0e}) M_W {_fmt(lo, 'M_W', '.3g')}-{_fmt(hi, 'M_W', '.3g')} GeV,"
                  f" M_g {_fmt(lo, 'M_g', '.3g')}-{_fmt(hi, 'M_g', '.3g')} GeV, tau_p {_fmt(hi, 'tau6', '.2e')}-{_fmt(lo, 'tau6', '.2e')} yr.")
+    for d in o.get("dd", []):
+        w.append(f"  The Higgsino LSP with mu {'>' if d['sign'] > 0 else '<'} 0 against M_1, M_2 (tan beta = 1): m = {d['m_lsp']:.1f} GeV,"
+                 f" neutral splitting {d['split_MeV']:.0f} MeV, h coupling {d['c_h']:.2e}; sigma_SI = {d['sigma']:.2e} cm^2 against"
+                 f" LZ 2024's {d['lz']:.2e}: {'excluded' if d['sigma'] > d['lz'] else 'allowed'}"
+                 f" ({d['sigma'] / d['lz']:.2g} of the limit).")
     w.append("")
     rows = o["rows"]
     first = rows[0]
