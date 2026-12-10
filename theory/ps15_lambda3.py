@@ -44,8 +44,8 @@ F, T, B2, P, U, FP = SS.F, SS.T, SS.B2, SS.P, SS.U, SS.FP
 SEED = 20261212
 REF_LEVELS = (0.3, 1.0)       # max |c| at which the lambda^3 beta is computed along the two-loop trajectory
 N_POINTS = 40                 # field points per projection (29 invariants + 11 for the chi^2)
-N_SAMPLES = 48                # sign-vector pairs per field point
-BATCH = 16                    # samples per compiled batch
+N_SAMPLES = 16                # sign-vector pairs per field point
+BATCH = 2                     # samples per compiled batch (memory: about 1.5 GB per sample)
 CHECK_SAMPLES = 200000        # samples per point on the SU(2) check model
 N_ERR = 40                    # draws of T from its covariance for the error on the strong scale
 
