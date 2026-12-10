@@ -79,11 +79,20 @@ class Run:
         cross = np.full((len(MARKS), len(c)), np.nan)
         alive = np.ones(len(c), dtype=bool)
         t = t0
+        prev = np.max(np.abs(c), axis=1)
         for i in range(n + 1):
             big = np.max(np.abs(c), axis=1)
             big[~np.isfinite(big)] = np.inf
             for m, x in enumerate(MARKS):
-                cross[m][np.isnan(cross[m]) & (big > x)] = t - t0
+                new = np.isnan(cross[m]) & (big > x)
+                if i == 0:
+                    cross[m][new] = 0.0
+                    continue
+                # the crossing interpolated in ln max |c| between the two grid points (on the grid if either is 0 or inf)
+                lo, hi = np.log(np.maximum(prev[new], 1e-300)), np.log(big[new])
+                frac = np.where(np.isfinite(hi) & (hi > lo), (math.log(x) - lo) / np.where(hi > lo, hi - lo, 1.0), 1.0)
+                cross[m][new] = t - t0 - h * (1 - np.clip(frac, 0.0, 1.0))
+            prev = np.where(alive, big, prev)
             alive &= big <= LOOSE
             c[~alive] = 0.0
             if i == n:
