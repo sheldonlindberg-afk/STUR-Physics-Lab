@@ -281,7 +281,7 @@ def test_new_theory_outputs_pass_their_checks():
                  "ps15_planck_running", "ps15_one_loop_masses",
                  "ps15_portal_loops", "so10_full_beta", "ps15_full_planck", "ps15_planck_corner",
                  "so10_full_beta2", "ps15_planck_two_loop",
-                 "ps15_strong_scale", "ps15_reduced_planck", "split_gaugino_unification", "split_triplet_hypothesis"):
+                 "ps15_strong_scale", "ps15_reduced_planck", "split_gaugino_unification", "split_triplet_hypothesis", "ps15_lambda3"):
         text = _read(os.path.join(ROOT, "results", "theory", f"{name}.txt"))
         m = re.search(r"(\d+)/(\d+) checks pass", text)
         assert m and m.group(1) == m.group(2) and "[FAIL]" not in text, name
@@ -382,6 +382,23 @@ def test_roadmap_quotes_the_triplet_window():
     w3, tau3 = re.search(r"3\.000 +([0-9.e+]+) +[0-9.e+]+ +[0-9.e+]+ +[0-9.e+]+ +([0-9.e+]+)", t).groups()
     assert f"{k_min} <= M_HC / M_GUT <= {k_max}" in road and f"M_W as k^{lean}" in road
     assert f"wino {w3.replace('e+0', 'e')} GeV and tau_p {tau3.replace('e+', 'e')} yr" in road
+
+
+def test_roadmap_quotes_the_lambda3_terms():
+    """The lambda^3 terms: the ROADMAP quotes their ratio to one loop, the equality point and the shifted |c| = 1 scale."""
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    t = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_lambda3.txt")))
+    rho = re.findall(r"max \|c\| = ([0-9.]+): at [0-9.e+]+ GeV; lambda\^3 against the whole one-loop beta on the field points: ([0-9.]+)", t)
+    assert f"is {rho[0][1]} at max |c| = 0.1, {rho[1][1]} at 0.3 and {rho[2][1]} at 1" in road
+    lev, mu = re.search(r"equals the whole one-loop beta at max \|c\| = ([0-9.]+) .*?reached at ([0-9.e+]+) GeV", t).groups()
+    assert f"max |c| = {lev}, reached at {mu.replace('e+', 'e')} GeV" in road
+    base = re.search(r"without lambda\^3: +[0-9.e+]+, ([0-9.e+]+),", t).group(1)
+    near, pole = re.search(r"nearest reference\): [0-9.e+]+, ([0-9.e+]+), ([0-9.e+]+) +\[", t).groups()
+    lo, hi = re.search(r"1 sigma of T: [0-9.e+-]+, ([0-9.e+]+)-([0-9.e+]+),", t).groups()
+    sh = lambda v: v.replace("e+", "e")  # noqa: E731
+    assert (f"pass |c| = 1 at {sh(near)} GeV (1 sigma of the estimate {sh(lo)}-{sh(hi)}; {sh(base)} without) and the pole stays"
+            f" at {sh(pole)} GeV") in road
+    assert "the roadmap is closed" in road
 
 
 def test_ledger_reproduces_from_the_expected_outputs():

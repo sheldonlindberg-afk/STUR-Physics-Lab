@@ -7,9 +7,11 @@ Numbers may be off while pieces are added; each entry says what is done and what
 
 Status: [x] done, [~] in progress, [ ] not started, [-] moved to another kind (see "Open items, triaged").
 
-**Where it stands (December 2026): every item computable here is done.** What is left is listed under "Open items,
-triaged": kind B (large extensions, each a new hypothesis), C (moot for the surviving hypotheses) and D (it needs a
-principle the hypothesis does not contain, such as what fixes the scalar quartics or the colour-triplet Higgs mass).
+**Where it stands (December 2026): the roadmap is closed. Every item computable here is done**, including the three
+hypothetical closures (the colour-triplet Higgs mass by hypothesis H_T, the lambda^3 terms of the GUT-scalar
+potential, the one-loop gaugino matching). What is left is listed under "Open items, triaged": kind B (large
+extensions, each a new hypothesis), C (moot for the surviving hypotheses) and D (it needs a principle the hypothesis
+does not contain, such as what fixes the scalar quartics; the colour-triplet mass is assumed, by H_T, and bounded).
 
 ## Done so far
 - [x] Parts A-M: cosmology, quark flavour and textures, 3-3-1, flavour symmetries, closure,
@@ -503,8 +505,8 @@ Still open, in order:
       (4.0e18 without them). None of the corner script's 4122 bounded draws reaches M_P at two loops (457 at one
       loop), so none is tested for the vacuum. No PS+15 GUT-scalar potential stays perturbative to M_P beyond one
       loop: reaching M_P cannot select the quartics, and the corner's proton band rests on a pole placed within a
-      few per cent of ln M_P that the two-loop terms move by O(1). Left out: the lambda^3 and the two-loop Yukawa
-      terms (near the pole the lambda^3 terms are not small), two-loop matching at M_GUT.
+      few per cent of ln M_P that the two-loop terms move by O(1). Left out: the two-loop Yukawa terms and two-loop
+      matching at M_GUT (the lambda^3 terms are the item after next).
 - [x] What sets the strong-coupling scale, and the reduced Planck mass as cutoff (theory/ps15_strong_scale.py,
       theory/ps15_reduced_planck.py): from c = 0 at M_GUT the quartics pass |c| = 1 at 1.3e19 GeV at one loop and
       2.3e18 GeV at two, the pole itself at 1.6e19 and 2.6e18; the Yukawas at the top's value, the scalar 16 and the
@@ -518,6 +520,16 @@ Still open, in order:
       on the loop order. The GUT scalars turn strong at the gravity scale itself (between M_P,red and M_P, by loop
       order), and perturbation theory cannot say whether they stay weak up to it. Planck consistency does not
       select the quartics, and the proton prediction stays T15h's band (median 6.8e34 yr, 1/6-5/6 1.4e33-1.6e36).
+- [x] The lambda^3 terms of the whole potential (theory/ps15_lambda3.py): the pure-scalar two-loop terms (general_rge's
+      terms 16-18; 1/3, -6, 0), whose exact contraction costs about 1400 Hessians of the 482-field potential per field
+      point. Each index sum is an average over random sign vectors (Hutchinson's trace estimator, exact in the mean),
+      with lambda(a, b, c, .) exact from four gradients; on the SU(2) check model it reproduces the full tensors
+      within 1.4 sigma. Along the two-loop trajectory from c = 0, on 40 field points per reference, lambda^3 against
+      the whole one-loop beta is 0.00177 at max |c| = 0.1, 0.0485 at 0.3 and 0.129 at 1 (the projection on the 29
+      invariants closes, chi^2 9.9-13.3 for 11 dof), and it equals the one-loop beta only at max |c| = 2.44, reached
+      at 2.53e18 GeV. With it the quartics pass |c| = 1 at 2.19e18 GeV (1 sigma of the estimate 1.46e18-2.29e18;
+      2.35e18 without) and the pole stays at 2.64e18 GeV: lambda^3 refines where the GUT scalars turn strong, by under
+      a factor 2, not whether, and they still turn strong at the reduced Planck mass.
 - [x] T15h's colour triplets with the complex 10 (sims/so10_flavour.py, built into the unified and inverse sims):
       the 10's (6,1,1) and the 126's mix through H S phi into two complex 6's at the mixed eigenvalues (was three
       real 6's). T15h's band: tau_p 1.4e33, 6.8e34, 1.6e36 yr (1/6, 1/2, 5/6), 62 % above Super-K. production_v2_2.py
@@ -655,9 +667,9 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
 **B. Large extensions, each a new hypothesis rather than a missing piece.** A 120 or a 16_H in the Yukawa or B - L
 sector; several light doublets; non-abelian family symmetries (A4, S4, Delta(27)); two-step chains with SU(2)_R
 broken higher; two-loop GUT thresholds and the one-loop potential; leptogenesis with flavour effects and scatterings;
-the full potential's boundedness on every direction (A8); the lambda^3 and two-loop Yukawa terms of PS+15's whole
-GUT-scalar potential (its quartics turn strong at the gravity scale at one and at two loops, so they refine where,
-not whether).
+the full potential's boundedness on every direction (A8); the two-loop Yukawa terms of PS+15's whole GUT-scalar
+potential (its quartics turn strong at the gravity scale at one and two loops and with the lambda^3 terms, so they
+refine where, not whether).
 
 **C. Moot for the survivor (they concern an excluded hypothesis or a piece PS+15 does not use).** The dimension-five
 debug items of minimal SUSY SU(5) (1b); the axion's string yield and lattice chi(T) (the axion is at most 9e-7 of the
