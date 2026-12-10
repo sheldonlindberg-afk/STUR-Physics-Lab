@@ -281,7 +281,7 @@ def test_new_theory_outputs_pass_their_checks():
                  "ps15_planck_running", "ps15_one_loop_masses",
                  "ps15_portal_loops", "so10_full_beta", "ps15_full_planck", "ps15_planck_corner",
                  "so10_full_beta2", "ps15_planck_two_loop",
-                 "ps15_strong_scale", "ps15_reduced_planck", "split_gaugino_unification"):
+                 "ps15_strong_scale", "ps15_reduced_planck", "split_gaugino_unification", "split_triplet_hypothesis"):
         text = _read(os.path.join(ROOT, "results", "theory", f"{name}.txt"))
         m = re.search(r"(\d+)/(\d+) checks pass", text)
         assert m and m.group(1) == m.group(2) and "[FAIL]" not in text, name
@@ -371,6 +371,17 @@ def test_roadmap_quotes_the_gaugino_principle():
     s_pos, frac = re.search(r"mu > 0 .*?sigma_SI = ([0-9.e+-]+) cm\^2 against LZ 2024's [0-9.e+-]+: excluded \(([0-9.]+) of", t).groups()
     assert f"sigma_SI {s_pos} cm^2, {frac} times LZ 2024's limit: excluded" in road
     assert re.search(r"mu < 0 .*?: allowed", t) and "Anomaly mediation: no crossing" in t
+
+
+def test_roadmap_quotes_the_triplet_window():
+    """Hypothesis H_T for the colour triplet: the ROADMAP quotes the window of k and the crossing at k = 3."""
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    t = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "split_triplet_hypothesis.txt")))
+    k_min, k_max = re.search(r"lightest for k >= ([0-9.]+);.*? for k <= ([0-9.]+)\.", t).groups()
+    lean = re.search(r"d ln M_W / d ln k = ([0-9.]+)", t).group(1)
+    w3, tau3 = re.search(r"3\.000 +([0-9.e+]+) +[0-9.e+]+ +[0-9.e+]+ +[0-9.e+]+ +([0-9.e+]+)", t).groups()
+    assert f"{k_min} <= M_HC / M_GUT <= {k_max}" in road and f"M_W as k^{lean}" in road
+    assert f"wino {w3.replace('e+0', 'e')} GeV and tau_p {tau3.replace('e+', 'e')} yr" in road
 
 
 def test_ledger_reproduces_from_the_expected_outputs():

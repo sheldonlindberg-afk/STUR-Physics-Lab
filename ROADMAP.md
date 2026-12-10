@@ -540,6 +540,14 @@ Still open, in order:
       5.42-9.81 on the curve and never meets it where the proton is allowed. Tests: a gluino near 20 TeV, beyond the
       LHC; a proton beyond Hyper-K's ten-year reach; dark matter in the blind spot. Left open: the colour-triplet
       Higgs mass (M_HC = M_GUT assumed, as in T17; see the hypothesis H_T below).
+- [x] The colour-triplet Higgs mass, a hypothesis for closure (theory/split_triplet_hypothesis.py). H_T: the
+      doublet-triplet splitting comes from boundary conditions (an orbifold GUT), so the triplets sit with the heavy
+      vectors, M_HC = M_GUT (k = 1), and no dimension-five operator arises. H_T is assumed, not derived; what rides on
+      it is computed. Under one gaugino mass at M_GUT, k is the largest lever on the prediction: M_W as k^2.79. At
+      k = 1/3 the gap stays positive along T17's whole curve (the crossing would need a wino below the Higgsino); at
+      k = 3 the curves cross at wino 1.79e5 GeV and tau_p 1.36e34 yr, below Super-K. So the bounds the hypothesis
+      already carries confine the triplet to 0.47 <= M_HC / M_GUT <= 2.42 (the ends interpolated in ln k, estimates),
+      and H_T's k = 1 lies inside it.
 
 ## Later
 - GUT and superpartner thresholds beyond tree level: the heavy vectors' MS-bar constants are in (T5c, T17); the
@@ -658,7 +666,8 @@ M_GUT); the LR chain's leftovers (5a-5c: it fails the neutrinos by a factor >= 3
 
 **D. Not closable by computation: they need a principle the hypothesis does not contain.** What fixes the scalar
 quartics (the Higgs mass, lambda_3 and lambda_4 of the inert doublet, the heavy spectrum); the colour-triplet Higgs
-mass (split SUSY's M_HC = M_GUT; the wino is now fixed by one gaugino mass at M_GUT); how far a heavy mass may be
+mass (split SUSY's M_HC = M_GUT, now hypothesis H_T, which the gaugino principle and the proton confine to
+0.47-2.42 M_GUT; the wino is fixed by one gaugino mass at M_GUT); how far a heavy mass may be
 tuned (the inverse sim's proton floor); the discrete gauge symmetry for PQ quality. Each is stated as an assumption or
 scanned as an unknown, and the predictions are given as bands or floors over it. The top-mass error behind the
 proton floor closes only with a better measurement of M_t.
