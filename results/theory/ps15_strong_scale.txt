@@ -1,0 +1,36 @@
+==============================================================================
+WHERE PS+15's GUT SCALARS TURN STRONG, AND WHAT MOVES IT
+==============================================================================
+  M_GUT 1.51e+16 GeV (g = 0.613), reduced Planck mass 2.44e+18 GeV (5.09 e-folds up), M_P 1.22e+19 GeV (6.70); runs go on to 3.3e+19 GeV. SO(10): b1 -3.333, b2 +3011.2; without the scalar 16 -4.000, +2955.5.
+  g at the reduced Planck mass and at M_P: one loop 0.589, 0.583; two loops 0.646, 0.660.
+  1. Scale (GeV) where max |c| first passes 0.3, 1, 12.6: from c = 0 at M_GUT, and the median over 200 draws |c| <= 1e-3 [largest spread in e-folds]:
+                                                          from c = 0            draws |c| <= 1e-3 (median) 
+     one loop                                     9.4e+18 1.3e+19 1.6e+19   9.2e+18 1.3e+19 1.5e+19  [0.41]
+     two loops                                    1.8e+18 2.3e+18 2.6e+18   1.7e+18 2.3e+18 2.6e+18  [0.44]
+     two loops, coupling's b2 only                4.1e+18 9.0e+18 1.0e+19   4.0e+18 8.8e+18 1.0e+19  [0.32]
+     two loops, quartics' terms only (b2 off)     2.7e+18 3.6e+18 4.0e+18   2.6e+18 3.5e+18 3.9e+18  [0.54]
+     two loops, g^6 only (b2 on)                    >cut    >cut    >cut    3.2e+19   >cut    >cut   [0.10]
+     two loops, g^4 c only (b2 on)                1.4e+18 1.9e+18 2.2e+18   1.3e+18 1.8e+18 2.1e+18  [0.33]
+     two loops, g^2 c^2 only (b2 on)              2.6e+18 3.4e+18 3.9e+18   2.6e+18 3.4e+18 3.8e+18  [0.33]
+     one loop, no Yukawas                         9.5e+18 1.3e+19 1.6e+19   9.3e+18 1.3e+19 1.5e+19  [0.40]
+     two loops, no Yukawas                        1.8e+18 2.3e+18 2.6e+18   1.7e+18 2.3e+18 2.6e+18  [0.43]
+     one loop, Yukawas at their Planck bounds     1.1e+17 2.1e+17 3.0e+17   1.1e+17 2.1e+17 3.0e+17  [0.01]
+     two loops, Yukawas at their Planck bounds    1.2e+17 2.2e+17 3.1e+17   1.2e+17 2.2e+17 3.1e+17  [0.01]
+     one loop, no scalar 16                       9.8e+18 1.4e+19 1.6e+19   9.6e+18 1.4e+19 1.6e+19  [0.42]
+     two loops, no scalar 16                      1.9e+18 2.5e+18 2.8e+18   1.8e+18 2.4e+18 2.7e+18  [0.45]
+     two loops, half the step                     1.8e+18 2.3e+18 2.6e+18   1.7e+18 2.3e+18 2.6e+18  [0.44]
+  From c = 0, the quartics pass |c| = 1 at 1.3e+19 GeV at one loop and 2.3e+18 GeV at two; over the two-loop variants (Yukawas off or at their bounds, no scalar 16, half step) 2.2e+17-2.5e+18 GeV.
+  2. Draws |c| <= s at M_GUT that stay below 4 pi up to the reduced Planck mass and up to M_P (of 200 each; the running alone, boundedness below not tested):
+        s      one loop: M_P/sqrt(8 pi), M_P    two loops: M_P/sqrt(8 pi), M_P
+      0.001            200      198              147        0
+      0.003            200      144              105        0
+       0.01            164       43               40        0
+       0.03              1        0                0        0
+        0.1              0        0                0        0
+        0.3              0        0                0        0
+
+  [PASS] b2 from the scalar list reproduces so10_full_beta2.json (3011.166667 vs 3011.166667)
+  [PASS] the two-loop running converges in the step (|c| = 1 from c = 0: 5.0495 vs 5.0496 e-folds)
+  [PASS] a larger coupling brings the pole down: b2 alone passes |c| = 1 no later than one loop (6.389 vs 6.788 e-folds)
+  3/3 checks pass
+Elapsed: 2406.1 s
