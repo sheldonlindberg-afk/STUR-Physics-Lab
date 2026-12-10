@@ -21,7 +21,7 @@ import split_gaugino_unification as G  # noqa: E402
 
 S = G.S
 K_LOW, K_HIGH = 1 / 3, 3.0            # M_HC / M_GUT tried beside H_T's k = 1 (a factor 3 either way)
-WINO_GRID = (2, 5, 10, 20)            # M_W / M_Higgsino: the bracket around k = 1's crossing (6.75 M_Higgsino)
+WINO_GRID = G.WINO_GRID               # M_W / M_Higgsino: T17's scan (1-200), as for k = 1
 
 
 def main():
@@ -63,10 +63,14 @@ def report(o):
     for k, v in o["rows"].items():
         s = v["sol"]
         if not s:
-            w.append(f"     {k:6.3f}   no crossing on M_W = {v['grid'][0]['M_W']:.3g}-{v['grid'][-1]['M_W']:.3g} GeV")
+            w.append(f"     {k:6.3f}   no crossing on M_W = {v['grid'][0]['M_W']:.3g}-{v['grid'][-1]['M_W']:.3g} GeV" if v["grid"] else f"     {k:6.3f}   no point on R's curve")
             continue
         c = s["central"]
         w.append(f"     {k:6.3f}   {c['M_W']:10.3g}   {c['M_g']:10.3g}   {c['M_S']:10.3g}   {c['M_GUT']:10.3g}   {c['tau6']:12.2e}")
+    w.append("  Along each k's curve: M_W, M_g, M_S, and the gap ln(M_g / M_W) - ln(predicted ratio) (the crossing is its zero):")
+    for k, v in o["rows"].items():
+        w.append(f"     k = {k:.3f}: " + "; ".join(f"{r['M_W']:.3g}, {r['M_g']:.3g}, {r['M_S']:.2g}: {math.log(r['M_g'] / r['M_W']) - math.log(r['pred']['ratio']):+.3f}"
+                                            for r in v["grid"]))
     w.append("")
     checks = [(f"each k's crossing is found inside its grid ({sum(1 for v in o['rows'].values() if v['sol'])} of {len(o['rows'])})",
                all(v["sol"] for v in o["rows"].values())),
