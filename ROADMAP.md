@@ -5,7 +5,11 @@ The phases below are worked through in order. Each phase becomes one or more Par
 in `COMPARISONS`, published coefficients in `LITERATURE` with a self-check, unknowns scanned.
 Numbers may be off while pieces are added; each entry says what is done and what is still open.
 
-Status: [x] done, [~] in progress, [ ] not started.
+Status: [x] done, [~] in progress, [ ] not started, [-] moved to another kind (see "Open items, triaged").
+
+**Where it stands (December 2026): every item computable here is done.** What is left is listed under "Open items,
+triaged": kind B (large extensions, each a new hypothesis), C (moot for the surviving hypotheses) and D (it needs a
+principle the hypothesis does not contain, such as what fixes the scalar quartics or the colour-triplet Higgs mass).
 
 ## Done so far
 - [x] Parts A-M: cosmology, quark flavour and textures, 3-3-1, flavour symmetries, closure,
@@ -350,7 +354,7 @@ takes from. This round checks the handoffs, not the physics inside each Part.
    own Part D. Part W states that it uses Part L's Higgs mass (the SM-to-M_P hypothesis's M_W) and that the PDG
    average is also Part L's matching input; stale audit findings are resolved.
 Still open, in order:
-6. [~] 3-3-1 as a complete hypothesis (running done; the rest is item A7 below): its own running from the 3-3-1 scale (matching 1/alpha_Y = 1/alpha_X + beta^2/alpha_L
+6. [x] 3-3-1 as a complete hypothesis (closed negative in item A7 below: no parameter-free completion): its own running from the 3-3-1 scale (matching 1/alpha_Y = 1/alpha_X + beta^2/alpha_L
    for the hypercharge, the Landau-pole limit for each beta), its proton, neutrino and dark sectors, and a scorecard
    column; or a stage that embeds it in a unified group. Until then its family number is not credited.
 7. [x] (Superseded: the SO(10) sim's Part V2, see item A6 below.) f_a from a PQ-charged potential instead of f_a = M_I, so the axion (Part V) and the neutrinos (Part Y4) read
@@ -518,11 +522,25 @@ Still open, in order:
       the 10's (6,1,1) and the 126's mix through H S phi into two complex 6's at the mixed eigenvalues (was three
       real 6's). T15h's band: tau_p 1.4e33, 6.8e34, 1.6e36 yr (1/6, 1/2, 5/6), 62 % above Super-K. production_v2_2.py
       (certified) keeps the old count.
-- [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
-      Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
+- [x] A principle for the wino mass (theory/split_gaugino_unification.py): one gaugino mass at M_GUT, as one gauge
+      coupling (a supersymmetry-breaking spurion that is an SU(5) singlet; split SUSY's R-symmetry keeps the A-terms of
+      the gauginos' size). No new number: the MSSM's two-loop gaugino-mass running down to M_S, the split running of a
+      fermion's mass below it (18 g3^2, 12 g2^2) and the one-loop pole masses give M_g / M_W at the two masses, which
+      falls from 3.14 to 1.82 along T17's curve while the curve's own ratio rises from 2.08 to 3.91. They cross once:
+      wino 7.99e3 GeV (7.21e3-8.85e3), gluino 1.99e4 GeV (1.77e4-2.23e4), bino 3.99e3 GeV, M_S 7.35e7 GeV, M_GUT
+      1.08e16 GeV, tau_p(e+ pi0) 2.60e35 yr (2.34e35-2.90e35); the error is the principle's own (the gaugino Yukawas,
+      the top term with |A_t| <= m_1/2), M_t and alpha_s not propagated (they move T17's central gluino by 26 %). The
+      Higgsino stays the lightest state, now mixed with gauginos a few TeV away: at tan beta = 1 its Higgs exchange
+      is maximal for mu of the gauginos' sign (sigma_SI 1.04e-46 cm^2, 2.9 times LZ 2024's limit: excluded) and
+      vanishes for the opposite sign (tree-level blind spot; neutral splittings 1.1-1.6 GeV, so no inelastic Z
+      exchange). So the principle also fixes sign(mu M_1/2) < 0. Anomaly mediation (no singlet) gives M_g / M_W of
+      5.40-9.23 on the curve and never meets it where the proton is allowed. Tests: a gluino near 20 TeV, beyond the
+      LHC; a proton beyond Hyper-K's ten-year reach; dark matter in the blind spot. Left open: the colour-triplet
+      Higgs mass (M_HC = M_GUT assumed, as in T17), the one-loop gaugino matching at M_GUT and M_S.
 
 ## Later
-- GUT and superpartner thresholds beyond tree level.
+- GUT and superpartner thresholds beyond tree level: the heavy vectors' MS-bar constants are in (T5c, T17); the
+  two-loop GUT thresholds and the one-loop gaugino matching are kind B below.
 
 ## Open items, triaged (December 2026)
 Every "Open" note above was sorted into one of four kinds. Items closed by an existing Part now say so where they stand.
@@ -555,7 +573,9 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
 6. [x] f_a from the PQ charges in the main script (the sim's Part V2), retiring f_a = M_I there (Round 6, item 7).
    *Superseded: the SO(10) sim's Part V2 is the reference for PS+15's axion (at most 9e-7 of the dark matter); the
    main script keeps f_a = M_I as its stated baseline rather than duplicating V2.*
-7. [~] 3-3-1 as a complete hypothesis (Round 6, item 6): its own running, Landau pole, proton, neutrinos, dark matter.
+7. [x] 3-3-1 as a complete hypothesis (Round 6, item 6): its own running, Landau pole, proton, neutrinos, dark matter.
+   *Closed, negative: the running is done, and none of the three embeddings tried (minimal multiplets, trinification,
+   SU(6)) completes 3-3-1 without new content; a completion would be a new hypothesis (kind B).*
    *Running done (Part R): for beta = -1/sqrt3 and +1/sqrt3 no U(1)_X Landau pole below M_P at any 3-3-1 scale
    (+1/sqrt3 by a factor 1.3 at worst); beta = sqrt3 needs M < 3.6 TeV. The proton, neutrino and dark sectors need
    fields or discrete symmetries 3-3-1 does not contain: kind B (new content) and D (which symmetry), so it stays off
@@ -586,7 +606,7 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    number) the best point is 1.2e34 years at M_3 = 50 GeV: the constants move the lifetime by only 25%, so a factor 2
    remains. Negative but close; a weak triplet fermion at 50 GeV is also probably excluded by colliders (not checked).
    Heavy scalars and fermions at M_GUT add no constant at their own mass. Not yet in the sim.
-10. [~] Split supersymmetry (theory/split_susy.py, results/theory/split_susy.txt; two loops, gauge terms only, nothing
+10. [x] Split supersymmetry (theory/split_susy.py, results/theory/split_susy.txt; two loops, gauge terms only, nothing
    fitted): gauginos and Higgsinos at M_f, sfermions and the second Higgs doublet at M_S >= M_f, SU(5) vectors with their
    MS-bar constants. Unification holds on a one-parameter family (M_f = 100 GeV: M_S = 5.6e8, M_GUT = 3.7e16; 1 TeV:
    1.3e5, 2.4e16) and no solution exists for M_f above about 1.5 TeV. The proton passes everywhere (dimension six, tau_p
@@ -613,6 +633,10 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    derived, tools/review_split_susy_betas.py) the window closes almost at once: tan beta = 1.3 at 2.2 TeV and 3 TeV
    already needs cos^2(2 beta) < 0. The edge, lambda(M_S) = 0, is the resistance principle's point: a gluino at 2.46 TeV
    (Round 7, split/split_susy_resistance.py).*
+   *Closed (December 2026): the disappearing-track limits are checked in T17 (the pure-Higgsino limit, 210 GeV); the
+   Higgsino-mass shift from Sommerfeld and mixing is T17's +-10 % row; the wino is fixed by one gaugino mass at M_GUT
+   (Round 7, theory/split_gaugino_unification.py), which also settles the gaugino mixing and direct detection. Neutrino
+   masses and the axion need content SU(5) split SUSY does not have: kind B.*
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*
@@ -620,7 +644,9 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
 **B. Large extensions, each a new hypothesis rather than a missing piece.** A 120 or a 16_H in the Yukawa or B - L
 sector; several light doublets; non-abelian family symmetries (A4, S4, Delta(27)); two-step chains with SU(2)_R
 broken higher; two-loop GUT thresholds and the one-loop potential; leptogenesis with flavour effects and scatterings;
-the full potential's boundedness on every direction (A8).
+the full potential's boundedness on every direction (A8); the lambda^3 and two-loop Yukawa terms of PS+15's whole
+GUT-scalar potential (its quartics turn strong at the gravity scale at one and at two loops, so they refine where,
+not whether); the one-loop gaugino matching at M_GUT and M_S for split SUSY's gaugino prediction.
 
 **C. Moot for the survivor (they concern an excluded hypothesis or a piece PS+15 does not use).** The dimension-five
 debug items of minimal SUSY SU(5) (1b); the axion's string yield and lattice chi(T) (the axion is at most 9e-7 of the
@@ -628,7 +654,8 @@ dark matter in PS+15, Part V2); the exact colour-triplet Clebsches (the triplets
 M_GUT); the LR chain's leftovers (5a-5c: it fails the neutrinos by a factor >= 3600).
 
 **D. Not closable by computation: they need a principle the hypothesis does not contain.** What fixes the scalar
-quartics (the Higgs mass, lambda_3 and lambda_4 of the inert doublet, the heavy spectrum); how far a heavy mass may be
+quartics (the Higgs mass, lambda_3 and lambda_4 of the inert doublet, the heavy spectrum); the colour-triplet Higgs
+mass (split SUSY's M_HC = M_GUT; the wino is now fixed by one gaugino mass at M_GUT); how far a heavy mass may be
 tuned (the inverse sim's proton floor); the discrete gauge symmetry for PQ quality. Each is stated as an assumption or
 scanned as an unknown, and the predictions are given as bands or floors over it. The top-mass error behind the
 proton floor closes only with a better measurement of M_t.
