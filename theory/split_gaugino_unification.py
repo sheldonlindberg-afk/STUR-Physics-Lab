@@ -19,8 +19,22 @@ The ratio, from M_GUT down:
     the gaugino Yukawas (tan beta = 1: gu^2 + gd^2 = g^2) add g^2 M_2 / 16pi^2 to the wino's, 1/12 of its gauge term,
     carried as an error;
   * the one-loop pole masses M = M(M) [1 + 4 C2(G) alpha / 4 pi] (the gauge boson's self-energy in MS-bar).
-Left out, and stated: the one-loop matching of the gaugino masses at M_GUT and at M_S (the heavy vectors, the heavy
-Higgs-Higgsino loop, the DR-bar to MS-bar shift; each a few per mille to a per cent of the ratio), A_t's own running.
+  * the one-loop matching at M_S (computed): integrating out the scalars at Q = M_S, the DR-bar MSSM mass becomes the
+    MS-bar split mass M_i [1 + alpha_i / 4 pi (C2(G_i) - S_i / 2)] (Pierce, Bagger, Matchev and Zhang's gaugino
+    self-energies: +C2 the DR-bar to MS-bar shift of the gauge loop, -1/2 per unit Dynkin index S_i of the heavy scalars
+    from B1(0; 0, M_S) = -1/4 at Q = M_S; the quarks are massless there, so no chirality flip): 0 for the gluino
+    (C2 = 3, S = 6), -1.25 alpha_2 / 4 pi for the wino (2, 6 + 1/2 for the heavy Higgs doublet), -3.15 alpha_1 / 4 pi
+    for the bino (0, 6 + 3/10);
+  * the Higgsino-Higgs loop (computed): with the light Higgsino (mu) and Higgs h below M_S and the heavy H at M_S, the
+    chirality-flipping self-energy shifts the pole mass by Delta M_2 = alpha_2 / 4 pi mu sin 2beta Re[B0(M_2^2; mu, m_h)
+    - B0(M_2^2; mu, M_S)] (3/5 alpha_1 for the bino), which at zero momentum is Gherghetta, Giudice and Wells'
+    (hep-ph/9904378) alpha_2 / 4 pi mu sin 2beta m_A^2 / (m_A^2 - mu^2) ln(m_A^2 / mu^2); mu has the sign opposite
+    to the gauginos' (MU_SIGN, the sign direct detection leaves open, below);
+  * the one-loop matching at M_GUT (bounded): the heavy fields' B-terms break the same R-symmetry as the gaugino masses
+    and are taken |B| <= m_1/2; a heavy multiplet with B shifts M_i by -2 T_i B alpha_GUT / 4 pi (gauge messengers),
+    so ln(M_3 / M_2) moves by at most 2 alpha_GUT / 4 pi sum |T_3 - T_2| over the heavy multiplets with their own B
+    (the colour triplets 1, the 24's octet and triplet with one B 3 - 2 = 1, the X, Y vectors 3 - 2 = 1): GUT_DT = 3.
+Left out, and stated: A_t's own running; two-loop thresholds.
 
 The other principle, for comparison: anomaly mediation with no singlet in the hidden sector, M_i = b_i g_i^2 m_3/2 /
 16 pi^2 at M_S (the MSSM's b_i), then the same split running and pole masses.
@@ -42,6 +56,9 @@ WINO_GRID = (1, 2, 5, 10, 20, 50, 100, 200)    # M_W / M_Higgsino scanned for th
 C_TOP = (26 / 5, 6.0, 4.0)                     # the top Yukawa's coefficient in the MSSM's two-loop gaugino-mass terms
 STEP = 0.1                                     # e-folds per RK4 / Simpson step of the gaugino masses (smooth)
 YUK_FRACTION = 1 / 12                          # the gaugino Yukawas' share of the wino's gauge term at tan beta = 1
+MS_THRESHOLD = (0 - (6 + 3 / 10) / 2, 2 - (6 + 1 / 2) / 2, 3 - 6 / 2)   # C2 - S / 2 per gaugino at M_S (bino, wino, gluino)
+MU_SIGN = -1                                   # mu against the gauginos' sign: the sign LZ leaves open (computed below)
+GUT_DT = 3                                     # sum |T_3 - T_2| over the GUT's heavy multiplets with their own B-term
 
 
 def alphas(run, t):
@@ -76,6 +93,23 @@ def pole_w(run, m_w):
     return 1 + 8 * alphas(run, math.log(m_w))[1] / (4 * math.pi)
 
 
+def re_b0(p2, m1, m2):
+    """Re B0(p^2; m1, m2) - (its Q-dependence), the finite part with Q = 1: -int_0^1 ln|x m1^2 + (1-x) m2^2 - x(1-x) p^2| dx."""
+    from scipy.integrate import quad
+    f = lambda u: math.log(abs(u * m1 ** 2 + (1 - u) * m2 ** 2 - u * (1 - u) * p2) or 1e-300)
+    a, b, c = p2, m1 ** 2 - m2 ** 2 - p2, m2 ** 2                   # p2 u^2 + (m1^2 - m2^2 - p2) u + m2^2 = 0
+    pts = []
+    if a > 0 and b * b - 4 * a * c > 0:
+        rt = math.sqrt(b * b - 4 * a * c)
+        pts = sorted(u for u in ((-b - rt) / (2 * a), (-b + rt) / (2 * a)) if 0 < u < 1)
+    return -quad(f, 0, 1, points=pts or None, limit=400, epsabs=1e-12, epsrel=1e-10)[0]
+
+
+def higgsino_shift(alpha, m, mu, m_h, m_s, sin2b=1.0):
+    """The Higgsino-Higgs loop's pole-mass shift of a gaugino of mass m (coupling alpha, wino normalization)."""
+    return alpha / (4 * math.pi) * mu * sin2b * (re_b0(m * m, abs(mu), m_h) - re_b0(m * m, abs(mu), m_s))
+
+
 def gauge_exponent(run, i, c2, t_lo, t_hi):
     """int_{t_lo}^{t_hi} 6 C2 alpha_i / 4 pi dt (Simpson): M(t_lo) = M(t_hi) exp(this)."""
     if t_hi <= t_lo:
@@ -103,15 +137,29 @@ def predicted_ratio(x, m_dm, r, m_w, mode, y_top):
         top_rng, one_loop = [1.0], at_s
     e3 = gauge_exponent(run, 2, 3, math.log(r["M_g"]), t_s)
     e2 = gauge_exponent(run, 1, 2, math.log(m_w), t_s)
-    pole = (1 + 12 * alphas(run, math.log(r["M_g"]))[2] / (4 * math.pi)) / (1 + 8 * alphas(run, math.log(m_w))[1] / (4 * math.pi))
+    thr = [1 + a_s[i] / (4 * math.pi) * MS_THRESHOLD[i] for i in range(3)]          # DR-bar MSSM -> MS-bar split at M_S
+    at_s *= thr[2] / thr[1]
+    # the Higgsino-Higgs loop on the wino (relative to its running mass at M_W), at the wino's pole momentum
+    a_w = alphas(run, math.log(m_w))
+    m_h = S._comparison("m_h")[0]
+    mu = MU_SIGN * m_dm
+    m2_run = m_w / (1 + 8 * a_w[1] / (4 * math.pi))
+    hino_w = higgsino_shift(a_w[1], m2_run, mu, m_h, r["M_S"]) / m2_run
+    pole = (1 + 12 * alphas(run, math.log(r["M_g"]))[2] / (4 * math.pi)) / (1 + 8 * a_w[1] / (4 * math.pi) + hino_w)
+    m2_run = m_w / (1 + 8 * a_w[1] / (4 * math.pi) + hino_w)
     ratio = at_s * math.exp(e3 - e2) * pole
-    err = math.hypot(YUK_FRACTION * e2, max(abs(math.log(v)) for v in top_rng))    # in ln(ratio)
+    b_over_w = (ms[0] / ms[1] if mode == "universal" else abs(b1[0] * a_s[0] / (b1[1] * a_s[1]))) * thr[0] / thr[1]
+    m1_run = b_over_w * m2_run * math.exp(-e2)
+    hino_b = 3 / 5 * higgsino_shift(a_w[0], m1_run, mu, m_h, r["M_S"])
+    m1 = m1_run + hino_b
+    gut_ln = 2 * GUT_DT / (r["inv_alpha_GUT"] * 4 * math.pi)
+    err = math.sqrt((YUK_FRACTION * e2) ** 2 + max(abs(math.log(v)) for v in top_rng) ** 2 + gut_ln ** 2)   # in ln(ratio)
     return {"ratio": ratio, "at_MS": at_s, "one_loop_at_MS": one_loop, "e3": e3, "e2": e2, "pole": pole,
-            "err_ln": err, "top_ln": max(abs(math.log(v)) for v in top_rng), "yuk_ln": YUK_FRACTION * e2,
-            "bino_over_wino_MS": (ms[0] / ms[1] if mode == "universal" else abs(b1[0] * a_s[0] / (b1[1] * a_s[1]))),
+            "err_ln": err, "top_ln": max(abs(math.log(v)) for v in top_rng), "yuk_ln": YUK_FRACTION * e2, "gut_ln": gut_ln,
+            "thr_ln": math.log(thr[2] / thr[1]), "hino_w": hino_w,
+            "bino_over_wino_MS": b_over_w,
             # the bino does not run below M_S at one loop (no gauge charge); the wino's running mass at its own scale
-            "M1": (ms[0] / ms[1] if mode == "universal" else abs(b1[0] * a_s[0] / (b1[1] * a_s[1]))) * m_w / pole_w(run, m_w) * math.exp(-e2),
-            "M2_run": m_w / pole_w(run, m_w)}
+            "M1": m1, "hino_b": hino_b, "M2_run": m2_run}
 
 
 def lz_limit(m):
@@ -263,7 +311,9 @@ def report(o):
                  f" tau_p(e+ pi0) = {c['tau6']:.2e} yr (Super-K {o['lim6']:.1e}); the bino at {p['M1']:.3g} GeV"
                  f" ({p['bino_over_wino_MS']:.2f} M_2 at M_S), the Higgsino stays the lightest.")
         w.append(f"     error on the ratio (ln): gaugino Yukawas {p['yuk_ln']:.3f}, the top term with |A_t| <= m_1/2"
-                 f" {p['top_ln']:.3f}; with it (linearized, gap slope {s['slope']:.3f} per e-fold of M_W; crossing residual"
+                 f" {p['top_ln']:.3f}, the GUT B-terms {p['gut_ln']:.3f}; computed and included: the M_S matching"
+                 f" {p['thr_ln']:+.4f} in ln(ratio), the Higgsino-Higgs loop {p['hino_w']:+.4f} of the wino, {p['hino_b'] / p['M1']:+.4f} of"
+                 f" the bino; with it (linearized, gap slope {s['slope']:.3f} per e-fold of M_W; crossing residual"
                  f" {s['residual']:.0e}) M_W {_fmt(lo, 'M_W', '.3g')}-{_fmt(hi, 'M_W', '.3g')} GeV,"
                  f" M_g {_fmt(lo, 'M_g', '.3g')}-{_fmt(hi, 'M_g', '.3g')} GeV, tau_p {_fmt(hi, 'tau6', '.2e')}-{_fmt(lo, 'tau6', '.2e')} yr.")
     for d in o.get("dd", []):
@@ -283,6 +333,12 @@ def report(o):
         ("the curve's ratio M_g / M_W rises monotonically with the wino (one crossing at most per principle)",
          all(b["M_g"] / b["M_W"] > a["M_g"] / a["M_W"] for a, b in zip(rows, rows[1:]))),
     ]
+    # the Higgsino-Higgs loop at zero momentum is GGW's closed form
+    m_a, mu = 7.35e7, 1183.0
+    ggw = mu * m_a ** 2 / (m_a ** 2 - mu ** 2) * math.log(m_a ** 2 / mu ** 2)
+    ours = mu * (re_b0(1e-6, mu, 0.0) - re_b0(1e-6, mu, m_a))
+    checks.append((f"the Higgsino-Higgs loop at zero momentum reproduces Gherghetta-Giudice-Wells' form ({ours / ggw - 1:.1e})",
+                   abs(ours / ggw - 1) < 1e-6))
     for nm, ok in checks:
         w.append(f"  [{'PASS' if ok else 'FAIL'}] {nm}")
     w.append(f"  {sum(ok for _, ok in checks)}/{len(checks)} checks pass")

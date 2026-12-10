@@ -55,8 +55,10 @@ class Run:
         self.two = (np.array(two["K2"]), np.array(two["L2"]), np.array(two["P2"]))
         self.yr = YK.Running(invs, fields)
 
-    def __call__(self, c0, g2_of, t0, t1, steps, yuk, parts=(1, 1, 1)):
-        """First t - t0 at which max |c| passes each mark (nan: not before t1); yuk = (y10, f) at t0 or None."""
+    def __call__(self, c0, g2_of, t0, t1, steps, yuk, parts=(1, 1, 1), extra=None, record=None):
+        """First t - t0 at which max |c| passes each mark (nan: not before t1); yuk = (y10, f) at t0 or None.
+        extra(c): a further term of (16 pi^2)^2 beta_c (e.g. lambda^3); record: levels of max |c| at whose first
+        passing the first draw's c and t - t0 are kept (returned after the crossings)."""
         c16 = 16 * math.pi ** 2
         n = int(math.ceil((t1 - t0) * steps))
         h = (t1 - t0) / n
@@ -74,8 +76,11 @@ class Run:
                 ly, bx = self.yr.quartic_terms(y, f)
                 out = out + ly * c - bx
             out = out + (gg ** 3 * k2 + gg ** 2 * c @ l2.T + gg * quad @ p2.T) / c16
+            if extra is not None:
+                out = out + extra(c) / c16
             return out / c16
         c = np.array(c0, dtype=float)
+        snaps = {}
         cross = np.full((len(MARKS), len(c)), np.nan)
         alive = np.ones(len(c), dtype=bool)
         t = t0
@@ -92,6 +97,9 @@ class Run:
                 lo, hi = np.log(np.maximum(prev[new], 1e-300)), np.log(big[new])
                 frac = np.where(np.isfinite(hi) & (hi > lo), (math.log(x) - lo) / np.where(hi > lo, hi - lo, 1.0), 1.0)
                 cross[m][new] = t - t0 - h * (1 - np.clip(frac, 0.0, 1.0))
+            for x in (record or ()):
+                if x not in snaps and big[0] > x and np.isfinite(big[0]):
+                    snaps[x] = (c[0].copy(), t - t0)
             prev = np.where(alive, big, prev)
             alive &= big <= LOOSE
             c[~alive] = 0.0
@@ -104,7 +112,7 @@ class Run:
             c = c + h / 6 * (k1 + 2 * k2_ + 2 * k3 + k4_)
             c[~alive] = 0.0
             t = t0 + (i + 1) * h
-        return cross
+        return (cross, snaps) if record else cross
 
 
 def main():
