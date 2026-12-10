@@ -40,7 +40,7 @@ _spec.loader.exec_module(S)
 
 WINO_GRID = (1, 2, 5, 10, 20, 50, 100, 200)    # M_W / M_Higgsino scanned for the crossing (S3's first six)
 C_TOP = (26 / 5, 6.0, 4.0)                     # the top Yukawa's coefficient in the MSSM's two-loop gaugino-mass terms
-STEP = 0.02                                    # e-folds per RK4 step of the gaugino masses
+STEP = 0.1                                     # e-folds per RK4 / Simpson step of the gaugino masses (smooth)
 YUK_FRACTION = 1 / 12                          # the gaugino Yukawas' share of the wino's gauge term at tan beta = 1
 
 
@@ -143,50 +143,50 @@ def main():
     return out
 
 
-def solve(curve, x, m_dm, mode, la, lb, fa, fb, tol=1e-3):
-    """Bisection in ln M_W on gap = ln(M_g / M_W) - ln(predicted ratio); then the crossing's band from err_ln."""
-    def gap(lw, shift=0.0):
+def solve(curve, x, m_dm, mode, la, lb, fa, fb, tol=2e-3):
+    """The crossing in ln M_W: Illinois (regula falsi) on gap = ln(M_g / M_W) - ln(predicted ratio), from the grid's
+    bracket. The error band is linearized: the ratio's error err_ln over the gap's slope at the crossing, M_g and tau_p
+    moved along the curve by their own slopes there."""
+    def gap(lw):
         r = curve(math.exp(lw))
         if not r:
             return math.nan, None
         p = predicted_ratio(x, m_dm, r, r["M_W"], mode, r["y_top"])
-        return math.log(r["M_g"] / r["M_W"]) - math.log(p["ratio"]) - shift, dict(r, pred=p)
-
-    def bisect(a, b, f_a, shift):
-        r_best = None
-        while b - a > tol:
-            m = (a + b) / 2
-            f_m, r_m = gap(m, shift)
-            if not math.isfinite(f_m):
-                return None
-            r_best = r_m
-            if (f_m > 0) == (f_a > 0):
-                a, f_a = m, f_m
-            else:
-                b = m
-        return r_best
-    cen = bisect(la, lb, fa, 0.0)
-    if not cen:
-        return None
+        return math.log(r["M_g"] / r["M_W"]) - math.log(p["ratio"]), dict(r, pred=p)
+    a, b, f_a, f_b, side, best = la, lb, fa, fb, 0, None
+    for _ in range(12):
+        c = (a * f_b - b * f_a) / (f_b - f_a)
+        f_c, r_c = gap(c)
+        if not math.isfinite(f_c):
+            return None
+        best = (c, f_c, r_c)
+        if abs(f_c) < tol:
+            break
+        if (f_c > 0) == (f_b > 0):
+            b, f_b = c, f_c
+            if side == -1:
+                f_a /= 2
+            side = -1
+        else:
+            a, f_a = c, f_c
+            if side == 1:
+                f_b /= 2
+            side = 1
+    c, f_c, cen = best
+    # slopes along the curve from the crossing and the nearer bracket end
+    near = a if abs(a - c) > 1e-9 and (abs(a - c) < abs(b - c) or abs(b - c) < 1e-9) else b
+    f_n, r_n = gap(near)
+    d = near - c
+    slope = (f_n - f_c) / d
+    dg = (math.log(r_n["M_g"]) - math.log(cen["M_g"])) / d
+    dt = (math.log(r_n["tau6"]) - math.log(cen["tau6"])) / d
     e = cen["pred"]["err_ln"]
     band = []
     for sgn in (1, -1):
-        # the crossing with the ratio moved by +-err: search outward from the central wino on a widening bracket
-        lc = math.log(cen["M_W"])
-        f_c, _ = gap(lc, sgn * e)
-        step, found = 0.5, None
-        for _ in range(8):
-            for lo, hi in ((lc - step, lc), (lc, lc + step)):
-                f_lo, _ = gap(lo, sgn * e)
-                f_hi, _ = gap(hi, sgn * e)
-                if math.isfinite(f_lo) and math.isfinite(f_hi) and f_lo * f_hi <= 0:
-                    found = bisect(lo, hi, f_lo, sgn * e)
-                    break
-            if found:
-                break
-            step *= 2
-        band.append(found)
-    return {"central": cen, "band": band}
+        dl = sgn * e / slope
+        band.append({"M_W": cen["M_W"] * math.exp(dl), "M_g": cen["M_g"] * math.exp(dg * dl), "tau6": cen["tau6"] * math.exp(dt * dl)})
+    band.sort(key=lambda r_: r_["M_W"])
+    return {"central": cen, "band": band, "slope": slope, "residual": f_c}
 
 
 def _fmt(r, key, f):
@@ -207,14 +207,15 @@ def report(o):
         if not s:
             w.append(f"  {nm}: no crossing on the scanned wino range ({o['rows'][0]['M_W']:.3g}-{o['rows'][-1]['M_W']:.3g} GeV).")
             continue
-        c, (hi, lo) = s["central"], s["band"]
+        c, (lo, hi) = s["central"], s["band"]
         p = c["pred"]
         w.append(f"  {nm}: the curves cross at M_W = {c['M_W']:.3g} GeV, M_g = {c['M_g']:.3g} GeV (ratio {c['M_g'] / c['M_W']:.3f}),"
                  f" M_S = {c['M_S']:.3g} GeV, M_GUT = {c['M_GUT']:.3g} GeV, 1/alpha_GUT = {c['inv_alpha_GUT']:.2f},"
                  f" tau_p(e+ pi0) = {c['tau6']:.2e} yr (Super-K {o['lim6']:.1e}); the bino at {p['bino_over_wino_MS']:.2f} M_W"
                  f" (M_S), the Higgsino stays the lightest.")
         w.append(f"     error on the ratio (ln): gaugino Yukawas {p['yuk_ln']:.3f}, the top term with |A_t| <= m_1/2"
-                 f" {p['top_ln']:.3f}; the crossing moves to M_W {_fmt(lo, 'M_W', '.3g')}-{_fmt(hi, 'M_W', '.3g')} GeV,"
+                 f" {p['top_ln']:.3f}; with it (linearized, gap slope {s['slope']:.3f} per e-fold of M_W; crossing residual"
+                 f" {s['residual']:.0e}) M_W {_fmt(lo, 'M_W', '.3g')}-{_fmt(hi, 'M_W', '.3g')} GeV,"
                  f" M_g {_fmt(lo, 'M_g', '.3g')}-{_fmt(hi, 'M_g', '.3g')} GeV, tau_p {_fmt(hi, 'tau6', '.2e')}-{_fmt(lo, 'tau6', '.2e')} yr.")
     w.append("")
     rows = o["rows"]
