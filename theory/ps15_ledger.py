@@ -43,6 +43,7 @@ SOURCES = {
     "full": ("results", "theory", "ps15_full_planck.txt"),
     "corner": ("results", "theory", "ps15_planck_corner.txt"),
     "two_loop": ("results", "theory", "ps15_planck_two_loop.txt"),
+    "reduced": ("results", "theory", "ps15_reduced_planck.txt"),
 }
 
 _N = r"[-+]?[0-9.]+(?:e[-+]?[0-9]+)?"
@@ -204,6 +205,14 @@ def ledger():
                 two_note = (f"; at two loops (gauge and gauge-scalar terms) {n_two} of these draws reach M_P: the quartics"
                             f" turn strong (|c| = 1) at {s_two[1]} GeV whatever their values at M_GUT, so the Planck"
                             " selection behind this band holds at one loop only")
+                rp = flat("reduced")
+                if rp:
+                    h1 = grab(rp, r"one loop: \d+ viable from \d+ quartic sets, .*?; (\d+) above Super-K")
+                    h2 = grab(rp, r"two loops: (\d+) viable")
+                    two_note += (f"; with the reduced Planck mass as cutoff, {h1} points above Super-K at one loop and"
+                                 f" {h2} viable at two")
+                else:
+                    missing.append("reduced")
             else:
                 two_note = "; assumes one loop"
                 missing.append("two_loop")

@@ -1,0 +1,18 @@
+==============================================================================
+PS+15's GUT SCALARS TO THE REDUCED PLANCK MASS: ONE LOOP AGAINST TWO
+==============================================================================
+  Cutoff M_P / sqrt(8 pi) = 2.44e+18 GeV (5.09 e-folds above M_GUT 1.51e+16); g there 0.589 at one loop, 0.646 at two. 6000 draws per shell, the bounded-below ones run up; up to 100 survivors per shell and order meet 40 cubic draws in the quartics' shell (the same cubics for a set whichever order it survives).
+     shell  bounded  reach the cutoff: one loop, two loops, both    viable (above Super-K): one loop, two loops
+     0.002      214                    214          4      4                158 (   1)         0 (   0)
+     0.004      221                    221          0      0                 86 (  17)         0 (   0)
+     0.007      235                    212          0      0                 25 (   2)         0 (   0)
+      0.01      214                     93          0      0                  9 (   3)         0 (   0)
+     0.015      255                     16          0      0                  0 (   0)         0 (   0)
+      0.02      245                      0          0      0                  0 (   0)         0 (   0)
+  one loop: 278 viable from 12 quartic sets, tau_p (1/6, 1/2, 5/6) 1.42e+31, 1.84e+33, 1.33e+34 yr; 23 above Super-K (6 sets): tau_p 3.42e+34, 8.75e+34, 3.29e+35 yr, M_I 1.37e+11, 3.00e+11, 5.24e+11 GeV, R's M_t 172.17, 172.28, 172.47 GeV, 20 with eta > 0.
+  two loops: 0 viable from 0 quartic sets, tau_p (1/6, 1/2, 5/6) nan, nan, nan yr; 0 above Super-K (0 sets).
+
+  [PASS] with the two-loop terms off the two-loop integrator reproduces the one-loop run to the cutoff (0e+00)
+  [PASS] the two-loop running converges in the step (4 survivors: largest change at the cutoff 6e-05, 0 change fate)
+  2/2 checks pass
+Elapsed: 4507.6 s

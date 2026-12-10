@@ -84,7 +84,7 @@ BANDS
       spread: 62 of 1124 viable points (12 quartic sets) at the Planck window's edge (|c| 2-4e-3 at M_GUT), a positive 210 cubic of the quartics' size; there M_I 2.50e+11-6.08e+11 GeV and R's M_t 172.15-172.33 GeV
       fixed by: the 29 quartics' exact one-loop betas with the Yukawas; the cubics drawn in the quartics' shell
       tested by: Super-Kamiokande now; Hyper-Kamiokande (p -> e+ pi0) (reach about 7.8e+34: Hyper-Kamiokande, 10 years, 90 % CL (design report, 2018))
-      note: the bulk of the window is excluded (15 of 1230 viable in the log-prior sample, none above Super-K); assumes no threshold below M_P; at two loops (gauge and gauge-scalar terms) 0 of these draws reach M_P: the quartics turn strong (|c| = 1) at 2.1e+18 GeV whatever their values at M_GUT, so the Planck selection behind this band holds at one loop only
+      note: the bulk of the window is excluded (15 of 1230 viable in the log-prior sample, none above Super-K); assumes no threshold below M_P; at two loops (gauge and gauge-scalar terms) 0 of these draws reach M_P: the quartics turn strong (|c| = 1) at 2.1e+18 GeV whatever their values at M_GUT, so the Planck selection behind this band holds at one loop only; with the reduced Planck mass as cutoff, 23 points above Super-K at one loop and 0 viable at two
 
   17 entries: 8 fixed by the hypothesis and the measured inputs (predictions, bounds, exclusions), 9 bands that the free couplings fill.
   [PASS] every entry was read from an expected output

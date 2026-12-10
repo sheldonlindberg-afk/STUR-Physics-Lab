@@ -280,7 +280,8 @@ def test_new_theory_outputs_pass_their_checks():
     for name in ("ps15_top_mass", "ps15_threshold_selection", "ps15_mpp", "ps15_ledger", "ps15_vacuum_spectrum",
                  "ps15_planck_running", "ps15_one_loop_masses",
                  "ps15_portal_loops", "so10_full_beta", "ps15_full_planck", "ps15_planck_corner",
-                 "so10_full_beta2", "ps15_planck_two_loop"):
+                 "so10_full_beta2", "ps15_planck_two_loop",
+                 "ps15_strong_scale", "ps15_reduced_planck"):
         text = _read(os.path.join(ROOT, "results", "theory", f"{name}.txt"))
         m = re.search(r"(\d+)/(\d+) checks pass", text)
         assert m and m.group(1) == m.group(2) and "[FAIL]" not in text, name
@@ -334,6 +335,25 @@ def test_roadmap_quotes_the_two_loop_potential():
     short = lambda x: x.replace("e+", "e")  # noqa: E731
     assert f"passes 0.3 at {short(one)} GeV" in road and f"passes 1 at {short(two[1])} GeV" in road
     assert f"({short(nop2)} without them)" in road
+
+
+def test_roadmap_quotes_the_strong_scale_and_reduced_planck():
+    """Where the GUT scalars turn strong, and the reduced-Planck cutoff at one and two loops: the ROADMAP's numbers."""
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    st = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_strong_scale.txt")))
+    one = re.search(r" one loop ([0-9.e+]+) ([0-9.e+]+) ([0-9.e+]+) ", st).groups()
+    two = re.search(r" two loops ([0-9.e+]+) ([0-9.e+]+) ([0-9.e+]+) ", st).groups()
+    short = lambda x: x.replace("e+", "e")  # noqa: E731
+    assert f"|c| = 1 at {short(one[1])} GeV at one loop and {short(two[1])} GeV at two" in road
+    assert f"the pole itself at {short(one[2])} and {short(two[2])}" in road
+    rp = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_reduced_planck.txt")))
+    n1, h1, t = re.search(r"one loop: (\d+) viable .*?; (\d+) above Super-K \(\d+ sets\): tau_p ([0-9.e+]+, [0-9.e+]+, [0-9.e+]+) yr", rp).groups()
+    assert f"{h1} of {n1} viable points above Super-K" in road
+    assert "tau_p " + " / ".join(short(x) for x in t.split(", ")) + " yr" in road
+    assert re.search(r"two loops: 0 viable", rp)
+    rows = re.findall(r" (0\.0\d+) (\d+) (\d+) (\d+) (\d+) ", rp)
+    assert f"{rows[0][3]} of the {rows[0][1]} bounded draws at |c| <= 2e-3 reach" in road
+    assert all(r[3] == "0" for r in rows[1:])
 
 
 def test_ledger_reproduces_from_the_expected_outputs():

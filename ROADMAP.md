@@ -501,6 +501,19 @@ Still open, in order:
       loop: reaching M_P cannot select the quartics, and the corner's proton band rests on a pole placed within a
       few per cent of ln M_P that the two-loop terms move by O(1). Left out: the lambda^3 and the two-loop Yukawa
       terms (near the pole the lambda^3 terms are not small), two-loop matching at M_GUT.
+- [x] What sets the strong-coupling scale, and the reduced Planck mass as cutoff (theory/ps15_strong_scale.py,
+      theory/ps15_reduced_planck.py): from c = 0 at M_GUT the quartics pass |c| = 1 at 1.3e19 GeV at one loop and
+      2.3e18 GeV at two, the pole itself at 1.6e19 and 2.6e18; the Yukawas at the top's value, the scalar 16 and the
+      step move it by under 10 % (only Yukawas at their own Planck bounds drag it to 2e17), so the loop order is what
+      moves it, through the quartics' g^4 c and g^2 c^2 terms and the coupling's b2 together. With the cutoff at the
+      reduced Planck mass M_P / sqrt(8 pi) = 2.44e18 GeV instead of M_P, one loop finds the corner again: 23 of 278
+      viable points above Super-K, tau_p 3.42e34 / 8.75e34 / 3.29e35 yr, M_I 1.37e11-5.24e11 GeV, R's M_t
+      172.17-172.47 GeV, close to the M_P cutoff's band. At two loops 4 of the 214 bounded draws at |c| <= 2e-3 reach
+      the cutoff and none at larger |c|, and none of the 4 gives the vacuum: the pole of every bounded potential sits
+      at the reduced Planck mass. So the corner does not depend on which Planck mass is the cutoff, but it does depend
+      on the loop order. The GUT scalars turn strong at the gravity scale itself (between M_P,red and M_P, by loop
+      order), and perturbation theory cannot say whether they stay weak up to it. Planck consistency does not
+      select the quartics, and the proton prediction stays T15h's band (median 6.8e34 yr, 1/6-5/6 1.4e33-1.6e36).
 - [x] T15h's colour triplets with the complex 10 (sims/so10_flavour.py, built into the unified and inverse sims):
       the 10's (6,1,1) and the 126's mix through H S phi into two complex 6's at the mixed eigenvalues (was three
       real 6's). T15h's band: tau_p 1.4e33, 6.8e34, 1.6e36 yr (1/6, 1/2, 5/6), 62 % above Super-K. production_v2_2.py
