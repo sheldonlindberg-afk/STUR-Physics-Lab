@@ -1,0 +1,239 @@
+"""A principle for the wino mass in split supersymmetry: one gaugino mass at M_GUT, as one gauge coupling.
+
+split/split_susy_resistance.py (Part T17) fixes, with nothing fitted, tan(beta) = 1, the Higgsino dark matter at
+1183 GeV and, for each wino mass M_W, the gluino mass M_g where unification's M_S equals R's (lambda(M_S) = 0). The
+wino is free: it spreads the gluino over 2.46-189.5 TeV (S3, the proton bounding it from above). Here the wino is tied
+to the gluino by the GUT's own symmetry. If supersymmetry is broken by a spurion that is an SU(5) singlet, the three
+gaugino masses are one mass m_1/2 at M_GUT, as the three gauge couplings are one coupling; split supersymmetry keeps
+the gauginos light by an R-symmetry that also keeps the A-terms of their size. No new number enters: the ratio
+M_g / M_W at the two masses is then a calculation, and it must equal the ratio on T17's curve. Where they cross, the
+wino, the gluino, M_S, M_GUT and the proton lifetime are each one number.
+
+The ratio, from M_GUT down:
+  * M_GUT to M_S (the MSSM): the two-loop gaugino-mass equations with their gauge terms (Martin and Vaughn),
+    dM_i/dt = 2 g_i^2 / 16pi^2 [b_i M_i + (1/16pi^2) sum_j b_ij g_j^2 (M_i + M_j)], with the MSSM's b_i, b_ij from the
+    sim's mssm_b() and its two-loop alpha_i; their top-Yukawa term 2 g_i^2 / (16pi^2)^2 c_i y_t^2 (A_t - M_i),
+    c = (26/5, 6, 4), is bounded with y_t at its largest MSSM value between M_S and M_GUT and |A_t| <= m_1/2;
+  * M_S down to each gaugino's own mass (split SUSY, the scalars gone): the gauge term of a fermion's mass,
+    dM/dt = -6 C2(G) g^2 M / 16 pi^2 (18 g_3^2 for the gluino, 12 g_2^2 for the wino), on the sim's two-loop alpha_i;
+    the gaugino Yukawas (tan beta = 1: gu^2 + gd^2 = g^2) add g^2 M_2 / 16pi^2 to the wino's, 1/12 of its gauge term,
+    carried as an error;
+  * the one-loop pole masses M = M(M) [1 + 4 C2(G) alpha / 4 pi] (the gauge boson's self-energy in MS-bar).
+Left out, and stated: the one-loop matching of the gaugino masses at M_GUT and at M_S (the heavy vectors, the heavy
+Higgs-Higgsino loop, the DR-bar to MS-bar shift; each a few per mille to a per cent of the ratio), A_t's own running.
+
+The other principle, for comparison: anomaly mediation with no singlet in the hidden sector, M_i = b_i g_i^2 m_3/2 /
+16 pi^2 at M_S (the MSSM's b_i), then the same split running and pole masses.
+"""
+import importlib.util
+import math
+import os
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..")
+_spec = importlib.util.spec_from_file_location("split_sim", os.path.join(ROOT, "split", "split_susy_resistance.py"))
+S = importlib.util.module_from_spec(_spec)
+sys.modules["split_sim"] = S
+_spec.loader.exec_module(S)
+
+WINO_GRID = (1, 2, 5, 10, 20, 50, 100, 200)    # M_W / M_Higgsino scanned for the crossing (S3's first six)
+C_TOP = (26 / 5, 6.0, 4.0)                     # the top Yukawa's coefficient in the MSSM's two-loop gaugino-mass terms
+STEP = 0.02                                    # e-folds per RK4 step of the gaugino masses
+YUK_FRACTION = 1 / 12                          # the gaugino Yukawas' share of the wino's gauge term at tan beta = 1
+
+
+def alphas(run, t):
+    v = run(t)
+    return [1 / v[0], 1 / v[1], 1 / v[2]]
+
+
+def mssm_masses(run, t_s, t_gut, b1, b2, a_top=0.0, y_top=0.0):
+    """M_i(M_S) for M_i = 1 at M_GUT (the MSSM's two-loop gauge terms; the top term with A_t = a_top m_1/2)."""
+    k = 16 * math.pi ** 2
+    n = max(1, math.ceil((t_gut - t_s) / STEP))
+    h = (t_s - t_gut) / n
+    m = [1.0, 1.0, 1.0]
+    t = t_gut
+
+    def rhs(t_, m_):
+        g2 = [4 * math.pi * a for a in alphas(run, t_)]
+        return [2 * g2[i] / k * (b1[i] * m_[i] + sum(b2[i][j] * g2[j] * (m_[i] + m_[j]) for j in range(3)) / k
+                                 + C_TOP[i] * y_top ** 2 * (a_top - m_[i]) / k) for i in range(3)]
+    for _ in range(n):
+        k1 = rhs(t, m)
+        k2 = rhs(t + h / 2, [a + h / 2 * b for a, b in zip(m, k1)])
+        k3 = rhs(t + h / 2, [a + h / 2 * b for a, b in zip(m, k2)])
+        k4 = rhs(t + h, [a + h * b for a, b in zip(m, k3)])
+        m = [a + h / 6 * (p + 2 * q + 2 * r + s) for a, p, q, r, s in zip(m, k1, k2, k3, k4)]
+        t += h
+    return m
+
+
+def gauge_exponent(run, i, c2, t_lo, t_hi):
+    """int_{t_lo}^{t_hi} 6 C2 alpha_i / 4 pi dt (Simpson): M(t_lo) = M(t_hi) exp(this)."""
+    if t_hi <= t_lo:
+        return 0.0
+    n = 2 * max(4, math.ceil((t_hi - t_lo) / (4 * STEP)))
+    h = (t_hi - t_lo) / n
+    f = [6 * c2 * alphas(run, t_lo + j * h)[i] / (4 * math.pi) for j in range(n + 1)]
+    return h / 3 * (f[0] + f[-1] + 4 * sum(f[1:-1:2]) + 2 * sum(f[2:-1:2]))
+
+
+def predicted_ratio(x, m_dm, r, m_w, mode, y_top):
+    """M_g / M_W (pole masses) that the principle gives at T17's solution r for this wino, and its error pieces."""
+    run = S._split_run(x, m_dm, r["M_g"], r["M_S"], m_w)
+    t_s, t_gut = math.log(r["M_S"]), math.log(r["M_GUT"])
+    b1, b2 = ([float(v) for v in S.mssm_b()[0]], [[float(v) for v in row] for row in S.mssm_b()[1]])
+    a_s = alphas(run, t_s)
+    if mode == "universal":
+        ms = mssm_masses(run, t_s, t_gut, b1, b2)
+        top = [mssm_masses(run, t_s, t_gut, b1, b2, a_top=a, y_top=y_top) for a in (-1.0, 0.0, 1.0)]
+        at_s = ms[2] / ms[1]
+        top_rng = [tp[2] / tp[1] / at_s for tp in top]
+        one_loop = a_s[2] / a_s[1]
+    else:
+        at_s = abs(b1[2] * a_s[2] / (b1[1] * a_s[1]))
+        top_rng, one_loop = [1.0], at_s
+    e3 = gauge_exponent(run, 2, 3, math.log(r["M_g"]), t_s)
+    e2 = gauge_exponent(run, 1, 2, math.log(m_w), t_s)
+    pole = (1 + 12 * alphas(run, math.log(r["M_g"]))[2] / (4 * math.pi)) / (1 + 8 * alphas(run, math.log(m_w))[1] / (4 * math.pi))
+    ratio = at_s * math.exp(e3 - e2) * pole
+    err = math.hypot(YUK_FRACTION * e2, max(abs(math.log(v)) for v in top_rng))    # in ln(ratio)
+    return {"ratio": ratio, "at_MS": at_s, "one_loop_at_MS": one_loop, "e3": e3, "e2": e2, "pole": pole,
+            "err_ln": err, "top_ln": max(abs(math.log(v)) for v in top_rng), "yuk_ln": YUK_FRACTION * e2,
+            "bino_over_wino_MS": (ms[0] / ms[1] if mode == "universal" else abs(b1[0] * a_s[0] / (b1[1] * a_s[1])))}
+
+
+def main():
+    t0 = time.perf_counter()
+    x = S._float_inputs()
+    low = S.split_low_state()
+    m_dm = S.split_dm()["M_GeV"]
+    lim_g = S._comparison("m_gluino_lhc_GeV")[0]
+    lim6 = S._comparison("tau_p_e_pi0")[0]
+    a_l = S.proton_long_distance(S.FlavourRunner(x, int(S.num("rg_steps_per_efold"))), x)
+
+    def curve(m_w):
+        r = S.split_r_gluino(x, low, m_dm, m_w, 1.0, lim_g / 2, 10 ** 7)
+        if not r:
+            return None
+        y = S.split_state_ms(low, {"higgsino": m_dm, "wino": m_w, "gluino": r["M_g"]}, r["M_S"], 1)
+        y_top = S.mssm_top_max(y, r["M_S"], r["M_GUT"])
+        return dict(r, M_W=m_w, y_top=y_top, tau6=S.proton_lifetime(x, r["M_GUT"], 1 / r["inv_alpha_GUT"], r["M_S"], a_l))
+
+    grid = [m_dm * f for f in WINO_GRID]
+    rows = S._parallel_map(lambda i: curve(grid[i]), len(grid))
+    out = {"M_DM": m_dm, "lim_g": lim_g, "lim6": lim6, "rows": [], "solutions": {}}
+    for r in rows:
+        if r:
+            pr = {m: predicted_ratio(x, m_dm, r, r["M_W"], m, r["y_top"]) for m in ("universal", "anomaly")}
+            out["rows"].append(dict(r, pred=pr))
+    for mode in ("universal", "anomaly"):
+        pts = [(math.log(r["M_W"]), math.log(r["M_g"] / r["M_W"]) - math.log(r["pred"][mode]["ratio"]), r)
+               for r in out["rows"]]
+        sol = None
+        for (la, fa, ra), (lb, fb, rb) in zip(pts, pts[1:]):
+            if fa * fb <= 0:
+                sol = solve(curve, x, m_dm, mode, la, lb, fa, fb)
+                break
+        out["solutions"][mode] = sol
+    out["elapsed"] = time.perf_counter() - t0
+    return out
+
+
+def solve(curve, x, m_dm, mode, la, lb, fa, fb, tol=1e-3):
+    """Bisection in ln M_W on gap = ln(M_g / M_W) - ln(predicted ratio); then the crossing's band from err_ln."""
+    def gap(lw, shift=0.0):
+        r = curve(math.exp(lw))
+        if not r:
+            return math.nan, None
+        p = predicted_ratio(x, m_dm, r, r["M_W"], mode, r["y_top"])
+        return math.log(r["M_g"] / r["M_W"]) - math.log(p["ratio"]) - shift, dict(r, pred=p)
+
+    def bisect(a, b, f_a, shift):
+        r_best = None
+        while b - a > tol:
+            m = (a + b) / 2
+            f_m, r_m = gap(m, shift)
+            if not math.isfinite(f_m):
+                return None
+            r_best = r_m
+            if (f_m > 0) == (f_a > 0):
+                a, f_a = m, f_m
+            else:
+                b = m
+        return r_best
+    cen = bisect(la, lb, fa, 0.0)
+    if not cen:
+        return None
+    e = cen["pred"]["err_ln"]
+    band = []
+    for sgn in (1, -1):
+        # the crossing with the ratio moved by +-err: search outward from the central wino on a widening bracket
+        lc = math.log(cen["M_W"])
+        f_c, _ = gap(lc, sgn * e)
+        step, found = 0.5, None
+        for _ in range(8):
+            for lo, hi in ((lc - step, lc), (lc, lc + step)):
+                f_lo, _ = gap(lo, sgn * e)
+                f_hi, _ = gap(hi, sgn * e)
+                if math.isfinite(f_lo) and math.isfinite(f_hi) and f_lo * f_hi <= 0:
+                    found = bisect(lo, hi, f_lo, sgn * e)
+                    break
+            if found:
+                break
+            step *= 2
+        band.append(found)
+    return {"central": cen, "band": band}
+
+
+def _fmt(r, key, f):
+    return format(r[key], f) if r and key in r else "-"
+
+
+def report(o):
+    w = ["=" * 78, "A PRINCIPLE FOR THE WINO: ONE GAUGINO MASS AT M_GUT (split SUSY, T17's R curve)", "=" * 78]
+    w.append(f"  Higgsino dark matter {o['M_DM']:.0f} GeV, tan(beta) = 1, M_HC = M_GUT (T17). Along R's curve, and the ratio"
+             " M_g / M_W (pole masses) each principle gives there:")
+    w.append("     M_W (GeV)  M_g (GeV)   M_S (GeV)   M_GUT (GeV)  d6 tau (yr)  M_g/M_W  universal [at M_S]  anomaly")
+    for r in o["rows"]:
+        u, a = r["pred"]["universal"], r["pred"]["anomaly"]
+        w.append(f"     {r['M_W']:9.3g} {r['M_g']:10.3g} {r['M_S']:11.3g} {r['M_GUT']:12.3g} {r['tau6']:11.2e}"
+                 f"  {r['M_g'] / r['M_W']:7.3f}  {u['ratio']:7.3f} [{u['at_MS']:.3f}]  {a['ratio']:7.3f}")
+    for mode, nm in (("universal", "One gaugino mass at M_GUT"), ("anomaly", "Anomaly mediation")):
+        s = o["solutions"][mode]
+        if not s:
+            w.append(f"  {nm}: no crossing on the scanned wino range ({o['rows'][0]['M_W']:.3g}-{o['rows'][-1]['M_W']:.3g} GeV).")
+            continue
+        c, (hi, lo) = s["central"], s["band"]
+        p = c["pred"]
+        w.append(f"  {nm}: the curves cross at M_W = {c['M_W']:.3g} GeV, M_g = {c['M_g']:.3g} GeV (ratio {c['M_g'] / c['M_W']:.3f}),"
+                 f" M_S = {c['M_S']:.3g} GeV, M_GUT = {c['M_GUT']:.3g} GeV, 1/alpha_GUT = {c['inv_alpha_GUT']:.2f},"
+                 f" tau_p(e+ pi0) = {c['tau6']:.2e} yr (Super-K {o['lim6']:.1e}); the bino at {p['bino_over_wino_MS']:.2f} M_W"
+                 f" (M_S), the Higgsino stays the lightest.")
+        w.append(f"     error on the ratio (ln): gaugino Yukawas {p['yuk_ln']:.3f}, the top term with |A_t| <= m_1/2"
+                 f" {p['top_ln']:.3f}; the crossing moves to M_W {_fmt(lo, 'M_W', '.3g')}-{_fmt(hi, 'M_W', '.3g')} GeV,"
+                 f" M_g {_fmt(lo, 'M_g', '.3g')}-{_fmt(hi, 'M_g', '.3g')} GeV, tau_p {_fmt(hi, 'tau6', '.2e')}-{_fmt(lo, 'tau6', '.2e')} yr.")
+    w.append("")
+    rows = o["rows"]
+    first = rows[0]
+    checks = [
+        (f"T17's central point is reproduced (wino at the Higgsino mass: M_g {first['M_g']:.1f} GeV, the sim's S1 2459.7-2460.0)",
+         abs(first["M_g"] - 2460.0) < 5),
+        ("the two-loop MSSM gaugino masses reduce to M_i / alpha_i fixed at one loop within the two-loop size"
+         f" ({max(abs(r['pred']['universal']['at_MS'] / r['pred']['universal']['one_loop_at_MS'] - 1) for r in rows):.3f})",
+         all(abs(r["pred"]["universal"]["at_MS"] / r["pred"]["universal"]["one_loop_at_MS"] - 1) < 0.1 for r in rows)),
+        ("the curve's ratio M_g / M_W rises monotonically with the wino (one crossing at most per principle)",
+         all(b["M_g"] / b["M_W"] > a["M_g"] / a["M_W"] for a, b in zip(rows, rows[1:]))),
+    ]
+    for nm, ok in checks:
+        w.append(f"  [{'PASS' if ok else 'FAIL'}] {nm}")
+    w.append(f"  {sum(ok for _, ok in checks)}/{len(checks)} checks pass")
+    w.append(f"Elapsed: {o['elapsed']:.1f} s")
+    return "\n".join(w)
+
+
+if __name__ == "__main__":
+    print(report(main()))
