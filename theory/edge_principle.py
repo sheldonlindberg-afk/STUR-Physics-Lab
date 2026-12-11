@@ -125,7 +125,7 @@ def main():
     w = lines.append
     planck = P.planck_units()
     crit = P.sm_criticality(planck["E_P_GeV"])
-    cosmo = P.run_cosmology(None)
+    cosmo = P.run_cosmology(int(P.NUMERICS["precision_digits"]))
     x = P._float_inputs()
     hbar_gev_s = x["h"] / (2 * math.pi) / (x["e_charge"] * 10 ** 9)
     t0 = float(cosmo["age_Gyr"]) * 31557600 * 10 ** 9 / hbar_gev_s
