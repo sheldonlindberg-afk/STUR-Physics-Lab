@@ -32,7 +32,8 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "asgp": "results/theory/asg_prediction.txt",
          "asgg": "results/theory/asg_gravity.txt",
          "asgc": "results/theory/asg_content.txt",
-         "asgf": "results/theory/asg_fermions.txt"}
+         "asgf": "results/theory/asg_fermions.txt",
+         "asgx": "results/theory/asg_closest.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -267,6 +268,11 @@ RULES = {
     },
     "asgc": {
         "nur": r"SM \+ 3 nu_R +4 +24 +12 +1L +\([0-9.]+, (-[0-9.]+);",
+    },
+    "asgx": {
+        "mt": r"PREDICTION: M_t = ([0-9.]+) \+/-",
+        "mh": r"PREDICTION: M_t = [0-9.]+ \+/- [0-9.]+, m_h = ([0-9.]+)",
+        "chi2": r"chi\^2 = ([0-9.]+) for 2 degrees",
     },
     "asgf": {
         "mh": r"PREDICTION: m_h = ([0-9.]+) \+/-",

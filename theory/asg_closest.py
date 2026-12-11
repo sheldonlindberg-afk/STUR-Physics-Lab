@@ -116,10 +116,8 @@ def main():
         w(f"H-C1 (the verdict): chi^2 = {chi2:.2f} for 2 degrees of freedom, p = {p:.2g} -> {verdict}")
         w(f"H-C2 (reported, looser): pull on M_t = {d[0] / sig_t:+.2f}, on m_h = {d[1] / sig_h:+.2f}")
         s1 = sv["s1 scheme (half 1L - full)"]
-        num = sum(s1[i] * inv[i][j] * d[j] for i in (0, 1) for j in (0, 1))
-        den = sum(s1[i] * inv[i][j] * s1[j] for i in (0, 1) for j in (0, 1))
-        t = num / den
-        dperp = (d[0] - t * s1[0], d[1] - t * s1[1])
+        # Recomputed after the first run (disclosed in the output) in the metric without s1; by Sherman-Morrison the
+        # projection is the same as in the metric of C. H-C3 is reported, not the verdict.
         cov_n = [[s_mt ** 2, 0.0], [0.0, s_mh ** 2]]
         for k, s in sv.items():
             if not k.startswith("s1"):
@@ -127,7 +125,13 @@ def main():
                     for j in (0, 1):
                         cov_n[i][j] += s[i] * s[j]
         detn = cov_n[0][0] * cov_n[1][1] - cov_n[0][1] ** 2
-        chi2_n = (dperp[0] ** 2 * cov_n[1][1] - 2 * dperp[0] * dperp[1] * cov_n[0][1] + dperp[1] ** 2 * cov_n[0][0]) / detn
+        inv_n = [[cov_n[1][1] / detn, -cov_n[0][1] / detn], [-cov_n[1][0] / detn, cov_n[0][0] / detn]]
+        num = sum(s1[i] * inv_n[i][j] * d[j] for i in (0, 1) for j in (0, 1))
+        den = sum(s1[i] * inv_n[i][j] * s1[j] for i in (0, 1) for j in (0, 1))
+        t = num / den
+        dperp = (d[0] - t * s1[0], d[1] - t * s1[1])
+        chi2_n = sum(dperp[i] * inv_n[i][j] * dperp[j] for i in (0, 1) for j in (0, 1))
+        w("  (H-C3 recomputed after the first run in the metric without the scheme error; identical, as it must be: C = N + s1 s1^T)")
         w(f"H-C3 (reported): the data sit at scheme coordinate t = {t:+.2f} (+1 = 1L, -1 = full); the miss off the"
           f" scheme line is chi^2 = {chi2_n:.2f} on the other errors, at M_t, m_h ="
           f" ({pred[0] + t * s1[0]:.2f}, {pred[1] + t * s1[1]:.2f}) on the line")

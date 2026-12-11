@@ -654,6 +654,12 @@ Still open, in order:
       and +27 on the measured error). The 1L point is the closest any content has come; the 5.5 GeV scheme spread on
       the top shows the truncation error is far larger than the measured error, and a test with a registered top
       theory error is the next step.
+- [x] The closest case with a theory error on the top (theory/asg_closest.py, registered at ea78c84;
+      results/theory/asg_closest.txt). SM + 3 nu_R + PS+15's doublet: M_t = 167.52 +/- 3.24, m_h = 119.36 +/- 6.71 GeV,
+      correlation +0.99 (every error, the scheme most of all, moves the top and the Higgs together, about 2 GeV of Higgs
+      per GeV of top). Separate pulls +1.6 and +0.9, but the registered correlated test gives chi^2 = 21.1 for 2 dof
+      (p = 3e-5): EXCLUDED. The measured point lies off the line the theory moves along. Across every content tried,
+      this gravity sets m_h near 130 GeV whenever it gives the measured top.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.

@@ -539,3 +539,12 @@ def test_asg_fermions_output():
     assert (verdict == "SURVIVES") == (abs(float(pull)) < 3)
     for pt, ph, v in re.findall(r"\(pull ([+-][0-9.]+)\), m_h = [0-9.]+ \(pull ([+-][0-9.]+) .*-> (SURVIVES|EXCLUDED)", text):
         assert (v == "SURVIVES") == (abs(float(pt)) < 3 and abs(float(ph)) < 3)
+
+
+def test_asg_closest_output():
+    """theory/asg_closest.py (registered before computing): checks pass and H-C1's verdict follows chi^2 < 11.83."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_closest.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    chi2, verdict = re.search(r"chi\^2 = ([0-9.]+) for 2 degrees of freedom.*-> (SURVIVES|EXCLUDED)", text).groups()
+    assert (verdict == "SURVIVES") == (float(chi2) < 11.83)
