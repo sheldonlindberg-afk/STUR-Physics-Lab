@@ -92,14 +92,10 @@ def main():
     mi, mi_lo, mi_hi = SE.read_mi()
     m_p = crit["planck"]["M_P"]
 
-    h0, t0_ = double_edge(a_s, crit, mi)
-    hp, tp = double_edge(a_s + s_as, crit, mi)
-    hm, tm = double_edge(a_s - s_as, crit, mi)
-    h2, t2 = double_edge(a_s, crit, mi, loops=2)
-    h3, t3 = double_edge(a_s, crit, mi, qcd_loops=3)
-    hb1, tb1 = double_edge(a_s, crit, mi_lo)
-    hb2, tb2 = double_edge(a_s, crit, mi_hi)
-    hP, tP = double_edge(a_s, crit, m_p)
+    jobs = [(a_s, mi, 3, 4), (a_s + s_as, mi, 3, 4), (a_s - s_as, mi, 3, 4), (a_s, mi, 2, 4), (a_s, mi, 3, 3),
+            (a_s, mi_lo, 3, 4), (a_s, mi_hi, 3, 4), (a_s, m_p, 3, 4)]
+    res = P._parallel_map(lambda i: double_edge(jobs[i][0], crit, jobs[i][1], jobs[i][2], jobs[i][3]), len(jobs))
+    (h0, t0_), (hp, tp), (hm, tm), (h2, t2), (h3, t3), (hb1, tb1), (hb2, tb2), (hP, tP) = res
 
     w("=" * 78)
     w("THE DOUBLE EDGE: LAMBDA = 0 AND BETA_LAMBDA = 0 AT THE FIRST THRESHOLD (PS+15's M_I)")
