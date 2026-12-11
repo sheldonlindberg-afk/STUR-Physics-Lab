@@ -30,7 +30,7 @@ python3 production_v2_2.py --certify            # also prove every texture exclu
 Or copy the file (the [website](https://sheldonlindberg-afk.github.io/STUR-Physics-Lab/) has a
 **Copy Python script** button; on GitHub use *Copy raw file*) and paste it into any Python 3.8+
 runner, notebook or AI assistant's code tool. The expected output is
-[results/production_v2_2.txt](results/production_v2_2.txt). It ends with 80 self-checks, which test
+[results/production_v2_2.txt](results/production_v2_2.txt). It ends with 81 self-checks, which test
 the calculation itself, not its agreement with data.
 
 ## The rule
@@ -314,12 +314,19 @@ coefficient 41/(10π), quoted from Bjerrum-Bohr, Donoghue and Holstein 2003.
 | H5 Smallest mass gravity can ever entangle | (πħ²/(G c t₀))^(1/3) = 89 MeV/c² (0.095 m_p): maximal entanglement within the age of the universe at the closest allowed separation, the Compton wavelength. Zero if gravity is classical: the open test |
 | H6 Why gravity is weak | the proton mass comes from Λ_QCD = 0.226 GeV, set by logarithmic running: ln(M_P/Λ) = 45.4 |
 | H7 Large numbers | each one labelled as identity, known mechanism, measured input, or open |
+| H8 Resistance | α = Z₀/(2R_K): the vacuum's impedance (376.73 Ω) over twice the quantum Hall step (25,813 Ω). Gravity built the same way, Z_G = 4πG/c, gives α_G(m) = Z_G m²/(2h) = (m/M_P)²: 1 at the Planck mass, α at the Stoney mass 1.86×10⁻⁹ kg. Spacetime's stiffness c⁴/(8πG) = 4.8×10⁴² N; a black hole's horizon has surface resistance Z₀ (membrane paradigm) |
 
 The pattern that emerges is that two famous "coincidences" are exact identities:
 α_G = (m_p/M_P)², and S_dS · ρ_Λ/ρ_Planck = 3/8. So the 10¹²² entropy and the 10⁻¹²³
 vacuum energy are one fact. The weakness of gravity for a proton has a known cause,
 logarithmic running. What remains open: α, the Yukawa couplings, ρ_Λ, and whether gravity
 carries entanglement (H5), which is the measurement that would decide whether gravity is quantum.
+
+H8 restates each interaction's strength as a resistance ratio. For electromagnetism, the vacuum's impedance
+over twice the quantum of resistance is α exactly (an identity since the 2019 SI). Gravity's version is not one
+number, because its charge is the mass: spacetime's resistance matches the quantum's at the Planck mass, which is
+where a quantum theory of gravity becomes unavoidable. These are identities among measured constants; they locate
+the Planck scale but do not derive G, α or any mass.
 
 A coincidence to watch: the smallest mass gravity can entangle within the age of the universe
 (H5) is 0.64 m_π. It is the same combination of ħ, G, c and the Hubble time as Weinberg's 1972

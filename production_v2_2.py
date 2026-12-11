@@ -48,7 +48,9 @@ WHAT IT CALCULATES
   Part H, where quantum theory and gravity meet: Planck units, the one-loop
     quantum correction to Newton's law, Hawking and de Sitter horizons, the
     Unruh effect, gravity-mediated entanglement, the logarithmic origin of the
-    proton/Planck hierarchy, and the large dimensionless numbers with their status.
+    proton/Planck hierarchy, the large dimensionless numbers with their status,
+    and resistance: each coupling as the vacuum's impedance over the quantum of
+    resistance, alpha = Z_0/(2 R_K) and alpha_G(m) = Z_G m^2/(2 h).
   Part I, whether alpha can be calculated from the other numbers: grand
     unification of the three gauge couplings at one and two loops, for the SM
     and the MSSM with its unknown superpartner scale scanned, plus a test of the
@@ -3100,6 +3102,38 @@ def quantum_gravity(cosmo: Dict[str, Any], flav: Dict[str, Any], planck: Dict[st
         # Weinberg (1972): (hbar^2 H0 / (G c))^(1/3) is close to the pion mass
         "weinberg_over_m_pi": (hbar ** 2 * h0 / (g * c)) ** (1 / 3) * c ** 2 / mev / x["m_pi_MeV"],
         "m_min_entangle_over_m_pi": out["entanglement"]["m_min_MeV"] / x["m_pi_MeV"],
+    }
+
+    # H8. Resistance: each interaction's strength as a ratio of the vacuum's impedance to the quantum
+    #     of resistance. Electromagnetism: the von Klitzing constant R_K = h/e^2 (the quantum Hall
+    #     step) and the impedance of free space Z_0 = mu_0 c. Since the 2019 SI, mu_0 = 2 alpha h/(e^2 c),
+    #     so alpha = Z_0/(2 R_K) is an identity, not a measurement of alpha. Gravity built the same way:
+    #     Z_G = 4 pi G/c (the gravitoelectromagnetic analogue of Z_0, charge e -> mass m) gives
+    #     alpha_G(m) = Z_G m^2/(2 h) = G m^2/(hbar c) = (m/m_P)^2. The "charge" of gravity is the mass,
+    #     so its strength is not one number: it reaches 1 at the Planck mass and equals alpha at the
+    #     Stoney mass sqrt(alpha) m_P. Spacetime's stiffness in Einstein's equations, c^4/(8 pi G), is
+    #     the Planck force c^4/G over 8 pi. A black hole's horizon, in the membrane paradigm (Znajek 1977,
+    #     Damour 1978), is a conductor with surface resistance 4 pi/c (Gaussian) = Z_0 (SI).
+    h_pl, e_ch = x["h"], x["e_charge"]
+    r_k = h_pl / e_ch ** 2
+    z0 = 2 * alpha * h_pl / e_ch ** 2
+    z_g = 4 * math.pi * g / c
+
+    def alpha_g_of(m: float) -> float:
+        return z_g * m ** 2 / (2 * h_pl)
+    out["resistance"] = {
+        "R_K_ohm": r_k, "Z0_ohm": z0, "alpha_from_impedances": z0 / (2 * r_k),
+        "Z_G_m2_per_kg_s": z_g,
+        "alpha_G": {"electron": alpha_g_of(x["m_e"]), "proton": alpha_g_of(m_p),
+                    "Stoney mass": alpha_g_of(math.sqrt(alpha) * mp_planck), "Planck mass": alpha_g_of(mp_planck)},
+        "alpha_G_proton_direct": g * m_p ** 2 / (hbar * c),
+        "m_alpha_G_one_kg": math.sqrt(2 * h_pl / z_g),
+        "m_Stoney_kg": math.sqrt(alpha) * mp_planck,
+        "m_Stoney_direct_kg": math.sqrt(e_ch ** 2 * z0 / (2 * h_pl) * hbar * c / g),
+        "planck_force_N": c ** 4 / g,
+        "einstein_stiffness_N": c ** 4 / (8 * math.pi * g),
+        "horizon_resistance_ohm": z0,
+        "horizon_over_R_K": z0 / r_k,
     }
     return out
 
@@ -9382,6 +9416,14 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
                    f"rel diff {rel:.1e}"))
     rel = abs(qg["numbers"]["S_dS_times_rho_ratio"] / (3 / 8) - 1)
     checks.append(("Identity: S_dS x (rho_Lambda / rho_Planck) = 3/8 exactly", rel < tol, f"rel diff {rel:.1e}"))
+    rs = qg["resistance"]
+    rel = max(abs(rs["alpha_from_impedances"] / xf["alpha_em"] - 1),
+              abs(rs["alpha_G"]["proton"] / rs["alpha_G_proton_direct"] - 1),
+              abs(rs["m_alpha_G_one_kg"] / qg["planck"]["m_P_kg"] - 1),
+              abs(rs["m_Stoney_direct_kg"] / rs["m_Stoney_kg"] - 1),
+              abs(rs["alpha_G"]["Stoney mass"] / xf["alpha_em"] - 1))
+    checks.append(("H8 resistance identities: alpha = Z_0/(2 R_K); alpha_G = Z_G m^2/(2h) = G m^2/(hbar c), 1 at m_P,"
+                   " alpha at the Stoney mass", rel < tol, f"max rel diff {rel:.1e}"))
     en = qg["entanglement"]
     rel = abs(en["entropy_bits"] - en["entropy_formula_bits"])
     checks.append(("Entanglement entropy: reduced density matrix = concurrence formula", rel < tol,
@@ -10091,6 +10133,28 @@ def report(res: Dict[str, Any]) -> str:
     ]
     for name, val, status in rows:
         w(f"      {name:<38} {val:12.4e}   log10 {math.log10(val):8.2f}   {status}")
+    rs = qg["resistance"]
+    w("  H8. Resistance: an interaction's strength = the vacuum's impedance / twice the quantum of resistance")
+    w(f"      quantum of resistance (quantum Hall step) R_K = h/e^2 = {rs['R_K_ohm']:.6f} ohm")
+    w(f"      impedance of free space Z_0 = mu_0 c = {rs['Z0_ohm']:.6f} ohm")
+    w(f"      Z_0 / (2 R_K) = {rs['alpha_from_impedances']:.10e} = alpha  (identity: since the 2019 SI, mu_0 is"
+      " fixed by alpha)")
+    w(f"      gravity built the same way (charge e -> mass m): Z_G = 4 pi G/c = {rs['Z_G_m2_per_kg_s']:.4e} m^2/(kg s),")
+    w("      alpha_G(m) = Z_G m^2/(2 h) = G m^2/(hbar c) = (m/m_P)^2. Gravity's charge is the mass, so its strength")
+    w("      is not one number:")
+    for name, val in rs["alpha_G"].items():
+        w(f"        {name:<14} alpha_G = {val:.4e}")
+    w(f"      alpha_G = 1 at m = {rs['m_alpha_G_one_kg']:.4e} kg (the Planck mass): there spacetime's resistance")
+    w("        matches the quantum's, and gravity's quantum effects are no longer small")
+    w(f"      alpha_G = alpha at the Stoney mass sqrt(alpha) m_P = {rs['m_Stoney_kg']:.4e} kg: two such masses with")
+    w("        charge e attract by gravity exactly as hard as they repel electrically")
+    w(f"      spacetime's stiffness: Planck force c^4/G = {rs['planck_force_N']:.4e} N; in Einstein's equations")
+    w(f"        G_mu_nu = (8 pi G/c^4) T_mu_nu the stiffness is c^4/(8 pi G) = {rs['einstein_stiffness_N']:.4e} N")
+    w(f"      a black hole's horizon (membrane paradigm, Znajek 1977, Damour 1978): surface resistance"
+      f" {rs['horizon_resistance_ohm']:.2f} ohm")
+    w(f"        = Z_0 exactly, {rs['horizon_over_R_K']:.6f} R_K (= 2 alpha)")
+    w("      Status: identities among measured constants. They locate where gravity's resistance is")
+    w("        comparable to the quantum's (the Planck mass); they do not derive G, alpha or any mass.")
     w("  RESULT: every number above is calculated from G, hbar, c, k_B and measured masses. Two of")
     w("    the apparent large-number coincidences are exact identities (alpha_G = (m_p/M_P)^2 and")
     w("    S_dS rho_Lambda/rho_P = 3/8). One has a known mechanism (the proton/Planck hierarchy from")

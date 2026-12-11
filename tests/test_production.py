@@ -311,6 +311,12 @@ def test_quantum_gravity():
     assert abs(en["concurrence"] - 1) < 1e-12 and abs(en["entropy_bits"] - 1) < 1e-12
     assert abs(en["m_min_MeV"] - 89.13) < 0.05
     assert 0.2 < qg["transmutation"]["Lambda5_GeV"] < 0.25
+    rs = qg["resistance"]
+    assert abs(rs["R_K_ohm"] - 25812.80745) < 1e-4 and abs(rs["Z0_ohm"] - 376.730313) < 1e-5
+    assert abs(rs["alpha_from_impedances"] - qg["numbers"]["alpha"]) < 1e-15
+    assert abs(rs["alpha_G"]["Planck mass"] - 1) < 1e-12
+    assert abs(rs["alpha_G"]["proton"] / alpha_g - 1) < 1e-12
+    assert abs(rs["horizon_resistance_ohm"] - rs["Z0_ohm"]) < 1e-12
 
 
 def test_alpha_from_unification():
