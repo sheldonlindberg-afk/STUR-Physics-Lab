@@ -19,7 +19,7 @@
   LR+D 3.2e10, 2.4e15, 6.5e32. Part U scores every hypothesis against every condition: none of these survives them all.
 - Baryon asymmetry (Part S): eta_B = 6.116e-10 from Omega_b h^2 and T_CMB. Neutrinos (Part P): smallest mass sum 58.78 meV (NO).
 - W mass (Part W): M_W = 80.3497 +/- 0.0035 GeV; sin^2 theta_eff = 0.23164.
-- Self-checks: 80/80 pass.
+- Self-checks: 83/83 pass.
 
 ## The one hypothesis that fails no tested condition (unified/so10_ps15.py)
 - SO(10) via Pati-Salam with a light (15,2,2) (PS+15): M_I = 5.66e10 GeV, M_GUT = 1.51e16 GeV, tau(p -> e+ pi0) = 5.10e35 yr,
