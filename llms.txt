@@ -43,6 +43,13 @@
   it to 0.47-2.42 M_GUT
 - theory/ps15_lambda3.py: PS+15's GUT-scalar quartics turn strong at the reduced Planck mass at two loops (|c| = 1 at
   2.4e18 GeV, 2.2e18 GeV with the lambda^3 terms, which are 0.129 of the one-loop running there)
+- Parts H8, H9, L2 of production_v2_2.py: alpha = Z_0/(2 R_K); spacetime's stiffness induced by the SM's loops needs a cutoff
+  of 6.140 M_P (G traded, not derived); the electroweak vacuum is metastable with lifetime 1e250 yr (bounce with gravity)
+- theory/edge_principle.py, soft_edge.py, edge_gluino.py (each registered before computing): the vacuum is stable for
+  M_t < 171.02 GeV and decays within the universe's age above 178.31; "exactly on the edge" at M_P is excluded at 3.03
+  sigma; the edge at PS+15's M_I predicts M_t = 172.59 +- 0.49 GeV; in split SUSY the edge fixes the gluino at 2.46 +-
+  0.64 TeV with c tau = 1.87e+01 to 1.68e+02 m (detector-stable), a number unification alone does not fix
+- theory/helix_chirality.py: a three-fold helix on a circle is never chiral; S^1/Z_2 or T^2/Z_3 is, three generations at flux 6
 - tests/: the no-tuning rule, the pinned numbers, and tests/test_docs.py (the documents agree with the outputs)
 - index.html, assets/site-data.js: the website and the numbers it shows (tools/site_data.py, tools/sim_values.py)
 - archive/: notes and the 3-3-1 paper from the earlier codebase
