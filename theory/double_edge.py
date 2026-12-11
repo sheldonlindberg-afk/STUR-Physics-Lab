@@ -43,7 +43,8 @@ import soft_edge as SE  # noqa: E402
 MH_WIDE = (60.0, 220.0)       # Higgs-mass bracket for lambda(mu) = 0 at a given top mass
 MT_WIDE = (150.0, 200.0)      # top-mass bracket for beta_lambda = 0
 SLOPE_STEP = 1e-3
-POST_MT, POST_MH = (60.0, 200.0), (5.0, 220.0)   # widened after the first run found no solution (stated in the output)             # half-width in ln mu of the slope's central difference
+POST_MT, POST_MH = (60.0, 200.0), (5.0, 220.0)   # widened after the first run found no solution (stated in the output)
+SCAN_POINTS = 15             # grid in M_t before bisection (added after the second run: the ends alone missed roots)             # half-width in ln mu of the slope's central difference
 
 
 def lam_beta(mt, mh, alpha_s, crit, mu, loops=3, qcd_loops=4):
@@ -74,11 +75,14 @@ def double_edge(alpha_s, crit, mu, loops=3, qcd_loops=4):
         mh = mh_on_edge(mt, alpha_s, crit, mu, loops, qcd_loops)
         return lam_beta(mt, mh, alpha_s, crit, mu, loops, qcd_loops)[1] if math.isfinite(mh) else math.nan
     lo, hi = MT_WIDE
-    glo, ghi = g(lo), g(hi)
-    if not (math.isfinite(glo) and math.isfinite(ghi)) or glo * ghi > 0:
-        return math.nan, math.nan
-    mt = E.bisect(g, lo, hi) if glo < 0 else E.bisect(lambda m: -g(m), lo, hi)
-    return mh_on_edge(mt, alpha_s, crit, mu, loops, qcd_loops), mt
+    n = SCAN_POINTS
+    grid = [hi - i * (hi - lo) / (n - 1) for i in range(n)]       # from the heavy end down (where mh_on_edge exists)
+    vals = [g(m) for m in grid]
+    for a, b, ga, gb in zip(grid, grid[1:], vals, vals[1:]):
+        if math.isfinite(ga) and math.isfinite(gb) and ga * gb <= 0:
+            mt = E.bisect(g, b, a)
+            return mh_on_edge(mt, alpha_s, crit, mu, loops, qcd_loops), mt
+    return math.nan, math.nan
 
 
 def main():
@@ -129,6 +133,10 @@ def main():
         got = mh_on_edge(mt_meas, a_s, crit, m_p)
         checks.append(("lambda(M_P) = 0 at the measured top reproduces Part L's critical Higgs mass", abs(got - ref) < 0.05,
                        f"{got:.2f} against {ref:.2f}"))
+        hP_, tP_ = post[3]
+        checks.append(("the widened solver at M_P lands within 1 GeV of Part L's double criticality",
+                       math.isfinite(tP_) and abs(tP_ - crit["double"]["M_t"]) < 1.0,
+                       f"M_t {tP_:.2f} against Part L's {crit['double']['M_t']:.2f}, which uses its own matching order"))
         h, t = post[0]
         if math.isfinite(t):
             lam, beta = lam_beta(t, h, a_s, crit, mi)
