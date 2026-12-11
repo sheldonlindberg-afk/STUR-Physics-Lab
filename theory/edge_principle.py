@@ -47,7 +47,7 @@ PRIOR_B_LOW_GEV = 1                 # PRIOR_B's lower end (GeV): the QCD scale
 GRID = 160                          # scales scanned between M_t and M_P for min lambda and for the bounce
 BISECT = 40                         # bisection steps for each edge
 MT_BRACKET = (160, 200)             # GeV: the top masses searched for each edge
-MH_BRACKET = (115, 140)             # GeV: the Higgs masses searched for the stability edge
+MH_BRACKET = (95, 140)              # GeV: the Higgs masses searched for the stability edge
 
 
 def matched(mt: float, mh: float, alpha_s: float, crit, qcd_loops: int = 4):
