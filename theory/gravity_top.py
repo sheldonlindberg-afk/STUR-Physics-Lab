@@ -128,7 +128,7 @@ def predict(over, crit, mu_tr, loops=3):
     """(M_t, m_h, details): the iterated solution of the gravity condition on y_t and lambda(mu_tr) = 0."""
     mt, mh = P.inp("M_t"), P._comparison("m_h")[0]
     det = {}
-    for _ in range(4):
+    for it in range(4):
         st = sm_at(mt, mh, over, crit, mu_tr, loops)
         g_tr, yb_tr, ytau = st[:3], st[4], st[5]
         fy = solve_fy(g_tr, yb_tr, ytau)
@@ -138,7 +138,7 @@ def predict(over, crit, mu_tr, loops=3):
         g = lambda h: sm_at(mt_new, h, over, crit, mu_tr, loops)[6]
         mh_new = E.bisect(g, *MH_BRACKET)
         det = {"yt": yt_pred, "yb": yb_got, "yb_target": yb_tr, "fy": fy, "fg": B1 * g_tr[0] ** 2 / K16,
-               "g": g_tr, "gp2": float(P.GUT_NORM) * g_tr[0] ** 2, "yt_meas": st[3] if _ == 0 else det.get("yt_meas")}
+               "g": g_tr, "gp2": float(P.GUT_NORM) * g_tr[0] ** 2, "yt_meas": st[3] if it == 0 else det.get("yt_meas")}
         done = abs(mt_new - mt) < 1e-3 and abs(mh_new - mh) < 1e-3
         mt, mh = mt_new, mh_new
         if done:
