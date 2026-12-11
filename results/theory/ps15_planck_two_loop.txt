@@ -1,0 +1,21 @@
+==============================================================================
+PS+15's PLANCK-CONSISTENT CORNER AT TWO LOOPS
+==============================================================================
+  SO(10) coupling b1 = -3.333, b2 = +3011.2: g at M_P 0.583 at one loop, 0.660 at two. The corner script's draws (same shells, counts, seed), run up to M_P at one and at two loops (theory/so10_full_beta2.py's gauge and gauge-scalar terms; Yukawas at one loop):
+     shell   bounded   reach M_P: one loop, two loops, both   largest |c| at M_P (two loops) 1/6, 1/2, 5/6
+     0.001       103               101          0      0                  nan, nan, nan
+     0.002       333               160          0      0                  nan, nan, nan
+     0.003       723                87          0      0                  nan, nan, nan
+     0.004      2963               109          0      0                  nan, nan, nan
+  The two-loop survivors (up to 100 per shell) with 40 cubic draws each in the quartics' shell: 0 viable from 0 quartic sets, 0 above Super-K (tau_p > 2.4e+34 yr) from 0 sets; per shell (viable, above): 0.001: 0, 0; 0.002: 0, 0; 0.003: 0, 0; 0.004: 0, 0.
+  No two-loop Planck-consistent point tested outlives Super-K: the one-loop corner does not survive.
+  Where the quartics turn strong (the 103 bounded draws of the |c| <= 0.001 shell; median scale where max |c| first passes 0.3, 1, 12.6; M_GUT 1.51e+16, M_P 1.22e+19 GeV; in brackets, draws that do not pass it below M_P):
+     one loop                               8.4e+18 (0)   1.2e+19 (28)   1.2e+19 (101)
+     two loops                              1.6e+18 (0)   2.1e+18 (0)   2.4e+18 (0)
+     two loops without the g^2 c^2 terms    2.8e+18 (0)   4.0e+18 (0)   4.7e+18 (0)
+  The pole in the quartics comes from the gauge terms, not from the quartics' values at M_GUT: at two loops 103 of 103 draws pass |c| = 1 below M_P, at a median 2.1e+18 GeV, about M_P / 6, whatever the quartics at M_GUT; at one loop the same pole sits just above M_P. No PS+15 GUT-scalar potential stays perturbative to M_P at two loops, so reaching M_P cannot select the quartics, and the one-loop corner rests on a pole placed within a few per cent of ln M_P, which the two-loop terms move by O(1). Near the pole the omitted lambda^3 terms are not small either.
+
+  [PASS] with the two-loop terms off the two-loop integrator reproduces the one-loop run (0e+00)
+  [PASS] the two-loop running converges in the step (0 survivors: largest change at M_P nan, 0 change fate)
+  2/2 checks pass
+Elapsed: 2850.3 s

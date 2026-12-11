@@ -1,0 +1,19 @@
+==============================================================================
+PS+15's GUT SPECTRUM WITH THE PATI-SALAM VACUUM AS THE GLOBAL MINIMUM
+==============================================================================
+  Part T15h's viable potentials (local minimum, bounded along T9's directions): 384.
+  Of those, the Pati-Salam vacuum is the global minimum of the 210's potential (no deeper vacuum on the sphere of
+  Standard-Model singlet directions, 61 x 120 grid refined locally, nor along T9's random directions) in 276
+  (72 %); a deeper vacuum is found on the singlet sphere in 108, along a random direction in 0.
+                              all viable                      Pati-Salam vacuum global
+  M_I (GeV) 1/6, 1/2, 5/6:     2.4e+10, 1.5e+11, 1.4e+12        4.1e+10, 1.5e+11, 8.4e+11
+  tau_p (yr) 1/6, 1/2, 5/6:    1.4e+33, 6.8e+34, 1.6e+36        2.8e+33, 7.2e+34, 6.6e+35
+  above Super-K (2.4e+34 yr): 62 %                           65 %
+  R's M_t (GeV) 1/6, 1/2, 5/6: 172.01, 172.45, 172.95         172.09, 172.45, 172.77
+  The 1/6-5/6 band: ln tau 7.06 -> 5.46, ln M_I 4.02 -> 3.03 (23 % and 25 % narrower).
+
+  [PASS] the replayed scan reproduces Part T15h's quantiles
+  [PASS] the Pati-Salam vacuum is stationary inside the singlet space (basis check, < 1e-6)
+  [PASS] the condition keeps a non-empty set
+  3/3 checks pass
+Elapsed: 2146.6 s

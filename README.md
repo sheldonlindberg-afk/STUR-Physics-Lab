@@ -1127,15 +1127,16 @@ Pati–Salam with a light (15,2,2).**
   GUT-scale thresholds move M_I over 1.7 × 10⁹–1.3 × 10¹² GeV and the bound over 123.0–126.4 GeV, so thresholds
   that raise M_I are now disfavoured. The same condition caps the (15,2,2): M_I < μ₀ needs M_15 ≤ 1.38 M_I (over
   M_t ± 1σ, from no window to 388 M_I), which narrows T15b's window from 1–18 M_I. The vacuum row is the same
-  condition, counted once. Over the potential's own GUT spectrum (Part T15h) the bound rises to **125.60 ± 1.29 GeV,
+  condition, counted once. Over the potential's own GUT spectrum (Part T15h) the bound rises to **125.61 ± 1.30 GeV,
   and the measured mass sits 0.31σ below it**: still inside, no longer above. Still open in the potential: the 126 share
   f and the inert doublet's splitting.
 * *Part T15h, the GUT-scale thresholds from the potential.* T9–T11's couplings (the 210's quartics and cubic, the 126's
   couplings to ⟨210⟩, the 10's splitting), drawn in the same box, with the 126's (15,2,2) tuned light as PS+15 needs
   (this fixes the 126's cubic coupling); each heavy multiplet's leading-log response is recomputed on the PS+15 chain
-  (linear to 6% against a full two-loop solve). Of 300,000 points, 9,801 give a viable 210 and 384 a viable 126 and 10
-  too. Over those, **τ_p = 1.5 × 10³³, 6.9 × 10³⁴, 1.7 × 10³⁶ years** (1/6, 1/2, 5/6): ±3.5 in ln τ instead of T7's
-  ±7.3, and 63% of potentials pass Super-K (+0.30σ at the median), a test Hyper-K can settle. The same spectrum
+  (linear to 6% against a full two-loop solve). The colour triplets are the complex 10's (Part V2) and the
+  126's (6,1,1), mixed by the cubic H S φ: two complex 6's. Of 300,000 points, 9,801 give a viable 210 and 384 a viable 126 and 10
+  too. Over those, **τ_p = 1.4 × 10³³, 6.8 × 10³⁴, 1.6 × 10³⁶ years** (1/6, 1/2, 5/6): ±3.5 in ln τ instead of T7's
+  ±7.3, and 62% of potentials pass Super-K (+0.29σ at the median), a test Hyper-K can settle. The same spectrum
   raises M_I (median 1.5 × 10¹¹ GeV, above μ₀) in most potentials, so the vacuum holds in 33%, and **every potential
   that keeps the vacuum also passes the proton limit**. The proton's long-distance factor is now two-loop
   (Nihei–Arafune's γ₁, whose printed exponents −173/825 and −430/2001 the sim reproduces from the script's QCD β):
@@ -1162,8 +1163,8 @@ Pati–Salam with a light (15,2,2).**
   error model (a scale far beyond any threshold) is a hard fail, kept apart; M_W and sin²θ_eff are shared tests, at the
   measured m_h for every hypothesis but the SM to M_P (whose m_h is its own prediction). **The joint χ² and Part U agree on
   every hypothesis: only PS+15 survives, χ² = 1.0 for 4 degrees of freedom (0.1σ).** Its own tests are the Higgs
-  bound over the potential's GUT spectrum (Parts T15g–h, 125.60 ± 1.29 GeV, a margin of −0.3σ) and proton decay over
-  the same spectrum (median 6.9 × 10³⁴ years, ±3.5 in ln τ, a margin of 0.3σ). Minimal SUSY SU(5) would pass statistically with theory errors (2.4σ); its hard fails (dimension-five proton
+  bound over the potential's GUT spectrum (Parts T15g–h, 125.61 ± 1.30 GeV, a margin of −0.3σ) and proton decay over
+  the same spectrum (median 6.8 × 10³⁴ years, ±3.5 in ln τ, a margin of 0.3σ). Minimal SUSY SU(5) would pass statistically with theory errors (2.4σ); its hard fails (dimension-five proton
   decay, the fermion masses) exclude it. The LR chain's χ² equals PS+15's; its hard fail is the v_R gap.
 
 **[unified/so10_ps15.py](unified/so10_ps15.py): the unified sim, the one hypothesis that fails nothing.** The same
@@ -1188,10 +1189,10 @@ sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.p
 * *I2.* m_h and M_t → λ_SM(M_I) and the vacuum's ceiling M_I < μ₀ = 6.2 × 10¹⁰ GeV (2.3 × 10¹⁰–2.0 × 10¹¹ over
   M_t ± 1σ); η_B through leptogenesis → M_I ≥ 4.4 × 10⁷ GeV.
 * *I3.* The window pulled back through T9–T11's potential. Every heavy multiplet moves τ_p and M_I oppositely
-  (d ln τ = −κ d ln M_I, κ = 1.6–3.2), so the vacuum's ceiling is a floor on the proton: **τ(p → e⁺π⁰) ≥ 2.0 × 10³⁵
-  years at the central top mass**, beyond Hyper-K's 7.8 × 10³⁴, and ≥ 2.9 × 10³⁴ at M_t − 1σ, within it (heavy
+  (d ln τ = −κ d ln M_I, κ = 1.6–3.2), so the vacuum's ceiling is a floor on the proton: **τ(p → e⁺π⁰) ≥ 1.8 × 10³⁵
+  years at the central top mass**, beyond Hyper-K's 7.8 × 10³⁴, and ≥ 2.7 × 10³⁴ at M_t − 1σ, within it (heavy
   masses² down to 10⁻³ of their natural values; the scan's points are the starts of a compass search for the extremes).
-  Without the window the same potentials reach 9 × 10²⁴.
+  Without the window the same potentials reach 7 × 10²⁴.
 * *I4.* τ(ν̄K⁺)/τ(e⁺π⁰) = 79.7 ± 19 and τ(ν̄π⁺)/τ(e⁺π⁰) = 1.04 ± 0.28 (lattice, CKM), steady to 1% over the heavy
   spectrum.
 * *I5.* The 10 + 126 fits at the solution's M_I: 62, δ_CP between 114° and 347°.
@@ -1208,12 +1209,14 @@ Built like the unified sim, by [`tools/build_resistance.py`](tools/build_resista
 ([`tests/test_resistance.py`](tests/test_resistance.py)).
 * *R1.* Each hypothesis's own threshold gives its Higgs mass: SM to M_P 128.34 GeV (+3.3σ), minimal SUSY SU(5) at M_S
   82.0 GeV (−13σ), Pati–Salam 125.60, left-right 123.36, left-right + D 124.86, PS+15 125.15 GeV (measured 125.20 ± 0.11).
-* *R2.* PS+15's dark matter, the inert doublet, runs with the Higgs and always raises λ(M_I) (by at least 0.0094 over
-  447 allowed coupling points), so R caps m_h at 122.21 GeV: the measured mass is 3.6σ above.
+* *R2.* PS+15's dark matter, the inert doublet, runs with the Higgs and always raises λ(M_I) (by at least 0.0005 over
+  473 allowed coupling points, with boundedness tested on the three-loop λ_SM plus the doublet's shift), so R caps m_h at
+  125.01 GeV: the measured mass is 0.2σ above, inside the errors.
 * *R3.* Look-elsewhere: the SM's λ is so flat above ~10¹⁰ GeV that a third of the ln μ range gives m_h within 3σ. A
   random threshold matches as well as doublet-free PS+15 with probability 0.005, the best of seven with 0.04.
-* *R4.* The chains R accepts fail elsewhere in Part U; PS+15, which fails nothing else, fails R. **No hypothesis passes
-  R and every other condition**: a clean negative result, and a coincidence to watch.
+* *R4.* The other chains R accepts fail elsewhere in Part U; PS+15, which fails nothing else, passes R with its doublet.
+  **PS+15 passes R and every other condition**, and R turns its Higgs row into a prediction (a ceiling, since the
+  doublet's couplings are free); given R3's look-elsewhere numbers, a coincidence to watch rather than evidence.
 
 13 self-checks. Expected output: [results/resistance/resistance_principle.txt](results/resistance/resistance_principle.txt).
 

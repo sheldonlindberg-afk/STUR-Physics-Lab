@@ -1,0 +1,26 @@
+==============================================================================
+THE LAMBDA^3 TERMS OF PS+15's GUT-SCALAR POTENTIAL AND ITS STRONG SCALE (two loops)
+==============================================================================
+  The estimator on the SU(2) check model (exact full-tensor lambda^3 against the sign-vector average):
+     exact -2539.9, estimated -2546.09 +- 5.4 (-1.14 sigma)
+     exact -297.763, estimated -298.301 +- 0.86 (-0.62 sigma)
+     exact -761.864, estimated -759.586 +- 1.7 (+1.37 sigma)
+  Along the two-loop trajectory from c = 0 at M_GUT = 1.51e+16 GeV (40 field points x 16 sign-vector pairs per reference):
+     max |c| = 0.1: at 1.03e+17 GeV; lambda^3 against the whole one-loop beta on the field points: 0.00177 +- 6e-05; |T| = 248 ((16 pi^2)^2 beta), the two-loop gauge-scalar terms' 1.26e+03, 16 pi^2 x the one-loop terms' 2.72e+03; T against zero chi^2 1892 (29 dof); projection chi^2 9.9 for 11 dof; median point error 14.9%
+     max |c| = 0.3: at 1.78e+18 GeV; lambda^3 against the whole one-loop beta on the field points: 0.0485 +- 0.002; |T| = 1.01e+05 ((16 pi^2)^2 beta), the two-loop gauge-scalar terms' 7.27e+03, 16 pi^2 x the one-loop terms' 1.65e+04; T against zero chi^2 986 (29 dof); projection chi^2 10.6 for 11 dof; median point error 21.1%
+     max |c| = 1.0: at 2.36e+18 GeV; lambda^3 against the whole one-loop beta on the field points: 0.129 +- 0.0056; |T| = 4.65e+06 ((16 pi^2)^2 beta), the two-loop gauge-scalar terms' 5.8e+04, 16 pi^2 x the one-loop terms' 1.87e+05; T against zero chi^2 953 (29 dof); projection chi^2 13.3 for 11 dof; median point error 21.6%
+     the trajectory's direction between neighbouring references: cos = 0.7188, 0.9155
+  lambda^3 equals the whole one-loop beta at max |c| = 2.44 (log-log through the references, slope 1.85), reached at 2.53e+18 GeV: there the loop expansion stops converging.
+  Where max |c| first passes 0.3, 1 and 4 pi (GeV):
+     two loops without lambda^3:       1.78e+18, 2.35e+18, 2.65e+18
+     with lambda^3 (nearest reference): 8.54e+17, 2.19e+18, 2.64e+18   [1 sigma of T: 6.50e+17-1.39e+18, 1.46e+18-2.29e+18, 2.17e+18-2.62e+18]
+     with lambda^3 (T at 0.1 only):     1.78e+18, 2.36e+18, 2.66e+18
+     with lambda^3 (T at 0.3 only):     3.90e+17, 6.55e+17, 7.33e+17
+     with lambda^3 (T at 1.0 only):     1.59e+18, 2.05e+18, 2.61e+18
+
+  [PASS] the estimator reproduces the full-tensor lambda^3 on the SU(2) model (all within 4 sigma)
+  [PASS] the projected lambda^3 lies in the invariants' span (chi^2 / dof < 2 at each reference)
+  [PASS] T differs from zero at each reference beyond its noise (chi^2 against zero > 3 x 29)
+  [PASS] |c| = 1 still falls below M_P with lambda^3 (2.19e+18 GeV; without, 2.35e+18)
+  4/4 checks pass
+Elapsed: 3981.5 s

@@ -1,0 +1,67 @@
+==============================================================================
+PS+15: THE 126's AND THE 10's COUPLINGS TO THE 210 IN ITS LOOPS AND ITS RUNNING
+==============================================================================
+  The 126 (self-dual 5-form) and the complex 10 at S = H = 0: one Hermitian 136 x 136 mass matrix on (S, H*), with T15h's couplings (cubic, D, E, kappa_10, mix) and two it never needed: F (the 126's universal coupling) and the 10's universal one.
+  The portals' part of the 210's beta functions, 16 pi^2 delta beta_a = sum P_a[k,l] w_k w_l (w: the couplings in T15h's units; nonzero entries, Q1..Q4):
+     D   D       26,   -20,    40,     0
+     D   E        8,   -48,    32,   128
+     D   F      112,     0,     0,     0
+     D   n      112,     0,     0,     0
+     E   E       10,  -112,   144,     0
+     E   F       12,     0,     0,     0
+     E   n       12,     0,     0,     0
+     F   F      126,     0,     0,     0
+     F   n      252,     0,     0,     0
+     n   n      126,     0,     0,     0
+     10  10       0,    16,     0,     0
+     10  10n      8,     0,     0,     0
+     10n 10n     10,     0,     0,     0
+  (the sum is Tr M_126^2 + Tr M_10^2 >= 0: along every 210 direction the portals push the quartic potential up as mu grows.)
+  (F and n are one coupling, F = 0.1 n on the self-dual 126: in these units their rows coincide; only F is drawn.)
+
+  1. T15h's 384 viable points, the 210's masses at one loop with the portal loops (F and the 10's universal coupling drawn uniform in the box; they move only the (1,1,1)):
+     the portal loops' part of m^2 (v^2), 1/6, 1/2, 5/6, and its size against the 210 + gauge loops' part:
+       (15,1,1)  -0.1080, -0.0330, -0.0037    |portal| / |210 + gauge|: 0.05, 0.25, 1.37
+       (15,3,1)  -0.0777, -0.0251, -0.0015    |portal| / |210 + gauge|: 0.04, 0.31, 2.05
+       (15,1,3)  -0.1422, -0.0636, -0.0211    |portal| / |210 + gauge|: 0.14, 0.72, 3.84
+       (10,2,2)  -0.0959, -0.0382, -0.0130    |portal| / |210 + gauge|: 0.07, 0.34, 2.04
+       (1,1,1)   -0.1519, +0.2782, +1.3810
+     condition                n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t
+     tree (T15h)             384   2.4e+10, 1.5e+11, 1.4e+12   1.4e+33, 6.8e+34, 1.6e+36    62 %  172.01, 172.45, 172.95
+     one loop, 210 + gauge   356   3.0e+10, 1.5e+11, 1.2e+12   1.5e+33, 6.8e+34, 1.0e+36    60 %  172.03, 172.45, 172.86
+     + portal loops          284   3.1e+10, 1.3e+11, 1.3e+12   1.5e+33, 7.8e+34, 8.9e+35    63 %  172.02, 172.48, 172.85
+     + portal loops, no universal  293   3.1e+10, 1.4e+11, 1.4e+12   1.4e+33, 7.2e+34, 8.9e+35    62 %  172.01, 172.47, 172.85
+     median tau_p 6.8e+34 -> 7.8e+34 yr; ln tau's 1/6-5/6 width 7.06 -> 6.42.
+
+  2. T15h's points run up from M_GUT, the portals held at their M_GUT values. Where each first leaves the box (|lambda| <= 1) or 4 pi, or becomes unbounded, 1/6, 1/2, 5/6 (GeV), and how many reach M_P:
+     210 alone                box 1.54e+16, 1.63e+16, 1.94e+16 (0 reach M_P);  4 pi 1.68e+16, 1.79e+16, 2.13e+16 (0)
+     + T15h's portals         box 1.53e+16, 1.60e+16, 1.79e+16 (0 reach M_P);  4 pi 1.68e+16, 1.79e+16, 2.11e+16 (0)
+     + the universal ones     box 1.53e+16, 1.60e+16, 1.79e+16 (0 reach M_P);  4 pi 1.68e+16, 1.79e+16, 2.09e+16 (0)
+     The portals' part of beta at M_GUT against the 210's own quartic part (largest entries), 1/6, 1/2, 5/6: 0.29, 0.80, 3.16.
+     With the portals none of the points reaches M_P either: T15h's order-one 210 is still not Planck-consistent. (Holding the portals is good to the fraction of an e-fold in which the 210 fails.)
+
+  3. The box at M_P (6320 draws perturbative down to M_GUT; the first 6320, eta = 0, each with one of T15h's portal draws and F): (15,1,1), (10,2,2), (1,1,1) all non-tachyonic
+     at tree level 87, one loop (210 + gauge) 97, with the portal loops 2; the larger shortfall with the portals, 1/6, 1/2, 5/6: 0.367, 0.629, 0.805 v^2.
+     T15h's prior conditioned on the 210 staying perturbative and bounded up to M_P (its own running), with the portal loops:
+       shell   sets reaching M_P   pairs tested   viable (210 + gauge)   viable (+ portals)
+        0.02              93980          10000                      2                   0
+        0.05              34198          10000                      4                   0
+         0.1              13617          10000                      1                   0
+         0.2               5481          10000                      1                   0
+         0.4              10342          10000                      0                   0
+         0.7               3122          10000                      1                   0
+           1                888          10000                      0                   0
+     None is viable with the portal loops.
+     Too few points for a band. A Planck-consistent PS+15 needs the portals' own running (the 126's and the 10's self-couplings) before it can say more.
+
+  PS+15's 10 is complex (Part V2): the mass matrix above gives four real colour-triplet 6's, two at each mixed eigenvalue (the mixing's singular values: 1, 1, 1, 1, 1, 1, 0, 0, 0, 0), as T15h now counts them (sims/so10_flavour.py; it had counted three real 6's, as for a real 10).
+
+  [PASS] the 136 x 136 tree spectrum reproduces T15h's 126 masses and the 10-126 triplet mixing (< 1e-9)
+  [PASS] the universal couplings move only the radial (1,1,1) (others < 1e-12 v^2; the (1,1,1) by 1.748)
+  [PASS] F is the 126's universal coupling: k_F and k_n = k_F give the same masses (3e-16 v^2)
+  [PASS] the Goldstones (6,2,2) stay massless with the portal loops (< 1e-12 v^2)
+  [PASS] the complex divided-difference second derivative matches a finite difference (-36.48960 vs -36.48964; < 1e-4 relative)
+  [PASS] the portals' beta closes on Q1..Q4 (residual 2e-15) on the 1/18 grid (deviation 3e-11)
+  [PASS] the universal portals' Q1 coefficients are the fields' dimensions (126, 10 = 126, 10)
+  7/7 checks pass
+Elapsed: 30500.8 s

@@ -1,0 +1,26 @@
+==============================================================================
+THE MULTIPLE-POINT PRINCIPLE AT PS+15's M_I (lambda_1 = 0 and beta_lambda_1 = 0)
+==============================================================================
+  M_I = 5.659e+10 GeV; measured m_h = 125.20 GeV; lambda_2 = 0.0625, lambda_5 = 0.
+  Along each direction (lambda_3, lambda_4) at the doublet's mass, beta_lambda_1(M_I) = 0 fixes the size, R the top mass:
+    theta   lambda_3  lambda_4  lambda_L   M_DM (GeV)  shift d    M_t (GeV)  bounded
+     -60   +0.3793   -0.6570   -0.1388       1124    +0.03426    177.926   no
+     -45   +0.4092   -0.4092   +0.0000        901    +0.03194    177.586   yes
+     -30   +0.3969   -0.2291   +0.0839        820    +0.03456    177.969   yes
+     -15   +0.3612   -0.0968   +0.1322        795    +0.03631    178.223   yes
+      +0   +0.3183   +0.0000   +0.1591        788    +0.03658    178.262   yes
+     +15   +0.2755   +0.0738   +0.1747        789    +0.03607    178.188   yes
+     +30   +0.2338   +0.1350   +0.1844        794    +0.03524    178.068   yes
+     +45   +0.1908   +0.1908   +0.1908        803    +0.03426    177.926   yes
+     +60   +0.1428   +0.2474   +0.1951        816    +0.03317    177.767   yes
+     +75   +0.0835   +0.3118   +0.1977        839    +0.03199    177.595   yes
+     +90   +0.0000   +0.3951   +0.1976        883    +0.03088    177.430   yes
+  The principle needs M_t >= 177.43 GeV over the directions that keep the potential bounded; measured 172.57 +/- 0.29: +16.8 sigma (measurement error only).
+  With R's input and theory errors on M_t (0.36, 0.22; theory/ps15_top_mass.py) and a generous 1.0 GeV interpretation error: +4.3 sigma.
+  RESULT: the multiple-point principle at M_I is excluded for PS+15: the doublet's quartics large enough to stop lambda_1's fall also lift it by far more than the measured top mass allows.
+
+  [PASS] lambda_1(M_I) = 0 at every solved direction (|lambda_1| < 1e-8)
+  [PASS] and beta_lambda_1(M_I) = 0 (|beta| < 1e-5, under 1 % of its terms; largest 1.2e-09)
+  [PASS] the doublet's shift is positive at every solved direction
+  3/3 checks pass
+Elapsed: 2484.2 s

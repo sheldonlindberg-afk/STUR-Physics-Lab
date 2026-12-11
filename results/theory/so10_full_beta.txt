@@ -1,0 +1,56 @@
+==============================================================================
+ONE-LOOP BETA FUNCTIONS OF THE WHOLE 210 + 126 + 10 POTENTIAL (PS+15, PQ)
+==============================================================================
+  Independent quartic invariants per type (candidates' real and imaginary parts -> kept):
+     p4         4 -> 4
+     p2SSc     34 -> 6
+     p2HHc      8 -> 2
+     p2SH       6 -> 4
+     SScSSc    42 -> 4
+     HHcHHc     6 -> 2
+     SScHHc     6 -> 2
+     SSHH       6 -> 2
+     SSScH      6 -> 2
+     SHHHc      0 -> 0
+     p4odd     20 -> 0
+     p2HHcodd    2 -> 1
+  29 real quartic couplings in all; the projection used 43 random field points; 145 of the 435 coupling pairs give no running (their traces are rounding-sized).
+  The invariants (N: the normalization, V_4 = sum c I / N):
+     Q1                                         N = 576
+     Q2                                         N = 576
+     Q3                                         N = 576
+     Q4                                         N = 576
+     n                                          N = 2880
+     D                                          N = 144
+     E                                          N = 48
+     p2SSc[abcd,efgh,efghi,abcdi->]             N = 14.3128
+     p2SSc[abcd,efgh,aefgi,bcdhi->]             N = 3.38163
+     p2SSc[abcd,aefg,befhi,cdghi->]             N = 4.79527
+     10n                                        N = 24
+     10                                         N = 6
+     p2SH[abcd,aefg,bcefg,d->]                  N = 0.46691
+     p2SH[abcd,aefg,bcefg,d->] Im               N = 0.514314
+     p2SH[abcd,abef,cdefg,g->]                  N = 0.383948
+     p2SH[abcd,abef,cdefg,g->] Im               N = 0.441072
+     SScSSc[abcde,fghij,fghij,abcde->]          N = 3600
+     SScSSc[abcde,fghij,afghi,bcdej->]          N = 352.75
+     SScSSc[abcde,fghij,abfgh,cdeij->]          N = 100.076
+     SScSSc[abcde,afghi,bfghj,cdeij->]          N = 46.374
+     HHcHHc[a,b,b,a->]                          N = 0.25
+     HHcHHc[a,b,a,b->]                          N = 0.15768
+     SScHHc[abcde,abcdf,f,e->]                  N = 3.43473
+     SScHHc[abcde,abcdf,e,f->]                  N = 3.50532
+     SSHH[abcde,abcdf,f,e->]                    N = 1.00986
+     SSHH[abcde,abcdf,f,e->] Im                 N = 0.951887
+     SSScH[abcde,abfgh,cdfgh,e->]               N = 0.708731
+     SSScH[abcde,abfgh,cdfgh,e->] Im            N = 0.783599
+     p2HHcodd[abcdef,abcd,e,f->] Im             N = 1.84593
+  The 210's own coefficients (theory/so10_210_betas.py) reproduced to 4.4e-10; the gauge-quartic term 1.0e-11; the portals' part of the 210's betas (theory/so10_portal_one_loop.py) to 9.4e-11.
+  [PASS] the 126's generators keep it self-dual (leakage 6e-17)
+  [PASS] the Casimirs are 12, 25/2, 9/2 on the 210, the 126 and the 10 (12-12, 12.5-12.5, 4.5-4.5; off-diagonal 0e+00)
+  [PASS] the beta functions close on the 29 invariants (residual 2e-14 < 1e-8)
+  [PASS] -3 (C z).grad V is -3 sum C2 per leg times each invariant (deviation 7e-16)
+  [PASS] the 210's part reproduces theory/so10_210_betas.py (< 1e-6) and its -144 g^2
+  [PASS] the portals' part of the 210's betas reproduces theory/so10_portal_one_loop.py (< 1e-6)
+  6/6 checks pass
+Elapsed: 9887.1 s

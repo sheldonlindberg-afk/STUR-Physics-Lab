@@ -13,7 +13,7 @@ THEORY SIM: PS+15's QUARTICS ABOVE M_I (bidoublet + the 126's triplet, 64 real f
         w = 0.2 : 153 of 268 stay so up to M_GUT
         w = 0.5 : 19 of 259 stay so up to M_GUT
         w = 1.0 : 0 of 258 stay so up to M_GUT
-      Over w = 0.1, lambda_SM(M_I) = lambda_H - lambda_HS^2/(4 lambda_S) (1/6, 1/2, 5/6 quantiles): +0.0084, +0.0421, +0.0785; 82 % of the region has lambda_SM(M_I) >= 0.0094 (the bound the inert doublet puts on it, theory sim part 1); the median shift of a coupling between M_I and M_GUT is 0.224 at most.
+      Over w = 0.1, lambda_SM(M_I) = lambda_H - lambda_HS^2/(4 lambda_S) (1/6, 1/2, 5/6 quantiles): +0.0084, +0.0421, +0.0785; 87 % of the region has lambda_SM(M_I) >= 0.00045 (the bound the inert doublet puts on it: its smallest shift of lambda_1(M_I), theory sim part 1); the median shift of a coupling between M_I and M_GUT is 0.224 at most.
   Q1. All quartics zero at M_GUT: running down, the flow fails (runaway or instability) at 3.50e+12 GeV, above M_I = 5.66e+10.
   Q2. All quartics zero at M_I: running up they reach +0.006, +0.040, +0.119, -0.071, -0.034, +0.216, +0.054 at M_GUT (bounded below there: smallest sampled V = +4.9e-05); the Standard Model's quartic is then lambda_SM(M_I) = 0, Part L's criticality.
   Q3. Attraction. Downward from M_GUT with |lambda_i| <= 0.1: of 591 bounded starts, 0 stay bounded and perturbative to M_I (the gauge loops drive
@@ -34,4 +34,4 @@ THEORY SIM: PS+15's QUARTICS ABOVE M_I (bidoublet + the 126's triplet, 64 real f
   [PASS] the engine reproduces the Standard Model's beta_lambda
   [PASS] Phi's quartic beta has 24 lam^2 and 9/8 g_L^4
   6/6 checks pass
-Elapsed: 194.7 s
+Elapsed: 227.6 s

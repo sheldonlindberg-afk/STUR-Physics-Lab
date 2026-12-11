@@ -202,3 +202,214 @@ def test_theory_script_and_split_sim_agree():
     assert fa.groups() == fb.groups(), (fa.groups(), fb.groups())
 
 
+
+
+def test_singlet_expected_output():
+    """One singlet at the B-L scale (theory/ps15_singlet.py): its self-checks pass, no domain-wall-free completion meets
+    every condition, and the roadmap quotes its counts. The full run (about forty minutes) needs STUR_THEORY=1."""
+    import pytest
+    out = os.path.join(ROOT, "results", "theory", "ps15_singlet.txt")
+    text = _read(out)
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2), text[-300:]
+    assert "[FAIL]" not in text
+    flat = re.sub(r"\s+", " ", text)
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    good = re.search(r"Points that meet all four at rho = 1: (\d+) of (\d+)", flat)
+    edge = re.search(r"Sets with rho_need <= rho_max, the proton above Super-K and M_I < mu_0: (\d+) of (\d+)", flat)
+    top = re.search(r"(\d+) of \d+ sets lose two-loop unification as soon as the quarks are below M_GUT", flat)
+    ones = re.search(r"N_DW = 1 after SO\(10\)'s centre: (\d+) sets", flat)
+    assert good.group(1) == "0" and edge.group(1) == "0", (good.group(0), edge.group(0))
+    for quoted in (f"{ones.group(1)} sets", f"0 of {good.group(2)}", f"{top.group(1)} of {edge.group(2)}"):
+        assert quoted in road, quoted
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (about forty minutes)")
+    run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "ps15_singlet.py")], capture_output=True, text=True,
+                         check=True)
+    strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
+    assert strip(run.stdout) == strip(text)
+
+
+def test_mi_boundary_expected_output():
+    """Boundary principles for PS+15's M_I (theory/ps15_mi_boundary.py): its self-checks pass, and the roadmap quotes
+    its earliest vacuum edge and the criticality bound. Full run (about three minutes): STUR_THEORY=1."""
+    import pytest
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_mi_boundary.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2), text[-300:]
+    assert "[FAIL]" not in text
+    flat = re.sub(r"\s+", " ", text)
+    edge = re.search(r"the earliest at ([0-9.e+]+) GeV", flat).group(1)
+    bound = re.search(r"criticality predicts m_h <= ([0-9.]+) GeV", flat).group(1)
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    edge_road = f"{float(edge):.1e}".replace("+", "")
+    assert edge_road in road and f"{bound} GeV" in road, (edge_road, bound)
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (about three minutes)")
+    run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "ps15_mi_boundary.py")], capture_output=True, text=True,
+                         check=True)
+    strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
+    assert strip(run.stdout) == strip(text)
+
+
+def test_idm_two_loop_expected_output():
+    """The inert doublet at two loops (theory/ps15_idm_two_loop.py, betas from theory/general_rge.py): every self-check
+    passes (the SM's quoted two-loop coefficients reproduced exactly among them), and the roadmap quotes the two-loop
+    criticality bound. Full run (about seven minutes): STUR_THEORY=1."""
+    import pytest
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_idm_two_loop.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2), text[-300:]
+    assert "[FAIL]" not in text
+    flat = re.sub(r"\s+", " ", text)
+    bound = re.search(r"criticality at M_I \(P1\) predicts m_h <= ([0-9.]+) GeV", flat).group(1)
+    move = re.search(r"move the smallest lambda_1\(M_I\) by ([+-][0-9.]+)", flat).group(1)
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert f"{bound} GeV" in road and move in road, (bound, move)
+    if not os.environ.get("STUR_THEORY"):
+        pytest.skip("set STUR_THEORY=1 (about seven minutes)")
+    run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "ps15_idm_two_loop.py")], capture_output=True,
+                         text=True, check=True)
+    strip = lambda t: re.sub(r"Elapsed: .*", "", t).strip()
+    assert strip(run.stdout) == strip(text)
+
+
+def test_new_theory_outputs_pass_their_checks():
+    """The top-mass prediction, the top-mass interpretation rerun, the threshold selection, the multiple-point principle
+    and the ledger: each expected output passes its own self-checks."""
+    for name in ("ps15_top_mass", "ps15_threshold_selection", "ps15_mpp", "ps15_ledger", "ps15_vacuum_spectrum",
+                 "ps15_planck_running", "ps15_one_loop_masses",
+                 "ps15_portal_loops", "so10_full_beta", "ps15_full_planck", "ps15_planck_corner",
+                 "so10_full_beta2", "ps15_planck_two_loop",
+                 "ps15_strong_scale", "ps15_reduced_planck", "split_gaugino_unification", "split_triplet_hypothesis", "ps15_lambda3"):
+        text = _read(os.path.join(ROOT, "results", "theory", f"{name}.txt"))
+        m = re.search(r"(\d+)/(\d+) checks pass", text)
+        assert m and m.group(1) == m.group(2) and "[FAIL]" not in text, name
+    text = _read(os.path.join(ROOT, "results", "theory", "resistance_mt_interpretation.txt"))
+    assert "the sim's self-checks FAIL" not in text and "survivors" in text
+
+
+def test_roadmap_quotes_the_full_planck_sample():
+    """The whole-potential Planck sample: the ROADMAP quotes its viable count, M_I and proton medians."""
+    text = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_full_planck.txt")))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    m = re.search(r"one loop, all (\d+) ([0-9.e+]+), ([0-9.e+]+), ([0-9.e+]+) ([0-9.e+]+), ([0-9.e+]+), ([0-9.e+]+) +(\d+) %", text)
+    n, mi_lo, mi_med, mi_hi, t_lo, t_med, t_hi, sk = m.groups()
+    pairs = re.search(r"Over all shells, (\d+) survivor", text).group(1)
+    assert f"{n} of {pairs} tested pairs are viable at one loop" in road
+    for x in (mi_lo, mi_med, mi_hi, t_lo, t_med, t_hi):
+        assert x.replace("e+", "e") in road, x
+    assert sk == "0" and "none above Super-K" in road
+
+
+def test_roadmap_quotes_the_planck_corner():
+    """The Planck-consistent corner: the ROADMAP quotes its count above Super-K and the corner's proton band, M_I, M_t."""
+    text = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_planck_corner.txt")))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    nv, nh, sets = re.search(r"shell all (\d+) (\d+) \( ?[0-9.]+\) +\d+, +(\d+)", text).groups()
+    assert f"{nh} of {nv} viable points ({sets} quartic sets)" in road
+    c = re.search(r"The corner \(shell prior; .*?tau_p ([0-9.e+]+), ([0-9.e+]+), ([0-9.e+]+) yr .*?M_I ([0-9.e+]+), "
+                  r"[0-9.e+]+, ([0-9.e+]+) GeV .*?R's M_t ([0-9.]+), [0-9.]+, ([0-9.]+) GeV", text).groups()
+    def short(x):
+        return x.replace("e+", "e")
+    assert f"tau_p {short(c[0])} / {short(c[1])} / {short(c[2])} yr" in road
+    assert f"M_I {short(c[3])}-{short(c[4])}" in road and f"R's M_t {c[5]}-{c[6]} GeV" in road
+    assert "at one loop a Planck-consistent PS+15 is not excluded" in road
+
+
+def test_roadmap_quotes_the_two_loop_potential():
+    """The whole potential at two loops: the ROADMAP quotes b2, g at M_P, where the quartics turn strong and the counts."""
+    beta2 = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "so10_full_beta2.txt")))
+    text = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_planck_two_loop.txt")))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    b2 = re.search(r"g\^5 \(\+([0-9.]+)\)", beta2).group(1)
+    assert f"b2 = +{round(float(b2))}" in road
+    g1, g2 = re.search(r"g at M_P ([0-9.]+) at one loop, ([0-9.]+) at two", text).groups()
+    assert f"g grows to {g2} at M_P ({g1} at one loop)" in road
+    rows = re.findall(r" 0\.00\d (\d+) (\d+) (\d+) \d+ ", text)
+    assert f"{sum(int(r[0]) for r in rows)} bounded draws reaches M_P at two loops ({sum(int(r[1]) for r in rows)} at one" in road
+    assert sum(int(r[2]) for r in rows) == 0
+    one = re.search(r"one loop ([0-9.e+]+) \(\d+\)", text).group(1)
+    two = re.search(r"two loops ([0-9.e+]+) \(\d+\) ([0-9.e+]+) \(\d+\)", text).groups()
+    nop2 = re.search(r"without the g\^2 c\^2 terms ([0-9.e+]+) \(\d+\) ([0-9.e+]+)", text).group(2)
+    short = lambda x: x.replace("e+", "e")  # noqa: E731
+    assert f"passes 0.3 at {short(one)} GeV" in road and f"passes 1 at {short(two[1])} GeV" in road
+    assert f"({short(nop2)} without them)" in road
+
+
+def test_roadmap_quotes_the_strong_scale_and_reduced_planck():
+    """Where the GUT scalars turn strong, and the reduced-Planck cutoff at one and two loops: the ROADMAP's numbers."""
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    st = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_strong_scale.txt")))
+    one = re.search(r" one loop ([0-9.e+]+) ([0-9.e+]+) ([0-9.e+]+) ", st).groups()
+    two = re.search(r" two loops ([0-9.e+]+) ([0-9.e+]+) ([0-9.e+]+) ", st).groups()
+    short = lambda x: x.replace("e+", "e")  # noqa: E731
+    assert f"|c| = 1 at {short(one[1])} GeV at one loop and {short(two[1])} GeV at two" in road
+    assert f"the pole itself at {short(one[2])} and {short(two[2])}" in road
+    rp = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_reduced_planck.txt")))
+    n1, h1, t = re.search(r"one loop: (\d+) viable .*?; (\d+) above Super-K \(\d+ sets\): tau_p ([0-9.e+]+, [0-9.e+]+, [0-9.e+]+) yr", rp).groups()
+    assert f"{h1} of {n1} viable points above Super-K" in road
+    assert "tau_p " + " / ".join(short(x) for x in t.split(", ")) + " yr" in road
+    assert re.search(r"two loops: 0 viable", rp)
+    rows = re.findall(r" (0\.0\d+) (\d+) (\d+) (\d+) (\d+) ", rp)
+    assert f"{rows[0][3]} of the {rows[0][1]} bounded draws at |c| <= 2e-3 reach" in road
+    assert all(r[3] == "0" for r in rows[1:])
+
+
+def test_roadmap_quotes_the_gaugino_principle():
+    """One gaugino mass at M_GUT on T17's curve: the ROADMAP quotes the crossing, its band and the LZ verdicts."""
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    t = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "split_gaugino_unification.txt")))
+    short = lambda v: v.replace("e+0", "e").replace("e+", "e")  # noqa: E731
+    w, g, ms, mg, tau = re.search(r"cross at M_W = ([0-9.e+]+) GeV, M_g = ([0-9.e+]+) GeV .*?M_S = ([0-9.e+]+) GeV,"
+                                  r" M_GUT = ([0-9.e+]+) GeV, .*?tau_p\(e\+ pi0\) = ([0-9.e+]+) yr", t).groups()
+    band = re.search(r"M_W ([0-9.e+]+)-([0-9.e+]+) GeV, M_g ([0-9.e+]+)-([0-9.e+]+) GeV, tau_p ([0-9.e+]+)-([0-9.e+]+) yr", t).groups()
+    bino = re.search(r"the bino at ([0-9.e+]+) GeV", t).group(1)
+    assert (f"wino {short(w)} GeV ({short(band[0])}-{short(band[1])}), gluino {short(g)} GeV ({short(band[2])}-{short(band[3])}),"
+            f" bino {short(bino)} GeV, M_S {short(ms)} GeV, M_GUT {short(mg)} GeV, tau_p(e+ pi0) {short(tau)} yr"
+            f" ({short(band[4])}-{short(band[5])})") in road
+    s_pos, frac = re.search(r"mu > 0 .*?sigma_SI = ([0-9.e+-]+) cm\^2 against LZ 2024's [0-9.e+-]+: excluded \(([0-9.]+) of", t).groups()
+    assert f"sigma_SI {s_pos} cm^2, {frac} times LZ 2024's limit: excluded" in road
+    assert re.search(r"mu < 0 .*?: allowed", t) and "Anomaly mediation: no crossing" in t
+
+
+def test_roadmap_quotes_the_triplet_window():
+    """Hypothesis H_T for the colour triplet: the ROADMAP quotes the window of k and the crossing at k = 3."""
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    t = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "split_triplet_hypothesis.txt")))
+    k_min, k_max = re.search(r"lightest for k >= ([0-9.]+);.*? for k <= ([0-9.]+)\.", t).groups()
+    lean = re.search(r"d ln M_W / d ln k = ([0-9.]+)", t).group(1)
+    w3, tau3 = re.search(r"3\.000 +([0-9.e+]+) +[0-9.e+]+ +[0-9.e+]+ +[0-9.e+]+ +([0-9.e+]+)", t).groups()
+    assert f"{k_min} <= M_HC / M_GUT <= {k_max}" in road and f"M_W as k^{lean}" in road
+    assert f"wino {w3.replace('e+0', 'e')} GeV and tau_p {tau3.replace('e+', 'e')} yr" in road
+
+
+def test_roadmap_quotes_the_lambda3_terms():
+    """The lambda^3 terms: the ROADMAP quotes their ratio to one loop, the equality point and the shifted |c| = 1 scale."""
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    t = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_lambda3.txt")))
+    rho = re.findall(r"max \|c\| = ([0-9.]+): at [0-9.e+]+ GeV; lambda\^3 against the whole one-loop beta on the field points: ([0-9.]+)", t)
+    assert f"is {rho[0][1]} at max |c| = 0.1, {rho[1][1]} at 0.3 and {rho[2][1]} at 1" in road
+    lev, mu = re.search(r"equals the whole one-loop beta at max \|c\| = ([0-9.]+) .*?reached at ([0-9.e+]+) GeV", t).groups()
+    assert f"max |c| = {lev}, reached at {mu.replace('e+', 'e')} GeV" in road
+    base = re.search(r"without lambda\^3: +[0-9.e+]+, ([0-9.e+]+),", t).group(1)
+    near, pole = re.search(r"nearest reference\): [0-9.e+]+, ([0-9.e+]+), ([0-9.e+]+) +\[", t).groups()
+    lo, hi = re.search(r"1 sigma of T: [0-9.e+-]+, ([0-9.e+]+)-([0-9.e+]+),", t).groups()
+    sh = lambda v: v.replace("e+", "e")  # noqa: E731
+    assert (f"pass |c| = 1 at {sh(near)} GeV (1 sigma of the estimate {sh(lo)}-{sh(hi)}; {sh(base)} without) and the pole stays"
+            f" at {sh(pole)} GeV") in road
+    assert "the roadmap is closed" in road
+
+
+def test_ledger_reproduces_from_the_expected_outputs():
+    """The ledger only reads expected outputs, so it runs in a second and must equal its own expected output."""
+    run = subprocess.run([sys.executable, os.path.join(ROOT, "theory", "ps15_ledger.py")], capture_output=True, text=True,
+                         check=True)
+    assert run.stdout.strip() == _read(os.path.join(ROOT, "results", "theory", "ps15_ledger.txt")).strip()
+
+
+def test_roadmap_quotes_the_top_mass_prediction():
+    text = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "results", "theory", "ps15_top_mass.txt")))
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    mt = re.search(r"LEDGER: M_t = ([0-9.]+) \+/- ([0-9.]+) \(inputs\) \+/- ([0-9.]+) \(theory\)", text).groups()
+    assert f"M_t = {mt[0]} +/- {mt[1]} (inputs) +/- {mt[2]} (theory) GeV" in road, mt

@@ -5,7 +5,13 @@ The phases below are worked through in order. Each phase becomes one or more Par
 in `COMPARISONS`, published coefficients in `LITERATURE` with a self-check, unknowns scanned.
 Numbers may be off while pieces are added; each entry says what is done and what is still open.
 
-Status: [x] done, [~] in progress, [ ] not started.
+Status: [x] done, [~] in progress, [ ] not started, [-] moved to another kind (see "Open items, triaged").
+
+**Where it stands (December 2026): the roadmap is closed. Every item computable here is done**, including the three
+hypothetical closures (the colour-triplet Higgs mass by hypothesis H_T, the lambda^3 terms of the GUT-scalar
+potential, the one-loop gaugino matching). What is left is listed under "Open items, triaged": kind B (large
+extensions, each a new hypothesis), C (moot for the surviving hypotheses) and D (it needs a principle the hypothesis
+does not contain, such as what fixes the scalar quartics; the colour-triplet mass is assumed, by H_T, and bounded).
 
 ## Done so far
 - [x] Parts A-M: cosmology, quark flavour and textures, 3-3-1, flavour symmetries, closure,
@@ -278,8 +284,8 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 - [x] The 126 share f and the inert doublet's neutral splitting: windows, not values (item A4 of the triage below, tightened by
       the quartic running).
 - [x] The GUT-scale thresholds from the potential (T15h): T9-T11's couplings with the (15,2,2) tuned light (fixes the
-      126's cubic); 384 viable of 300000. tau_p 1.5e33 / 6.9e34 / 1.7e36 yr (1/6, 1/2, 5/6), +-3.5 in ln tau (T7: +-7.3),
-      63 % pass Super-K (+0.30 sigma). M_I rises (median 1.5e11 GeV): vacuum in 33 %, all of them also pass the proton;
+      126's cubic); 384 viable of 300000. tau_p 1.4e33 / 6.8e34 / 1.6e36 yr (complex-10 triplets) (1/6, 1/2, 5/6), +-3.5 in ln tau (T7: +-7.3),
+      62 % pass Super-K (+0.30 sigma). M_I rises (median 1.5e11 GeV): vacuum in 33 %, all of them also pass the proton;
       the Higgs bound becomes 125.60 +/- 1.29 GeV (measured -0.31 sigma). Two-loop A_L (Nihei-Arafune): 1.250.
 - [x] p -> nubar K+ and nubar pi+ against p -> e+ pi0 (Part Q1b, Nath and Fileviez Perez 2007). Found on the way: Part
       Q's e+ pi0 formula lacked SO(10)'s (X', Y'); with them every SO(10) tau_p falls by a third (PS+15 5.1e35 yr).
@@ -294,16 +300,19 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 - [x] A principle that fixes the inert doublet's lambda_3, lambda_4: tested, and none of the candidates does (theory sim,
       `theory/ps15_inert_theory.py`, expected output in `results/theory/`; one-loop betas for the five quartics derived from
       the general Machacek-Vaughn formula and checked to 1e-12 against the closed forms and, for the SM, its known beta).
-      P0 (bounded below and perturbative from the doublet's mass to M_I): 114 of 359 grid points survive, lambda_2 in
-      0.05-0.2. P1 (criticality lambda_1(M_I) = 0, Part L's principle at PS+15's own scale): the doublet always raises
-      lambda_1(M_I) by at least 0.0094 (the measured mass needs -0.00015), so criticality predicts m_h <= 122.33 GeV, 3.0 sigma
-      below the measured 125.20 at best: excluded with the doublet present. P2 (infrared attraction from M_I to 1 TeV): the
+      P0 (bounded below and perturbative from the doublet's mass to M_I, with lambda_1 = the three-loop lambda_SM plus the
+      doublet's shift): 138 of 359 grid points survive, lambda_2 in 0.05-0.2. P1 (criticality lambda_1(M_I) = 0, Part L's
+      principle at PS+15's own scale): the doublet always raises lambda_1(M_I), by at least +0.00045 (the measured mass
+      needs -0.00015), so criticality predicts m_h <= 125.02 GeV, 0.2 sigma below the measured 125.20 at best (9 of 138
+      points within 1 sigma): allowed, a ceiling rather than a prediction. (First reported as 122.33 GeV, 3.0 sigma, and
+      "excluded": the boundedness test then used the one-loop flow's own lambda_1, see Round 7.) P2 (infrared attraction from M_I to 1 TeV): the
       spreads of lambda_2, 3, 4 do not shrink (0.90, 1.00, 2.00 -> 0.86, 1.45, 1.67): nothing is forgotten. So lambda_3 and
       lambda_4 stay a computed region, not a prediction. Found on the way: the doublet lowers T15g's Higgs bound by
-      at least 2.8 GeV (it raises lambda_1 along the flow), which is not yet folded into the PS+15 Higgs row (new item below).
+      at least 0.1 GeV (it raises lambda_1 along the flow), which is not yet folded into the PS+15 Higgs row (new item below).
 - [x] The doublet's running folded into T15g's Higgs-mass bound (theory sim, one loop above the doublet's mass): the
-      vacuum condition lambda_1(M_I) > 0 now reads m_h >= 122.33 GeV or lower over the 114 allowed points, against 125.16
-      without the doublet, so the measured 125.20 passes by at least 3.0 sigma instead of +0.05. Not yet carried into
+      vacuum condition lambda_1(M_I) > 0 now reads m_h >= 125.02 GeV or lower over the 138 allowed points, against 125.16
+      without the doublet, so the measured 125.20 passes by at least 0.2 sigma instead of +0.05 (first reported as 122.33
+      GeV and 3.0 sigma, from the one-loop boundedness test; see Round 7). Not yet carried into
       Part M2's PS+15 row or the unified sim (those still print the doublet-free bound; one-loop doublet effect only).
 - [x] A principle that fixes PS+15's quartics (lambda_H, lambda_S, lambda_HS; T15g): the full quartic running above M_I is
       built and tested; no principle fixes them, but the region is far smaller than assumed. Theory sim part 2
@@ -322,7 +331,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       inert doublet already excludes criticality (part 1). (Q3) attraction: the M_GUT values of the Delta quartics D2-D5 are
       pinned to 0.05-0.15 whatever the M_I values (the flow up contracts); a downward flow from a small UV box never lands
       in the allowed region (0 of 591), so the UV boundary values are fixed, not the IR ones. lambda_SM(M_I) over the
-      allowed region (w = 0.1): 1/6, 1/2, 5/6 quantiles +0.0084, +0.042, +0.079; 82 % of it clears the bound 0.0094 that the
+      allowed region (w = 0.1): 1/6, 1/2, 5/6 quantiles +0.0084, +0.042, +0.079; 87 % of it clears the bound 0.00045 that the
       inert doublet puts on it. Conclusion: the vacuum's one condition is met by most of the allowed region, nothing fixes a
       point in it, and the principle that would is a statement about the UV boundary at M_GUT (D2-D5 narrow), to be tested
       against SO(10)'s relations among the 126's quartics, which the repository does not have.
@@ -347,7 +356,7 @@ takes from. This round checks the handoffs, not the physics inside each Part.
    own Part D. Part W states that it uses Part L's Higgs mass (the SM-to-M_P hypothesis's M_W) and that the PDG
    average is also Part L's matching input; stale audit findings are resolved.
 Still open, in order:
-6. [~] 3-3-1 as a complete hypothesis (running done; the rest is item A7 below): its own running from the 3-3-1 scale (matching 1/alpha_Y = 1/alpha_X + beta^2/alpha_L
+6. [x] 3-3-1 as a complete hypothesis (closed negative in item A7 below: no parameter-free completion): its own running from the 3-3-1 scale (matching 1/alpha_Y = 1/alpha_X + beta^2/alpha_L
    for the hypercharge, the Landau-pole limit for each beta), its proton, neutrino and dark sectors, and a scorecard
    column; or a stage that embeds it in a unified group. Until then its family number is not credited.
 7. [x] (Superseded: the SO(10) sim's Part V2, see item A6 below.) f_a from a PQ-charged potential instead of f_a = M_I, so the axion (Part V) and the neutrinos (Part Y4) read
@@ -368,7 +377,8 @@ Still open, in order:
 
 ## Round 7: resistance put to work (December 2026)
 
-- [x] R as its own sim (resistance/resistance_principle.py): no hypothesis passes R and every other condition.
+- [x] R as its own sim (resistance/resistance_principle.py): PS+15 with its doublet passes R and every other condition
+      (first reported as "no hypothesis passes": R2's boundedness test used the one-loop lambda_1; see below).
 - [x] R applied to split SUSY (theory/split_susy_resistance.py): tan beta = 1, M_S where lambda = 0, the light
       Higgsinos' and wino's one-loop terms derived from the general formulas (tools/review_split_susy_betas.py).
       Gluino 2.46 +- 0.64 TeV with the colour-triplet Higgs at M_GUT (first quoted as +- 0.42: alpha_s
@@ -379,11 +389,181 @@ Still open, in order:
 - [x] The split sim (split/split_susy_resistance.py): the same calculation as a standalone sim built from the SO(10)
       sim's routines (Part T17 now runs the light states with lambda and checks R's gluino); the theory script stays
       as an independent implementation, and both betas are checked against the general formulas.
-- [ ] Open: a principle for the colour-triplet Higgs mass or the wino mass would turn the band into one number;
-      Sommerfeld-corrected freeze-out moves the Higgsino mass (about 10 %, already in the input error).
+- [x] One singlet, one scale (theory/ps15_singlet.py): the PQ singlet's vev set to v_R (rho = v_sigma/v_R = 1,
+      scanned 1/10 to 10), the SMASH-like reading of the 1e10-1e11 GeV cluster. At rho = 1 the axion is 147 (sigma 10 10)
+      or 293 (sigma^2 10 10) micro-eV, 15 or 7 % of the dark matter, the inert doublet the rest; but Part AA's
+      H_I/2 pi = 2.6e12 GeV restores PQ during inflation for every rho, so N_DW = 3 or 6 walls form. Heavy PQ quarks
+      (Pati-Salam 4, 6, 10, 15, up to three) give N_DW = 1 in 26 sets; at M_I or 4 M_I none unifies at two loops
+      (0 of 52, misses 2.55-3.41 in 1/alpha). Moving them up does not help: 17 of 20 contents lose unification as
+      soon as they are below M_GUT, and the other 3 need M_Q >= 2.3e15 GeV, a singlet 4e4 times v_R that overcloses
+      (rho_max <= 8.8). Verdict: H1 fails inside PS+15 unless the walls are removed some other way (a bias term,
+      which is a new unknown) or by r < 9e-6, which Part AA's plateau (r = 0.003-0.0042) excludes.
+- [x] A boundary principle for M_I (theory/ps15_mi_boundary.py): unification spends its three conditions on M_I,
+      M_GUT, alpha_GUT (thresholds move M_I over 1.7e9-1.3e12 GeV), so a principle fixing M_I would be a fourth. The
+      doublet's points are tested for boundedness on lambda_1 = lambda_SM (three loops) + the doublet's shift. B1, the
+      vacuum edge M_I = mu_c: it exists for doublets with small portal couplings (94 of 693 points, the earliest at
+      8.4e10 GeV, 59 inside the thresholds' band), so B1 trades M_I for the doublet's quartics and only bounds it from
+      below (M_I >= 8.4e10 GeV against unification's 5.66e10). B2, lambda_H(M_I) = 0: with a bounded potential below
+      M_I it is B1's edge at tree level. B3, g_L = g_R at M_I: misses by 15.7 in 1/alpha (that is PS+D, excluded by
+      proton decay). None fixes M_I. (A first version tested boundedness on the one-loop lambda_1 and found no edge;
+      see the next items.)
+- [x] B1/B2 with the doublet at two loops (theory/ps15_idm_two_loop.py): the doublet's two-loop betas are derived
+      from the general two-loop formulas (theory/general_rge.py: Poole-Thomsen 2019 in PyR@TE 3's term layout, applied
+      to the field content in theory/sm_models.py) and fitted to exact rationals; checks: O(N) at two loops, the SM's
+      two-loop beta_lambda and beta_yt equal the repository's quoted coefficients term by term, the doublet's one-loop
+      betas equal theory/inert_running.py's, closure and H <-> Phi symmetry. The two-loop terms move the smallest
+      lambda_1(M_I) by -0.00003 and leave the earliest edge at 8.4e10 GeV: criticality at M_I predicts
+      m_h <= 125.04 GeV (0.17 sigma below the measured 125.20).
+- [x] Found by the two items above, and fixed: theory/ps15_inert_theory.py (P0, P1) and the resistance sim (R2) tested
+      the doublet's boundedness on their flow's own lambda_1, whose SM part runs at one loop from the doublet's mass and
+      reaches M_I at -0.00928 (the three-loop lambda_SM is +0.00015). The test therefore kept only doublets that lift
+      lambda_1 by more than 0.00928, and that cut was their "smallest shift" (+0.0094); on its finer grid
+      theory/ps15_mi_boundary.py finds the accurate smallest shift +0.0004 and m_h <= 125.03 GeV (0.18 sigma). Both now test lambda_1 = the
+      three-loop lambda_SM (tabulated along the path) plus the doublet's shift. The inert theory sim: 138 points (was 114),
+      smallest shift +0.00045, criticality m_h <= 125.02 GeV (0.2 sigma; was 122.33, 3.0 sigma), and T15g's doublet bound
+      with it; the old test's numbers are kept in its report. R2: 473 points (was 447), smallest shift +0.0005, ceiling
+      125.01 GeV, the measured mass +0.2 sigma above (was 122.21, 3.6 sigma), so PS+15 passes R. The quartics sim reads the
+      doublet's smallest shift from the inert theory sim's output instead of quoting 0.0094.
+- [x] R with a top-mass interpretation error (theory/resistance_mt_interpretation.py): the resistance sim rerun with
+      M_t's error widened by 0, 0.5 and 1 GeV (the generator mass against the pole mass). PS+15 stays the only survivor
+      each time; the one verdict that moves is SM-to-M_P (from passing only with theory errors to passing outright).
+- [x] The top pole mass from R (theory/ps15_top_mass.py): with AA3's gauge-only doublet R at M_I has no free number
+      left, and at the measured m_h it gives M_t = 172.67 +/- 0.36 (inputs) +/- 0.22 (theory) GeV; the direct
+      measurement 172.57 +/- 0.29 is 0.2 sigma away. The GUT thresholds move it over 172.0-172.9 GeV: the largest error.
+- [x] The thresholds selected by R and M_t (theory/ps15_threshold_selection.py): R puts M_I at 9.1e10 GeV, but its
+      M_t flattens above ~1e11 GeV, so today's error keeps 366 of 384 potentials (proton band 5 % narrower). Projection:
+      a 0.1 GeV total error on M_t - M_t,R would keep M_I in 4e10-2e11 GeV and the proton at 6e34-4e35 yr (73 % narrower,
+      all above Super-K): the top mass, alpha_s and the theory errors are the levers on PS+15's proton prediction.
+- [x] The predictions ledger (theory/ps15_ledger.py): every not-yet-measured number of PS+15, read from the expected
+      outputs, with its spread and the experiment that tests it.
+- [x] The multiple-point principle at M_I (theory/ps15_mpp.py): lambda_1(M_I) = 0 and beta_lambda_1(M_I) = 0 together.
+      The doublet's quartics must cancel the SM's top-loop fall, which needs lambda_3, lambda_4 ~ 0.3-0.4 (dark matter at
+      790-900 GeV); quartics that large lift lambda_1(M_I) by ~0.03, so R then needs M_t >= 177.43 GeV: 16.8 sigma above
+      the measured top mass, 4.3 sigma with every error and a generous 1 GeV interpretation error. Excluded for PS+15.
+- [x] The GUT spectrum with the Pati-Salam vacuum as the global minimum (theory/ps15_vacuum_spectrum.py): T15h kept
+      local minima; the 210's three Standard-Model singlets (the Pati-Salam one, the (15,1,1) and the (15,1,3)) span
+      every vacuum that leaves the SM unbroken, and in 108 of T15h's 384 potentials one of them lies deeper. Over the
+      276 that remain the proton band (1/6-5/6) is 3.2e33-7.4e35 yr (median 7.5e34; ln tau 23 % narrower), M_I
+      3.9e10-8.2e11 GeV, and R's top mass 172.10-172.77 GeV (was 172.01-172.95).
+- [x] The 210 up to the Planck mass (theory/ps15_planck_running.py, with theory/so10_210_betas.py): the 210's one-loop
+      quartic betas from the general formula (checked on the SM Higgs; index 56, Casimir 12, the O(210) limit
+      1744 l1^2), the SO(10) coupling above M_GUT at b = -10/3. None of T15h's 384 potentials stays perturbative to
+      M_P: each leaves the box within a fraction of an e-fold above M_GUT. With the box at M_P instead, 6320 of the
+      300000 draws stay perturbative down to M_GUT, and none gives the Pati-Salam vacuum (lambda_3 runs positive and the
+      (15,1,1) and (10,2,2) go tachyonic). Planck-consistent Pati-Salam potentials exist only at small quartics
+      (|lambda| <~ 0.1 at M_GUT, a thin tail beyond); over T15h's prior restricted to them the proton band has an
+      effective sample size of 5-8, set by the prior's edge: not a prediction.
+- [x] The 210's masses at one loop (theory/ps15_one_loop_masses.py, with theory/so10_210_one_loop.py): Coleman-Weinberg
+      in Landau gauge at mu = M_V, the Goldstone bubble at the multiplet's own momentum. The gauge loops lift every
+      multiplet by 0.002-0.006 v^2 whatever the quartics. T15h's band barely moves: 356 of 384 points stay viable,
+      the proton median 6.8e34 yr at tree and at one loop, the 1/6-5/6 range 1.5e33-1.0e36 yr. Of the 6320 box-at-M_P draws, the
+      ones with no tachyonic (15,1,1), (10,2,2) or (1,1,1) go from 87 to 97 at one loop; the typical shortfall
+      (0.56 v^2 median) is far beyond the gauge lift. Over the
+      Planck-consistent prior, 9 of 70000 tested pairs are viable at one loop (3 at tree), n_eff 1.1: a Planck-safe
+      210 with T15h's spectrum is a fine-tuned corner, and its proton band is not a prediction.
+- [x] The 126's and the 10's couplings to the 210 (theory/ps15_portal_loops.py, with theory/so10_portal_one_loop.py):
+      the 126 and the complex 10 as one 136 x 136 field-dependent mass matrix (T15h's couplings plus the two universal
+      ones; T15h's F is the 126's universal coupling, F = n/10 on self-dual forms, and moves only the radial (1,1,1)), its loops in the 210's one-loop masses and its exact part of the 210's betas. The portal loops
+      lower the 210's masses (median -0.03 to -0.06 v^2, up to 4x the 210 + gauge part): 284 of T15h's 384 points stay
+      viable, proton median 7.8e34 yr (1/6-5/6 1.5e33-8.9e35; with the complex-10 triplets). The portals' beta terms are Tr M^2 >= 0 and do not
+      let any T15h point reach M_P. With T15h's order-one portals, none of the Planck-consistent 210 quartics gives
+      the Pati-Salam vacuum (9 without the portal loops); the portals there are not themselves Planck-checked.
+- [x] The whole 210 + 126 + 10 potential up to the Planck mass (theory/ps15_full_planck.py, with
+      theory/so10_full_potential.py and theory/so10_full_beta.py): 29 real quartics under SO(10) and PQ (the one
+      parity-odd invariant included), their exact one-loop betas (6/6 checks, closure 2e-14). No potential stays
+      perturbative at every scale (the 29 fixed-ratio equations c = x g^2 have no real root); the gauge loops drive
+      the quartics negative below M_P, so drawing at M_P finds nothing, and drawing at M_GUT and running up, only
+      |c| <~ 0.005 at M_GUT reaches M_P (all at 5e-4, 51 % at 2e-3, none at 7e-3). There the Pati-Salam vacuum needs
+      cubics far below T15h's box (|eta/v| median 5e-5): 15 of 1230 tested pairs are viable at one loop (3 at tree),
+      M_I 1.7e12-3.9e13 GeV (median 9.8e12) and tau_p 2.1e31-8.2e33 yr (median 2.5e32), none above Super-K.
+      The Yukawas are in the running (theory/so10_yukawa.py, third generation; the SM's Yukawa betas reproduced
+      exactly): the 10's top Yukawa (0.35 at M_GUT) and the 126's Majorana Yukawa (0.5, assumed) stay perturbative to
+      M_P only for y10 <= 1.01, f <= 0.75, and their fermion box lowers only the 10's and the 126's own quartics, so
+      they do not widen the window; past y10 ~ 0.5 they leave the 10's direction unbounded and shrink it.
+      Assumed: one-loop running, no threshold below M_P, boundedness on a finite set of directions. This sample (cubics
+      log-uniform over five decades) finds no point above Super-K; the dense sample of the window's edge below does.
+- [x] The Planck-consistent corner (theory/ps15_planck_corner.py): ln tau = ln tau_0 + sum r_h ln(M_h/M_V) with the
+      (15,3,1) and the 126's (10,3,1) lengthening the proton when heavy (r = +3.6, +4.5) and the (15,1,3) when light
+      (r = -2.4); Planck consistency puts every heavy state near 0.1-0.2 M_V, so tau_p drops about e^-6 below tau_0
+      unless the 210's cubic eta splits the left and right adjoints. Sampling the window's edge densely (shells
+      1e-3 to 4e-3, about 100 Planck-consistent quartic sets each, 40 cubic draws per set and prior): with the cubics
+      in the quartics' shell (T9's box treats |lambda| and |eta/v| alike), 62 of 1124 viable points (12 quartic sets)
+      outlive Super-K: none at |c| <= 1e-3, 12 % at 2e-3, 77 % at 4e-3; all with eta > 0 (about 0.7 of the shell), a
+      heavy (15,3,1) and a light (15,1,3). There tau_p 2.95e34 / 5.65e34 / 1.39e35 yr (1/6, 1/2, 5/6), M_I 2.50e11-6.08e11
+      GeV, R's M_t 172.15-172.33 GeV (measured 172.57 +- 0.29; R and the measured M_t put M_I at 9.1e10, 2 sigma
+      3.8e9-4.9e13). The log prior finds the same corner (6 of 148). Robust: all 13 corner sets reach M_P at half the
+      step, 12 stay bounded on 3000 fresh directions. So at one loop a Planck-consistent PS+15 is not excluded; it
+      predicts a proton Hyper-Kamiokande reaches (7.8e34 in 10 years) and an M_I that FCC-ee's top mass tests (0.1 GeV
+      puts it at 4.1e10-2.1e11). Assumed as above, and the cubic prior. Two loops undo the selection (next item).
+- [x] The whole potential at two loops (theory/two_loop_contracted.py, theory/so10_full_beta2.py,
+      theory/ps15_planck_two_loop.py): theory/general_rge.py's two-loop gauge and gauge-scalar terms contracted with
+      a field point (no 482^4 tensor; term by term against the full tensors on an SU(2) model to 8e-16; the SM's
+      two-loop gauge coefficients), projected onto the 29 invariants (6/6 checks, closure 3e-14). SO(10)'s b2 =
+      +3011 against b1 = -10/3, so g grows to 0.660 at M_P (0.583 at one loop). At one loop the quartics' pole,
+      driven by the gauge terms whatever the quartics at M_GUT, sits just above M_P (|c| passes 0.3 at 8.4e18 GeV);
+      at two loops |c| passes 1 at 2.1e18 GeV, about M_P / 6, for every draw, mostly through the g^2 c^2 terms
+      (4.0e18 without them). None of the corner script's 4122 bounded draws reaches M_P at two loops (457 at one
+      loop), so none is tested for the vacuum. No PS+15 GUT-scalar potential stays perturbative to M_P beyond one
+      loop: reaching M_P cannot select the quartics, and the corner's proton band rests on a pole placed within a
+      few per cent of ln M_P that the two-loop terms move by O(1). Left out: the two-loop Yukawa terms and two-loop
+      matching at M_GUT (the lambda^3 terms are the item after next).
+- [x] What sets the strong-coupling scale, and the reduced Planck mass as cutoff (theory/ps15_strong_scale.py,
+      theory/ps15_reduced_planck.py): from c = 0 at M_GUT the quartics pass |c| = 1 at 1.3e19 GeV at one loop and
+      2.3e18 GeV at two, the pole itself at 1.6e19 and 2.6e18; the Yukawas at the top's value, the scalar 16 and the
+      step move it by under 10 % (only Yukawas at their own Planck bounds drag it to 2e17), so the loop order is what
+      moves it, through the quartics' g^4 c and g^2 c^2 terms and the coupling's b2 together. With the cutoff at the
+      reduced Planck mass M_P / sqrt(8 pi) = 2.44e18 GeV instead of M_P, one loop finds the corner again: 23 of 278
+      viable points above Super-K, tau_p 3.42e34 / 8.75e34 / 3.29e35 yr, M_I 1.37e11-5.24e11 GeV, R's M_t
+      172.17-172.47 GeV, close to the M_P cutoff's band. At two loops 4 of the 214 bounded draws at |c| <= 2e-3 reach
+      the cutoff and none at larger |c|, and none of the 4 gives the vacuum: the pole of every bounded potential sits
+      at the reduced Planck mass. So the corner does not depend on which Planck mass is the cutoff, but it does depend
+      on the loop order. The GUT scalars turn strong at the gravity scale itself (between M_P,red and M_P, by loop
+      order), and perturbation theory cannot say whether they stay weak up to it. Planck consistency does not
+      select the quartics, and the proton prediction stays T15h's band (median 6.8e34 yr, 1/6-5/6 1.4e33-1.6e36).
+- [x] The lambda^3 terms of the whole potential (theory/ps15_lambda3.py): the pure-scalar two-loop terms (general_rge's
+      terms 16-18; 1/3, -6, 0), whose exact contraction costs about 1400 Hessians of the 482-field potential per field
+      point. Each index sum is an average over random sign vectors (Hutchinson's trace estimator, exact in the mean),
+      with lambda(a, b, c, .) exact from four gradients; on the SU(2) check model it reproduces the full tensors
+      within 1.4 sigma. Along the two-loop trajectory from c = 0, on 40 field points per reference, lambda^3 against
+      the whole one-loop beta is 0.00177 at max |c| = 0.1, 0.0485 at 0.3 and 0.129 at 1 (the projection on the 29
+      invariants closes, chi^2 9.9-13.3 for 11 dof), and it equals the one-loop beta only at max |c| = 2.44, reached
+      at 2.53e18 GeV. With it the quartics pass |c| = 1 at 2.19e18 GeV (1 sigma of the estimate 1.46e18-2.29e18;
+      2.35e18 without) and the pole stays at 2.64e18 GeV: lambda^3 refines where the GUT scalars turn strong, by under
+      a factor 2, not whether, and they still turn strong at the reduced Planck mass.
+- [x] T15h's colour triplets with the complex 10 (sims/so10_flavour.py, built into the unified and inverse sims):
+      the 10's (6,1,1) and the 126's mix through H S phi into two complex 6's at the mixed eigenvalues (was three
+      real 6's). T15h's band: tau_p 1.4e33, 6.8e34, 1.6e36 yr (1/6, 1/2, 5/6), 62 % above Super-K. production_v2_2.py
+      (certified) keeps the old count.
+- [x] A principle for the wino mass (theory/split_gaugino_unification.py): one gaugino mass at M_GUT, as one gauge
+      coupling (a supersymmetry-breaking spurion that is an SU(5) singlet; split SUSY's R-symmetry keeps the A-terms of
+      the gauginos' size). No new number: the MSSM's two-loop gaugino-mass running down to M_S, the split running of a
+      fermion's mass below it (18 g3^2, 12 g2^2), the one-loop matching at M_S (the scalars' loops and the DR-bar to
+      MS-bar shift, C2 - S/2: 0 for the gluino, -1.25 alpha_2/4pi for the wino; the Higgsino-Higgs loop with exact B0
+      at the pole momentum, -0.7 % of the wino, which is Gherghetta-Giudice-Wells' form at zero momentum) and the
+      one-loop pole masses give M_g / M_W at the two masses, which falls from 3.34 to 1.83 along T17's curve while the curve's own ratio rises from 2.08 to 3.91. They cross once:
+      wino 8.37e3 GeV (7.42e3-9.46e3), gluino 2.09e4 GeV (1.83e4-2.4e4), bino 4.18e3 GeV, M_S 7.48e7 GeV, M_GUT
+      1.07e16 GeV, tau_p(e+ pi0) 2.48e35 yr (2.18e35-2.81e35); the error is the principle's own (the gaugino Yukawas,
+      the top term with |A_t| <= m_1/2, and the one-loop matching at M_GUT bounded: the heavy fields' B-terms break
+      the gauginos' R-symmetry, so |B| <= m_1/2, 0.016 in ln of the ratio), M_t and alpha_s not propagated (they move T17's central gluino by 26 %). The
+      Higgsino stays the lightest state, now mixed with gauginos a few TeV away: at tan beta = 1 its Higgs exchange
+      is maximal for mu of the gauginos' sign (sigma_SI 9.12e-47 cm^2, 2.6 times LZ 2024's limit: excluded) and
+      vanishes for the opposite sign (tree-level blind spot; neutral splittings 1.0-1.5 GeV, so no inelastic Z
+      exchange). So the principle also fixes sign(mu M_1/2) < 0. Anomaly mediation (no singlet) gives M_g / M_W of
+      5.42-9.81 on the curve and never meets it where the proton is allowed. Tests: a gluino near 20 TeV, beyond the
+      LHC; a proton beyond Hyper-K's ten-year reach; dark matter in the blind spot. Left open: the colour-triplet
+      Higgs mass (M_HC = M_GUT assumed, as in T17; see the hypothesis H_T below).
+- [x] The colour-triplet Higgs mass, a hypothesis for closure (theory/split_triplet_hypothesis.py). H_T: the
+      doublet-triplet splitting comes from boundary conditions (an orbifold GUT), so the triplets sit with the heavy
+      vectors, M_HC = M_GUT (k = 1), and no dimension-five operator arises. H_T is assumed, not derived; what rides on
+      it is computed. Under one gaugino mass at M_GUT, k is the largest lever on the prediction: M_W as k^2.79. At
+      k = 1/3 the gap stays positive along T17's whole curve (the crossing would need a wino below the Higgsino); at
+      k = 3 the curves cross at wino 1.79e5 GeV and tau_p 1.36e34 yr, below Super-K. So the bounds the hypothesis
+      already carries confine the triplet to 0.47 <= M_HC / M_GUT <= 2.42 (the ends interpolated in ln k, estimates),
+      and H_T's k = 1 lies inside it.
 
 ## Later
-- GUT and superpartner thresholds beyond tree level.
+- GUT and superpartner thresholds beyond tree level: the heavy vectors' MS-bar constants are in (T5c, T17); the
+  two-loop GUT thresholds are kind B below; the one-loop gaugino matching is in the wino item above.
 
 ## Open items, triaged (December 2026)
 Every "Open" note above was sorted into one of four kinds. Items closed by an existing Part now say so where they stand.
@@ -416,7 +596,9 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
 6. [x] f_a from the PQ charges in the main script (the sim's Part V2), retiring f_a = M_I there (Round 6, item 7).
    *Superseded: the SO(10) sim's Part V2 is the reference for PS+15's axion (at most 9e-7 of the dark matter); the
    main script keeps f_a = M_I as its stated baseline rather than duplicating V2.*
-7. [~] 3-3-1 as a complete hypothesis (Round 6, item 6): its own running, Landau pole, proton, neutrinos, dark matter.
+7. [x] 3-3-1 as a complete hypothesis (Round 6, item 6): its own running, Landau pole, proton, neutrinos, dark matter.
+   *Closed, negative: the running is done, and none of the three embeddings tried (minimal multiplets, trinification,
+   SU(6)) completes 3-3-1 without new content; a completion would be a new hypothesis (kind B).*
    *Running done (Part R): for beta = -1/sqrt3 and +1/sqrt3 no U(1)_X Landau pole below M_P at any 3-3-1 scale
    (+1/sqrt3 by a factor 1.3 at worst); beta = sqrt3 needs M < 3.6 TeV. The proton, neutrino and dark sectors need
    fields or discrete symmetries 3-3-1 does not contain: kind B (new content) and D (which symmetry), so it stays off
@@ -447,7 +629,7 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    number) the best point is 1.2e34 years at M_3 = 50 GeV: the constants move the lifetime by only 25%, so a factor 2
    remains. Negative but close; a weak triplet fermion at 50 GeV is also probably excluded by colliders (not checked).
    Heavy scalars and fermions at M_GUT add no constant at their own mass. Not yet in the sim.
-10. [~] Split supersymmetry (theory/split_susy.py, results/theory/split_susy.txt; two loops, gauge terms only, nothing
+10. [x] Split supersymmetry (theory/split_susy.py, results/theory/split_susy.txt; two loops, gauge terms only, nothing
    fitted): gauginos and Higgsinos at M_f, sfermions and the second Higgs doublet at M_S >= M_f, SU(5) vectors with their
    MS-bar constants. Unification holds on a one-parameter family (M_f = 100 GeV: M_S = 5.6e8, M_GUT = 3.7e16; 1 TeV:
    1.3e5, 2.4e16) and no solution exists for M_f above about 1.5 TeV. The proton passes everywhere (dimension six, tau_p
@@ -474,6 +656,10 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    derived, tools/review_split_susy_betas.py) the window closes almost at once: tan beta = 1.3 at 2.2 TeV and 3 TeV
    already needs cos^2(2 beta) < 0. The edge, lambda(M_S) = 0, is the resistance principle's point: a gluino at 2.46 TeV
    (Round 7, split/split_susy_resistance.py).*
+   *Closed (December 2026): the disappearing-track limits are checked in T17 (the pure-Higgsino limit, 210 GeV); the
+   Higgsino-mass shift from Sommerfeld and mixing is T17's +-10 % row; the wino is fixed by one gaugino mass at M_GUT
+   (Round 7, theory/split_gaugino_unification.py), which also settles the gaugino mixing and direct detection. Neutrino
+   masses and the axion need content SU(5) split SUSY does not have: kind B.*
 8. [-] The potential's boundedness on all directions (not random ones) and the vacuum's globality (Round 5, item 1).
    *Moved to B: for the full 10 + 45 + 54 + 126 potential this is a copositivity problem over orbit space, a project
    of its own; the random-direction scan stands as the evidence.*
@@ -481,7 +667,9 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
 **B. Large extensions, each a new hypothesis rather than a missing piece.** A 120 or a 16_H in the Yukawa or B - L
 sector; several light doublets; non-abelian family symmetries (A4, S4, Delta(27)); two-step chains with SU(2)_R
 broken higher; two-loop GUT thresholds and the one-loop potential; leptogenesis with flavour effects and scatterings;
-the full potential's boundedness on every direction (A8).
+the full potential's boundedness on every direction (A8); the two-loop Yukawa terms of PS+15's whole GUT-scalar
+potential (its quartics turn strong at the gravity scale at one and two loops and with the lambda^3 terms, so they
+refine where, not whether).
 
 **C. Moot for the survivor (they concern an excluded hypothesis or a piece PS+15 does not use).** The dimension-five
 debug items of minimal SUSY SU(5) (1b); the axion's string yield and lattice chi(T) (the axion is at most 9e-7 of the
@@ -489,7 +677,9 @@ dark matter in PS+15, Part V2); the exact colour-triplet Clebsches (the triplets
 M_GUT); the LR chain's leftovers (5a-5c: it fails the neutrinos by a factor >= 3600).
 
 **D. Not closable by computation: they need a principle the hypothesis does not contain.** What fixes the scalar
-quartics (the Higgs mass, lambda_3 and lambda_4 of the inert doublet, the heavy spectrum); how far a heavy mass may be
+quartics (the Higgs mass, lambda_3 and lambda_4 of the inert doublet, the heavy spectrum); the colour-triplet Higgs
+mass (split SUSY's M_HC = M_GUT, now hypothesis H_T, which the gaugino principle and the proton confine to
+0.47-2.42 M_GUT; the wino is fixed by one gaugino mass at M_GUT); how far a heavy mass may be
 tuned (the inverse sim's proton floor); the discrete gauge symmetry for PQ quality. Each is stated as an assumption or
 scanned as an unknown, and the predictions are given as bands or floors over it. The top-mass error behind the
 proton floor closes only with a better measurement of M_t.
@@ -500,12 +690,13 @@ the Higgs vacuum sits exactly on the edge of stability, lambda_low(threshold) = 
 L's at M_P). It predicts m_h for every hypothesis from its own threshold: SM to M_P 128.34 GeV (+3.3 sigma), minimal SUSY
 SU(5) at M_S 81.99 GeV (-13.1 sigma; it would also need tan beta = 1), PS 125.60, PS+D 127.38, LR 123.36, LR+D 124.86
 and PS+15 without its doublet 125.15 GeV (-0.05 sigma). The chains that pass fail elsewhere in Part U; PS+15, the one
-that fails nothing else, fails it once its dark-matter doublet runs (over 447 allowed coupling points the doublet raises
-lambda_1(M_I) by at least 0.0094, so m_h <= 122.21 GeV, +3.6 sigma). So no hypothesis passes it and every other
-condition. Look-elsewhere: a threshold drawn uniformly in ln mu between M_t and M_P lands as close as doublet-free PS+15
+that fails nothing else, passes it with its dark-matter doublet running too (over 473 allowed coupling points the
+doublet raises lambda_1(M_I) by at least 0.0005, so m_h <= 125.01 GeV, the measured mass +0.2 sigma above; first
+reported as 122.21 GeV, +3.6 sigma, from a boundedness test on the one-loop lambda_1). So PS+15 passes it and every
+other condition. Look-elsewhere: a threshold drawn uniformly in ln mu between M_t and M_P lands as close as doublet-free PS+15
 with probability 0.005, the best of seven such draws with 0.04; a third of the ln mu range lies within 3 sigma, because
-the SM's lambda is flat above ~1e10 GeV. The principle fixes one number and does not fix it in the complete survivor:
-it stays in D.*
+the SM's lambda is flat above ~1e10 GeV. In the complete survivor the principle gives a ceiling, not a number (the
+doublet's couplings are free), and the look-elsewhere odds make the match a coincidence to watch: it stays in D.*
 
 ## Audit fixes (December 2026)
 Found by re-running every sim in full and reading the documents against the expected outputs. The numbers they quote had

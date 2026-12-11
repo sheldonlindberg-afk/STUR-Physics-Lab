@@ -1,0 +1,20 @@
+==============================================================================
+THE COLOUR-TRIPLET HIGGS MASS: HYPOTHESIS H_T (k = 1) AND WHAT RIDES ON IT
+==============================================================================
+  One gaugino mass at M_GUT on T17's R curve with the triplet at M_HC = k M_GUT (k = 1: H_T, in results/theory/split_gaugino_unification.txt):
+        k     M_W (GeV)    M_g (GeV)    M_S (GeV)   M_GUT (GeV)   tau_p(e+ pi0) (yr)
+      0.333   no crossing on M_W = 1.18e+03-2.37e+05 GeV
+      1.000     8.37e+03     2.09e+04     7.48e+07     1.07e+16       2.48e+35
+      3.000     1.79e+05     3.56e+05     2.36e+08     5.04e+15       1.36e+34
+  Along each k's curve: M_W, M_g, M_S, and the gap ln(M_g / M_W) - ln(predicted ratio) (the crossing is its zero):
+     k = 0.333: 1.18e+03, 4.44e+03, 3.8e+07: +0.207; 2.37e+03, 9.49e+03, 4.6e+07: +0.388; 5.92e+03, 2.63e+04, 6.1e+07: +0.609; 1.18e+04, 5.72e+04, 7.8e+07: +0.772; 2.37e+04, 1.25e+05, 1e+08: +0.931; 5.92e+04, 3.57e+05, 1.4e+08: +1.141; 1.18e+05, 7.9e+05, 1.9e+08: +1.299; 2.37e+05, 1.76e+06, 2.5e+08: +1.458
+     k = 1.000: 1.18e+03, 2.46e+03, 4.5e+07: -0.473; 2.37e+03, 5.2e+03, 5.2e+07: -0.297; 5.92e+03, 1.42e+04, 6.7e+07: -0.080; 1.18e+04, 3.08e+04, 8.4e+07: +0.079; 2.37e+04, 6.71e+04, 1.1e+08: +0.237; 5.92e+04, 1.89e+05, 1.5e+08: +0.445; 1.18e+05, 4.18e+05, 1.9e+08: +0.602; 2.37e+05, 9.26e+05, 2.6e+08: +0.760
+     k = 3.000: 1.18e+03, 1.38e+03, 5.8e+07: -1.146; 2.37e+03, 2.88e+03, 6.2e+07: -0.977; 5.92e+03, 7.78e+03, 7.6e+07: -0.765; 1.18e+04, 1.67e+04, 9.2e+07: -0.610; 2.37e+04, 3.61e+04, 1.1e+08: -0.455; 5.92e+04, 1.01e+05, 1.6e+08: -0.249; 1.18e+05, 2.22e+05, 2e+08: -0.093; 2.37e+05, 4.89e+05, 2.6e+08: +0.063
+
+  The window of k (estimates, interpolated in ln k): the Higgsino stays the lightest for k >= 0.47; the proton outlives Super-K (2.4e+34 yr) for k <= 2.42. Hypothesis H_T's k = 1 lies inside; across the window the wino spans the curve from M_Higgsino up to the proton's limit.
+  The wino's lean on k: d ln M_W / d ln k = 2.79 between k = 1 and 3 (the GUT-scale B-terms' error on the ratio, 0.016, is a factor 1.07 on M_W: k is the larger lever).
+  [PASS] k = 1 reproduces split_gaugino_unification's crossing (8.37e+03 vs 8.37e+03 GeV)
+  [PASS] at every wino the gap falls as the triplet gets heavier (k = 1/3 > 1 > 3)
+  [PASS] each crossing found solves its gap to 2e-3 in ln(M_g / M_W)
+  3/3 checks pass
+Elapsed: 6223.3 s

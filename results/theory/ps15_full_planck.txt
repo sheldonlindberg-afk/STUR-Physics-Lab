@@ -1,0 +1,40 @@
+==============================================================================
+PS+15's WHOLE GUT-SCALAR POTENTIAL, CONSISTENT UP TO THE PLANCK MASS
+==============================================================================
+  29 real quartic couplings (theory/so10_full_beta.py), drawn in shells |c| <= s at M_GUT (20000 per shell), run up to M_P; the first survivors of each shell meet the cubic draws at M_GUT (eta and the 126-10 mixing log-uniform over 5 decades below T15h's box edge):
+     shell    bounded at M_GUT   perturbative + bounded to M_P   largest |c| at M_P 1/6, 1/2, 5/6   largest 210 quartic at M_GUT   pairs (cubic in box)   viable: tree, 210 + gauge, all
+     0.0005                752                             752                   0.73, 0.83, 0.97         0.0003, 0.0004, 0.0005     300 (  300)           0,    4,    4
+      0.001                784                             755                   0.88, 1.15, 1.91         0.0006, 0.0009, 0.0010     300 (  300)           0,    3,    3
+      0.002                765                             350                   1.23, 2.18, 4.17         0.0013, 0.0017, 0.0019     300 (  300)           0,    1,    1
+      0.003                785                             103                   1.47, 2.71, 7.21         0.0020, 0.0025, 0.0029     300 (  300)           3,    7,    7
+      0.005                769                               6                  3.15, 4.96, 11.38         0.0029, 0.0035, 0.0042      30 (   30)           0,    0,    0
+      0.007                782                               0                      nan, nan, nan                  nan, nan, nan       0 (    0)           0,    0,    0
+       0.01                783                               0                      nan, nan, nan                  nan, nan, nan       0 (    0)           0,    0,    0
+  The fixed-ratio equations c = x g^2 (29 real): smallest |F| over 40 starts 10.7 (|K| = 163): no real root, so no potential stays perturbative at every scale.
+  The Yukawas (theory/so10_yukawa.py; third generation): 16 pi^2 beta(y10) = y10 (18.00 y10^2 + 31.50 f^2 - 33.75 g^2), 16 pi^2 beta(f) = f (33.50 f^2 + 10.00 y10^2 - 33.75 g^2); each 10 leg gains 8.00 y10^2, each 126 leg 2.00 f^2, and the fermion box -Tr[(M+ M)^2] lowers the 10's and the 126's own quartics.
+     perturbative to M_P on their own: y10 <= 1.01, f <= 0.75 at M_GUT (the top's y10 there is 0.35). Planck-consistent draws per shell with the Yukawas at M_GUT:
+        y10     f    at M_P             0.001       0.003       0.005        0.01
+       0.00  0.00   0.00 0.00      173/175      34/194       2/200       0/181 
+       0.30  0.00   0.19 0.00      173/175      34/194       2/200       0/181 
+       0.50  0.00   0.34 0.00        0/175      24/194       2/200       0/181 
+       0.50  0.30   0.38 0.21        0/175      11/194       2/200       0/181 
+       0.50  0.50   0.49 0.46        0/175       0/194       1/200       0/181 
+       0.30  0.55   0.28 0.51      173/175      34/194       2/200       0/181 
+       0.70  0.40   0.76 0.37        0/175       0/194       0/200       0/181 
+     the Yukawas' box does not widen the window: it falls on the 10's and the 126's own quartics, and past the gauge loops' lift (y10 ~ 0.5) leaves the 10's direction unbounded. The shells above run with y10 = 0.35, f = 0.50.
+  Over all shells, 1230 survivor x cubic draws, 1230 with the 126's cubic (fixed by the light (15,2,2)) inside T15h's box:
+     condition                n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t
+     tree                      3   7.7e+11, 1.2e+12, 1.4e+13   6.4e+31, 5.3e+33, 1.2e+34     0 %  171.68, 172.03, 172.11
+     one loop, 210 + gauge    15   1.7e+12, 9.8e+12, 3.9e+13   2.1e+31, 2.5e+32, 6.5e+33     0 %  171.57, 171.73, 171.97
+     one loop, all            15   1.7e+12, 9.8e+12, 3.9e+13   2.1e+31, 2.5e+32, 8.2e+33     0 %  171.57, 171.73, 171.98
+     the viable points' |eta/v| 1.5e-05, 4.7e-05, 9.5e-04; |126-10 mixing| 1.6e-04, 6.2e-04, 3.0e-03
+     the smallest of the (15,1,1), (10,2,2), (1,1,1) m^2 at one loop (v^2), 1/6, 1/2, 5/6: -0.233, -0.005, +0.001
+
+  [PASS] the generic 126 + 10 loops reproduce theory/so10_portal_one_loop.py on T15h's couplings (2e-15 v^2)
+  [PASS] the vacuum spectrum maps back onto T15h's couplings (cubic, D, E to 2e-15; kappa_10, |mix| 3e-16)
+  [PASS] the colour-triplet block decouples from the rest (0e+00)
+  [PASS] the Yukawa formulas on the SM: beta(y_t)/y_t 2.3400 (expected 2.3400), beta(y_b)/y_b 1.1400 (1.1400), gamma_H 1.7400 (1.7400), the box -6(y_t^4 + y_b^4) to 1e-15
+  [PASS] 16 16 S vanishes and 16 16 S* does not (PQ: |S| 0e+00, |S*| 63); the 10's coupling SO(10)-invariant to 5e-16
+  [PASS] the Yukawa betas project onto y10 and f (2e-15) and the box closes on the quartics (5e-11)
+  6/6 checks pass
+Elapsed: 8532.2 s

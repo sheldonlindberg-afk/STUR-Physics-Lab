@@ -110,7 +110,7 @@ def test_certified_report_is_for_the_current_model():
 
 
 def test_every_number_on_a_sim_card_is_the_one_its_output_prints():
-    """tools/sim_values.py: each span on the three sim cards equals what its rule captures from the expected output
+    """tools/sim_values.py: each span on the sim cards (and the theory results they quote) equals what its rule captures from the expected output
     (the old test only asked that the text appear somewhere, which let a wrong 0.4 pass). After the expected outputs change:
     python3 tools/sim_values.py"""
     import sys
@@ -122,7 +122,8 @@ def test_every_number_on_a_sim_card_is_the_one_its_output_prints():
     assert "<span data-unified>" not in INDEX and "<span data-inverse>" not in INDEX
     assert not re.search(r'<span data-sim="\w+">', INDEX)
     counts = {n: len(re.findall(rf'<span data-sim="{n}" data-key=', INDEX)) for n in sim_values.RULES}
-    assert counts == {"so10_flavour": 61, "unified": 16, "inverse": 16, "resistance": 17, "split": 20}, counts
+    assert counts == {"so10_flavour": 61, "unified": 16, "inverse": 16, "resistance": 17, "split": 20,
+                      "gauginos": 12, "triplet": 6, "lambda3": 10}, counts
 
 
 def test_unification_sigmas_are_quoted_to_one_decimal():

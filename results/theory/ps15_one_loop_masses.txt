@@ -1,0 +1,43 @@
+==============================================================================
+PS+15's GUT SPECTRUM WITH THE 210's MASSES AT ONE LOOP
+==============================================================================
+  Coleman-Weinberg, Landau gauge, MS-bar at mu = M_V: the broken (6,2,2) vectors, 24 of them, at M_V^2 = 0.187702 v^2 = g^2/2 (T9's M_V).
+  The gauge loops' part of the one-loop m^2 (v^2 units; independent of the quartics): (15,1,1) +0.00178, (15,3,1) +0.00625, (15,1,3) +0.00625, (10,2,2) +0.00268, (1,1,1) +0.02142.
+  So no 210 multiplet can sit below about sqrt(2 x 0.0018 / g^2) M_V ~ 0.1 M_GUT once the gauge loops are in, and small tree tachyons can be lifted.
+
+  1. T15h's 384 viable points at one loop. Relative shift of each multiplet's m^2, 1/6, 1/2, 5/6:
+       (15,1,1)  +0.025, +0.233, +0.544
+       (15,3,1)  -0.016, +0.247, +0.590
+       (15,1,3)  -0.009, +0.236, +0.583
+       (10,2,2)  +0.011, +0.231, +0.531
+     condition                n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t
+     tree (T15h)             384   2.4e+10, 1.5e+11, 1.4e+12   1.4e+33, 6.8e+34, 1.6e+36    62 %  172.01, 172.45, 172.95
+     one loop                356   3.0e+10, 1.5e+11, 1.2e+12   1.5e+33, 6.8e+34, 1.0e+36    60 %  172.03, 172.45, 172.86
+     ln tau's 1/6-5/6 width 7.06 -> 6.51, median 6.8e+34 -> 6.8e+34 yr.
+
+  2. The box at M_P (theory/ps15_planck_running.py): of 6320 draws perturbative down to M_GUT, the first 6320 at eta = 0:
+     (15,1,1), (10,2,2) and (1,1,1) all non-tachyonic: 87 at tree level, 97 at one loop; the larger of the (15,1,1) and (10,2,2) shortfalls, 1/6, 1/2, 5/6: 0.282, 0.559, 0.729 v^2,
+     against a gauge lift of 0.002-0.003: one loop rescues 10.
+
+  3. T15h's prior conditioned on the 210 perturbative (|lambda| <= 4 pi) and bounded up to M_P, with one-loop masses (400 sets per shell at most, 25 draws of the other couplings each):
+       shell   sets reaching M_P   pairs tested   viable at tree   viable at one loop
+        0.02          93980          10000              0              2
+        0.05          34198          10000              1              4
+         0.1          13617          10000              1              1
+         0.2           5481          10000              0              1
+         0.4          10342          10000              0              0
+         0.7           3122          10000              1              1
+           1            888          10000              0              0
+     viable at one loop but not at tree level: 6.
+     condition                n    M_I (GeV) 1/6, 1/2, 5/6       tau_p (yr) 1/6, 1/2, 5/6      >SK    R's M_t   n_eff
+     one loop                  9   6.2e+11, 6.2e+11, 6.2e+11   5.1e+33, 5.1e+33, 5.1e+33     1 %  172.15, 172.15, 172.15   1.1
+     one loop and tree         3   6.2e+11, 6.2e+11, 6.2e+11   5.1e+33, 5.1e+33, 5.1e+33     1 %  172.15, 172.15, 172.15   1.0
+     As at tree level, the weighted bands rest on a few points near the box's edge (n_eff above): they are set by the prior, not a prediction.
+
+  [PASS] the tree masses equal T9's curvatures at a T15h point (largest deviation < 1e-9)
+  [PASS] the broken vectors are 24 and degenerate, at M_V^2 = g^2/2 (spread 0e+00)
+  [PASS] the Goldstones (6,2,2) stay massless at one loop (< 1e-12 v^2)
+  [PASS] the divided-difference second derivative matches a finite difference (968.73723 vs 968.73611; < 1e-4 relative)
+  [PASS] with no one-loop shift the patched potential_point reproduces T15h's 384 points exactly
+  5/5 checks pass
+Elapsed: 13969.8 s

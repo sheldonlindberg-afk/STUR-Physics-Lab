@@ -1,0 +1,26 @@
+==============================================================================
+THE TOP POLE MASS FROM R AT PS+15's M_I (gauge-only dark-matter doublet)
+==============================================================================
+  M_I = 5.659e+10 GeV (PS+15, two loops); the doublet at 573 GeV (freeze-out, gauge only),
+  lambda_2 = 0.0625; measured m_h = 125.20 +/- 0.11 GeV.
+  R: lambda_SM(M_I) + d = 0 at M_t = 172.671 GeV (the doublet's shift d = +0.00045; potential bounded to M_I: yes).
+  Input errors on M_t (GeV): alpha_s_MZ +0.352, M_W -0.000, alpha_em_inv_MZ -0.001, s2_hat_Z +0.005, m_h (measured) +0.061; together 0.358
+  Theory errors (the resistance sim's on PS+15's m_h, over dm_h/dM_t = 1.79): running +0.106, matching +0.017, QCD +0.195; together 0.223
+  LEDGER: M_t = 172.67 +/- 0.36 (inputs) +/- 0.22 (theory) GeV
+  Measured (direct, generator mass): 172.57 +/- 0.29 GeV: -0.20 sigma from R's value (all errors in quadrature).
+  The doublet's own lambda_2 (not in beta_lambda_1 at one loop; it acts through lambda_3's running):
+      lambda_2 = 0.0625 M_t = 172.671 GeV (d = +0.00045, bounded: yes)
+      lambda_2 = 0.125  M_t = 172.672 GeV (d = +0.00046, bounded: yes)
+      lambda_2 = 0.25   M_t = 172.677 GeV (d = +0.00049, bounded: yes)
+  M_I's GUT-threshold spread (the potential's spectrum, Part T15h, at 1/6, 1/2, 5/6):
+      M_I = 2.40e+10 GeV: M_t = 172.917 GeV (d = +0.00041)
+      M_I = 1.50e+11 GeV: M_t = 172.427 GeV (d = +0.00050)
+      M_I = 1.40e+12 GeV: M_t = 171.989 GeV (d = +0.00062)
+  So the thresholds move R's M_t over 171.99-172.92 GeV, against 0.42 from the inputs and theory: the heavy spectrum, not the low-energy inputs, limits this prediction.
+
+  [PASS] the solve lands where lambda_1(M_I) = 0 with the potential bounded to M_I
+  [PASS] the doublet raises lambda_1(M_I) (so R's M_t lies above the doublet-free edge)
+  [PASS] lambda_2 moves M_t by less than the input error
+  [PASS] M_t falls as M_I rises (lambda_SM(M_I) falls with M_I below its minimum)
+  4/4 checks pass
+Elapsed: 481.9 s

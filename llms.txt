@@ -24,8 +24,8 @@
 ## The one hypothesis that fails no tested condition (unified/so10_ps15.py)
 - SO(10) via Pati-Salam with a light (15,2,2) (PS+15): M_I = 5.66e10 GeV, M_GUT = 1.51e16 GeV, tau(p -> e+ pi0) = 5.10e35 yr,
   joint chi^2 1.01 for 4 degrees of freedom.
-- inverse/so10_ps15_inverse.py runs it from the data to the unknowns: the vacuum's ceiling on M_I is a floor of 2.0e35 yr
-  on tau(p -> e+ pi0) at the central M_t (2.9e34 yr at M_t - 1 sigma).
+- inverse/so10_ps15_inverse.py runs it from the data to the unknowns: the vacuum's ceiling on M_I is a floor of 1.8e35 yr
+  on tau(p -> e+ pi0) at the central M_t (2.7e34 yr at M_t - 1 sigma).
 
 ## Files
 - production_v2_2.py: the simulation (Parts A-Z); expected output results/production_v2_2.txt, with proofs in results/production_v2_2_certified.txt
@@ -37,6 +37,12 @@
   SUSY it fixes tan beta = 1 and M_S; with unification the gluino is 2.46 +- 0.64 TeV with the colour-triplet Higgs at
   M_GUT and lies between 2.46 and 189.5 TeV wherever the two free masses are allowed; the dark matter is a Higgsino at
   1183 GeV; the engine's search over light multiplets finds this spectrum as the only survivor (results/split/, results/theory/)
+- theory/split_gaugino_unification.py and theory/split_triplet_hypothesis.py: the two free masses closed. One gaugino mass at
+  M_GUT (an SU(5)-singlet spurion) fixes the wino at 8.37 TeV (7.42-9.46) and the gluino at 20.9 TeV; the colour triplet
+  is placed at M_GUT by a stated hypothesis (orbifold doublet-triplet splitting), and the proton and a Higgsino LSP confine
+  it to 0.47-2.42 M_GUT
+- theory/ps15_lambda3.py: PS+15's GUT-scalar quartics turn strong at the reduced Planck mass at two loops (|c| = 1 at
+  2.4e18 GeV, 2.2e18 GeV with the lambda^3 terms, which are 0.129 of the one-loop running there)
 - tests/: the no-tuning rule, the pinned numbers, and tests/test_docs.py (the documents agree with the outputs)
 - index.html, assets/site-data.js: the website and the numbers it shows (tools/site_data.py, tools/sim_values.py)
 - archive/: notes and the 3-3-1 paper from the earlier codebase
