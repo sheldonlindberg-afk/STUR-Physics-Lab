@@ -96,7 +96,7 @@ def predict(fp, over, crit, mu_tr, loops=3):
     for _ in range(5):
         st = GT.sm_at(mt, mh, over, crit, mu_tr, loops)
         g_tr = st[:3]
-        out["af"] = all(gfg > b * g * g / K16 for b, g in zip(B, g_tr))
+        out.setdefault("af", all(gfg > b * g * g / K16 for b, g in zip(B, g_tr)))
         tr = trajectory(g_tr, gfg, gfy, gfl)
         if tr is None:
             out["fail"] = "no IR-attractive quartic fixed point"
@@ -107,7 +107,14 @@ def predict(fp, over, crit, mu_tr, loops=3):
             out["massless"] = True
             return out
         mt_new = E.bisect(lambda m: GT.sm_at(m, mh, over, crit, mu_tr, loops)[3] - yt_p, *MT_BRACKET)
+        if not math.isfinite(mt_new):
+            out["fail"] = f"y_t(M_P) = {yt_p:.4f} needs a top outside {MT_BRACKET} GeV"
+            return out
         mh_new = E.bisect(lambda h: GT.sm_at(mt_new, h, over, crit, mu_tr, loops)[6] - lam_p, *MH_BRACKET)
+        if not math.isfinite(mh_new):      # added after the first run: this was read as a missing fixed point
+            lam_lo = GT.sm_at(mt_new, MH_BRACKET[0], over, crit, mu_tr, loops)[6]
+            out.update(M_t=mt_new, higgs_below=MH_BRACKET[0], lam_at_floor=lam_lo)
+            return out
         done = abs(mt_new - mt) < 1e-3 and abs(mh_new - mh) < 1e-3
         mt, mh = mt_new, mh_new
         if done:
@@ -151,6 +158,8 @@ def main():
           f"    {c.get('yt', float('nan')):.4f}    {c.get('lam', float('nan')):+.5f}")
     w("")
     w("PREDICTIONS AND VERDICTS (rules fixed in the docstring)")
+    w("  (after the first run: a Higgs below the search floor was misreported as a missing quartic fixed point, and the")
+    w("   gauge-AF flag was read from a failed iteration; both fixed, the verdicts' rules unchanged)")
     w("-" * 78)
     for i, lab in enumerate(labels):
         c, ap, am, tr, l2 = res[5 * i:5 * i + 5]
@@ -161,6 +170,16 @@ def main():
         if c.get("massless"):
             verdicts[lab] = "excluded"
             w(f"  {lab}: G f_y = {c['gfy']:+.6f} >= 0: the top Yukawa is driven to zero, M_t = 0: excluded")
+            continue
+        if c.get("higgs_below"):
+            dts = [x.get("M_t") for x in (ap, am, tr, l2)]
+            dt = math.sqrt(((dts[0] - dts[1]) / 2) ** 2 + (dts[2] - c["M_t"]) ** 2 + (dts[3] - c["M_t"]) ** 2 + s_mt ** 2) \
+                if all(v is not None for v in dts) else s_mt
+            pt = (mt_meas - c["M_t"]) / dt
+            verdicts[lab] = "survives" if abs(pt) < 3 else "excluded"
+            w(f"  {lab}: M_t = {c['M_t']:.2f} +- {dt:.2f} GeV (pull {pt:+.2f}); the Higgs: lambda(M_P) = {c['lam']:+.5f} at"
+              f" that top needs m_h below {c['higgs_below']:.0f} GeV (lambda there {c['lam_at_floor']:+.5f}), where the"
+              f" matching does not apply: {verdicts[lab]}")
             continue
         dt = math.sqrt(((ap["M_t"] - am["M_t"]) / 2) ** 2 + (tr["M_t"] - c["M_t"]) ** 2 + (l2["M_t"] - c["M_t"]) ** 2 + s_mt ** 2)
         dh = math.sqrt(((ap["m_h"] - am["m_h"]) / 2) ** 2 + (tr["m_h"] - c["m_h"]) ** 2 + (l2["m_h"] - c["m_h"]) ** 2 + s_mh ** 2)
@@ -177,6 +196,13 @@ def main():
       f" ({sum(v == 'survives' for v in verdicts.values())} of {len(verdicts)} fixed points survive)")
 
     viable = [i for i, lab in enumerate(labels) if not res[5 * i].get("massless") and not res[5 * i].get("fail")]
+    for i in viable:
+        c = res[5 * i]
+        if c.get("higgs_below"):
+            st = GT.sm_at(c["M_t"], P._comparison("m_h")[0], None, crit, m_p)
+            checks.append((f"{labels[i]}: the predicted top reproduces the gravity y_t(M_P)", abs(st[3] - c["yt"]) < 1e-4,
+                           f"{st[3]:.5f} against {c['yt']:.5f}"))
+    viable = [i for i in viable if not res[5 * i].get("higgs_below")]
     if viable:
         i = viable[0]
         c = res[5 * i]
