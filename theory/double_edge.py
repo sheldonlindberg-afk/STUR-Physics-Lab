@@ -42,7 +42,8 @@ import soft_edge as SE  # noqa: E402
 
 MH_WIDE = (60.0, 220.0)       # Higgs-mass bracket for lambda(mu) = 0 at a given top mass
 MT_WIDE = (150.0, 200.0)      # top-mass bracket for beta_lambda = 0
-SLOPE_STEP = 1e-3             # half-width in ln mu of the slope's central difference
+SLOPE_STEP = 1e-3
+POST_MT, POST_MH = (60.0, 200.0), (5.0, 220.0)   # widened after the first run found no solution (stated in the output)             # half-width in ln mu of the slope's central difference
 
 
 def lam_beta(mt, mh, alpha_s, crit, mu, loops=3, qcd_loops=4):
@@ -105,7 +106,34 @@ def main():
     w("")
     if not all(map(math.isfinite, (h0, t0_))):
         w(f"  no solution: beta_lambda does not vanish with lambda = 0 at M_I for M_t in {MT_WIDE} GeV")
-        verdict = "no solution"
+        ends = [(m, mh_on_edge(m, a_s, crit, mi)) for m in MT_WIDE + (mt_meas,)]
+        betas = [lam_beta(m, h, a_s, crit, mi)[1] for m, h in ends]
+        for (m, h), b in zip(ends, betas):
+            w(f"    M_t = {m:.2f}: lambda(M_I) = 0 needs m_h = {h:.2f} GeV, and there beta_lambda = {b:+.2e}")
+        verdict = "excluded"
+        w("")
+        w("VERDICT (rules fixed in the docstring)")
+        w("-" * 78)
+        w("  the measured top lies inside the searched range, and on the lambda = 0 curve beta_lambda keeps one sign:")
+        w("  DD excluded (no pair of masses with both conditions near the measured ones)")
+        w("")
+        w("ADDED AFTER THE FIRST RUN (not registered): where the double edge would put the masses")
+        w("-" * 78)
+        globals().update(MT_WIDE=POST_MT, MH_WIDE=POST_MH)     # the brackets the solver reads
+        post = P._parallel_map(lambda i: double_edge(a_s, crit, (mi, mi_lo, mi_hi, m_p)[i]), 4)
+        for lab, (h, t) in zip(("M_I", "M_I band low", "M_I band high", "M_P"), post):
+            w(f"  {lab:14s} m_h = {h:7.2f} GeV, M_t = {t:7.2f} GeV" if math.isfinite(t) else f"  {lab:14s} no solution on {POST_MT}")
+        checks.append(("on the lambda = 0 curve beta_lambda has one sign over the registered top range",
+                       betas[0] * betas[1] > 0, f"{betas[0]:+.2e}, {betas[1]:+.2e}"))
+        ref = crit["central"]["m_h"]
+        got = mh_on_edge(mt_meas, a_s, crit, m_p)
+        checks.append(("lambda(M_P) = 0 at the measured top reproduces Part L's critical Higgs mass", abs(got - ref) < 0.05,
+                       f"{got:.2f} against {ref:.2f}"))
+        h, t = post[0]
+        if math.isfinite(t):
+            lam, beta = lam_beta(t, h, a_s, crit, mi)
+            checks.append(("at the extended solution lambda(M_I) and beta_lambda(M_I) both vanish",
+                           abs(lam) < 1e-6 and abs(beta) < 1e-6, f"lambda {lam:.1e}, beta {beta:.1e}"))
     else:
         dh_a, dt_a = (hp - hm) / 2, (tp - tm) / 2
         th_h, th_t = math.hypot(h2 - h0, h3 - h0), math.hypot(t2 - t0_, t3 - t0_)
