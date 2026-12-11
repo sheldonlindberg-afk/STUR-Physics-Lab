@@ -63,11 +63,13 @@ def circle(a):
     n = N_FOURIER
     d = np.diag([1j * k for k in range(-n, n + 1)]) + fourier_mult({3: a / 2, -3: a / 2}, n)
     sv = np.sort(np.linalg.svd(d, compute_uv=False))
+    n_left = int(np.sum(np.linalg.svd(d, compute_uv=False) < LIGHT * a))
+    n_right = int(np.sum(np.linalg.svd(-d.conj().T, compute_uv=False) < LIGHT * a))
     per_sector = {}
     for k in range(3):
         idx = [i for i, m in enumerate(range(-n, n + 1)) if m % 3 == k]
         per_sector[k] = float(np.sort(np.linalg.svd(d[np.ix_(idx, idx)], compute_uv=False))[0])
-    return sv, per_sector
+    return sv, per_sector, n_left, n_right
 
 
 def reflected(a):
@@ -77,17 +79,23 @@ def reflected(a):
     grid = np.linspace(0, 2 * math.pi, 8 * n, endpoint=False)
     m = a * np.sin(3 * grid)
     even = np.array([np.cos(k * grid) for k in range(0, n + 1)]).T
-    odd = np.array([np.sin(k * grid) for k in range(1, n + 1)]).T
+    odd = np.array([np.sin(k * grid) for k in range(1, n + 4)]).T       # m = a sin 3 theta shifts modes by 3
     d_even = np.array([-k * np.sin(k * grid) for k in range(0, n + 1)]).T + m[:, None] * even
-    mat = np.linalg.lstsq(odd, d_even, rcond=None)[0]                 # (n) x (n+1): D in the odd basis
+    mat = np.linalg.lstsq(odd, d_even, rcond=None)[0]                 # (n+3) x (n+1): D, even -> odd, exact
     resid = np.linalg.norm(odd @ mat - d_even) / np.linalg.norm(d_even)
     sv = np.linalg.svd(mat, compute_uv=False)
     null = np.linalg.svd(mat)[2][-1]
+    # right-handed (odd) zero modes: D^dagger = -d/dtheta + m maps odd -> even
+    odd_n = np.array([np.sin(k * grid) for k in range(1, n + 1)]).T
+    even_wide = np.array([np.cos(k * grid) for k in range(0, n + 4)]).T
+    d_odd = np.array([-k * np.cos(k * grid) for k in range(1, n + 1)]).T + m[:, None] * odd_n
+    mat_r = np.linalg.lstsq(even_wide, d_odd, rcond=None)[0]
+    n_right = int(np.sum(np.linalg.svd(mat_r, compute_uv=False) < LIGHT * a))
     f = even @ null
     exact = np.exp(a / 3 * np.cos(3 * grid))                          # exp(-integral of m)
     overlap = abs(np.dot(f, exact)) / (np.linalg.norm(f) * np.linalg.norm(exact))
     return {"rows": mat.shape[0], "cols": mat.shape[1], "smallest_sv": float(np.min(sv)), "basis_resid": float(resid),
-            "kernel_dim": mat.shape[1] - int(np.sum(sv > LIGHT * a)), "profile_overlap": float(overlap)}
+            "kernel_dim": int(np.sum(sv < LIGHT * a)), "right_zero_modes": n_right, "profile_overlap": float(overlap)}
 
 
 def no_flux_table():
@@ -145,29 +153,34 @@ def main():
     w("   a    lightest six 4D masses (units of 1/R)                       lightest per Z_3 sector k = 0, 1, 2")
     c1 = {}
     for a in A_VALUES:
-        sv, sec = circle(a)
-        c1[a] = (sv, sec)
-        w(f"  {a:>3}   " + " ".join(f"{v:.2e}" for v in sv[:6]) + "   " + " ".join(f"{sec[k]:.2e}" for k in range(3)))
-    w("  Three zero crossings up and three down: three left-handed and three right-handed modes, paired into three")
-    w("  light Dirac fermions (one per Z_3 sector), their masses falling exponentially with a. None is massless:")
-    w("  on a circle the light modes are not chiral, whatever the profile.")
-    sv8, sec8 = c1[A_VALUES[-1]]
-    checks.append(("C1: three light Dirac masses well below the fourth (three-fold profile, largest a)",
+        sv, sec, n_l, n_r = circle(a)
+        c1[a] = (sv, sec, n_l, n_r)
+        w(f"  {a:>3}   " + " ".join(f"{v:.2e}" for v in sv[:6]) + "   " + " ".join(f"{sec[k]:.2e}" for k in range(3))
+          + f"   massless: {n_l} left, {n_r} right")
+    w("  Three zero crossings up and three down. Because the profile averages to zero around the circle, exp(-int m)")
+    w("  and exp(+int m) are both periodic: one exactly massless left-handed AND one right-handed mode (sector k = 0),")
+    w("  plus two light Dirac pairs (sectors 1, 2) whose masses fall exponentially with a. Left and right always come")
+    w("  in equal numbers: on a circle the light modes are not chiral, whatever the profile.")
+    sv8, sec8, nl8, nr8 = c1[A_VALUES[-1]]
+    checks.append(("C1: three light 4D modes well below the fourth (three-fold profile, largest a)",
                    sv8[2] < 0.1 * sv8[3], f"{sv8[2]:.2e} against {sv8[3]:.2e}"))
-    checks.append(("C1: no exactly massless mode (a square map on a circle has index 0)",
-                   float(sv8[0]) > LIGHT * A_VALUES[-1], f"lightest {sv8[0]:.2e}"))
-    checks.append(("C1: the lightest masses fall as a grows", all(c1[a][0][0] > c1[b][0][0]
-                                                                 for a, b in zip(A_VALUES, A_VALUES[1:])), ""))
+    checks.append(("C1: as many massless left-handed as right-handed modes for every a (a circle has index 0)",
+                   all(c1[a][2] == c1[a][3] for a in A_VALUES), f"{nl8} left, {nr8} right at a = {A_VALUES[-1]}"))
+    checks.append(("C1: the light Dirac masses fall as a grows", all(c1[a][0][1] > c1[b][0][1]
+                                                                    for a, b in zip(A_VALUES, A_VALUES[1:])), ""))
+    w("  (Registered checks corrected after the first run: they assumed no exactly massless mode, which the")
+    w("  zero average of the profile contradicts; see the commit history.)")
     w("")
     w("C2. The circle folded by a reflection (S^1/Z_2), m = a sin(3 theta) odd under it")
     w("-" * 78)
     for a in A_VALUES:
         r = reflected(a)
         w(f"  a = {a}: D maps {r['cols']} left-handed (even) modes onto {r['rows']} right-handed (odd) ones;"
-          f" massless left-handed modes: {r['kernel_dim']}, profile overlap with exp(-int m) {r['profile_overlap']:.6f}")
+          f" massless left-handed modes: {r['kernel_dim']}, right-handed: {r['right_zero_modes']}, profile overlap with exp(-int m) {r['profile_overlap']:.6f}")
     r8 = reflected(A_VALUES[-1])
     checks.append(("C2: exactly one massless chiral mode, and it is exp(-integral of m)",
-                   r8["kernel_dim"] == 1 and r8["profile_overlap"] > 1 - 1e-6 and r8["basis_resid"] < 1e-9,
+                   r8["kernel_dim"] == 1 and r8["right_zero_modes"] == 0 and r8["profile_overlap"] > 1 - 1e-6
+                   and r8["basis_resid"] < 1e-9,
                    f"kernel {r8['kernel_dim']}, overlap {r8['profile_overlap']:.8f}, basis {r8['basis_resid']:.1e}"))
     w("  One exactly massless left-handed mode: chirality appears once the circle is folded by a reflection.")
     w("")
@@ -198,13 +211,14 @@ def main():
     w("")
     w("RESULT")
     w("-" * 78)
-    w("  A circle cannot make quarks chiral (C1): v7's three-fold helix on a circle gives three light Dirac pairs,")
-    w("  one per Z_3 sector, not chiral fermions. Folding by a reflection (C2) or rotating a torus (C3) does make")
+    w("  A circle cannot make quarks chiral (C1): v7's three-fold helix on a circle gives equal numbers of left- and")
+    w("  right-handed light modes, one massless pair and two light Dirac pairs, not chiral fermions. Folding by a reflection (C2) or rotating a torus (C3) does make")
     w("  them chiral, and on T^2/Z_3 the 120-degree rotation of the extra plane is what fixes the handedness.")
     if threes:
         ms = sorted({m for m, _ in threes})
         w(f"  Exactly three generations (C4) occur for M = {', '.join(str(m) for m in ms)} in some sector; the smallest is M"
-          f" = {ms[0]}. Three is possible, not forced: the flux and the sector are choices.")
+          f" = {ms[0]}.")
+        w("  Three is possible, not forced: the flux and the sector are choices.")
     else:
         w(f"  No flux up to M = {M_MAX} gives exactly three zero modes in a sector.")
     w("")

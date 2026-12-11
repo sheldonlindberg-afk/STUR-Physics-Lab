@@ -581,6 +581,22 @@ Still open, in order:
       nature sits near the edge but measurably past it: neither "exactly on the edge" nor "deep inside" holds, and the
       closeness is a coincidence at the 1-in-60 to 1-in-300 level. Open: a soft-edge principle that predicts the
       offset would be a new hypothesis, to be registered before it is computed.
+- [x] The soft edge (theory/soft_edge.py, registered at 4f3515d; results/theory/soft_edge.txt): lambda_SM = 0 at
+      PS+15's first threshold M_I = 5.66e10 GeV (from unification alone) predicts M_t = 172.59 +- 0.49 GeV against the
+      measured 172.57 (-0.05 sigma), i.e. an offset of +1.57 GeV past the Planck-scale edge against the measured
+      +1.55. Over M_I's threshold band the prediction spans 171.90-173.86 GeV (a top with no principle lands there with
+      probability 0.011). Survives. The point agreement is far inside its error, so the fair measure is the band;
+      with PS+15's dark-matter doublet the prediction becomes a floor. Same content as the resistance sim's R1 for
+      PS+15, now in the top-mass direction and with the thresholds.
+- [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
+      C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
+      massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.
+      C3: on T^2/Z_3 (the geometry with three fixed points) the 120-degree rotation of the extra plane fixes the 4D
+      handedness, one mode per field. C4: with M flux quanta the Z_3 sectors hold (1,1), (1,2,1), (3,2,1), (3,2,3),
+      (3,4,3), (5,4,3) zero modes for M = 2-12 (even); exactly three generations first at M = 6. Two registered C1
+      checks assumed no exactly massless mode and were corrected after the first run (the profile's zero average gives
+      one massless pair); one C2 check failed on a basis truncation and was fixed. Possible, not forced: the flux and
+      the sector are choices.
 
 - GUT and superpartner thresholds beyond tree level: the heavy vectors' MS-bar constants are in (T5c, T17); the
   two-loop GUT thresholds are kind B below; the one-loop gaugino matching is in the wino item above.

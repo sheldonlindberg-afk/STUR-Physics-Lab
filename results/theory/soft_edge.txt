@@ -1,0 +1,32 @@
+==============================================================================
+THE SOFT EDGE: THE VACUUM'S EDGE AT THE FIRST THRESHOLD (PS+15's M_I)
+==============================================================================
+Measured: M_t = 172.57 +/- 0.29 GeV, m_h = 125.20 +/- 0.11 GeV, alpha_s = 0.1180 +/- 0.0009.
+M_I = 5.660e+10 GeV (threshold band 1.7e+09-1.3e+12 GeV), from results/theory/ps15_mi_boundary.txt.
+Edges at M_P from results/theory/edge_principle.txt: stability 171.02 GeV, instability 178.31 GeV.
+
+S: lambda_SM(M_I) = 0
+------------------------------------------------------------------------------
+  point prediction (threshold-free M_I): M_t^S = 172.59 GeV
+      inputs: M_t 0.29, m_h +0.06, alpha_s +0.33; theory: 2-loop running -0.10, 3-loop QCD -0.19;
+      total 0.49 GeV. Measured 172.57: pull -0.05 sigma
+  band over M_I's thresholds: M_t^S = 171.90 to 173.86 GeV
+  offset from the Planck-scale stability edge: predicted +1.57 GeV (+0.88 to +2.84 over the band), measured +1.55 GeV
+
+VERDICT (rules fixed in the docstring)
+------------------------------------------------------------------------------
+  survival band, widened by 3 x 0.49 GeV: 170.43 to 175.34 GeV; measured 172.57: survives
+  how much S predicts: a top mass with no principle (PRIOR_A, uniform up to 178.31 GeV) lands inside S's
+  threshold band with probability 0.011
+  with PS+15's dark-matter doublet below M_I, S's top mass becomes a floor (the doublet only raises lambda(M_I))
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] at M_t^S, lambda_SM(M_I) = 0 (to the bisection's resolution) (lambda -8.5e-14)
+  [PASS] a lower threshold needs a heavier top (lambda falls with mu above its maximum) (171.90 at 1.3e+12, 173.86 at 1.7e+09)
+  [PASS] lambda(M_P) = 0 gives a top mass above the min-lambda edge of theory/edge_principle.py (lambda's minimum lies below M_P) (171.05 against 171.02)
+  [PASS] the threshold-free M_I lies inside its band (1.7e+09 < 5.7e+10 < 1.3e+12)
+==============================================================================
+  4/4 checks pass
+==============================================================================
+Elapsed: 204.2 s

@@ -426,3 +426,26 @@ def test_edge_principle_output():
     assert e and (e.group(3) == "excluded") == (abs(float(e.group(2))) >= 3)
     stab, inst = (float(v) for v in re.findall(r"edge\s+\(.*?\): M_t = ([0-9.]+) GeV", text))
     assert stab < 172.57 < inst
+
+
+def test_soft_edge_output():
+    """theory/soft_edge.py (registered before computing): checks pass; the verdict follows the registered band rule."""
+    text = _read(os.path.join(ROOT, "results", "theory", "soft_edge.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    lo, hi, meas, verdict = re.search(r"survival band, widened by .*?: ([0-9.]+) to ([0-9.]+) GeV; measured ([0-9.]+):"
+                                      r" (\w+)", text).groups()
+    assert (verdict == "survives") == (float(lo) <= float(meas) <= float(hi))
+
+
+def test_helix_chirality_output():
+    """theory/helix_chirality.py: checks pass; the circle is never chiral, the reflection gives one chiral mode, and
+    every flux sector's counts add up to M."""
+    text = _read(os.path.join(ROOT, "results", "theory", "helix_chirality.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    for left, right in re.findall(r"massless: (\d+) left, (\d+) right", text):
+        assert left == right
+    assert all(r == "0" for r in re.findall(r"right-handed: (\d+)", text))
+    for flux, counts in re.findall(r"M = +(\d+): ((?:\d+ at \d+ deg ?)+)", text):
+        assert sum(int(n) for n in re.findall(r"(\d+) at", counts)) == int(flux)
