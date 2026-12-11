@@ -638,6 +638,14 @@ Still open, in order:
       (pulls 19 and 26 sigma), and the Higgs would sit below 40 GeV. 0 of 4 fixed points survive: in the
       Einstein-Hilbert truncation with Standard Model matter, asymptotically safe gravity does not give the top. A first
       run misread the Higgs bracket failure as a missing fixed point; fixed and disclosed (verdicts unchanged).
+- [x] The repo's particle contents in the gravity solver (theory/asg_content.py, registered at 0517419;
+      results/theory/asg_content.txt). Fixed point tracked from the SM's (type II, 1L and full) plus a multi-start
+      search. SM, SM + 3 nu_R, SM + inert doublet: fixed points exist but G f_y > 0 (quarks massless); the right-handed
+      neutrinos come closest (Lambda* = -3.20 vs the -3.28 needed). MSSM/split SUSY and SUSY SU(5): no fixed point in
+      1L, and in full only one near Lambda = 1/2 with G f_y >> 0. Minimal SU(5): quarks impossible. SO(10) PS+15 (514
+      real scalars): no fixed point in either scheme, the track is lost 4% of the way from the SM. No content in the
+      repo gives the top. A post-run diagnostic (disclosed) found that a few more Dirac fermions push Lambda* past the
+      sign change, which led to the registered test below.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.

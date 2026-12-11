@@ -513,3 +513,17 @@ def test_helix_chirality_output():
     assert all(r == "0" for r in re.findall(r"right-handed: (\d+)", text))
     for flux, counts in re.findall(r"M = +(\d+): ((?:\d+ at \d+ deg ?)+)", text):
         assert sum(int(n) for n in re.findall(r"(\d+) at", counts)) == int(flux)
+
+
+def test_asg_content_output():
+    """theory/asg_content.py (registered before computing): checks pass; every verdict follows its rule (a content
+    with a fixed point where G f_y < 0 is 'quarks possible')."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_content.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    for line in re.findall(r"^  \S.*(?:1L|full)  .*-> .*$", text, re.M):
+        gfys = [float(x) for x in re.findall(r"; ([+-][0-9.]+)\)", line)]
+        if not gfys:
+            assert line.endswith("no fixed point")
+        else:
+            assert line.endswith("quarks possible") == any(x < 0 for x in gfys)

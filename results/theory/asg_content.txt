@@ -1,0 +1,42 @@
+==============================================================================
+WHICH PARTICLE CONTENT LETS ASYMPTOTICALLY SAFE GRAVITY GIVE THE TOP? (Einstein-Hilbert, type II cutoff)
+==============================================================================
+  content               N_S    N_D    N_V   approx  fixed points (G*, Lambda*; G f_y)            verdict
+  SM                        4   22.5    12   1L     (1.762, -2.399; +0.00420) [cont]  -> quarks impossible
+  SM                        4   22.5    12   full   (1.735, -2.348; +0.00453) [cont] (1.402, +0.324; +3.38118) [other]  -> quarks impossible
+  SM + 3 nu_R               4     24    12   1L     (2.152, -3.198; +0.00029) [cont]  -> quarks impossible
+  SM + 3 nu_R               4     24    12   full   (2.114, -3.124; +0.00057) [cont] (1.412, +0.325; +3.41416) [other]  -> quarks impossible
+  SM + inert doublet        8   22.5    12   1L     (2.281, -2.928; +0.00156) [cont]  -> quarks impossible
+  SM + inert doublet        8   22.5    12   full   (2.227, -2.836; +0.00202) [cont] (1.481, +0.319; +3.37095) [other]  -> quarks impossible
+  MSSM / split SUSY        98   30.5    12   1L     none (track lost at 0.15 of the way from the SM)  -> no fixed point
+  MSSM / split SUSY        98   30.5    12   full   (8.930, +0.254; +10.89040) [other]; track from the SM lost at 0.15  -> quarks impossible
+  SUSY SU(5)              158   51.5    24   1L     none (track lost at 0.10 of the way from the SM)  -> no fixed point
+  SUSY SU(5)              158   51.5    24   full   (6.944, +0.328; +17.50671) [other]; track from the SM lost at 0.10  -> quarks impossible
+  minimal SU(5)            34   22.5    24   1L     (0.849, -0.202; +0.11587) [cont] (16.980, -2.216; +0.05570) [other]  -> quarks impossible
+  minimal SU(5)            34   22.5    24   full   (0.782, -0.138; +0.13168) [cont] (0.934, +0.301; +1.74623) [other]  -> quarks impossible
+  SO(10) PS+15            514     24    45   1L     none (track lost at 0.04 of the way from the SM)  -> no fixed point
+  SO(10) PS+15            514     24    45   full   none (track lost at 0.04 of the way from the SM)  -> no fixed point
+
+TOP AND HIGGS FOR THE STANDARD-MODEL-LIKE CONTENTS WITH QUARKS POSSIBLE (rules as in asg_prediction.py)
+------------------------------------------------------------------------------
+  none: no Standard-Model-like content has a fixed point with G f_y < 0
+
+RESULT
+------------------------------------------------------------------------------
+  SM                    1L-II: quarks impossible  full-II: quarks impossible
+  SM + 3 nu_R           1L-II: quarks impossible  full-II: quarks impossible
+  SM + inert doublet    1L-II: quarks impossible  full-II: quarks impossible
+  MSSM / split SUSY     1L-II: no fixed point     full-II: quarks impossible
+  SUSY SU(5)            1L-II: no fixed point     full-II: quarks impossible
+  minimal SU(5)         1L-II: quarks impossible  full-II: quarks impossible
+  SO(10) PS+15          1L-II: no fixed point     full-II: no fixed point
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] the continuation starts on Table III's Standard-Model fixed point (1L-II) ((1.7621271176546107, -2.398754758454971))
+  [PASS] SM + 3 nu_R keeps a fixed point (Dona-Eichhorn-Percacci: 'the standard model and its extensions accommodating right-handed neutrinos' are compatible) ([(2.1524216428307428, -3.1975515447312945)])
+  [PASS] the pure-gravity fixed point is found by the multi-start too ((0.772, 0.010))
+==============================================================================
+  3/3 checks pass
+==============================================================================
+Elapsed: 123.6 s
