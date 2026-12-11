@@ -1,0 +1,34 @@
+==============================================================================
+SPACETIME'S RESISTANCE FIXES THE TOP: ASYMPTOTICALLY SAFE GRAVITY + THE EDGE AT M_P
+==============================================================================
+Inputs: gauge couplings (alpha_s = 0.1180 +/- 0.0009) and m_b(m_b) = 4.183 +/- 0.007 GeV.
+Neither the top nor the Higgs mass is an input.
+
+GRAVITY ABOVE M_P (one loop, the critical trajectory)
+------------------------------------------------------------------------------
+  f_g = 0.00985 (hypercharge at its fixed point g1 = 0.6161), f_y = 0.00012 (from m_b)
+  at M_P: y_b = 0.00556 (target 0.00556), y_t = 0.4343 (the measured top reaches 0.3799)
+  y_t^2 - y_b^2 = 0.1886 against g'^2/3 = 0.0759 (the fixed-point relation; g2, g3 are not yet zero at M_P)
+
+PREDICTIONS
+------------------------------------------------------------------------------
+  M_t = 182.32 GeV  (alpha_s +0.57, m_b +0.00; transition at the reduced M_P -1.10, 2-loop running -0.13)
+  m_h = 148.16 GeV  (alpha_s +0.40, m_b +0.00; transition at the reduced M_P -2.35, 2-loop running -0.06)
+  measured M_t = 172.57 +/- 0.29: pull -7.60 sigma (total error 1.28 GeV)
+  measured m_h = 125.20 +/- 0.11: pull -9.63 sigma (total error 2.39 GeV)
+
+VERDICT (rules fixed in the docstring)
+------------------------------------------------------------------------------
+  top: excluded; Higgs: excluded; gravity + the edge at M_P: excluded
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] the Standard Model run of the predicted pair meets both conditions at M_P (y_t 0.43432 against 0.43432, lambda -7.6e-14)
+  [PASS] the trajectory is critical: a 10% kick at the UV start and a longer UV run leave y_t(M_P) unchanged (0.434324, 0.434323 (kick), 0.434324 (longer))
+  [PASS] the gauge couplings run up and back down to their M_P values (max change 9.2e-13)
+  [PASS] the fixed-point algebra: y_t^2 - y_b^2 = g'^2/3 exactly where g2 = g3 = 0 (algebra)
+  [PASS] m_b +1 sigma raises f_y's target (the bottom input reaches the Yukawa) (M_t 182.315 / 182.315)
+==============================================================================
+  5/5 checks pass
+==============================================================================
+Elapsed: 309.2 s

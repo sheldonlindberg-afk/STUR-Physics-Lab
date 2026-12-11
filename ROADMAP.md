@@ -606,6 +606,15 @@ Still open, in order:
       edge sits at m_h = 84.8 GeV, M_t = 150.0 GeV (73-94 and 143-155 over M_I's thresholds); at M_P the same code gives
       131.7 and 174.2 (Part L: 174.3). So the edge fixes one number, not two: a principle that calculates the Higgs
       sector needs something besides the edge.
+- [x] Gravity's resistance fixes the top (theory/gravity_top.py, registered at 88672e2; results/theory/gravity_top.txt).
+      Asymptotically safe gravity above M_P (one loop, f_g from the hypercharge fixed point, f_y from m_b, top and
+      bottom Yukawas at interacting fixed points as in Eichhorn-Held 1803.04027) plus the edge at M_P
+      (Shaposhnikov-Wetterich). Inputs: gauge couplings and m_b only. Predicts M_t = 182.3 GeV and m_h = 148.2 GeV:
+      excluded at 7.6 and 9.6 sigma. The fixed-point relation y_t^2 - y_b^2 = g'^2/3 is not reached at M_P (0.189
+      against 0.076): the strong coupling is still large there, and the tiny measured bottom Yukawa forces f_y to the
+      edge of the bottom's fixed point. Eichhorn-Held's 171 GeV used a different branch (bottom asymptotically free,
+      f_y a free parameter), which predicts nothing without computing f_y. A first-principles f_y from the gravity
+      side is what this route needs.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.

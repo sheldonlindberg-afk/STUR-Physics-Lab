@@ -463,6 +463,16 @@ def test_double_edge_output():
     assert "DD excluded" in text
 
 
+def test_gravity_top_output():
+    """theory/gravity_top.py (registered before computing): checks pass; each verdict follows from its printed pull."""
+    text = _read(os.path.join(ROOT, "results", "theory", "gravity_top.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    pt, ph = (float(v) for v in re.findall(r"measured \w+ = [0-9.]+ \+/- [0-9.]+: pull ([+-][0-9.]+) sigma", text))
+    top, higgs = re.search(r"top: (\w+); Higgs: (\w+);", text).groups()
+    assert (top == "survives") == (abs(pt) < 3) and (higgs == "survives") == (abs(ph) < 3)
+
+
 def test_helix_chirality_output():
     """theory/helix_chirality.py: checks pass; the circle is never chiral, the reflection gives one chiral mode, and
     every flux sector's counts add up to M."""

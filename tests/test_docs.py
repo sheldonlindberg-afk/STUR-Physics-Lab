@@ -124,7 +124,7 @@ def test_every_number_on_a_sim_card_is_the_one_its_output_prints():
     counts = {n: len(re.findall(rf'<span data-sim="{n}" data-key=', INDEX)) for n in sim_values.RULES}
     assert counts == {"so10_flavour": 61, "unified": 16, "inverse": 16, "resistance": 17, "split": 20,
                       "gauginos": 12, "triplet": 6, "lambda3": 10, "main": 12, "edge": 8,
-                      "soft": 8, "egluino": 12, "chiral": 1, "dedge": 7}, counts
+                      "soft": 8, "egluino": 12, "chiral": 1, "dedge": 7, "gtop": 5}, counts
 
 
 def test_unification_sigmas_are_quoted_to_one_decimal():
