@@ -1044,7 +1044,7 @@ the condition (λ(M_I) = 0, Part T6).
 | proton decay | pass (no GUT) | **fail** (p → ν̄K⁺) | pass (9×10³⁴ yr) | pass (1×10³⁶ yr) | **fail** (7×10³² yr) |
 | baryon asymmetry | fail | trade | trade | trade (M₁ ≤ 12.6 M_I) | trade |
 | strong CP | open | open | trade (axion) | trade | trade |
-| vacuum stability | open | pass | open | trade | trade |
+| vacuum stability | pass (metastable, 10²⁵⁰ yr, Part L2) | pass | open | trade | trade |
 | dark matter | open | trade | trade (69% + angle) | open (0.7%) | open (12%) |
 | fermion masses | trade | **fail** | **fail** (selection rule) | trade (8 unknowns) | trade |
 

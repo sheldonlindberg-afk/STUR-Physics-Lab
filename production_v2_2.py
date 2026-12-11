@@ -8819,7 +8819,7 @@ def final_ledger(score: Dict[str, Any], s10: Dict[str, Any], s10y: Dict[str, Any
 # the scale where the SM ends: computed with Part L's own running and matching.
 def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any], pdk: Dict[str, Any],
               nus: Dict[str, Any], bau: Dict[str, Any], s10: Dict[str, Any], scp: Dict[str, Any],
-              dm: Dict[str, Any], s10y: Dict[str, Any]) -> Dict[str, Any]:
+              dm: Dict[str, Any], s10y: Dict[str, Any], vdecay: Dict[str, Any] | None = None) -> Dict[str, Any]:
     mh, mh_s, _ = _comparison("m_h")
     surv = num("survival_sigma")
     rows: Dict[str, Dict[str, Dict[str, Any]]] = {}
@@ -8937,6 +8937,11 @@ def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any]
     rows["SM to M_P"]["D"] = entry("open", "no dark-matter candidate; Omega_c is an input (Part A)")
     rows["minimal SUSY SU(5)"]["D"] = entry("trade", "the lightest superpartner, not calculated here")
     rows["SM to M_P"]["V"] = entry("open", f"metastable: lambda turns negative at {vac['mu0']:.1e} GeV (Part L)")
+    if vdecay and not vdecay["central"]["stable"]:
+        # the condition the universe imposes is survival: a heavier top (Part L2's instability side) would fail it
+        g_ = vdecay["central"]["gravity"]
+        rows["SM to M_P"]["V"] = entry("pass" if g_["log10_p"] < 0 else "fail",
+                                       f"metastable, lifetime 10^{g_['log10_tau_yr']:.0f} yr (Part L2)")
     rows["minimal SUSY SU(5)"]["V"] = entry("pass", "lambda is fixed positive by supersymmetry above M_S")
     # --- every SO(10) chain at two loops (Part T5)
     m3 = nus["orderings"]["NO"]["seesaw"]["m_heaviest_eV"] * 10 ** -9
@@ -9397,7 +9402,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
     dm = _stage("dark_matter", lambda: dark_matter(scp, s10, planck, bau))
     s10y = _stage("so10_yukawa", lambda: so10_yukawa_tests(flav, s10))
     mw = _stage("w_mass", lambda: {**w_mass_test(crit), "z_pole": sin2_eff_test(crit), "z_widths": z_pole_test(crit)})
-    score = _stage("scorecard", lambda: scorecard(joint, higgs, crit, pdk, nus, bau, s10, scp, dm, s10y))
+    score = _stage("scorecard", lambda: scorecard(joint, higgs, crit, pdk, nus, bau, s10, scp, dm, s10y, vdecay))
 
     def survivor_chains() -> List[str]:
         """The surviving SO(10) chains; if none survives, every chain with the fewest fails (Part U: ties are carried,

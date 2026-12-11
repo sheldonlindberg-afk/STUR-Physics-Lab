@@ -560,6 +560,8 @@ def test_scorecard():
             assert r["N"]["status"] != "pass" and r["V"]["status"] != "pass"
     ph = sc["chain_higgs"]["PS"]
     assert 125 < ph["m_h"] < 127 and abs(ph["pull"]) < 2
+    # the SM's vacuum: metastable, and it passes survival (Part L2): a heavier top would have failed
+    assert sc["rows"]["SM to M_P"]["V"]["status"] == "pass" and "Part L2" in sc["rows"]["SM to M_P"]["V"]["detail"]
 
 
 def test_so10_chains():
