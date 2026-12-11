@@ -11,7 +11,8 @@ interacting fixed point, and the gravitational strength f_y on the Yukawas is a 
 predicted until quantum gravity computes f_y. This file reverses the question and asks what the measurements demand.
 
 HYPOTHESIS AS2, fixed here. Above mu_tr = M_P: one-loop (g1, g2, g3, y_t, lambda) with -f_g g, -f_y y_t and
--f_lambda lambda; f_g from the hypercharge fixed point at its measured-run value (as in gravity_top.py); the bottom and
++f_lambda lambda (corrected after the first run: the registered text had -f_lambda lambda, which contradicts its
+  own rule that f_lambda > 0 means lambda irrelevant; the rule is kept, the formula fixed); f_g from the hypercharge fixed point at its measured-run value (as in gravity_top.py); the bottom and
 tau Yukawas are below 0.006 at M_P and are left out of the trans-Planckian running of y_t and lambda (stated).
   Q1  TOP. f_y such that the critical trajectory's y_t(M_P) equals the value the measured top reaches. Error from
       M_t +- 1 sigma. Reported with its sign and size.
@@ -54,7 +55,7 @@ def rhs_all(fg, fy, fl):
         gp2 = gn2 * g1 ** 2
         by = yt * (9 / 2 * yt ** 2 - 8 * g3 ** 2 - 9 / 4 * g2 ** 2 - 17 / 12 * gp2) / K16 - fy * yt
         bl = (24 * lam ** 2 - 3 * lam * (3 * g2 ** 2 + gp2) + 12 * lam * yt ** 2 - 6 * yt ** 4
-              + 3 / 8 * (2 * g2 ** 4 + (g2 ** 2 + gp2) ** 2)) / K16 - fl * lam
+              + 3 / 8 * (2 * g2 ** 4 + (g2 ** 2 + gp2) ** 2)) / K16 + fl * lam
         return [GT.B1 * g1 ** 3 / K16 - fg * g1, GT.B2 * g2 ** 3 / K16 - fg * g2, GT.B3 * g3 ** 3 / K16 - fg * g3, by, bl]
     return rhs
 
@@ -67,7 +68,7 @@ def uv_point(g, fy, fl):
         return None
     yt = math.sqrt(yt2)
     a = 24.0
-    b = -3 * (3 * g[1] ** 2 + gp2) + 12 * yt2 - K16 * fl
+    b = -3 * (3 * g[1] ** 2 + gp2) + 12 * yt2 + K16 * fl
     c = -6 * yt2 ** 2 + 3 / 8 * (2 * g[1] ** 4 + (g[1] ** 2 + gp2) ** 2)
     disc = b * b - 4 * a * c
     if disc < 0:
@@ -142,6 +143,8 @@ def main():
     w("=" * 78)
     w("WHAT GRAVITY NEEDS: THE STRENGTHS THE MEASURED TOP AND HIGGS REQUIRE (asymptotic safety, one loop above M_P)")
     w("=" * 78)
+    w("Sign of the quartic's gravity term corrected after the first run (+f_lambda lambda, f_lambda > 0 = irrelevant, as")
+    w("the registered rule states; the registered formula had the opposite sign). Q1 and Q2 do not involve it.")
     w(f"Measured: M_t = {mt:.2f} +/- {s_mt:.2f} GeV, m_h = {mh:.2f} GeV. At M_P they reach y_t = {c['yt']:.4f},"
       f" lambda = {c['lam']:+.5f}.")
     w("")
