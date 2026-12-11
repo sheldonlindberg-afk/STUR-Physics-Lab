@@ -588,6 +588,17 @@ Still open, in order:
       probability 0.011). Survives. The point agreement is far inside its error, so the fair measure is the band;
       with PS+15's dark-matter doublet the prediction becomes a floor. Same content as the resistance sim's R1 for
       PS+15, now in the top-mass direction and with the thresholds.
+- [x] A second edge test: the split-SUSY gluino (theory/edge_gluino.py, registered at ff7b989;
+      results/theory/edge_gluino.txt). G1: with tan beta free, unification alone gives M_g = 2.46, 2.01, 1.58, 1.22 TeV
+      at tan beta = 1, 1.5, 2, 3 (no solution above 1.1 TeV from tan beta = 5): a spread of 1.24 TeV, twice the edge
+      row's error, so the 2.46 TeV gluino is the edge's prediction and not unification's. G2: the edge's own
+      observable is the lifetime: M_S = 4.5e7 GeV gives c tau = 19-168 m (N = 1/3-3 in Gambino-Giudice-Slavich eq. 63),
+      a detector-stable R-hadron, as registered; without the edge the gluino decays displaced (tan beta = 1.5) or
+      promptly (2, 3). G3: 2.46 +- 0.64 TeV sits +0.41 sigma above the 2.2 TeV R-hadron limit (probability 0.34 of
+      lying below it): allowed. G4: M_t moves it by +-0.07 TeV, 11% of its error: independent of the top mass. 5/5
+      checks. Not registered, noted: the no-edge rows are prompt or displaced gluinos at 1.2-2.0 TeV, a range the LHC's
+      prompt searches already press on, so the data lean toward tan beta near 1. Conditional throughout on the
+      spectrum (wino at the Higgsino mass, colour-triplet Higgs at M_GUT), which can lift the gluino to 190 TeV.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.

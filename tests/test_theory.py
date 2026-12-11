@@ -438,6 +438,20 @@ def test_soft_edge_output():
     assert (verdict == "survives") == (float(lo) <= float(meas) <= float(hi))
 
 
+def test_edge_gluino_output():
+    """theory/edge_gluino.py (registered before computing): checks pass; G2 and G3 follow their registered rules from
+    the printed numbers."""
+    text = _read(os.path.join(ROOT, "results", "theory", "edge_gluino.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    lo, hi = (float(v) for v in re.search(r"c tau = ([0-9.e+-]+) to ([0-9.e+-]+) m", text).groups())
+    holds = re.search(r"registered prediction \(detector-stable for every N\): (\w+)", text).group(1)
+    assert (holds == "holds") == (min(lo, hi) >= 10)
+    pull, verdict = re.search(r"pull above the limit ([+-][0-9.]+) sigma; probability below the limit [0-9.]+: ([\w ]+)",
+                              text).groups()
+    assert (verdict == "excluded") == (float(pull) < -3)
+
+
 def test_helix_chirality_output():
     """theory/helix_chirality.py: checks pass; the circle is never chiral, the reflection gives one chiral mode, and
     every flux sector's counts add up to M."""
