@@ -15,7 +15,8 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 FILES = {"prod": "results/production_v2_2.txt", "sim": "results/sims/so10_flavour.txt",
          "uni": "results/unified/so10_ps15.txt", "inv": "results/inverse/so10_ps15_inverse.txt",
-         "ssr": "results/split/split_susy_resistance.txt"}
+         "ssr": "results/split/split_susy_resistance.txt", "gau": "results/theory/split_gaugino_unification.txt",
+         "trip": "results/theory/split_triplet_hypothesis.txt", "lam3": "results/theory/ps15_lambda3.txt"}
 N = r"[0-9.]+(?:e[+-]?\d+)?"
 RULES = {
     "g_lo": ("ssr", r"gluino lies between ([0-9.]+) and"),
@@ -23,6 +24,15 @@ RULES = {
     "g_dm": ("ssr", r"Higgsino dark matter at (\d+) GeV"),
     "g_c": ("ssr", r"M_g = ([0-9.]+) \+- [0-9.]+ \(inputs"),
     "g_err": ("ssr", r"\(theory\) TeV = [0-9.]+ \+- ([0-9.]+) TeV"),
+    "w_c": ("gau", r"cross at M_W = ({n}) GeV".format(n=N)),
+    "w_lo": ("gau", r"M_W ({n})-{n} GeV, M_g".format(n=N)),
+    "w_hi": ("gau", r"M_W {n}-({n}) GeV, M_g".format(n=N)),
+    "gg_c": ("gau", r"cross at M_W = {n} GeV, M_g = ({n}) GeV".format(n=N)),
+    "k_min": ("trip", r"lightest for k >= ([0-9.]+);"),
+    "k_max": ("trip", r"for k <= ([0-9.]+)\. Hypothesis"),
+    "s_base": ("lam3", r"without lambda\^3: +{n}, ({n}),".format(n=N)),
+    "s_l3": ("lam3", r"nearest reference\): {n}, ({n}),".format(n=N)),
+    "s_r1": ("lam3", r"max \|c\| = 1\.0: at {n} GeV; lambda\^3 against the whole one-loop beta on the field points: ([0-9.]+)".format(n=N)),
     "age": ("prod", r"Age of the universe t0 ([0-9.]+) Gyr"),
     "survivors": ("prod", r"RESULT: (\d+) of 83 predictive patterns survive"),
     "excluded": ("prod", r"survive at every scale; (\d+) are excluded"),
@@ -90,8 +100,10 @@ def values():
             raise LookupError(f"chain {k} not found in Part T5")
     for k in ("uMI", "uMG", "utau"):
         v[k] = sci(v[k], 3)
-    for k in ("ifloor", "ifloor1", "tau_msusy"):
+    for k in ("ifloor", "ifloor1", "tau_msusy", "s_base", "s_l3"):
         v[k] = sci(v[k])
+    for k in ("w_c", "w_lo", "w_hi", "gg_c"):
+        v[k] = f"{float(v[k]) / 1000:.3g}"
     return v
 
 
@@ -135,6 +147,12 @@ TEMPLATE = """\
   SUSY it fixes tan beta = 1 and M_S; with unification the gluino is {g_c} +- {g_err} TeV with the colour-triplet Higgs at
   M_GUT and lies between {g_lo} and {g_hi} TeV wherever the two free masses are allowed; the dark matter is a Higgsino at
   {g_dm} GeV; the engine's search over light multiplets finds this spectrum as the only survivor (results/split/, results/theory/)
+- theory/split_gaugino_unification.py and theory/split_triplet_hypothesis.py: the two free masses closed. One gaugino mass at
+  M_GUT (an SU(5)-singlet spurion) fixes the wino at {w_c} TeV ({w_lo}-{w_hi}) and the gluino at {gg_c} TeV; the colour triplet
+  is placed at M_GUT by a stated hypothesis (orbifold doublet-triplet splitting), and the proton and a Higgsino LSP confine
+  it to {k_min}-{k_max} M_GUT
+- theory/ps15_lambda3.py: PS+15's GUT-scalar quartics turn strong at the reduced Planck mass at two loops (|c| = 1 at
+  {s_base} GeV, {s_l3} GeV with the lambda^3 terms, which are {s_r1} of the one-loop running there)
 - tests/: the no-tuning rule, the pinned numbers, and tests/test_docs.py (the documents agree with the outputs)
 - index.html, assets/site-data.js: the website and the numbers it shows (tools/site_data.py, tools/sim_values.py)
 - archive/: notes and the 3-3-1 paper from the earlier codebase

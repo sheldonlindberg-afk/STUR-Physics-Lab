@@ -17,7 +17,10 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "unified": "results/unified/so10_ps15.txt",
          "inverse": "results/inverse/so10_ps15_inverse.txt",
          "resistance": "results/resistance/resistance_principle.txt",
-         "split": "results/split/split_susy_resistance.txt"}
+         "split": "results/split/split_susy_resistance.txt",
+         "gauginos": "results/theory/split_gaugino_unification.txt",
+         "triplet": "results/theory/split_triplet_hypothesis.txt",
+         "lambda3": "results/theory/ps15_lambda3.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -153,6 +156,40 @@ RULES = {
         "g_hi": r"gluino lies between [0-9.]+ and ([0-9.]+) TeV",
         "s_lo": rf"M_S between ({_N}) and",
         "s_hi": rf"M_S between {_N} and ({_N}) GeV",
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "gauginos": {
+        "mw": rf"cross at M_W = ({_N}) GeV",
+        "mg": rf"cross at M_W = {_N} GeV, M_g = ({_N}) GeV",
+        "tau": rf"tau_p\(e\+ pi0\) = ({_N}) yr \(Super-K",
+        "bino": rf"the bino at ({_N}) GeV",
+        "mw_lo": rf"M_W ({_N})-{_N} GeV, M_g",
+        "mw_hi": rf"M_W {_N}-({_N}) GeV, M_g",
+        "mg_lo": rf"GeV, M_g ({_N})-{_N} GeV, tau_p",
+        "mg_hi": rf"GeV, M_g {_N}-({_N}) GeV, tau_p",
+        "hino": r"the Higgsino-Higgs loop (-[0-9.]+) of the wino",
+        "sig": r"mu > 0 .*?sigma_SI = ([0-9.e+-]+) cm\^2",
+        "lzx": r"excluded \(([0-9.]+) of the limit\)",
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "triplet": {
+        "k_min": r"lightest for k >= ([0-9.]+);",
+        "k_max": r"for k <= ([0-9.]+)\. Hypothesis",
+        "lean": r"d ln M_W / d ln k = ([0-9.]+)",
+        "w3": rf"3\.000 +({_N}) ",
+        "tau3": rf"3\.000 +{_N} +{_N} +{_N} +{_N} +({_N})",
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "lambda3": {
+        "r1": r"max \|c\| = 1\.0: at [0-9.e+]+ GeV; lambda\^3 against the whole one-loop beta on the field points: ([0-9.]+)",
+        "lev": r"equals the whole one-loop beta at max \|c\| = ([0-9.]+)",
+        "mu_eq": rf"reached at ({_N}) GeV: there",
+        "base": rf"without lambda\^3: +{_N}, ({_N}),",
+        "base_pole": rf"without lambda\^3: +{_N}, {_N}, ({_N})",
+        "with": rf"nearest reference\): {_N}, ({_N}),",
+        "lo": rf"1 sigma of T: {_N}-{_N}, ({_N})-{_N},",
+        "hi": rf"1 sigma of T: {_N}-{_N}, {_N}-({_N}),",
+        "pole": rf"nearest reference\): {_N}, {_N}, ({_N})",
         "checks": r"(\d+/\d+) checks pass",
     },
 }
