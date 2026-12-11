@@ -33,7 +33,9 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "asgg": "results/theory/asg_gravity.txt",
          "asgc": "results/theory/asg_content.txt",
          "asgf": "results/theory/asg_fermions.txt",
-         "asgx": "results/theory/asg_closest.txt"}
+         "asgx": "results/theory/asg_closest.txt",
+         "fRg": "results/theory/fR_gravity.txt",
+         "asgfr": "results/theory/asg_fR.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -269,6 +271,15 @@ RULES = {
     "asgc": {
         "nur": r"SM \+ 3 nu_R +4 +24 +12 +1L +\([0-9.]+, (-[0-9.]+);",
     },
+    "fRg": {
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "asgfr": {
+        "c2": r"the closest case \(N_S.*? R2 Type II gravity-type: lost on the way to Type II at N = 2: c = ([0-9.]+)",
+        "g1a": r"the closest case \(N_S.*? R3 Type II matter-dominated: g1 by order = (-[0-9.]+),",
+        "g1b": r"the closest case \(N_S.*? R3 Type II matter-dominated: g1 by order = [-0-9., ]*?(-[0-9.]+) \(EH",
+    },
+
     "asgx": {
         "mt": r"PREDICTION: M_t = ([0-9.]+) \+/-",
         "mh": r"PREDICTION: M_t = [0-9.]+ \+/- [0-9.]+, m_h = ([0-9.]+)",

@@ -1,0 +1,102 @@
+==============================================================================
+BEYOND EINSTEIN-HILBERT: DO THE GRAVITY FIXED POINTS SURVIVE R^2 ... R^8? (f(R) with matter, 1802.00498)
+==============================================================================
+
+SM  (N_S, N_D, N_V) = (4, 22.5, 12)
+  R1 Type I: N = 8: g0, g1, g2 = -6.7775, -5.2646, +1.1592 (EH dictionary g* = 0.597, lambda* = -0.644); theta = +4.00, +2.28, -1.78, -5.87
+     -> CONVERGES (rel. changes 0.04%, 0.03%; relevant directions [2, 2, 2])
+  R2 Type II gravity-type: lost on the way to Type II at N = 2: c = 0.420; N = 3: c = 0.690; N = 5: c = 0.910
+  R3 Type II matter-dominated: g1 by order = -2.986, -3.812, -4.679, -5.498, -6.367, -7.130, -7.471, -7.539
+     (EH: g* = 1.052, lambda* = -1.221)
+     -> does not converge (rel. changes 4.57%, 0.90%; relevant directions [2, 2, 2])
+  VERDICT: Type I stable; Type II unstable beyond Einstein-Hilbert
+
+SM + 3 nu_R  (N_S, N_D, N_V) = (4, 24, 12)
+  R1 Type I: N = 8: g0, g1, g2 = -7.5273, -5.5141, +1.2141 (EH dictionary g* = 0.570, lambda* = -0.683); theta = +4.00, +2.27, -1.72, -5.79
+     -> CONVERGES (rel. changes 0.04%, 0.02%; relevant directions [2, 2, 2])
+  R2 Type II gravity-type: lost on the way to Type II at N = 2: c = 0.420; N = 3: c = 0.690; N = 5: c = 0.915
+  R3 Type II matter-dominated: g1 by order = -2.861, -3.687, -4.552, -5.359, -6.202, -6.933, -7.255, -7.318
+     (EH: g* = 1.098, lambda* = -1.405)
+     -> does not converge (rel. changes 4.44%, 0.86%; relevant directions [2, 2, 2])
+  VERDICT: Type I stable; Type II unstable beyond Einstein-Hilbert
+
+SM + inert doublet  (N_S, N_D, N_V) = (8, 22.5, 12)
+  R1 Type I: N = 8: g0, g1, g2 = -6.2325, -4.8169, +1.0340 (EH dictionary g* = 0.652, lambda* = -0.647); theta = +4.00, +2.33, -2.27, -6.65
+     -> CONVERGES (rel. changes 0.04%, 0.03%; relevant directions [2, 2, 2])
+  R2 Type II gravity-type: lost on the way to Type II at N = 2: c = 0.375; N = 3: c = 0.665; N = 5: c = 0.925
+  R3 Type II matter-dominated: g1 by order = -2.569, -3.431, -4.344, -5.182, -6.030, -6.753, -7.072, -7.134
+     (EH: g* = 1.223, lambda* = -1.322)
+     -> does not converge (rel. changes 4.51%, 0.87%; relevant directions [2, 2, 2])
+  VERDICT: Type I stable; Type II unstable beyond Einstein-Hilbert
+
+the closest case  (N_S, N_D, N_V) = (8, 24, 12)
+  R1 Type I: N = 8: g0, g1, g2 = -6.9824, -5.0665, +1.0875 (EH dictionary g* = 0.620, lambda* = -0.689); theta = +4.00, +2.32, -2.19, -6.55
+     -> CONVERGES (rel. changes 0.04%, 0.03%; relevant directions [2, 2, 2])
+  R2 Type II gravity-type: lost on the way to Type II at N = 2: c = 0.375; N = 3: c = 0.665; N = 5: c = 0.925
+  R3 Type II matter-dominated: g1 by order = -2.444, -3.306, -4.216, -5.044, -5.866, -6.558, -6.858, -6.915
+     (EH: g* = 1.285, lambda* = -1.543)
+     -> does not converge (rel. changes 4.38%, 0.83%; relevant directions [2, 2, 2])
+  VERDICT: Type I stable; Type II unstable beyond Einstein-Hilbert
+
+the extra fermions  (N_S, N_D, N_V) = (4, 25.5, 12)
+  R1 Type I: N = 8: g0, g1, g2 = -8.2772, -5.7636, +1.2689 (EH dictionary g* = 0.545, lambda* = -0.718); theta = +4.00, +2.26, -1.67, -5.71
+     -> CONVERGES (rel. changes 0.03%, 0.02%; relevant directions [2, 2, 2])
+  R2 Type II gravity-type: lost on the way to Type II at N = 2: c = 0.420; N = 3: c = 0.690; N = 5: c = 0.920
+  R3 Type II matter-dominated: g1 by order = -2.736, -3.562, -4.424, -5.219, -6.038, -6.737, -7.040, -7.097
+     (EH: g* = 1.148, lambda* = -1.607)
+     -> does not converge (rel. changes 4.30%, 0.81%; relevant directions [2, 2, 2])
+  VERDICT: Type I stable; Type II unstable beyond Einstein-Hilbert
+
+MSSM / split SUSY  (N_S, N_D, N_V) = (98, 30.5, 12)
+     -> does not converge (lost at N = 1)
+  R2 Type II gravity-type: lost on the way to Type II at N = 1: c = 0.000
+  R3 Type II matter-dominated: g1 by order = ; lost at N = 1
+     -> does not converge (lost at N = 1)
+  VERDICT: Type I unstable; Type II unstable beyond Einstein-Hilbert
+
+SUSY SU(5)  (N_S, N_D, N_V) = (158, 51.5, 24)
+     -> does not converge (lost at N = 1)
+  R2 Type II gravity-type: lost on the way to Type II at N = 1: c = 0.000
+  R3 Type II matter-dominated: g1 by order = ; lost at N = 1
+     -> does not converge (lost at N = 1)
+  VERDICT: Type I unstable; Type II unstable beyond Einstein-Hilbert
+
+minimal SU(5)  (N_S, N_D, N_V) = (34, 22.5, 24)
+  R1 Type I: N = 8: g0, g1, g2 = +0.5811, -2.9692, +0.5569 (EH dictionary g* = 1.058, lambda* = +0.098); theta = +4.00, +2.54, -15.57-5.14i, -15.57+5.14i
+     -> CONVERGES (rel. changes 0.11%, 0.12%; relevant directions [2, 2, 2])
+  R2 Type II gravity-type: lost on the way to Type II at N = 2: c = 0.165; N = 3: c = 0.575; N = 5: c = 0.870; N = 7: c = 0.970; N = 8: c = 0.980
+  R3 Type II matter-dominated: g1 by order = -3.361, -4.612, -6.142, -7.725, -9.448, -11.190, -12.287, -12.608
+     (EH: g* = 0.935, lambda* = -0.081)
+     -> does not converge (rel. changes 11.66%, 3.30%; relevant directions [4, 2, 2])
+  VERDICT: Type I stable; Type II unstable beyond Einstein-Hilbert
+
+SO(10) PS+15  (N_S, N_D, N_V) = (514, 24, 45)
+     -> does not converge (lost at N = 1)
+  R2 Type II gravity-type: lost on the way to Type II at N = 1: c = 0.000
+  R3 Type II matter-dominated: g1 by order = ; lost at N = 1
+     -> does not converge (lost at N = 1)
+  VERDICT: Type I unstable; Type II unstable beyond Einstein-Hilbert
+
+SUMMARY
+------------------------------------------------------------------------------
+  SM                     Type I stable    Type II unstable beyond Einstein-Hilbert
+  SM + 3 nu_R            Type I stable    Type II unstable beyond Einstein-Hilbert
+  SM + inert doublet     Type I stable    Type II unstable beyond Einstein-Hilbert
+  the closest case       Type I stable    Type II unstable beyond Einstein-Hilbert
+  the extra fermions     Type I stable    Type II unstable beyond Einstein-Hilbert
+  MSSM / split SUSY      Type I unstable  Type II unstable beyond Einstein-Hilbert
+  SUSY SU(5)             Type I unstable  Type II unstable beyond Einstein-Hilbert
+  minimal SU(5)          Type I stable    Type II unstable beyond Einstein-Hilbert
+  SO(10) PS+15           Type I unstable  Type II unstable beyond Einstein-Hilbert
+
+HEADLINE: the closest case and the extra-fermions case are both Type II unstable: the repo's top predictions from gravity rest on a fixed point that does not survive beyond Einstein-Hilbert in this scheme
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] the SM Type I tower reproduces Table 5 at N = 8 (g0 -6.7775, g1 -5.2646) (-6.7775, -5.2646)
+  [PASS] the SM verdict agrees with the paper's Table 9 (Type I converges, Type II does not) (('Type I stable', 'Type II unstable beyond Einstein-Hilbert'))
+  [PASS] SM + 3 nu_R agrees with the paper's Table 9 (Type I converges, Type II does not) (('Type I stable', 'Type II unstable beyond Einstein-Hilbert'))
+==============================================================================
+  3/3 checks pass
+==============================================================================
+Elapsed: 685.9 s

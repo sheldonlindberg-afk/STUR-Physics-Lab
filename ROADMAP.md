@@ -660,6 +660,19 @@ Still open, in order:
       per GeV of top). Separate pulls +1.6 and +0.9, but the registered correlated test gives chi^2 = 21.1 for 2 dof
       (p = 3e-5): EXCLUDED. The measured point lies off the line the theory moves along. Across every content tried,
       this gravity sets m_h near 130 GeV whenever it gives the measured top.
+- [x] Beyond Einstein-Hilbert: f(R) gravity with matter, built (theory/fR_gravity.py; results/theory/fR_gravity.txt):
+      Alkofer-Saueressig 1802.00498's flow to order R^N with N_S, N_D, N_V, Type I, II and the interpolating Type i,
+      reproducing their Table 3, the SM Type I fixed point to N = 9 and pure gravity to N = 8 (20/20 checks).
+- [x] Do the fixed points behind the top predictions survive R^2 ... R^8? (theory/asg_fR.py, registered at bc8bc71;
+      results/theory/asg_fR.txt). No. For the SM, SM + nu_R, SM + doublet, the closest case and the extra fermions
+      the Type II fixed point (the cutoff class every top prediction used) is not the gravity-type one (that is lost
+      on the way from Type I, at c = 0.38-0.42 for N = 2) and its matter-dominated replacement drifts with N (g_1 from
+      -2.4 at N = 1 to -6.9 at N = 8, changes 4.4% then 0.8%: fails the registered 1% rule). The Type I fixed point
+      converges for all of them (and minimal SU(5)), but there the cosmological constant leaves the propagators and no
+      gravitational push on the Yukawa coupling is published, so no top prediction can be made yet. MSSM, SUSY SU(5)
+      and SO(10) PS+15: no fixed point at all (our MSSM counts real scalars, 98; the paper's 49 passes Type I).
+      Caveat stated in the script: this Type II is the paper's scheme, not Dona-Eichhorn-Percacci's. What it needs
+      next: the gravity-Yukawa coupling computed in the Type I f(R) setting, which nobody has published.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.

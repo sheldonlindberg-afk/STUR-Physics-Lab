@@ -548,3 +548,26 @@ def test_asg_closest_output():
     assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
     chi2, verdict = re.search(r"chi\^2 = ([0-9.]+) for 2 degrees of freedom.*-> (SURVIVES|EXCLUDED)", text).groups()
     assert (verdict == "SURVIVES") == (float(chi2) < 11.83)
+
+
+def test_fR_gravity_output():
+    """theory/fR_gravity.py: the f(R)-with-matter engine reproduces Alkofer-Saueressig's tables."""
+    text = _read(os.path.join(ROOT, "results", "theory", "fR_gravity.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+
+
+def test_asg_fR_output():
+    """theory/asg_fR.py (registered before computing): checks pass; each verdict follows its R1-R3 lines and the
+    headline follows the two named cases."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_fR.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    blocks = re.split(r"\n\n(?=\S.*\(N_S, N_D, N_V\))", text.split("SUMMARY")[0])[1:]
+    for b in blocks:
+        conv = re.findall(r"-> (CONVERGES|does not converge)", b)
+        v = re.search(r"VERDICT: (Type I \w+); (Type II .*)", b).groups()
+        assert (v[0] == "Type I stable") == (conv[0] == "CONVERGES")
+        assert v[1].startswith("Type II stable") == ("CONVERGES" in conv[1:])
+    unstable = all(re.search(name + r" +Type I \w+ +Type II unstable", text) for name in ("the closest case", "the extra fermions"))
+    assert ("both Type II unstable" in text) == bool(unstable)
