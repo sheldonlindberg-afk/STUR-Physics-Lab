@@ -452,6 +452,17 @@ def test_edge_gluino_output():
     assert (verdict == "excluded") == (float(pull) < -3)
 
 
+def test_double_edge_output():
+    """theory/double_edge.py (registered before computing): checks pass; the registered verdict follows from the printed
+    slopes (one sign over the searched range, which contains the measured top)."""
+    text = _read(os.path.join(ROOT, "results", "theory", "double_edge.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    slopes = [float(v) for v in re.findall(r"and there beta_lambda = ([+-][0-9.e+-]+)", text)]
+    assert len(slopes) == 3 and (all(b < 0 for b in slopes) or all(b > 0 for b in slopes))
+    assert "DD excluded" in text
+
+
 def test_helix_chirality_output():
     """theory/helix_chirality.py: checks pass; the circle is never chiral, the reflection gives one chiral mode, and
     every flux sector's counts add up to M."""

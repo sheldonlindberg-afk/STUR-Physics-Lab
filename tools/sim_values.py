@@ -25,7 +25,8 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "edge": "results/theory/edge_principle.txt",
          "soft": "results/theory/soft_edge.txt",
          "egluino": "results/theory/edge_gluino.txt",
-         "chiral": "results/theory/helix_chirality.txt"}
+         "chiral": "results/theory/helix_chirality.txt",
+         "dedge": "results/theory/double_edge.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -246,6 +247,15 @@ RULES = {
         "checks": r"(\d+/\d+) checks pass",
     },
     "chiral": {
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "dedge": {
+        "mh": r"M_I m_h = ([0-9.]+) GeV, M_t = [0-9.]+ GeV M_I band",
+        "mt": r"M_I m_h = [0-9.]+ GeV, M_t = ([0-9.]+) GeV M_I band",
+        "mh_lo": r"band low m_h = ([0-9.]+) GeV",
+        "mh_hi": r"band high m_h = ([0-9.]+) GeV",
+        "mt_lo": r"band low m_h = [0-9.]+ GeV, M_t = ([0-9.]+) GeV",
+        "mt_hi": r"band high m_h = [0-9.]+ GeV, M_t = ([0-9.]+) GeV",
         "checks": r"(\d+/\d+) checks pass",
     },
 }

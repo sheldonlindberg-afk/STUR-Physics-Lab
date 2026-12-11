@@ -599,6 +599,13 @@ Still open, in order:
       checks. Not registered, noted: the no-edge rows are prompt or displaced gluinos at 1.2-2.0 TeV, a range the LHC's
       prompt searches already press on, so the data lean toward tan beta near 1. Conditional throughout on the
       spectrum (wino at the Higgsino mass, colour-triplet Higgs at M_GUT), which can lift the gluino to 190 TeV.
+- [x] The double edge (theory/double_edge.py, registered at 69a8d13; results/theory/double_edge.txt): lambda = 0 AND
+      beta_lambda = 0 at PS+15's M_I, so neither the Higgs nor the top mass is an input. Excluded by its registered
+      rule: on the lambda(M_I) = 0 curve beta_lambda keeps one sign for M_t = 150-200 GeV, which contains the measured
+      top. Located after the run (not registered, and after fixing a solver bug the widened search exposed): the double
+      edge sits at m_h = 84.8 GeV, M_t = 150.0 GeV (73-94 and 143-155 over M_I's thresholds); at M_P the same code gives
+      131.7 and 174.2 (Part L: 174.3). So the edge fixes one number, not two: a principle that calculates the Higgs
+      sector needs something besides the edge.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.
