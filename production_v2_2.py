@@ -51,6 +51,8 @@ WHAT IT CALCULATES
     proton/Planck hierarchy, the large dimensionless numbers with their status,
     and resistance: each coupling as the vacuum's impedance over the quantum of
     resistance, alpha = Z_0/(2 R_K) and alpha_G(m) = Z_G m^2/(2 h).
+    Bottom up, Sakharov's induced gravity: the Standard Model's one-loop
+    contribution to spacetime's stiffness and the cutoff that reproduces G.
   Part I, whether alpha can be calculated from the other numbers: grand
     unification of the three gauge couplings at one and two loops, for the SM
     and the MSSM with its unknown superpartner scale scanned, plus a test of the
@@ -3134,6 +3136,55 @@ def quantum_gravity(cosmo: Dict[str, Any], flav: Dict[str, Any], planck: Dict[st
         "einstein_stiffness_N": c ** 4 / (8 * math.pi * g),
         "horizon_resistance_ohm": z0,
         "horizon_over_R_K": z0 / r_k,
+    }
+
+    # H9. Bottom up: spacetime's stiffness induced by the quantum fields (Sakharov 1967). One loop of
+    #     every field on a curved background, with a proper-time cutoff s >= 1/Lambda^2, gives the
+    #     Einstein-Hilbert term. Heat kernel: for a Laplace-type operator of rank r with endomorphism E,
+    #     tr a_1 = (r/6) R + tr E. Real scalar (E = xi R): 1/6 - xi; Dirac squared (E = -R/4, r = 4):
+    #     -1/3; vector in Feynman gauge (E = -Ric, r = 4) with its two ghost scalars: -1/3 - 2/6 = -2/3.
+    #     With the weights of the effective action (real boson +1/2 ln det, Weyl fermion -1/4 ln det D^2),
+    #     1/(16 pi G) = Lambda^2/(16 pi^2) Sum w c, i.e. 1/G = N_eff Lambda^2/(12 pi), with
+    #     N_eff = N_scalar (1 - 6 xi) + N_Weyl - 4 N_vector. Masses enter only as m^2/Lambda^2 and are
+    #     dropped. The same loops give the a_0 term, a vacuum energy |n_B - n_F| Lambda^4/(64 pi^2).
+    rank_scalar, rank_spinor, rank_vector = 1, 4, 4
+    c_scalar = lambda xi: Fr(rank_scalar, 6) - xi                   # tr E = xi R
+    c_dirac2 = Fr(rank_spinor, 6) - Fr(rank_spinor, 4)             # tr E = -(r/4) R
+    c_vector = Fr(rank_vector, 6) - 1 - 2 * c_scalar(Fr(0))        # tr E = -R, minus two ghosts
+    w_boson, w_weyl = Fr(1, 2), Fr(-1, 4)
+    n_weyl = sum(d3 * d2 * copies for _, d3, d2, _, kind, copies in SM_FIELDS if kind == "weyl")
+    n_scalar = sum(2 * d3 * d2 * copies for _, d3, d2, _, kind, copies in SM_FIELDS if kind == "complex_scalar")
+    n_vector = sum(n * n - 1 for n in (2, 3)) + 1
+    n_nu_r = sum(copies for name, _, _, _, _, copies in SM_FIELDS if name == "L")
+
+    def n_eff(xi: Fr, extra_weyl: int = 0) -> Fr:
+        tot = (n_scalar * w_boson * c_scalar(xi) + (n_weyl + extra_weyl) * w_weyl * c_dirac2
+               + n_vector * w_boson * c_vector)
+        return 12 * tot                                             # in units of one real scalar's 1/12
+    e_p_gev = planck["E_P_GeV"]
+    cases = []
+    for label, xi, extra in (("SM, Higgs minimally coupled (xi = 0)", Fr(0), 0),
+                             ("SM, Higgs conformally coupled (xi = 1/6)", Fr(1, 6), 0),
+                             ("SM + 3 right-handed neutrinos (xi = 0)", Fr(0), n_nu_r)):
+        ne = n_eff(xi, extra)
+        lam_over_mp = math.sqrt(12 * math.pi / float(ne)) if ne > 0 else None
+        cases.append({"label": label, "N_eff": ne, "Lambda_over_M_P": lam_over_mp,
+                      "Lambda_GeV": lam_over_mp * e_p_gev if lam_over_mp else None, "positive": ne > 0})
+    # the vacuum energy the same loops give, at the SM's Lambda, against the measured rho_Lambda
+    dof_b = n_scalar + 2 * n_vector                                 # physical: vector 4 - 2 ghosts
+    dof_f = 2 * n_weyl
+    a0_sum = n_scalar * w_boson + n_vector * (w_boson * rank_vector - 2 * w_boson) + n_weyl * w_weyl * rank_spinor
+    lam_sm = cases[0]["Lambda_GeV"]
+    rho_ind_gev4 = abs(float(a0_sum)) * lam_sm ** 4 / (32 * math.pi ** 2)
+    hbar_c_gev_m = hbar * c / gev
+    rho_l_gev4 = rho_l * c ** 2 / gev * hbar_c_gev_m ** 3
+    out["induced_gravity"] = {
+        "c_scalar_minimal": c_scalar(Fr(0)), "c_dirac_squared": c_dirac2, "c_vector_with_ghosts": c_vector,
+        "N_scalar": n_scalar, "N_weyl": n_weyl, "N_vector": n_vector, "cases": cases,
+        "G_back_rel": float(cases[0]["N_eff"]) * (cases[0]["Lambda_over_M_P"]) ** 2 / (12 * math.pi),
+        "dof_bosons": dof_b, "dof_fermions": dof_f, "a0_weight_sum": a0_sum,
+        "rho_induced_GeV4": rho_ind_gev4, "rho_Lambda_GeV4": rho_l_gev4,
+        "log10_rho_ratio": math.log10(rho_ind_gev4 / rho_l_gev4),
     }
     return out
 
@@ -9422,6 +9473,14 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
               abs(rs["m_alpha_G_one_kg"] / qg["planck"]["m_P_kg"] - 1),
               abs(rs["m_Stoney_direct_kg"] / rs["m_Stoney_kg"] - 1),
               abs(rs["alpha_G"]["Stoney mass"] / xf["alpha_em"] - 1))
+    ig = qg["induced_gravity"]
+    rd = relativistic_dof()
+    ok = (Fr(ig["dof_bosons"]) == rd["bosons"] and Fr(ig["dof_fermions"]) == rd["fermions"]
+          and ig["a0_weight_sum"] == Fr(ig["dof_bosons"] - ig["dof_fermions"], 2)
+          and abs(ig["G_back_rel"] - 1) < tol)
+    checks.append(("H9 induced gravity: heat-kernel a_0 weights count the same bosons and fermions as g* (Part S);"
+                   " N_eff Lambda^2/(12 pi) at the solved Lambda gives back 1/G", ok,
+                   f"dof {ig['dof_bosons']}, {ig['dof_fermions']}; G rel {abs(ig['G_back_rel'] - 1):.1e}"))
     checks.append(("H8 resistance identities: alpha = Z_0/(2 R_K); alpha_G = Z_G m^2/(2h) = G m^2/(hbar c), 1 at m_P,"
                    " alpha at the Stoney mass", rel < tol, f"max rel diff {rel:.1e}"))
     en = qg["entanglement"]
@@ -10155,6 +10214,30 @@ def report(res: Dict[str, Any]) -> str:
     w(f"        = Z_0 exactly, {rs['horizon_over_R_K']:.6f} R_K (= 2 alpha)")
     w("      Status: identities among measured constants. They locate where gravity's resistance is")
     w("        comparable to the quantum's (the Planck mass); they do not derive G, alpha or any mass.")
+    ig = qg["induced_gravity"]
+    w("  H9. Bottom up: spacetime's stiffness induced by the quantum fields (Sakharov 1967)")
+    w("      One loop of every field on a curved background, cut off at proper time 1/Lambda^2, produces")
+    w("      Einstein's term: 1/G = N_eff Lambda^2/(12 pi), N_eff = N_scalar (1 - 6 xi) + N_Weyl - 4 N_vector.")
+    w(f"      heat-kernel coefficients (tr a_1 / R): real scalar {ig['c_scalar_minimal']}, Dirac squared"
+      f" {ig['c_dirac_squared']}, vector with ghosts {ig['c_vector_with_ghosts']}")
+    w(f"      Standard Model content: {ig['N_scalar']} real scalars, {ig['N_weyl']} Weyl fermions,"
+      f" {ig['N_vector']} vectors: scalars and fermions stiffen spacetime, vectors soften it")
+    for cs in ig["cases"]:
+        if cs["positive"]:
+            w(f"        {cs['label']:<42} N_eff = {str(cs['N_eff']):>3}: Lambda = {cs['Lambda_over_M_P']:.3f} M_P"
+              f" = {cs['Lambda_GeV']:.3e} GeV")
+        else:
+            w(f"        {cs['label']:<42} N_eff = {str(cs['N_eff']):>3}: negative, the induced G has the wrong"
+              " sign (no solution)")
+    w("      So the measured G is reproduced only if the fields' description holds up to a few Planck masses:")
+    w("        G is traded for Lambda, not derived. The coefficient depends on the regulator (dimensional")
+    w("        regularization gives zero); a finite, regulator-free version needs heavy fields with")
+    w("        constrained masses (Frolov, Fursaev, Zelnikov 1996), and G then follows from those masses.")
+    w(f"      The same loops give a vacuum energy (a_0): bosons {ig['dof_bosons']} and fermions {ig['dof_fermions']}"
+      f" degrees of freedom, {ig['rho_induced_GeV4']:.2e} GeV^4")
+    w(f"        at the SM's Lambda, against the measured {ig['rho_Lambda_GeV4']:.2e} GeV^4: too large by"
+      f" 10^{ig['log10_rho_ratio']:.0f}. Inducing spacetime's stiffness")
+    w("        and its vacuum energy are one calculation: the bottom-up route meets the cosmological-constant problem.")
     w("  RESULT: every number above is calculated from G, hbar, c, k_B and measured masses. Two of")
     w("    the apparent large-number coincidences are exact identities (alpha_G = (m_p/M_P)^2 and")
     w("    S_dS rho_Lambda/rho_P = 3/8). One has a known mechanism (the proton/Planck hierarchy from")

@@ -317,6 +317,11 @@ def test_quantum_gravity():
     assert abs(rs["alpha_G"]["Planck mass"] - 1) < 1e-12
     assert abs(rs["alpha_G"]["proton"] / alpha_g - 1) < 1e-12
     assert abs(rs["horizon_resistance_ohm"] - rs["Z0_ohm"]) < 1e-12
+    ig = qg["induced_gravity"]
+    assert (ig["N_scalar"], ig["N_weyl"], ig["N_vector"]) == (4, 45, 12)
+    assert [c["N_eff"] for c in ig["cases"]] == [1, -3, 4]
+    assert abs(ig["cases"][0]["Lambda_over_M_P"] - math.sqrt(12 * math.pi)) < 1e-12
+    assert 124 < ig["log10_rho_ratio"] < 126
 
 
 def test_alpha_from_unification():

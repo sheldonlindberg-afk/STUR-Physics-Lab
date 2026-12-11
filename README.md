@@ -30,7 +30,7 @@ python3 production_v2_2.py --certify            # also prove every texture exclu
 Or copy the file (the [website](https://sheldonlindberg-afk.github.io/STUR-Physics-Lab/) has a
 **Copy Python script** button; on GitHub use *Copy raw file*) and paste it into any Python 3.8+
 runner, notebook or AI assistant's code tool. The expected output is
-[results/production_v2_2.txt](results/production_v2_2.txt). It ends with 81 self-checks, which test
+[results/production_v2_2.txt](results/production_v2_2.txt). It ends with 82 self-checks, which test
 the calculation itself, not its agreement with data.
 
 ## The rule
@@ -315,6 +315,7 @@ coefficient 41/(10π), quoted from Bjerrum-Bohr, Donoghue and Holstein 2003.
 | H6 Why gravity is weak | the proton mass comes from Λ_QCD = 0.226 GeV, set by logarithmic running: ln(M_P/Λ) = 45.4 |
 | H7 Large numbers | each one labelled as identity, known mechanism, measured input, or open |
 | H8 Resistance | α = Z₀/(2R_K): the vacuum's impedance (376.73 Ω) over twice the quantum Hall step (25,813 Ω). Gravity built the same way, Z_G = 4πG/c, gives α_G(m) = Z_G m²/(2h) = (m/M_P)²: 1 at the Planck mass, α at the Stoney mass 1.86×10⁻⁹ kg. Spacetime's stiffness c⁴/(8πG) = 4.8×10⁴² N; a black hole's horizon has surface resistance Z₀ (membrane paradigm) |
+| H9 Induced gravity (bottom up) | Sakharov 1967: one loop of every field makes spacetime stiff, 1/G = N_eff Λ²/(12π) with N_eff = N_scalar + N_Weyl − 4 N_vector. The Standard Model gives N_eff = 4 + 45 − 48 = 1, so the measured G needs Λ = 6.1 M_P (3.1 M_P with right-handed neutrinos; a conformally coupled Higgs gives the wrong sign). The same loops give a vacuum energy 10¹²⁵ times the measured one |
 
 The pattern that emerges is that two famous "coincidences" are exact identities:
 α_G = (m_p/M_P)², and S_dS · ρ_Λ/ρ_Planck = 3/8. So the 10¹²² entropy and the 10⁻¹²³
@@ -327,6 +328,12 @@ over twice the quantum of resistance is α exactly (an identity since the 2019 S
 number, because its charge is the mass: spacetime's resistance matches the quantum's at the Planck mass, which is
 where a quantum theory of gravity becomes unavoidable. These are identities among measured constants; they locate
 the Planck scale but do not derive G, α or any mass.
+
+H9 tries the other direction: build spacetime's stiffness from the quantum fields, as Sakharov proposed. Scalars and
+fermions stiffen spacetime and gauge fields soften it; in the Standard Model they nearly cancel, leaving one unit.
+Reproducing the measured G then needs the fields to hold up to about six Planck masses. So G is traded for a cutoff,
+not derived, and the coefficient depends on how the loops are cut off. The same loops give a vacuum energy 10¹²⁵
+times too large: making spacetime stiff from the bottom up and the cosmological-constant problem are one calculation.
 
 A coincidence to watch: the smallest mass gravity can entangle within the age of the universe
 (H5) is 0.64 m_π. It is the same combination of ħ, G, c and the Hubble time as Weinberg's 1972
