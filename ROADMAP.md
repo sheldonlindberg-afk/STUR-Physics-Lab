@@ -615,6 +615,15 @@ Still open, in order:
       edge of the bottom's fixed point. Eichhorn-Held's 171 GeV used a different branch (bottom asymptotically free,
       f_y a free parameter), which predicts nothing without computing f_y. A first-principles f_y from the gravity
       side is what this route needs.
+- [x] What gravity needs (theory/gravity_needs.py, registered at 673ac2d; results/theory/gravity_needs.txt). The
+      published branch (bottom asymptotically free, f_y free) run backwards. Q1: the measured top needs f_y =
+      -0.000466 +- 0.000014, negative (gravity screening the Yukawas). Q2: at that f_y the bottom Yukawa's zero is
+      IR-attractive (c_b = +3.9e-4): the bottom would be massless. Q3: with lambda irrelevant (f_lambda > 0, the
+      Shaposhnikov-Wetterich case) lambda(M_P) stays near 0 (Part L's 128.3 GeV); the measured -0.0098 needs lambda
+      relevant, so gravity predicts no Higgs mass. Q3's registered formula had the wrong sign for its own rule and was
+      fixed after the first run (disclosed; Q1 and Q2 unaffected). One loop above M_P. With gravity_top.py: at one
+      loop, Standard Model + asymptotically safe gravity cannot give the measured top, bottom and Higgs together on
+      either branch; Q3's tension is Part L's (2.95 sigma with theory errors), Q1-Q2's is sharp.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.

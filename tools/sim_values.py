@@ -27,7 +27,8 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "egluino": "results/theory/edge_gluino.txt",
          "chiral": "results/theory/helix_chirality.txt",
          "dedge": "results/theory/double_edge.txt",
-         "gtop": "results/theory/gravity_top.txt"}
+         "gtop": "results/theory/gravity_top.txt",
+         "gneeds": "results/theory/gravity_needs.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -248,6 +249,11 @@ RULES = {
         "checks": r"(\d+/\d+) checks pass",
     },
     "chiral": {
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "gneeds": {
+        "fy": r"f_y = ([+-][0-9.]+) \+-",
+        "cb": r"c_b = ([+-][0-9.e+-]+)",
         "checks": r"(\d+/\d+) checks pass",
     },
     "gtop": {

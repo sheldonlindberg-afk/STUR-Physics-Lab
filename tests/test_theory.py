@@ -473,6 +473,15 @@ def test_gravity_top_output():
     assert (top == "survives") == (abs(pt) < 3) and (higgs == "survives") == (abs(ph) < 3)
 
 
+def test_gravity_needs_output():
+    """theory/gravity_needs.py (registered before computing): checks pass; Q2's verdict follows the sign of c_b."""
+    text = _read(os.path.join(ROOT, "results", "theory", "gravity_needs.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    cb = float(re.search(r"c_b = ([+-][0-9.e+-]+)", text).group(1))
+    assert ("bottom allowed" in text) == (cb < 0)
+
+
 def test_helix_chirality_output():
     """theory/helix_chirality.py: checks pass; the circle is never chiral, the reflection gives one chiral mode, and
     every flux sector's counts add up to M."""
