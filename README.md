@@ -30,7 +30,7 @@ python3 production_v2_2.py --certify            # also prove every texture exclu
 Or copy the file (the [website](https://sheldonlindberg-afk.github.io/STUR-Physics-Lab/) has a
 **Copy Python script** button; on GitHub use *Copy raw file*) and paste it into any Python 3.8+
 runner, notebook or AI assistant's code tool. The expected output is
-[results/production_v2_2.txt](results/production_v2_2.txt). It ends with 82 self-checks, which test
+[results/production_v2_2.txt](results/production_v2_2.txt). It ends with 83 self-checks, which test
 the calculation itself, not its agreement with data.
 
 ## The rule
@@ -450,6 +450,23 @@ theory errors (Part M). The measured Higgs mass puts λ(M_P) at −0.0098, turni
 6 × 10¹⁰ GeV: the Standard Model sits just on the unstable side. Both Planck-scale conditions
 together (λ = β_λ = 0, at two loops) give M_h = 130.7 GeV and M_t = 174.3 GeV. Not included: the
 electroweak and mixed three-loop thresholds, and four-loop running beyond pure QCD.
+
+**Part L2: how hard the Higgs resists tunnelling.** Where λ < 0 our vacuum can decay by nucleating a
+bubble of the lower state. The bounce of V = λh⁴/4 (Fubini 1976) has action S = 8π²/(3|λ|) at every
+size R; the running λ(1/R), from Part L, picks the size, and gravity adds its own resistance,
+ΔS = 256π³/(45 (R M̄_P)² λ²) for a minimally coupled Higgs (Isidori, Rychkov, Strumia, Tetradis 2008).
+A self-check integrates the bounce's action and tests its field equation.
+
+| | most likely bubble, 1/R | action S | chance it has happened in our past light cone | lifetime |
+|---|---|---|---|---|
+| without gravity | 5.5 × 10¹⁷ GeV | 2603 | 10⁻⁸⁹² | 10²³³ years |
+| **with gravity** | 1.0 × 10¹⁶ GeV | **2738** | **10⁻⁹⁵⁸** | **10²⁵⁰ years** |
+
+The top mass moves the lifetime from 10³²⁴ (−1σ) to 10²⁰⁰ years (+1σ), α_s from 10¹⁹¹ to 10³⁴⁴. So the
+vacuum is metastable: not the lowest state, but its resistance to tunnelling is overwhelming. Gravity
+suppresses Planck-size bubbles and adds about 135 to the action. The full next-to-leading-order result
+(Andreassen, Frost, Schwartz 2018) is 10¹⁶¹ years for a top mass of 173.1 GeV, half a GeV heavier than
+today's average, which the +1σ row here approaches; this script leaves out the one-loop prefactor.
 
 All scales come from the algorithm. Parts B and C run at m_t(m_t) and at Part I's M_S. Part J
 uses Part I's M_GUT and Part H's M_Planck. Part K uses Part I's M_S and Part J's tan β. The tan β range and the "large" top coupling come
