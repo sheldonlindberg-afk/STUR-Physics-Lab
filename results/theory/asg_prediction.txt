@@ -1,0 +1,31 @@
+==============================================================================
+THE TOP AND HIGGS FROM ASYMPTOTICALLY SAFE GRAVITY'S COMPUTED FIXED POINT (no free gravitational strength)
+==============================================================================
+Inputs: the gauge couplings (alpha_s = 0.1180 +/- 0.0009). Measured M_t = 172.57 +/- 0.29, m_h = 125.20 +/- 0.11 GeV.
+
+  fixed point     G*      Lambda*   G f_g    G f_y      G f_lambda  gauge AF   y_t(M_P)  lambda(M_P)
+  SM 1L-II        1.762    -2.399  0.04911  +0.004203  +0.07071    yes    0.0000    -0.00341
+  SM full-II      1.735    -2.348  0.04915  +0.004534  +0.07181    yes    0.0000    -0.00339
+  SM 1L-Ia        2.627    -3.591  0.05331  -0.001122  +0.05837    yes    0.2313    -0.00196
+  SM full-Ia      2.580    -3.504  0.05342  -0.000830  +0.05945    yes    0.1990    -0.00256
+
+PREDICTIONS AND VERDICTS (rules fixed in the docstring)
+  (after the first run: a Higgs below the search floor was misreported as a missing quartic fixed point, and the
+   gauge-AF flag was read from a failed iteration; both fixed, the verdicts' rules unchanged)
+------------------------------------------------------------------------------
+  SM 1L-II: G f_y = +0.004203 >= 0: the top Yukawa is driven to zero, M_t = 0: excluded
+  SM full-II: G f_y = +0.004534 >= 0: the top Yukawa is driven to zero, M_t = 0: excluded
+  SM 1L-Ia: M_t = 132.05 +- 2.09 GeV (pull +19.42); the Higgs: lambda(M_P) = -0.00196 at that top needs m_h below 40 GeV (lambda there +0.00591), where the matching does not apply: excluded
+  SM full-Ia: M_t = 119.50 +- 2.08 GeV (pull +25.51); the Higgs: lambda(M_P) = -0.00256 at that top needs m_h below 40 GeV (lambda there +0.01999), where the matching does not apply: excluded
+
+  Asymptotically safe gravity + the Standard Model (this truncation): fails (0 of 4 fixed points survive)
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] SM 1L-Ia: the predicted top reproduces the gravity y_t(M_P) (0.23133 against 0.23133)
+  [PASS] SM full-Ia: the predicted top reproduces the gravity y_t(M_P) (0.19904 against 0.19904)
+  [PASS] SM 1L-II: with G f_y > 0 a run started at y_t = 0.5 in the UV still ends at y_t(M_P) = 0 (y_t(M_P) = 1.8e-08)
+==============================================================================
+  3/3 checks pass
+==============================================================================
+Elapsed: 150.3 s

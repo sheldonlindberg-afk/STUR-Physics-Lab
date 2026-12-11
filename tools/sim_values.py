@@ -28,7 +28,9 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "chiral": "results/theory/helix_chirality.txt",
          "dedge": "results/theory/double_edge.txt",
          "gtop": "results/theory/gravity_top.txt",
-         "gneeds": "results/theory/gravity_needs.txt"}
+         "gneeds": "results/theory/gravity_needs.txt",
+         "asgp": "results/theory/asg_prediction.txt",
+         "asgg": "results/theory/asg_gravity.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -250,6 +252,16 @@ RULES = {
     },
     "chiral": {
         "checks": r"(\d+/\d+) checks pass",
+    },
+    "asgg": {
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "asgp": {
+        "lam2": r"SM 1L-II [0-9.]+ (-[0-9.]+) ",
+        "lamIa": r"SM 1L-Ia [0-9.]+ (-[0-9.]+) ",
+        "mt1": r"SM 1L-Ia: M_t = ([0-9.]+) \+-",
+        "mt2": r"SM full-Ia: M_t = ([0-9.]+) \+-",
+        "n": r"\((\d+ of 4) fixed points survive\)",
     },
     "gneeds": {
         "fy": r"f_y = ([+-][0-9.]+) \+-",

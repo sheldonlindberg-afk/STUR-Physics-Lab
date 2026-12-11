@@ -482,6 +482,26 @@ def test_gravity_needs_output():
     assert ("bottom allowed" in text) == (cb < 0)
 
 
+def test_asg_gravity_output():
+    """theory/asg_gravity.py: reproduces the published fixed points and exponents (every check passes)."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_gravity.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and int(m.group(1)) >= 9 and "[FAIL]" not in text
+
+
+def test_asg_prediction_output():
+    """theory/asg_prediction.py (registered before computing): checks pass; every top pull printed obeys the 3-sigma
+    rule and the overall verdict counts the survivors."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_prediction.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    for pull, verdict in re.findall(r"\(pull ([+-][0-9.]+)\).*?: (survives|excluded)", text):
+        if abs(float(pull)) >= 3:
+            assert verdict == "excluded"
+    n = int(re.search(r"\((\d+) of 4 fixed points survive\)", text).group(1))
+    assert ("): fails (" in text) == (n == 0)
+
+
 def test_helix_chirality_output():
     """theory/helix_chirality.py: checks pass; the circle is never chiral, the reflection gives one chiral mode, and
     every flux sector's counts add up to M."""

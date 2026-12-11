@@ -624,6 +624,20 @@ Still open, in order:
       fixed after the first run (disclosed; Q1 and Q2 unaffected). One loop above M_P. With gravity_top.py: at one
       loop, Standard Model + asymptotically safe gravity cannot give the measured top, bottom and Higgs together on
       either branch; Q3's tension is Part L's (2.95 sigma with theory errors), Q1-Q2's is sharp.
+      Correction (found building asg_gravity.py): Q1-Q2 hold for hypercharge at its own gravity fixed point. In
+      Eichhorn-Held's setting every gauge coupling is asymptotically free, and there a negative push on the Yukawas
+      allows both top and bottom; the "neither branch" statement is limited to the hypercharge-fixed-point setup. The
+      computed fixed points below settle the question without that assumption.
+- [x] Asymptotically safe gravity, built (theory/asg_gravity.py; results/theory/asg_gravity.txt): Dona-Eichhorn-Percacci's
+      Einstein-Hilbert system with graviton, ghost and matter anomalous dimensions (type II cutoff, one loop and full),
+      reproducing their Tables I and III and critical exponents (9/9 checks), plus Eichhorn-Held's gravitational pushes
+      on gauge, Yukawa and quartic couplings. f_y changes sign at Lambda* = -3.279 (Eichhorn-Held: about -3.3).
+- [x] The top and Higgs from gravity's computed fixed point (theory/asg_prediction.py, registered at ec2d733;
+      results/theory/asg_prediction.txt). No gravitational strength is free. Type II (computed, Lambda* = -2.40, -2.35):
+      G f_y > 0, the top is driven massless. Type Ia (quoted, Lambda* = -3.59, -3.50): M_t = 132.1 and 119.5 GeV
+      (pulls 19 and 26 sigma), and the Higgs would sit below 40 GeV. 0 of 4 fixed points survive: in the
+      Einstein-Hilbert truncation with Standard Model matter, asymptotically safe gravity does not give the top. A first
+      run misread the Higgs bracket failure as a missing fixed point; fixed and disclosed (verdicts unchanged).
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.
