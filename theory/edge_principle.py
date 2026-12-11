@@ -200,9 +200,9 @@ def main():
     ver_e = "survives" if abs(pe_th) < 3 else "excluded"
     ver_d = "excluded" if pe_th >= 3 else "survives"
     ver_i = "survives" if abs(pi_th) < 3 else "excluded"
-    w(f"  E  stability edge:  pull {pe:+.1f} sigma (inputs), {pe_th:+.1f} sigma (with theory): {ver_e}")
-    w(f"  D  dominant vacuum: needs M_t <= M_t^stab; measured above it by {pe_th:.1f} sigma (with theory): {ver_d}")
-    w(f"  I  instability edge: pull {pi_:+.1f} sigma (inputs), {pi_th:+.1f} sigma (with theory): {ver_i}")
+    w(f"  E  stability edge:  pull {pe:+.2f} sigma (inputs), {pe_th:+.2f} sigma (with theory): {ver_e}")
+    w(f"  D  dominant vacuum: needs M_t <= M_t^stab; measured above it by {pe_th:.2f} sigma (with theory): {ver_d}")
+    w(f"  I  instability edge: pull {pi_:+.2f} sigma (inputs), {pi_th:+.2f} sigma (with theory): {ver_i}")
     w("")
     w("THE HIGGS-MASS DIRECTION (M_t at its measured value), for comparison with Part L")
     w("-" * 78)
@@ -219,7 +219,7 @@ def main():
     w("")
     w("RESULT")
     w("-" * 78)
-    w(f"  E (edge) {ver_e} at {abs(pe_th):.1f} sigma; D (dominant vacuum) {ver_d} at {pe_th:.1f} sigma; I (instability")
+    w(f"  E (edge) {ver_e} at {abs(pe_th):.2f} sigma; D (dominant vacuum) {ver_d} at {pe_th:.2f} sigma; I (instability")
     w(f"  edge) {ver_i} at {abs(pi_th):.1f} sigma. Nature sits {100 * delta / band:.0f}% of the way into the metastable band,")
     w("  just past the stability edge and far from the instability edge. A top mass drawn with no principle would")
     w(f"  land this close to the stability edge with probability {p_a:.3f} (uniform) or {p_b:.3f} (log-uniform).")

@@ -561,7 +561,27 @@ Still open, in order:
       already carries confine the triplet to 0.47 <= M_HC / M_GUT <= 2.42 (the ends interpolated in ln k, estimates),
       and H_T's k = 1 lies inside it.
 
-## Later
+## Round 8: the vacuum's resistance, measured (December 2026)
+
+- [x] Part H8 (production_v2_2.py): each coupling as the vacuum's impedance over the quantum of resistance, the
+      Energy Resistance Principle of STUR v7 rebuilt from INPUTS: alpha = Z_0/(2 R_K) (an identity since the 2019 SI),
+      alpha_G(m) = Z_G m^2/(2h) = (m/M_P)^2, equal to 1 at the Planck mass; the horizon's surface resistance is Z_0.
+- [x] Part H9: Sakharov's induced gravity. The SM's one-loop count is N_eff = 4 + 45 - 48 = 1, so the measured G needs
+      a cutoff of 6.1 M_P: G is traded for the cutoff, not derived, and the same loops give a vacuum energy 1e125 too
+      large.
+- [x] Part L2: the tunnelling rate of the electroweak vacuum (Fubini bounce at lambda(1/R), gravity's correction).
+      Action 2738, lifetime 1e250 years (1e200 to 1e324 over M_t +- 1 sigma), probability of a bubble in our past light
+      cone 1e-958. The Higgs resists tunnelling overwhelmingly, but the vacuum is metastable, not absolutely stable as
+      STUR v7 stated.
+- [x] The edge principle (theory/edge_principle.py, registered at 79fd684 before computing;
+      results/theory/edge_principle.txt). Stability edge M_t = 171.02 GeV, instability edge 178.31 GeV; the measured
+      top sits 21% into the metastable band. E (on the stability edge) is excluded at 3.03 sigma, D (the dominant,
+      longest-lived vacuum, M_t below the edge) at the same 3.03 sigma, I (on the instability edge) at 10.9 sigma.
+      Landing this close to the stability edge with no principle: 0.017 (uniform M_t) or 0.003 (log-uniform). So
+      nature sits near the edge but measurably past it: neither "exactly on the edge" nor "deep inside" holds, and the
+      closeness is a coincidence at the 1-in-60 to 1-in-300 level. Open: a soft-edge principle that predicts the
+      offset would be a new hypothesis, to be registered before it is computed.
+
 - GUT and superpartner thresholds beyond tree level: the heavy vectors' MS-bar constants are in (T5c, T17); the
   two-loop GUT thresholds are kind B below; the one-loop gaugino matching is in the wino item above.
 

@@ -1,0 +1,51 @@
+==============================================================================
+THE EDGE PRINCIPLE: ON THE EDGE OF WHAT THE HIGGS VACUUM CAN RESIST, OR DEEP INSIDE IT?
+==============================================================================
+Measured: M_t = 172.57 +/- 0.29 GeV, m_h = 125.20 +/- 0.11 GeV, alpha_s = 0.1180 +/- 0.0009.
+Part L's three-loop running and SMDR-anchored matching; Part L2's bounce with gravity (imported unchanged).
+
+THE TWO EDGES (top-mass direction, m_h and alpha_s at their measured values)
+------------------------------------------------------------------------------
+  stability edge   (min lambda = 0 below M_P): M_t = 171.02 GeV
+      from m_h +0.05, alpha_s +0.35; theory (2-loop running -0.11, 3-loop QCD -0.19) = 0.22 GeV
+  instability edge (a bubble in our past light cone): M_t = 178.31 GeV
+      from m_h +0.04, alpha_s +0.38; theory (2-loop running -0.11, 3-loop QCD -0.20) = 0.22 GeV
+  The metastable band is 7.29 GeV wide; the measured top sits +1.55 GeV from the stability edge,
+  21% of the way across the band.
+
+THE HYPOTHESES (verdicts by the rules fixed in the docstring)
+------------------------------------------------------------------------------
+  E  stability edge:  pull +3.36 sigma (inputs), +3.03 sigma (with theory): excluded
+  D  dominant vacuum: needs M_t <= M_t^stab; measured above it by 3.03 sigma (with theory): excluded
+  I  instability edge: pull -12.01 sigma (inputs), -10.89 sigma (with theory): excluded
+
+THE HIGGS-MASS DIRECTION (M_t at its measured value), for comparison with Part L
+------------------------------------------------------------------------------
+  stability edge m_h = 128.36 GeV (theory 0.45); Part L's lambda(M_P) = 0 gives 128.34
+  instability edge m_h = 108.46 GeV (theory 0.67); measured 125.20
+
+HOW SURPRISING IS THE CLOSENESS? (null model: nothing selects the top mass)
+------------------------------------------------------------------------------
+  chance of landing within 1.55 GeV of the stability edge, M_t drawn from the window where a
+  universe lasts its age (M_t <= 178.3 GeV):
+      PRIOR_A, uniform in M_t:                  0.017
+      PRIOR_B, uniform in ln M_t from 1 GeV:     0.003
+
+RESULT
+------------------------------------------------------------------------------
+  E (edge) excluded at 3.03 sigma; D (dominant vacuum) excluded at 3.03 sigma; I (instability
+  edge) excluded at 10.9 sigma. Nature sits 21% of the way into the metastable band,
+  just past the stability edge and far from the instability edge. A top mass drawn with no principle would
+  land this close to the stability edge with probability 0.017 (uniform) or 0.003 (log-uniform).
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] at M_t^stab the smallest lambda below M_P is zero (to the bisection's resolution) (min lambda 8.3e-14)
+  [PASS] min lambda falls as the top mass rises (a heavier top destabilizes) (+0.00291, -0.01011, -0.02349)
+  [PASS] this scan's ln p at the measured masses = Part L2's (production_v2_2.vacuum_decay), within the grid (-2206.0 against -2205.8)
+  [PASS] the band is ordered: M_t^stab < measured < M_t^inst (171.02 < 172.57 < 178.31)
+  [PASS] Higgs direction: m_h^stab lies above Part L's lambda(M_P) = 0 mass minus its theory error, below the bracket (128.36 against 128.34)
+==============================================================================
+  5/5 checks pass
+==============================================================================
+Elapsed: 440.8 s

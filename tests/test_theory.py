@@ -413,3 +413,16 @@ def test_roadmap_quotes_the_top_mass_prediction():
     road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
     mt = re.search(r"LEDGER: M_t = ([0-9.]+) \+/- ([0-9.]+) \(inputs\) \+/- ([0-9.]+) \(theory\)", text).groups()
     assert f"M_t = {mt[0]} +/- {mt[1]} (inputs) +/- {mt[2]} (theory) GeV" in road, mt
+
+
+def test_edge_principle_output():
+    """theory/edge_principle.py (registered before computing): its committed output passes its checks, and the verdicts
+    follow the registered rules from the printed pulls."""
+    text = _read(os.path.join(ROOT, "results", "theory", "edge_principle.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    e = re.search(r"E  stability edge:  pull \+?(-?[0-9.]+) sigma \(inputs\), \+?(-?[0-9.]+) sigma \(with theory\): (\w+)",
+                  text)
+    assert e and (e.group(3) == "excluded") == (abs(float(e.group(2))) >= 3)
+    stab, inst = (float(v) for v in re.findall(r"edge\s+\(.*?\): M_t = ([0-9.]+) GeV", text))
+    assert stab < 172.57 < inst
