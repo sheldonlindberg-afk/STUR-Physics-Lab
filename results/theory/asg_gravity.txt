@@ -1,0 +1,34 @@
+==============================================================================
+ASYMPTOTICALLY SAFE GRAVITY WITH MATTER: FIXED POINTS AND THE PUSH ON MATTER COUPLINGS
+==============================================================================
+Fixed points (Dona, Eichhorn, Percacci 1311.2898, Einstein-Hilbert truncation; SM: N_S = 4, N_D = 22.5, N_V = 12)
+  case                 G*        Lambda*    eta_h     eta_c    theta (source)
+  no matter 1L-II       0.772      0.010     0.269    -0.806   3.299, 1.951 (real) (computed)
+  SM 1L-II              1.762     -2.399     2.984    -0.140   3.961, 1.644 (real) (computed)
+  no matter full-II     0.776      0.009     0.299    -0.814   3.318, 1.925 (real) (computed)
+  SM full-II            1.735     -2.348     2.914    -0.129   3.922, 1.651 (real) (computed)
+  SM 1L-Ia              2.627     -3.591     4.434    -0.137   (quoted (Table III; the paper prints type II's equations only))
+  SM full-Ia            2.580     -3.504     4.319    -0.125   (quoted (Table III; the paper prints type II's equations only))
+
+The push on the matter couplings (Eichhorn, Held 1707.01107; G f_x enters beta_x, sign as there):
+  case                 G f_g      G f_y      G f_lambda   (f_y < 0: Yukawas can be nonzero)
+  SM 1L-II           +0.04911  +0.004203  +0.07071
+  SM full-II         +0.04915  +0.004534  +0.07181
+  SM 1L-Ia           +0.05331  -0.001122  +0.05837
+  SM full-Ia         +0.05342  -0.000830  +0.05945
+  f_y changes sign at Lambda = -3.279: below it (more negative) a nonzero top is possible
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] no matter, 1L-II: reproduces Table I (Lambda*, G*, eta_h, eta_c to the printed digits) (0.010, 0.772, 0.269, -0.806 against (0.01, 0.772, 0.269, -0.806))
+  [PASS] no matter, full-II: reproduces Table I (Lambda*, G*, eta_h, eta_c to the printed digits) (0.009, 0.776, 0.299, -0.814 against (0.009, 0.776, 0.299, -0.814))
+  [PASS] Standard Model, 1L-II: reproduces Table III (-2.399, 1.762, 2.984, -0.140 against (-2.399, 1.762, 2.983, -0.139))
+  [PASS] Standard Model, full-II: reproduces Table III (-2.348, 1.735, 2.914, -0.129 against (-2.348, 1.735, 2.914, -0.129))
+  [PASS] no matter 1L-II: critical exponents reproduce the paper's (within 0.005) (3.299, 1.951 against 3.298, 1.954)
+  [PASS] no matter full-II: critical exponents reproduce the paper's (within 0.005) (3.318, 1.925 against 3.317, 1.925)
+  [PASS] SM 1L-II: critical exponents reproduce the paper's (within 0.005) (3.961, 1.644 against 3.961, 1.644)
+  [PASS] SM full-II: critical exponents reproduce the paper's (within 0.005) (3.922, 1.651 against 3.922, 1.651)
+  [PASS] f_y's sign change sits where Eichhorn-Held place the viable boundary (Lambda* about -3.3) (-3.279)
+==============================================================================
+  9/9 checks pass
+==============================================================================
