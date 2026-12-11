@@ -1,0 +1,63 @@
+==============================================================================
+f(R) GRAVITY WITH MATTER (Alkofer-Saueressig 1802.00498): THE ENGINE AND ITS CHECKS
+==============================================================================
+Einstein-Hilbert (N = 1), their Table 3:
+  model                   type   g* lambda* (paper, here)   theta_1 (paper, here)
+  pure gravity            I     +0.47  +0.4659            2.78  2.7752
+  pure gravity            II    +0.23  +0.2278            2.75  2.7527
+  SM                      I     -0.34  -0.3374            2.13  2.1267
+  SM                      II    -1.28  -1.2845            2.39  2.3889
+  SM, dm                  I     -0.34  -0.3438            2.13  2.1292
+  SM, dm                  II    -1.36  -1.3554            2.41  2.4058
+  SM, 3 nu                I     -0.34  -0.3421            2.12  2.1212
+  SM, 3 nu                II    -1.54  -1.5431            2.41  2.4094
+  SM, 3 nu, dm, axion     I     -0.36  -0.3554            2.13  2.1258
+  SM, 3 nu, dm, axion     II    -1.74  -1.7392            2.45  2.4487
+  SO(10) GUT (theirs)     I     no NGFP with g* > 0 (here: none)
+  SO(10) GUT (theirs)     II    +2.37  +2.3732            2.42  2.4204
+
+Standard Model, Type I, up to N = 9 (their Table 5):
+  N = 1: g0..g2 = -7.2917, -5.8264; theta = +4.000, +2.127
+  N = 2: g0..g2 = -6.7744, -5.2122, +1.1455; theta = +4.000, +2.339, -1.671
+  N = 3: g0..g2 = -6.7795, -5.2617, +1.1601; theta = +4.000, +2.274, -1.727, -6.013
+  N = 4: g0..g2 = -6.7737, -5.2577, +1.1550; theta = +4.000, +2.279, -1.808, -5.905, -9.308
+  N = 5: g0..g2 = -6.7742, -5.2598, +1.1559; theta = +4.000, +2.280, -1.809, -5.928, -9.330, -11.956
+  N = 6: g0..g2 = -6.7755, -5.2611, +1.1571; theta = +4.000, +2.279, -1.797, -5.916, -9.297, -12.146, -14.293
+  N = 7: g0..g2 = -6.7764, -5.2632, +1.1582; theta = +4.000, +2.278, -1.791, -5.888, -9.283, -12.070, -14.628, -16.486
+  N = 8: g0..g2 = -6.7775, -5.2646, +1.1592; theta = +4.000, +2.277, -1.784, -5.874, -9.248, -12.061, -14.519, -16.941, -18.609
+  N = 9: g0..g2 = -6.7781, -5.2657, +1.1600; theta = +4.000, +2.276, -1.780, -5.856, -9.225, -12.018, -14.512, -16.806, -19.164, -20.691
+
+Pure gravity at N = 8 (their Tables 6 and 7):
+  Type I: g0, g1, g2 = 0.701, -0.741, 0.255; theta_1, theta_2 = 2.112, -1.900 (paper (0.7, -0.74, 0.26, 2.11, -1.9))
+  Type II: g0, g1, g2 = 0.645, -1.057, 0.535; theta_1, theta_2 = 1.766, -1.478 (paper (0.64, -1.06, 0.53, 1.77, -1.48))
+
+Type I to Type II deformation at N = 2 (their Fig. 6): where the gravity-type fixed point is lost
+  pure gravity: reaches Type II
+  SM: lost at c = 0.420
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] pure gravity Type I: g* lambda* and theta_1 match Table 3 (+0.466, 2.775)
+  [PASS] pure gravity Type II: g* lambda* and theta_1 match Table 3 (+0.228, 2.753)
+  [PASS] SM Type I: g* lambda* and theta_1 match Table 3 (-0.337, 2.127)
+  [PASS] SM Type II: g* lambda* and theta_1 match Table 3 (-1.285, 2.389)
+  [PASS] SM, dm Type I: g* lambda* and theta_1 match Table 3 (-0.344, 2.129)
+  [PASS] SM, dm Type II: g* lambda* and theta_1 match Table 3 (-1.355, 2.406)
+  [PASS] SM, 3 nu Type I: g* lambda* and theta_1 match Table 3 (-0.342, 2.121)
+  [PASS] SM, 3 nu Type II: g* lambda* and theta_1 match Table 3 (-1.543, 2.409)
+  [PASS] SM, 3 nu, dm, axion Type I: g* lambda* and theta_1 match Table 3 (-0.355, 2.126)
+  [PASS] SM, 3 nu, dm, axion Type II: g* lambda* and theta_1 match Table 3 (-1.739, 2.449)
+  [PASS] SO(10) GUT (theirs) Type I: no NGFP with g* > 0
+  [PASS] SO(10) GUT (theirs) Type II: g* lambda* and theta_1 match Table 3 (+2.373, 2.420)
+  [PASS] SM Type I N = 1 matches Table 5 (-7.2917, -5.8264, theta_1 2.127)
+  [PASS] SM Type I N = 2 matches Table 5 (-6.7744, -5.2122, theta_1 2.339)
+  [PASS] SM Type I N = 6 matches Table 5 (-6.7755, -5.2611, theta_1 2.279)
+  [PASS] SM Type I N = 9 matches Table 5 (-6.7781, -5.2657, theta_1 2.276)
+  [PASS] pure gravity Type I N = 8 matches the paper
+  [PASS] pure gravity Type II N = 8 matches the paper
+  [PASS] pure gravity: the gravity-type fixed point reaches Type II (the paper: annihilation at c > 1 for d_beta <= 7, before c = 1 for d_beta >= 8)
+  [PASS] SM: the gravity-type fixed point does not reach Type II (the paper: annihilation at c > 1 for d_beta <= 7, before c = 1 for d_beta >= 8)
+==============================================================================
+  20/20 checks pass
+==============================================================================
+Elapsed: 57.6 s
