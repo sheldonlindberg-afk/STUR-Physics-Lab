@@ -390,6 +390,22 @@ def test_sm_criticality():
     assert -0.03 < pr["lambda_MP"] < 0 and 1e9 < pr["mu_zero"] < 1e12
 
 
+def test_vacuum_decay():
+    """Part L2: the measured Higgs and top masses make the vacuum metastable, with a lifetime far beyond the age of the
+    universe; gravity only raises the action; the Fubini bounce is checked by quadrature and its field equation."""
+    vd = RESULT["vacuum_decay"]
+    c = vd["central"]
+    assert not c["stable"] and 1e9 < c["mu0"] < 1e12
+    assert c["gravity"]["S"] >= c["flat"]["S"] > 1000
+    assert c["gravity"]["log10_tau_yr"] >= c["flat"]["log10_tau_yr"] > 100
+    assert c["gravity"]["log10_p"] < -100
+    bc = vd["bounce_check"]
+    assert abs(bc["action_quadrature"] / bc["action_formula"] - 1) < 1e-9 and bc["eom_rel_dev"] < 1e-4
+    # a heavier top makes lambda more negative: a shorter lifetime
+    lo, hi = vd["varied"]["M_t"]
+    assert hi["gravity"]["log10_tau_yr"] < c["gravity"]["log10_tau_yr"]
+
+
 def test_four_loop_qcd():
     """Four-loop QCD with three-loop decoupling: the published coefficients reproduce RunDec and
     Chetyrkin; each lower order is the right truncation; the runner's m_t(m_t) moves as expected."""

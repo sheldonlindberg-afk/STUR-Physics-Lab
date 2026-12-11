@@ -323,7 +323,8 @@ vacuum energy are one fact. The weakness of gravity for a proton has a known cau
 logarithmic running. What remains open: α, the Yukawa couplings, ρ_Λ, and whether gravity
 carries entanglement (H5), which is the measurement that would decide whether gravity is quantum.
 
-H8 restates each interaction's strength as a resistance ratio. For electromagnetism, the vacuum's impedance
+H8 restates each interaction's strength as a resistance ratio, as the Energy Resistance Principle of the
+earlier STUR v7 framework first proposed. For electromagnetism, the vacuum's impedance
 over twice the quantum of resistance is α exactly (an identity since the 2019 SI). Gravity's version is not one
 number, because its charge is the mass: spacetime's resistance matches the quantum's at the Planck mass, which is
 where a quantum theory of gravity becomes unavoidable. These are identities among measured constants; they locate
