@@ -30,7 +30,9 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "gtop": "results/theory/gravity_top.txt",
          "gneeds": "results/theory/gravity_needs.txt",
          "asgp": "results/theory/asg_prediction.txt",
-         "asgg": "results/theory/asg_gravity.txt"}
+         "asgg": "results/theory/asg_gravity.txt",
+         "asgc": "results/theory/asg_content.txt",
+         "asgf": "results/theory/asg_fermions.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -262,6 +264,18 @@ RULES = {
         "mt1": r"SM 1L-Ia: M_t = ([0-9.]+) \+-",
         "mt2": r"SM full-Ia: M_t = ([0-9.]+) \+-",
         "n": r"\((\d+ of 4) fixed points survive\)",
+    },
+    "asgc": {
+        "nur": r"SM \+ 3 nu_R +4 +24 +12 +1L +\([0-9.]+, (-[0-9.]+);",
+    },
+    "asgf": {
+        "mh": r"PREDICTION: m_h = ([0-9.]+) \+/-",
+        "err": r"PREDICTION: m_h = [0-9.]+ \+/- ([0-9.]+)",
+        "pull": r"pull = ([+-][0-9.]+) -> H-F1",
+        "weyl": r": ([0-9.]+) \+/- [0-9.]+ Weyl fermions",
+        "f3mt": r"1L: \([0-9.]+, -[0-9.]+\), G f_y = -[0-9.]+: M_t = ([0-9.]+)",
+        "f3mh": r"1L: \([0-9.]+, -[0-9.]+\), G f_y = -[0-9.]+: M_t = [0-9.]+ \(pull [+-][0-9.]+\), m_h = ([0-9.]+)",
+        "f3mtf": r"full: \([0-9.]+, -[0-9.]+\), G f_y = -[0-9.]+: M_t = ([0-9.]+)",
     },
     "gneeds": {
         "fy": r"f_y = ([+-][0-9.]+) \+-",

@@ -646,6 +646,14 @@ Still open, in order:
       real scalars): no fixed point in either scheme, the track is lost 4% of the way from the SM. No content in the
       repo gives the top. A post-run diagnostic (disclosed) found that a few more Dirac fermions push Lambda* past the
       sign change, which led to the registered test below.
+- [x] Gravity fixes the top with a few more fermions: then the Higgs? (theory/asg_fermions.py, registered at dc92517 with
+      the diagnostic disclosed; results/theory/asg_fermions.txt). H-F1: setting the fermion count by the measured top
+      (N_D* = 25.55, i.e. 51 Weyl, 3 beyond SM + 3 nu_R) predicts m_h = 130.35 +/- 1.06 GeV in both schemes: pull -4.8,
+      EXCLUDED. H-F3 (the repo's own content, SM + 3 nu_R + PS+15's inert doublet, not seen before): 1L gives
+      M_t = 170.26 and m_h = 125.30, full gives 164.78 and 113.41; both EXCLUDED by the registered rule (top pulls +8
+      and +27 on the measured error). The 1L point is the closest any content has come; the 5.5 GeV scheme spread on
+      the top shows the truncation error is far larger than the measured error, and a test with a registered top
+      theory error is the next step.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.

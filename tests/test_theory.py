@@ -527,3 +527,15 @@ def test_asg_content_output():
             assert line.endswith("no fixed point")
         else:
             assert line.endswith("quarks possible") == any(x < 0 for x in gfys)
+
+
+def test_asg_fermions_output():
+    """theory/asg_fermions.py (registered before computing): checks pass; H-F1's verdict follows the 3-sigma rule and
+    every H-F3 verdict follows its pulls."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_fermions.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    pull, verdict = re.search(r"pull = ([+-][0-9.]+) -> H-F1 (SURVIVES|EXCLUDED)", text).groups()
+    assert (verdict == "SURVIVES") == (abs(float(pull)) < 3)
+    for pt, ph, v in re.findall(r"\(pull ([+-][0-9.]+)\), m_h = [0-9.]+ \(pull ([+-][0-9.]+) .*-> (SURVIVES|EXCLUDED)", text):
+        assert (v == "SURVIVES") == (abs(float(pt)) < 3 and abs(float(ph)) < 3)
