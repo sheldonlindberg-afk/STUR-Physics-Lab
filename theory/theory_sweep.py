@@ -56,6 +56,11 @@ FIXED AFTER THE FIRST RUN (disclosed; the first run's output is in this file's h
   condition, then the M_t that meets the top condition along that curve, found by a scan and bisection.
   (2) every root search scans for the first sign change before bisecting: at two loops a very heavy Higgs folds back
   (a spurious two-loop fixed point), so the 5-450 GeV bracket showed no sign change and VMP's error was nan.
+  (3) second run: KSZ and BHL returned no solution. KSZ: the 8-interval top grid stepped over the root (131.3 GeV in the
+  first run) because one grid point needed m_h below the 5 GeV floor; BHL: above the top's Landau pole the inner
+  search returned "none" instead of "top too heavy", hiding the sign change. Fixed: when no Higgs mass meets the
+  quartic condition and the couplings overflow at the measured m_h, the top condition counts as its overflow sign;
+  the top grid has 16 intervals; the Higgs floor is 1 GeV.
   Nothing else (conditions, errors, rules) was changed.
 SELF-CHECKS: (a) at every two-condition solution both conditions hold to 1e-6; (b) KSZ's sigma solves its quadratic
 to 1e-12; (c) CCM's lambda at 1e17 GeV with the measured masses' couplings, (4/3) g3^2, is within 5% of the paper's
@@ -177,13 +182,16 @@ def solve2(name, over, loops, shift, m_p, Y=10.0):
 
     def h_of(t):
         if t not in cache:
-            cache[t] = scan_root(lambda h: fh(h, t), 5.0, 450.0, 10)
+            cache[t] = scan_root(lambda h: fh(h, t), 1.0, 450.0, 10)
         return cache[t]
 
     def F(t):
         h = h_of(t)
-        return math.nan if math.isnan(h) else ft(t, h)
-    mt = scan_root(F, 60.0, 300.0, 8)
+        if math.isnan(h):
+            st = state(t, P._comparison("m_h")[0], over, mu, loops)
+            return math.nan if finite(st) else sgn * math.inf
+        return ft(t, h)
+    mt = scan_root(F, 60.0, 300.0, 16)
     if math.isnan(mt):
         return {"fail": "no top mass in 60-300 GeV meets both conditions"}
     mh = h_of(mt)
