@@ -37,7 +37,8 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "fRg": "results/theory/fR_gravity.txt",
          "asgfr": "results/theory/asg_fR.txt",
          "ygr": "results/theory/yukawa_gravity.txt",
-         "asgy": "results/theory/asg_yukawa_fR.txt"}
+         "asgy": "results/theory/asg_yukawa_fR.txt",
+         "indg": "results/theory/induced_gravity.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -284,6 +285,11 @@ RULES = {
         "chg": r"change N = 6 -> 8: ([0-9.]+%)",
         "fyc": r"the closest case: G f_y = ([+-][0-9.]+)",
         "flam": r"G f_lambda = 2 eta_phi = ([+-][0-9.]+)",
+    },
+    "indg": {
+        "mtf": r"vector weight -4: +S = [+-][0-9.]+ GeV\^2 .*?m_t,max = ([0-9.]+) GeV",
+        "mtu": r"vector weight -3: +S = [+-][0-9.]+ GeV\^2 .*?m_t,max = ([0-9.]+) GeV",
+        "ps": r"SO\(10\) PS\+15 +xi = 0: kappa = ([0-9.]+) M_P",
     },
     "asgfr": {
         "c2": r"the closest case \(N_S.*? R2 Type II gravity-type: lost on the way to Type II at N = 2: c = ([0-9.]+)",

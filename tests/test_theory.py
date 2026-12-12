@@ -598,3 +598,22 @@ def test_asg_yukawa_fR_output():
         assert (lab == "massless") == (float(v) > 0)
     fl = float(re.search(r"G f_lambda = 2 eta_phi = ([+-][0-9.]+)", text).group(1))
     assert ("lambda irrelevant" in text) == (fl > 0)
+
+
+def test_induced_gravity_output():
+    """theory/induced_gravity.py (registered before computing): checks pass; IG1 passes exactly the contents with
+    N_W = 4 N_V; IG2 follows the signs of S in both gauges; m_t,max lies below the measured top iff S > 0."""
+    text = _read(os.path.join(ROOT, "results", "theory", "induced_gravity.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    for name, ns, nw, nv, verdict in re.findall(r"^  (\S.*?) +(\d+) +(\d+) +(\d+) +-?\d+ +-?\d+ +xi_req .*-> (\w+ IG1)", text, re.M):
+        assert (verdict == "PASSES IG1") == (int(nw) == 4 * int(nv)), name
+    s = [float(x) for x in re.findall(r"vector weight -[34]: +S = ([+-][0-9.]+) GeV", text)]
+    mts = re.findall(r"m_t,max = ([0-9.]+) GeV vs measured ([0-9.]+)", text)
+    assert len(s) == 2 and len(mts) == 2
+    for sv, (mx, meas) in zip(s, mts):
+        assert (sv > 0) == (float(mx) < float(meas))
+    if all(x > 0 for x in s):
+        assert "stiffness is repulsive (antigravity)" in text
+    elif all(x < 0 for x in s):
+        assert "stiffness is attractive" in text

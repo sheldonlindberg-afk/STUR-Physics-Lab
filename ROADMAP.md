@@ -687,6 +687,19 @@ Still open, in order:
       +1.25 of the total). Caveat: leading order; NLO work in another setting (2510.09572) finds gravity anti-screens
       Yukawa couplings, so the sign of f_y is truncation-dependent. Verdict: in the one beyond-EH setting that converges,
       gravity at this order cannot give a massive top for any content in the repo.
+- [x] Gravity without a graviton: Sakharov's induced gravity made cutoff-free (theory/induced_gravity.py, registered
+      at b1b76cc; results/theory/induced_gravity.txt). Spacetime's stiffness 1/G is every field's resistance to
+      curvature, 1/G = (1/12 pi) sum w [kappa^2 - m^2 ln(kappa^2/m^2)]. IG1: the kappa^2 term cancels for any
+      regulator, at the only one-loop-stable Higgs coupling (conformal, xi = 1/6), iff N_Weyl = 4 N_vector. Of the
+      repo's nine contents exactly two pass: SM + 3 nu_R and the closest case (48 = 4 x 12; noted before by Boyle-Turok
+      2110.06258 for the Weyl anomaly). IG2: for them the leftover stiffness is -S ln kappa^2 with S = sum w m^2, and
+      with the measured masses S > 0 (top +178,700 GeV^2 against W and Z -85,000 or -64,000 by gauge): gravity comes
+      out REPULSIVE. It would attract only for m_t < 119 GeV (Feynman gauge) or 103 GeV (unitary); heavy Majorana nu_R
+      make it worse. So in the cutoff-free version the measured top is too heavy for gravity to exist. IG3 (the
+      cutoff version, H9): at minimal coupling every content but minimal SU(5) (antigravity) needs kappa between
+      0.31 M_P (PS+15) and 6.1 M_P (SM). What it would need: about 2.8e39 GeV^2 of vector mass-squared, e.g. 33 heavy
+      vectors at 0.38 M_P with the N_W = 4 N_V balance kept. Not included: two-loop xi running, the vacuum-energy sum
+      rules.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.
