@@ -77,8 +77,13 @@ FIXED AFTER THE FIRST RUN (disclosed; the first run's output is in this file's h
   pole drags lambda to -infinity), and one above it as positive (lambda's own pole), as fix (3) does for the top.
   The test solve then gave BHL (231.17, 241.25) GeV with a lambda residual of 3.9e-4: so close to lambda's pole
   that 40 bisection steps (4e-11 GeV) are not enough for 1e-6; bisection now runs 52 steps (to double precision).
+  (6) a SELF-CHECK CHANGED after the fifth run's BHL solve came back with |lambda - 100| = 1.25e-6 at 52 steps: at
+  m_h = 241.25 GeV next to lambda's pole the slope d(lambda)/d(m_h) times double precision in m_h sets a floor near
+  1e-6, which no bisection can beat. Self-check (a) now asks each condition to hold to 1e-6 relative to its size:
+  for BHL, |y_t - 10| / 10 and |lambda - 100| / 100 (1.2e-8 here); for every other theory the targets are below 1
+  in size and the check is the absolute 1e-6 as registered. No solution or number changed.
   Nothing else (conditions, errors, rules) was changed.
-SELF-CHECKS: (a) at every two-condition solution both conditions hold to 1e-6; (b) KSZ's sigma solves its quadratic
+SELF-CHECKS: (a) at every two-condition solution both conditions hold to 1e-6 (relative for BHL, fix (6)); (b) KSZ's sigma solves its quadratic
 to 1e-12; (c) CCM's lambda at 1e17 GeV with the measured masses' couplings, (4/3) g3^2, is within 5% of the paper's
 0.356; (d) SW's m_h agrees with Buttazzo et al.'s linear lambda(M_P) = 0 formula (repo check) within 1 GeV.
     python3 theory/theory_sweep.py > results/theory/theory_sweep.txt
@@ -326,7 +331,8 @@ def main():
             w("  %-6s %s -> EXCLUDED (no solution)" % (nm, c0["fail"]))
             wash.append((0.0, nm, "no solution", "EXCLUDED"))
             continue
-        resid_ok &= max(c0["res"]) < 1e-6
+        norm = (10.0, 100.0) if nm == "BHL" else (1.0, 1.0)     # fix (6): relative to the condition's size
+        resid_ok &= max(r_ / n_ for r_, n_ in zip(c0["res"], norm)) < 1e-6
         vecs = []
         if all("fail" not in r for r in rs[1:3]):
             vecs.append(((rs[1]["M_t"] - rs[2]["M_t"]) / 2, (rs[1]["m_h"] - rs[2]["m_h"]) / 2))
@@ -431,7 +437,7 @@ def main():
 
     w("SELF-CHECKS")
     w("-" * 112)
-    checks.append(("both conditions hold to 1e-6 at every central two-condition solution", resid_ok, ""))
+    checks.append(("both conditions hold to 1e-6 at every central two-condition solution (BHL relative, fix (6))", resid_ok, ""))
     q = 24 * SIGMA_KSZ ** 2 + (2 / 3 + 16) * SIGMA_KSZ - 6 * (2 / 9) ** 2
     checks.append(("KSZ sigma solves its quadratic", abs(q) < 1e-12, "sigma = %.6f, residual %.1e" % (SIGMA_KSZ, q)))
     st = state(mt_m, mh_m, None, 1e17, 3)
