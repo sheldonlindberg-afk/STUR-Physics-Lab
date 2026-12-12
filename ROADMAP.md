@@ -673,6 +673,20 @@ Still open, in order:
       and SO(10) PS+15: no fixed point at all (our MSSM counts real scalars, 98; the paper's 49 passes Type I).
       Caveat stated in the script: this Type II is the paper's scheme, not Dona-Eichhorn-Percacci's. What it needs
       next: the gravity-Yukawa coupling computed in the Type I f(R) setting, which nobody has published.
+- [x] Gravity's push on the Yukawa coupling, as a diagram engine (theory/yukawa_gravity.py;
+      results/theory/yukawa_gravity.txt): the one-loop graviton diagrams (fermion and scalar self-energies, the Yukawa
+      triangle) evaluated numerically for any graviton propagator, reproducing Eichhorn-Held 1705.02342's f_y and its
+      threshold integrals at 28/28 points, including nonzero R^2 couplings and anomalous dimension (RG-adjusted cutoff).
+- [x] New calculation: gravity's push on the top Yukawa at the f(R) Type I fixed point, exponential split, physical
+      gauge (theory/asg_yukawa_fR.py, registered at 6265c46; results/theory/asg_yukawa_fR.txt). Not published before.
+      Here sqrt(g) = 1 and no vertex carries a graviton, so G f_y = eta_psi + eta_phi/2 + D_y. SM: G f_y = +0.928 at
+      N = 8 (+0.948, +0.943, +0.935 at N = 2, 4, 6; change 0.81%; same sign without the RG adjustment, +0.869, and with
+      the TT mode only, +0.237): ROBUST, and positive, so gravity drives the top massless. Same for SM + nu_R (+0.886),
+      SM + doublet (+1.199), the closest case (+1.140), the extra fermions (+0.849), minimal SU(5) (+8.47). The Higgs
+      quartic is pulled to 0 at the Planck scale (G f_lambda = +0.962). The traceless scalar mode dominates (eta_psi
+      +1.25 of the total). Caveat: leading order; NLO work in another setting (2510.09572) finds gravity anti-screens
+      Yukawa couplings, so the sign of f_y is truncation-dependent. Verdict: in the one beyond-EH setting that converges,
+      gravity at this order cannot give a massive top for any content in the repo.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.

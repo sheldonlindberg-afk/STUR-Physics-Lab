@@ -35,7 +35,9 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "asgf": "results/theory/asg_fermions.txt",
          "asgx": "results/theory/asg_closest.txt",
          "fRg": "results/theory/fR_gravity.txt",
-         "asgfr": "results/theory/asg_fR.txt"}
+         "asgfr": "results/theory/asg_fR.txt",
+         "ygr": "results/theory/yukawa_gravity.txt",
+         "asgy": "results/theory/asg_yukawa_fR.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -273,6 +275,15 @@ RULES = {
     },
     "fRg": {
         "checks": r"(\d+/\d+) checks pass",
+    },
+    "ygr": {
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "asgy": {
+        "fy": r"H-Y1: SM, N = 8, scheme A: G f_y = ([+-][0-9.]+)",
+        "chg": r"change N = 6 -> 8: ([0-9.]+%)",
+        "fyc": r"the closest case: G f_y = ([+-][0-9.]+)",
+        "flam": r"G f_lambda = 2 eta_phi = ([+-][0-9.]+)",
     },
     "asgfr": {
         "c2": r"the closest case \(N_S.*? R2 Type II gravity-type: lost on the way to Type II at N = 2: c = ([0-9.]+)",

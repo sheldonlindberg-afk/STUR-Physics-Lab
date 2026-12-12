@@ -571,3 +571,30 @@ def test_asg_fR_output():
         assert v[1].startswith("Type II stable") == ("CONVERGES" in conv[1:])
     unstable = all(re.search(name + r" +Type I \w+ +Type II unstable", text) for name in ("the closest case", "the extra fermions"))
     assert ("both Type II unstable" in text) == bool(unstable)
+
+
+def test_yukawa_gravity_output():
+    """theory/yukawa_gravity.py: the diagram engine reproduces Eichhorn-Held 1705.02342 at every comparison point."""
+    text = _read(os.path.join(ROOT, "results", "theory", "yukawa_gravity.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+
+
+def test_asg_yukawa_fR_output():
+    """theory/asg_yukawa_fR.py (registered before computing): checks pass; H-Y1 follows the sign of G f_y; H-Y2
+    follows its sign-and-1% rule; H-Y3 labels follow each sign; H-Y4 follows the sign of G f_lambda."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_yukawa_fR.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    fy = float(re.search(r"H-Y1: SM, N = 8, scheme A: G f_y = ([+-][0-9.]+)", text).group(1))
+    assert ("drives the top massless" in text) == (fy > 0)
+    rows = re.findall(r"^  SM +(\d) +([ABC]) .* ([+-][0-9.]+) +[+-][0-9.]+$", text, re.M)
+    signs = {float(v) > 0 for n, s, v in rows if int(n) >= 2}
+    vals = {(int(n), s): float(v) for n, s, v in rows}
+    chg = abs(vals[(8, "A")] / vals[(6, "A")] - 1)
+    robust = len(signs) == 1 and chg < 0.01
+    assert ("-> ROBUST" in text) == robust
+    for name, v, lab in re.findall(r"([\w +()]+?): G f_y = ([+-][0-9.]+) \((\w+)\)", text.split("H-Y3:")[1].split("\n")[0]):
+        assert (lab == "massless") == (float(v) > 0)
+    fl = float(re.search(r"G f_lambda = 2 eta_phi = ([+-][0-9.]+)", text).group(1))
+    assert ("lambda irrelevant" in text) == (fl > 0)
