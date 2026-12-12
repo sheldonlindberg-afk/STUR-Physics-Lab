@@ -66,6 +66,10 @@ FIXED AFTER THE FIRST RUN (disclosed; the first run's output is in this file's h
   (no solution, positive) and was skipped; BHL's quartic condition is so steep near its Landau pole that 26 bisection
   steps left a residual above 1e-6. Fixed: a grid pair with one side undefined is narrowed to the edge of the defined
   region (12 halvings) and then searched; bisection runs 40 steps. Self-check (a) itself is unchanged.
+  (5) fourth run: BHL came out at m_h = 1.00 GeV (the search floor) and self-check (a) failed. At a 1 GeV Higgs the
+  one-loop running past the top's Landau pole returned finite garbage (y_t ~ 3e77, lambda ~ -7e104) instead of
+  overflowing, which the inner search took as a sign change. Fixed: a state with any coupling above 1e3 in size
+  counts as overflow (no condition here needs a coupling above 100).
   Nothing else (conditions, errors, rules) was changed.
 SELF-CHECKS: (a) at every two-condition solution both conditions hold to 1e-6; (b) KSZ's sigma solves its quadratic
 to 1e-12; (c) CCM's lambda at 1e17 GeV with the measured masses' couplings, (4/3) g3^2, is within 5% of the paper's
@@ -89,6 +93,7 @@ K16 = 16 * math.pi ** 2
 V_EW = 246.22
 NBIS = 34
 P_CUT = 0.0027
+PERT_CAP = 1e3
 SIGMA_KSZ = (-(2 / 3 + 16) + math.sqrt((2 / 3 + 16) ** 2 + 4 * 24 * 6 * (2 / 9) ** 2)) / 48
 GN = float(P.GUT_NORM)
 _CRIT = {}
@@ -106,7 +111,9 @@ def state(mt, mh, over, mu, loops):
 
 
 def finite(st):
-    return all(math.isfinite(x) for x in st)
+    """Finite and perturbative: past a Landau pole the integrator can return finite garbage (y_t ~ 1e77), which
+    counts as overflow (fix (5))."""
+    return all(math.isfinite(x) and abs(x) < PERT_CAP for x in st)
 
 
 def bisect(f, lo, hi, n=NBIS):
