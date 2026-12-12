@@ -31,7 +31,9 @@ HYPOTHESES AND VERDICT RULES (fixed now)
       tree-level scattering vanishes and the electroweak loops (T15i: <= 1e-47 cm^2) set the signal; quoted, not
       recomputed.
 SELF-CHECKS: (a) the rebuilt per-point routine reproduces resistance_doublet's lambda_1 shift at five R2 grid points to
-1e-12 relative; (b) the LZ interpolation returns the three published limits exactly; (c) the cross-section formula
+1e-12 relative; (b) the LZ interpolation returns the three published limits (to 1e-12 relative: FIXED AFTER THE
+FIRST RUN, which asked for exact equality and failed on the log-exp round trip's rounding; nothing else changed and
+every number of that run is in the commit message); (c) the cross-section formula
 gives T15i's caps, |lambda_L| < 0.013 at 573 GeV and 0.068 at 1776 GeV (two digits).
     python3 theory/ps15_direct_detection.py > results/theory/ps15_direct_detection.txt
 """
@@ -209,8 +211,9 @@ def main():
         dev = max(dev, abs(mine["dlam"] - ref["dlam"]) / max(abs(ref["dlam"]), 1e-30))
     checks.append(("the rebuilt per-point routine reproduces resistance_doublet's lambda_1 shift at R2 grid points",
                    found >= 3 and dev < 1e-12, "%d points, max rel dev %.1e" % (found, dev)))
-    lz_ok = all(lz_limit(k) == RP._comparison("sigma_SI_LZ_%d" % k)[0] for k in LZ_PTS)
-    checks.append(("the LZ interpolation returns the three published limits exactly", lz_ok, "508, 1008, 2000 GeV"))
+    lz_dev = max(abs(lz_limit(k) / RP._comparison("sigma_SI_LZ_%d" % k)[0] - 1) for k in LZ_PTS)
+    checks.append(("the LZ interpolation returns the three published limits to 1e-12 (fixed after the first run)",
+                   lz_dev < 1e-12, "508, 1008, 2000 GeV, max rel dev %.1e" % lz_dev))
     caps = [math.sqrt(lz_limit(m) / sigma_si(1.0, m, mh_m, x, m_nuc, hbar_c_cm)) for m in (573.0, 1776.0)]
     checks.append(("the cross-section formula gives T15i's caps 0.013 (573 GeV) and 0.068 (1776 GeV)",
                    round(caps[0], 3) == 0.013 and round(caps[1], 3) == 0.068, "%.4f, %.4f" % tuple(caps)))
