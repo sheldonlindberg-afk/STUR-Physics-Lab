@@ -41,7 +41,8 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "indg": "results/theory/induced_gravity.txt",
          "igb": "results/theory/induced_gravity_beyond.txt",
          "swp": "results/theory/theory_sweep.txt",
-         "p15": "results/theory/ps15_scored.txt"}
+         "p15": "results/theory/ps15_scored.txt",
+         "pdd": "results/theory/ps15_direct_detection.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -288,6 +289,12 @@ RULES = {
         "chg": r"change N = 6 -> 8: ([0-9.]+%)",
         "fyc": r"the closest case: G f_y = ([+-][0-9.]+)",
         "flam": r"G f_lambda = 2 eta_phi = ([+-][0-9.]+)",
+    },
+    "pdd": {
+        "frac": r"within 3 sigma \([0-9.]+ GeV\): [0-9]+ of [0-9]+ \(([0-9.]+%);",
+        "mlo": r"within 1 sigma: M = ([0-9]+)-[0-9]+ GeV",
+        "mhi": r"within 1 sigma: M = [0-9]+-([0-9]+) GeV",
+        "pull": r"D2 .*? pull ([+-][0-9.]+) ->",
     },
     "p15": {
         "mh": r"R AT M_I .*? m_h = ([0-9.]+) \+/- [0-9.]+ GeV: pull",

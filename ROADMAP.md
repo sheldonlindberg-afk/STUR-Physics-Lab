@@ -727,6 +727,14 @@ Still open, in order:
       threshold alone does not do it. Look-elsewhere: f = 0.0053, best of 7 = 0.036, NOT SIGNIFICANT. Gravity:
       PS+15's 33 heavy vectors supply 5.2e-5 of induced gravity's need (CANNOT). Direct detection on the doublet is
       not applied (not in the repo's scan). 5/5 checks pass; nothing changed after the run.
+- [x] PS+15's doublet under direct detection, with R (theory/ps15_direct_detection.py, registered at 9cf7444;
+      results/theory/ps15_direct_detection.txt). R along LZ 2024's strip (|lambda_L| <= 0.01; lambda_2 x 5, lambda_3 x
+      81) with stability, perturbativity to M_I, the freeze-out mass and T15i's charged-partner conditions: 369 of
+      1215 points pass every condition, none fails LZ (D1). R's band [112.78, 125.04] GeV, pull +0.12, SURVIVES (D2).
+      96 of 369 (26%, against 6.8% without direct detection) lie within 3 sigma; within 1 sigma M = 573-618 GeV,
+      lambda_2 <= 0.25, lambda_3 -0.025 to +0.125, charged splitting 0.23-3.90 GeV (D3, the prediction). Scattering
+      is loop-level (<= 1e-47 cm^2, 1.7-5.1x below LZ). Self-check (b) was loosened from exact equality to 1e-12 after
+      the first run (rounding only; numbers unchanged).
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.

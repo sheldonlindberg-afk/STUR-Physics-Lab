@@ -665,3 +665,19 @@ def test_ps15_scored_output():
     wash = text.split("THE WASH")[1].split("SURVIVORS")[0]
     surv = re.findall(r"^  (\S+) +p = .* SURVIVES$", wash, re.M)
     assert re.search(r"SURVIVORS: (.*)", text).group(1) == (", ".join(surv) if surv else "none")
+
+
+def test_ps15_direct_detection_output():
+    """theory/ps15_direct_detection.py (registered before computing): checks pass; D2's verdict follows |pull| < 3;
+    D1's label follows its count; the passing count is the strip minus every listed failure."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_direct_detection.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    pull, v = re.search(r"D2 .*pull ([+-][0-9.]+) -> (SURVIVES|EXCLUDED)", text).groups()
+    assert (v == "SURVIVES") == (abs(float(pull)) < 3)
+    n_dd, lab = re.search(r"also passes LZ: (HOLDS|FAILS) \((\d+) above LZ\)", text).groups()[::-1]
+    assert (lab == "HOLDS") == (n_dd == "0")
+    nums = [int(k) for k in re.search(r"(\d+) points: unbounded at the doublet's mass (\d+); unbounded or non-perturbative "
+                                      r"before M_I (\d+); charged state not heavier (\d+); splitting >= M/x_f (\d+); above "
+                                      r"LZ (\d+); passing every condition (\d+)", text).groups()]
+    assert nums[0] == sum(nums[1:])
