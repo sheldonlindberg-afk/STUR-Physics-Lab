@@ -38,7 +38,8 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "asgfr": "results/theory/asg_fR.txt",
          "ygr": "results/theory/yukawa_gravity.txt",
          "asgy": "results/theory/asg_yukawa_fR.txt",
-         "indg": "results/theory/induced_gravity.txt"}
+         "indg": "results/theory/induced_gravity.txt",
+         "igb": "results/theory/induced_gravity_beyond.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -285,6 +286,10 @@ RULES = {
         "chg": r"change N = 6 -> 8: ([0-9.]+%)",
         "fyc": r"the closest case: G f_y = ([+-][0-9.]+)",
         "flam": r"G f_lambda = 2 eta_phi = ([+-][0-9.]+)",
+    },
+    "igb": {
+        "ratio": r"Delta M\^2 = -v\^2/6 = -[0-9]+ GeV\^2 \(repulsive\) = ([0-9.e-]+) of M_P",
+        "d10": r"SM \+ 3 nu_R +N_S = 4: d = [+-][0-9.]+ at kappa = M_P, ([+-][0-9.]+) at kappa = 10 M_P",
     },
     "indg": {
         "mtf": r"vector weight -4: +S = [+-][0-9.]+ GeV\^2 .*?m_t,max = ([0-9.]+) GeV",

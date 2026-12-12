@@ -115,8 +115,11 @@ def main():
                 if big else "a modest drift of xi could supply it"))
     w("")
     w("B4  vacuum energy: kappa^4 term sum n = N_S + 2 N_V - 2 N_W (finite only if 0)")
+    b4_pass = []
     for name, ns, nw, nv in IG.CONTENTS:
         n = ns + 2 * nv - 2 * nw
+        if n == 0:
+            b4_pass.append(name)
         extra = ""
         if nw == 4 * nv:
             extra = " -> needs %d extra conformal real scalars (0 in N_eff at xi = 1/6: IG1 survives)" % (-n) if n < 0 else ""
@@ -126,7 +129,12 @@ def main():
            - 4 * 3 * sum(m[q] ** 2 for q in ("t", "b", "c", "s", "d", "u")) - 4 * sum(m[l] ** 2 for l in ("tau", "mu", "e")))
     w("  SM + 3 nu_R, kappa^2 term of the vacuum energy: sum n m^2 = %+.0f GeV^2 (top -12 m_t^2 = %.0f): not 0;"
       " the extra scalars' masses would have to supply +%.0f GeV^2" % (sn2, -12 * mt ** 2, -sn2))
-    w("B4: no content in the repo passes the vacuum-energy kappa^4 condition as it stands")
+    # fixed after the first run: this line was a fixed string ("no content passes") and was wrong (MSSM and SUSY SU(5)
+    # pass, as supersymmetry requires); it is now computed from the rows above
+    both = [x for x in b4_pass if x in [c[0] for c in IG.CONTENTS if c[2] == 4 * c[3]]]
+    w("B4: passing the vacuum-energy kappa^4 condition: " + (", ".join(b4_pass) if b4_pass else "none")
+      + "; passing both it and IG1: " + (", ".join(both) if both else "none")
+      + "  [summary line fixed after the first run: it was a fixed string and wrongly said none]")
     w("")
     w("SELF-CHECKS")
     w("-" * 110)

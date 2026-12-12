@@ -617,3 +617,17 @@ def test_induced_gravity_output():
         assert "stiffness is repulsive (antigravity)" in text
     elif all(x < 0 for x in s):
         assert "stiffness is attractive" in text
+
+
+def test_induced_gravity_beyond_output():
+    """theory/induced_gravity_beyond.py (registered before computing): checks pass; B1 withdraws IG2 iff the two
+    coefficients agree; B4's summary follows its rows."""
+    text = _read(os.path.join(ROOT, "results", "theory", "induced_gravity_beyond.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    pairs = re.findall(r"S/v\^2 = ([+-][0-9.]+) +16 pi\^2 gamma_H = ([+-][0-9.]+)", text)
+    assert len(pairs) == 2
+    assert ("IG2 (its sign verdict and m_t,max) is WITHDRAWN" in text) == all(abs(float(a) - float(b)) < 1e-9 for a, b in pairs)
+    passing = re.findall(r"^  (\S.*?) +sum n = +\+?0 passes", text, re.M)
+    line = re.search(r"B4: passing the vacuum-energy kappa\^4 condition: (.*?);", text).group(1)
+    assert line == (", ".join(passing) if passing else "none")

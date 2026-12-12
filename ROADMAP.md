@@ -695,11 +695,21 @@ Still open, in order:
       2110.06258 for the Weyl anomaly). IG2: for them the leftover stiffness is -S ln kappa^2 with S = sum w m^2, and
       with the measured masses S > 0 (top +178,700 GeV^2 against W and Z -85,000 or -64,000 by gauge): gravity comes
       out REPULSIVE. It would attract only for m_t < 119 GeV (Feynman gauge) or 103 GeV (unitary); heavy Majorana nu_R
-      make it worse. So in the cutoff-free version the measured top is too heavy for gravity to exist. IG3 (the
+      make it worse. [IG2 WITHDRAWN by induced_gravity_beyond: S is the Higgs field's renormalization.] IG3 (the
       cutoff version, H9): at minimal coupling every content but minimal SU(5) (antigravity) needs kappa between
       0.31 M_P (PS+15) and 6.1 M_P (SM). What it would need: about 2.8e39 GeV^2 of vector mass-squared, e.g. 33 heavy
       vectors at 0.38 M_P with the N_W = 4 N_V balance kept. Not included: two-loop xi running, the vacuum-energy sum
       rules.
+- [x] Induced gravity's caveats (theory/induced_gravity_beyond.py, registered at 3f41e15;
+      results/theory/induced_gravity_beyond.txt). CORRECTION to induced_gravity.py: IG2's S (top against W, Z) equals
+      the Higgs field's anomalous dimension term by term (B1, both scales), so at xi = 1/6 it is absorbed into the
+      measured v: IG2's "repulsive" verdict and its m_t < 119 / 103 GeV bound are WITHDRAWN. What survives: with only
+      SM-like fields the cutoff-free stiffness is -v^2/6, 1.7e-33 of the measured one (B2: a heavy sector is needed
+      whatever the top weighs). xi beyond one loop (B3): a drift of -0.016 (kappa = 10 M_P) would supply G through
+      the returning kappa^2 term, i.e. the cutoff version, by the registered rule "a modest drift could supply it".
+      Vacuum energy (B4): the kappa^4 term cancels only for the MSSM and SUSY SU(5) (boson = fermion dof), which fail
+      IG1; SM + 3 nu_R needs 68 extra conformal scalars. A bug in B4's summary line (a fixed string) was fixed after
+      the first run and is marked in the output.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.
