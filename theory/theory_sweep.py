@@ -69,7 +69,10 @@ FIXED AFTER THE FIRST RUN (disclosed; the first run's output is in this file's h
   (5) fourth run: BHL came out at m_h = 1.00 GeV (the search floor) and self-check (a) failed. At a 1 GeV Higgs the
   one-loop running past the top's Landau pole returned finite garbage (y_t ~ 3e77, lambda ~ -7e104) instead of
   overflowing, which the inner search took as a sign change. Fixed: a state with any coupling above 1e3 in size
-  counts as overflow (no condition here needs a coupling above 100).
+  counts as overflow (no condition here needs a coupling above 100). A test solve then put BHL on the floor again:
+  the inner Higgs search counted every overflow as positive, but at a light Higgs lambda runs away negative (the top
+  drags it down), so the jump from -1000 to "overflow" looked like a root. In the two-condition inner search an
+  overflow now counts by the sign lambda ran away with (as fix (3) already does for the top condition).
   Nothing else (conditions, errors, rules) was changed.
 SELF-CHECKS: (a) at every two-condition solution both conditions hold to 1e-6; (b) KSZ's sigma solves its quadratic
 to 1e-12; (c) CCM's lambda at 1e17 GeV with the measured masses' couplings, (4/3) g3^2, is within 5% of the paper's
@@ -200,7 +203,10 @@ def solve2(name, over, loops, shift, m_p, Y=10.0):
 
     def fh(h, t):
         st = state(t, h, over, mu, loops)
-        return ch(st, aux) if finite(st) else math.inf
+        if finite(st):
+            return ch(st, aux)
+        lam = st[6]     # overflow counts by the sign lambda ran away with (fix (5)); +inf if even that is lost
+        return math.copysign(math.inf, lam) if not math.isnan(lam) else math.inf
 
     def ft(t, h):
         st = state(t, h, over, mu, loops)
