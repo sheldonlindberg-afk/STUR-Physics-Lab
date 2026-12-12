@@ -40,7 +40,8 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "asgy": "results/theory/asg_yukawa_fR.txt",
          "indg": "results/theory/induced_gravity.txt",
          "igb": "results/theory/induced_gravity_beyond.txt",
-         "swp": "results/theory/theory_sweep.txt"}
+         "swp": "results/theory/theory_sweep.txt",
+         "p15": "results/theory/ps15_scored.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -287,6 +288,17 @@ RULES = {
         "chg": r"change N = 6 -> 8: ([0-9.]+%)",
         "fyc": r"the closest case: G f_y = ([+-][0-9.]+)",
         "flam": r"G f_lambda = 2 eta_phi = ([+-][0-9.]+)",
+    },
+    "p15": {
+        "mh": r"R AT M_I .*? m_h = ([0-9.]+) \+/- [0-9.]+ GeV: pull",
+        "sig": r"R AT M_I .*? m_h = [0-9.]+ \+/- ([0-9.]+) GeV: pull",
+        "pull": r"R AT M_I .*? GeV: pull ([+-][0-9.]+) ->",
+        "mppt": r"THE MULTIPLE-POINT PRINCIPLE AT M_I.*? M_t = ([0-9.]+) \+/-",
+        "mpph": r"THE MULTIPLE-POINT PRINCIPLE AT M_I.*? m_h = ([0-9.]+) \+/-",
+        "frac": r"of the measured m_h: [0-9]+ of [0-9]+ \(([0-9.]+%)\)",
+        "le": r"best of 7: ([0-9.]+) ->",
+        "grav": r"need [0-9.e+]+ GeV\^2: ratio ([0-9.e+-]+) ->",
+        "surv": r"SURVIVORS: ([^ ]+, [^ ]+, \S+)",
     },
     "swp": {
         "sw": r"SW m_h = ([0-9.]+) \+/- [0-9.]+ GeV: pull",

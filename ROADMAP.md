@@ -718,6 +718,15 @@ Still open, in order:
       by tens of sigma or more. Solver fixes (1)-(5) after successive runs and one self-check change (6: BHL's
       residual relative to its size, a double-precision floor next to lambda's pole) are disclosed in the docstring
       and commit messages; no condition, error or verdict rule changed.
+- [x] PS+15 and the resistance principle, same scoring (theory/ps15_scored.py, registered at b1fb829;
+      results/theory/ps15_scored.txt). The sweep's engine and 3-sigma rules applied to the repository's candidate.
+      R at M_I = 5.66e10 GeV: m_h = 125.15 +/- 1.35 GeV (alpha_s, the other gauge inputs, M_t, M_I x2, loop order of
+      the running and of the threshold's own solve), pull +0.03, SURVIVES; stability to M_I the same number; PS+15
+      with its doublet gives a band [112.9, 125.0] GeV over 75 of the 473 allowed coupling points (398 fall far lower),
+      SURVIVES, but only 32 of 473 (6.8%) land within 3 sigma. MPP at M_I fails (M_t 150.0, m_h 84.8; p 2e-77): the
+      threshold alone does not do it. Look-elsewhere: f = 0.0053, best of 7 = 0.036, NOT SIGNIFICANT. Gravity:
+      PS+15's 33 heavy vectors supply 5.2e-5 of induced gravity's need (CANNOT). Direct detection on the doublet is
+      not applied (not in the repo's scan). 5/5 checks pass; nothing changed after the run.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.

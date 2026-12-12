@@ -647,3 +647,21 @@ def test_theory_sweep_output():
     surv = re.findall(r"^  (\S+) +p = .* SURVIVES$", wash, re.M)
     line = re.search(r"SURVIVORS: (.*)", text).group(1)
     assert line == (", ".join(surv) if surv else "none")
+
+
+def test_ps15_scored_output():
+    """theory/ps15_scored.py (registered before computing): checks pass; one-condition verdicts follow |pull| < 3,
+    MPP at M_I follows p >= 0.0027, the look-elsewhere label follows its rule, and the survivors line lists exactly
+    the rows marked SURVIVES."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_scored.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    for pull, v in re.findall(r"pull ([+-][0-9.]+) -> (SURVIVES|EXCLUDED)", text):
+        assert (v == "SURVIVES") == (abs(float(pull)) < 3)
+    p, v = re.search(r"chi\^2 = [0-9.]+, p = ([0-9.e+-]+) -> (SURVIVES|EXCLUDED)", text).groups()
+    assert (v == "SURVIVES") == (float(p) >= 0.0027)
+    b7, lab = re.search(r"best of 7: ([0-9.]+) -> (SIGNIFICANT|NOT SIGNIFICANT)", text).groups()
+    assert (lab == "SIGNIFICANT") == (float(b7) < 0.0027)
+    wash = text.split("THE WASH")[1].split("SURVIVORS")[0]
+    surv = re.findall(r"^  (\S+) +p = .* SURVIVES$", wash, re.M)
+    assert re.search(r"SURVIVORS: (.*)", text).group(1) == (", ".join(surv) if surv else "none")

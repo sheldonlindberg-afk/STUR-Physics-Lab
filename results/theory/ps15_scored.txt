@@ -1,0 +1,65 @@
+================================================================================================================
+PS+15 AND THE RESISTANCE PRINCIPLE, SCORED BY THE SWEEP'S ENGINE AND RULES
+================================================================================================================
+measured: M_t = 172.57 +/- 0.29, m_h = 125.20 +/- 0.11 GeV; alpha_s = 0.1180 +/- 0.0009
+PS+15: M_I = 5.6590e+10 GeV (two-loop chain; one loop 5.647e+11), M_GUT = 1.5068e+16 GeV
+  M_I with alpha_s +/- 1 sigma: 5.134e+10 / 6.243e+10; alpha_em_inv + 1 sigma: 5.663e+10; s2_hat_Z + 1 sigma: 5.534e+10
+
+H1  R AT M_I (PS+15 WITHOUT ITS DOUBLET): lambda(M_I) = 0 at the measured M_t
+  m_h = 125.15 +/- 1.35 GeV: pull +0.03 -> SURVIVES
+  error items (GeV): alpha_s (M_I moved) -0.64; alpha_em_inv (M_I) +0.00; s2_hat_Z (M_I) -0.01; M_t +0.52; M_I x 2 / 2 +0.34; Higgs running 3 vs 2 loops -0.18; M_I solve 2 vs 1 loop -0.99; measured 0.11
+  stress (not in the verdict): M_I / sqrt(8 pi) gives m_h = 124.27 GeV; with that shift as one more item, pull +0.58
+
+H3  STABILITY UP TO M_I: m_h >= 125.15 +/- 1.35 GeV (lambda falls monotonically on [M_t, M_I]: yes)
+  pull +0.00 -> SURVIVES
+
+H2  THE MULTIPLE-POINT PRINCIPLE AT M_I: lambda(M_I) = 0 and beta_lambda(M_I) = 0
+  M_t = 149.97 +/- 1.25, m_h = 84.80 +/- 2.15 GeV: pulls +17.66, +18.78; chi^2 = 352.82, p = 2.43e-77 -> EXCLUDED
+  residuals at the central solution: 6.8e-19, 2.8e-18
+
+H4  PS+15 WITH ITS DARK-MATTER DOUBLET (the complete survivor)
+  allowed coupling points: 473 of 2205 (bounded below, perturbative to M_I, mass from freeze-out)
+  R's m_h over them: [112.87, 125.01] GeV (398 more fall below the table, m_h far lower); pull +0.14 -> SURVIVES
+  points within 3 sigma (4.05 GeV) of the measured m_h: 32 of 473 (6.8%)
+  not applied: direct detection (constrains lambda_3 + lambda_4; not in the repository's doublet scan)
+
+H5  LOOK-ELSEWHERE: R's curve m_h(lambda(mu) = 0), this engine (log10 mu: m_h GeV)
+     2.94:  68.09   5.05: 105.70   7.15: 117.60   9.26: 123.00  11.36: 125.79  13.47: 127.29  15.58: 128.05  17.68: 128.34
+  |m_h(R at M_I) - measured| = 0.05 GeV; a threshold uniform in ln mu on [M_t, M_P] does as well with probability 0.0053; best of 7: 0.036 -> NOT SIGNIFICANT
+
+H6  GRAVITY: PS+15's heavy vectors as induced gravity's heavy sector
+  supply -S = 1.46e+35 GeV^2 (24 at M_GUT, 9 at M_I, generous logs); need 2.81e+39 GeV^2: ratio 5.2e-05 -> CANNOT
+  (PS+15 also fails induced_gravity.py's IG1: its cutoff term does not cancel)
+
+THE WASH (the sweep's rows plus PS+15's, best first)
+  STAB@M_I  p =  1.00e+00   m_h >= 125.15                  SURVIVES
+  R@M_I     p =  9.73e-01   m_h 125.15 (PS+15, no doublet) SURVIVES
+  PS15+D    p =  8.89e-01   m_h 112.9-125.0 (band)         SURVIVES
+  SW        p =  1.46e-03   m_h 128.3                      EXCLUDED
+  STAB      p =  1.17e-03   m_h >= 128.4                   EXCLUDED
+  SUSY      p =  1.09e-03   m_h 128.3-141.1                EXCLUDED
+  HKO       p =  9.31e-04   M_t 166.8, m_h 116.3           EXCLUDED
+  MPP       p =  4.15e-04   M_t 174.2, m_h 131.7           EXCLUDED
+  AS-EH     p =  2.60e-05   closest case                   EXCLUDED
+  VMP       p =  1.01e-05   m_h 133.5                      EXCLUDED
+  MPP@M_I   p =  2.43e-77   M_t 150.0, m_h 84.8            EXCLUDED
+  KSZ       p =  0.00e+00   M_t 131.3, m_h 32.6            EXCLUDED
+  BHL       p =  0.00e+00   M_t 231.2, m_h 241.2           EXCLUDED
+  CCM       p =  0.00e+00   M_t 199.4, m_h 190.1           EXCLUDED
+  CCMnu     p =  0.00e+00   M_t 190.0, m_h 176.9           EXCLUDED
+  VEW       p =  0.00e+00   m_h 580                        EXCLUDED
+  CW        p =  0.00e+00   m_h^2 = -2128                  EXCLUDED
+  AS-fR     p =  0.00e+00   top massless                   EXCLUDED
+SURVIVORS: STAB@M_I, R@M_I, PS15+D
+
+SELF-CHECKS
+----------------------------------------------------------------------------------------------------------------
+  [PASS] central M_I equals resistance_principle.txt's within 0.1% (5.6590e+10 vs 5.6590e+10)
+  [PASS] H1's central m_h equals resistance_principle.txt's within 0.1 GeV (125.155 vs 125.15)
+  [PASS] the doublet scan reproduces 473 allowed points and the ceiling within 0.02 GeV (473, 125.012 vs 125.01)
+  [PASS] H2's central solution meets both conditions to 1e-6 (or has none) (M_t 150.0, m_h 84.8)
+  [PASS] lambda falls monotonically on [M_t, M_I] at the central point (H3's premise) (0.12617 -> 0.00000)
+================================================================================================================
+  5/5 checks pass
+================================================================================================================
+Elapsed: 2011.7 s
