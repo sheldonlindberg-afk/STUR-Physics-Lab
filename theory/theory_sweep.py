@@ -71,8 +71,12 @@ FIXED AFTER THE FIRST RUN (disclosed; the first run's output is in this file's h
   overflowing, which the inner search took as a sign change. Fixed: a state with any coupling above 1e3 in size
   counts as overflow (no condition here needs a coupling above 100). A test solve then put BHL on the floor again:
   the inner Higgs search counted every overflow as positive, but at a light Higgs lambda runs away negative (the top
-  drags it down), so the jump from -1000 to "overflow" looked like a root. In the two-condition inner search an
-  overflow now counts by the sign lambda ran away with (as fix (3) already does for the top condition).
+  drags it down), so the jump from -1000 to "overflow" looked like a root. Counting it by the sign of the overflowed
+  lambda failed too (that value is garbage, and a second test solve landed on the floor again). In the two-condition
+  inner search an overflow below the first finite point of the Higgs grid now counts as negative (the top's Landau
+  pole drags lambda to -infinity), and one above it as positive (lambda's own pole), as fix (3) does for the top.
+  The test solve then gave BHL (231.17, 241.25) GeV with a lambda residual of 3.9e-4: so close to lambda's pole
+  that 40 bisection steps (4e-11 GeV) are not enough for 1e-6; bisection now runs 52 steps (to double precision).
   Nothing else (conditions, errors, rules) was changed.
 SELF-CHECKS: (a) at every two-condition solution both conditions hold to 1e-6; (b) KSZ's sigma solves its quadratic
 to 1e-12; (c) CCM's lambda at 1e17 GeV with the measured masses' couplings, (4/3) g3^2, is within 5% of the paper's
@@ -153,10 +157,10 @@ def scan_root(f, lo, hi, n):
             fb2 = fb if math.isnan(fa) else fa
             other = b if math.isnan(fa) else a
             if fa2 * fb2 < 0:
-                return bisect(f, min(a2, other), max(a2, other), 40)
+                return bisect(f, min(a2, other), max(a2, other), 52)
             continue
         if not (math.isnan(fa) or math.isnan(fb)) and fa * fb < 0:
-            return bisect(f, a, b, 40)
+            return bisect(f, a, b, 52)
     return math.nan
 
 
@@ -201,12 +205,11 @@ def solve2(name, over, loops, shift, m_p, Y=10.0):
     aux = {"g": g, "Y": Y}
     mt, mh = P.inp("M_t"), P._comparison("m_h")[0]
 
-    def fh(h, t):
+    def fh(h, t, edge):
         st = state(t, h, over, mu, loops)
         if finite(st):
             return ch(st, aux)
-        lam = st[6]     # overflow counts by the sign lambda ran away with (fix (5)); +inf if even that is lost
-        return math.copysign(math.inf, lam) if not math.isnan(lam) else math.inf
+        return -math.inf if h < edge else math.inf     # fix (5): below the finite window the top drags lambda down
 
     def ft(t, h):
         st = state(t, h, over, mu, loops)
@@ -215,7 +218,8 @@ def solve2(name, over, loops, shift, m_p, Y=10.0):
 
     def h_of(t):
         if t not in cache:
-            cache[t] = scan_root(lambda h: fh(h, t), 1.0, 450.0, 10)
+            ok = [h for h in (1.0 + 44.9 * i for i in range(11)) if finite(state(t, h, over, mu, loops))]
+            cache[t] = scan_root(lambda h: fh(h, t, ok[0]), 1.0, 450.0, 10) if ok else math.nan
         return cache[t]
 
     def F(t):
