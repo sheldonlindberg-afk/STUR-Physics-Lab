@@ -39,7 +39,8 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "ygr": "results/theory/yukawa_gravity.txt",
          "asgy": "results/theory/asg_yukawa_fR.txt",
          "indg": "results/theory/induced_gravity.txt",
-         "igb": "results/theory/induced_gravity_beyond.txt"}
+         "igb": "results/theory/induced_gravity_beyond.txt",
+         "swp": "results/theory/theory_sweep.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -286,6 +287,14 @@ RULES = {
         "chg": r"change N = 6 -> 8: ([0-9.]+%)",
         "fyc": r"the closest case: G f_y = ([+-][0-9.]+)",
         "flam": r"G f_lambda = 2 eta_phi = ([+-][0-9.]+)",
+    },
+    "swp": {
+        "sw": r"SW m_h = ([0-9.]+) \+/- [0-9.]+ GeV: pull",
+        "swpull": r"SW m_h = [0-9.]+ \+/- [0-9.]+ GeV: pull (-[0-9.]+)",
+        "mppt": r"\(M_t and m_h predicted\) .*? MPP ([0-9.]+) [0-9.]+ ",
+        "mpph": r"\(M_t and m_h predicted\) .*? MPP [0-9.]+ ([0-9.]+) ",
+        "mppp": r"MPP p = ([0-9.e+-]+) ",
+        "surv": r"SURVIVORS: (\w+)",
     },
     "igb": {
         "ratio": r"Delta M\^2 = -v\^2/6 = -[0-9]+ GeV\^2 \(repulsive\) = ([0-9.e-]+) of M_P",

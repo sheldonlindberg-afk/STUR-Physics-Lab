@@ -710,6 +710,14 @@ Still open, in order:
       Vacuum energy (B4): the kappa^4 term cancels only for the MSSM and SUSY SU(5) (boson = fermion dof), which fail
       IG1; SM + 3 nu_R needs 68 extra conformal scalars. A bug in B4's summary line (a fixed string) was fixed after
       the first run and is marked in the output.
+- [x] Every theory, one scoring (theory/theory_sweep.py, registered at 43a6c5d; results/theory/theory_sweep.txt).
+      Fourteen scored theories with a definite top or Higgs condition, one 3-loop engine, errors from alpha_s, the
+      Planck scale and loop order, verdict at 3 sigma. SURVIVORS: none. Closest: lambda(M_P) = 0 (m_h 128.34, pull
+      -3.18), stability (-3.25), SUSY at M_P (-3.27); then HKO (166.8, 116.3; p 9.3e-4), MPP (174.2, 131.7;
+      p 4.2e-4), AS-EH, Veltman (-4.4 sigma); KSZ, BHL (231.2, 241.2), CCM, CCMnu, Veltman at the EW scale and CW miss
+      by tens of sigma or more. Solver fixes (1)-(5) after successive runs and one self-check change (6: BHL's
+      residual relative to its size, a double-precision floor next to lambda's pole) are disclosed in the docstring
+      and commit messages; no condition, error or verdict rule changed.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.

@@ -1,0 +1,56 @@
+================================================================================================================
+EVERY THEORY WITH A DEFINITE TOP OR HIGGS CONDITION, ONE ENGINE, ONE SCORING
+================================================================================================================
+measured: M_t = 172.57 +/- 0.29, m_h = 125.20 +/- 0.11 GeV; alpha_s = 0.1180 +/- 0.0009
+
+TWO CONDITIONS (M_t and m_h predicted)
+  theory        M_t        m_h     sig_t   sig_h     pull_t   pull_h      chi^2         p  verdict
+  MPP        174.18     131.66      1.69    3.25      -0.95    -1.99      15.58  4.15e-04  EXCLUDED
+  HKO        166.82     116.32      1.75    3.27      +3.30    +2.71      13.96  9.31e-04  EXCLUDED
+  KSZ        131.26      32.61      1.00    1.17     +41.29   +78.83    8187.66  0.00e+00  EXCLUDED
+  BHL        231.17     241.25      1.65    2.40     -35.52   -48.34    3991.48  0.00e+00  EXCLUDED
+  CCM        199.36     190.06      1.16    0.84     -23.03   -76.88   26246.57  0.00e+00  EXCLUDED
+         (scale where g2 = g3: 2.79e+16 GeV)
+  CCMnu      189.98     176.95      1.54    1.21     -11.32   -42.79   14097.74  0.00e+00  EXCLUDED
+         (scale where g2 = g3: 2.79e+16 GeV)
+
+ONE CONDITION (m_h predicted at the measured M_t)
+  SW     m_h = 128.34 +/- 0.99 GeV: pull -3.18 -> EXCLUDED
+  VMP    m_h = 133.55 +/- 1.89 GeV: pull -4.41 -> EXCLUDED
+  SUSY   m_h in [128.34, 141.05] GeV (sigma 0.96 at the lower edge): pull -3.27 -> EXCLUDED
+  STAB   m_h >= 128.36 +/- 0.97 GeV: pull -3.25 -> EXCLUDED
+  VEW    m_h = 580.0 +/- 1.0 GeV (tree; b, c pole masses 4.78, 1.67): pull -436.9 -> EXCLUDED
+  CW     m_h^2 = -2128 GeV^2 < 0: the scale-invariant SM does not break electroweak symmetry -> EXCLUDED
+
+IMPORTED FROM THIS REPO
+  AS-EH  asymptotic safety, Einstein-Hilbert, the closest case: chi^2 = 21.09, p = 2.6e-05 -> EXCLUDED
+  AS-fR  asymptotic safety, f(R) Type I: G f_y = +0.92795 (gravity drives the top massless in this setting) -> EXCLUDED
+  IND    induced gravity, cutoff-free: SM-like content gives 1e-33 of G; needs a heavy sector -> no prediction
+
+THE WASH (scored theories, best first)
+  SW     p =  1.46e-03   m_h 128.3                  EXCLUDED
+  STAB   p =  1.17e-03   m_h >= 128.4               EXCLUDED
+  SUSY   p =  1.09e-03   m_h 128.3-141.1            EXCLUDED
+  HKO    p =  9.31e-04   M_t 166.8, m_h 116.3       EXCLUDED
+  MPP    p =  4.15e-04   M_t 174.2, m_h 131.7       EXCLUDED
+  AS-EH  p =  2.60e-05   closest case               EXCLUDED
+  VMP    p =  1.01e-05   m_h 133.5                  EXCLUDED
+  KSZ    p =  0.00e+00   M_t 131.3, m_h 32.6        EXCLUDED
+  BHL    p =  0.00e+00   M_t 231.2, m_h 241.2       EXCLUDED
+  CCM    p =  0.00e+00   M_t 199.4, m_h 190.1       EXCLUDED
+  CCMnu  p =  0.00e+00   M_t 190.0, m_h 176.9       EXCLUDED
+  VEW    p =  0.00e+00   m_h 580                    EXCLUDED
+  CW     p =  0.00e+00   m_h^2 = -2128              EXCLUDED
+  AS-fR  p =  0.00e+00   top massless               EXCLUDED
+SURVIVORS: none
+
+SELF-CHECKS
+----------------------------------------------------------------------------------------------------------------
+  [PASS] both conditions hold to 1e-6 at every central two-condition solution (BHL relative, fix (6))
+  [PASS] KSZ sigma solves its quadratic (sigma = 0.017345, residual -1.1e-16)
+  [PASS] CCM lambda at 1e17 GeV, (4/3) g3^2, within 5% of the paper's 0.356 (0.3521)
+  [PASS] SW m_h within 1 GeV of Buttazzo et al.'s linear lambda(M_P) = 0 (128.34 vs 128.68)
+================================================================================================================
+  4/4 checks pass
+================================================================================================================
+Elapsed: 2281.7 s

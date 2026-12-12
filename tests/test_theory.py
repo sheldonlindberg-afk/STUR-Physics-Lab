@@ -631,3 +631,19 @@ def test_induced_gravity_beyond_output():
     passing = re.findall(r"^  (\S.*?) +sum n = +\+?0 passes", text, re.M)
     line = re.search(r"B4: passing the vacuum-energy kappa\^4 condition: (.*?);", text).group(1)
     assert line == (", ".join(passing) if passing else "none")
+
+
+def test_theory_sweep_output():
+    """theory/theory_sweep.py (registered before computing): checks pass; every verdict follows its rule (p >= 0.0027
+    for two conditions, |pull| < 3 for one); the survivors line lists exactly the theories marked SURVIVES."""
+    text = _read(os.path.join(ROOT, "results", "theory", "theory_sweep.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    for p, v in re.findall(r"^  \w+ +[0-9.]+ +[0-9.]+ .* ([0-9.e+-]+)  (SURVIVES|EXCLUDED)$", text, re.M):
+        assert (v == "SURVIVES") == (float(p) >= 0.0027)
+    for pull, v in re.findall(r"pull ([+-][0-9.]+) -> (SURVIVES|EXCLUDED)", text):
+        assert (v == "SURVIVES") == (abs(float(pull)) < 3)
+    wash = text.split("THE WASH")[1].split("SURVIVORS")[0]
+    surv = re.findall(r"^  (\S+) +p = .* SURVIVES$", wash, re.M)
+    line = re.search(r"SURVIVORS: (.*)", text).group(1)
+    assert line == (", ".join(surv) if surv else "none")
