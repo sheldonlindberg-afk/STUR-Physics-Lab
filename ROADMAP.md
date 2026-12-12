@@ -731,7 +731,7 @@ Still open, in order:
       results/theory/ps15_direct_detection.txt). R along LZ 2024's strip (|lambda_L| <= 0.01; lambda_2 x 5, lambda_3 x
       81) with stability, perturbativity to M_I, the freeze-out mass and T15i's charged-partner conditions: 369 of
       1215 points pass every condition, none fails LZ (D1). R's band [112.78, 125.04] GeV, pull +0.12, SURVIVES (D2).
-      96 of 369 (26%, against 6.8% without direct detection) lie within 3 sigma; within 1 sigma M = 573-618 GeV,
+      96 of 369 (26%; ps15_scored's 6.8% counted the coarse R2 grid, a different measure) lie within 3 sigma; within 1 sigma M = 573-618 GeV,
       lambda_2 <= 0.25, lambda_3 -0.025 to +0.125, charged splitting 0.23-3.90 GeV (D3, the prediction). Scattering
       is loop-level (<= 1e-47 cm^2, 1.7-5.1x below LZ). Self-check (b) was loosened from exact equality to 1e-12 after
       the first run (rounding only; numbers unchanged).
