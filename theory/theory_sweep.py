@@ -50,6 +50,13 @@ down by sqrt(8 pi) (M_P to the reduced M_P; for CCM the matching scale divided b
   VEW, CW: tree-level formulas, the measured masses' errors only; CW with m_h^2 < 0 is EXCLUDED (no symmetry breaking).
 THE WASH: every scored theory in one table, ordered by p-value (one-condition pulls converted to two-sided p), and
 the list that survives.
+FIXED AFTER THE FIRST RUN (disclosed; the first run's output is in this file's history, commit message of the fix):
+  (1) the two-condition solver alternated between the conditions and diverged or did not converge for MPP, HKO,
+  BHL and CCM (self-check (a) failed). It is replaced by a nested solve: for each M_t the m_h that meets the quartic
+  condition, then the M_t that meets the top condition along that curve, found by a scan and bisection.
+  (2) every root search scans for the first sign change before bisecting: at two loops a very heavy Higgs folds back
+  (a spurious two-loop fixed point), so the 5-450 GeV bracket showed no sign change and VMP's error was nan.
+  Nothing else (conditions, errors, rules) was changed.
 SELF-CHECKS: (a) at every two-condition solution both conditions hold to 1e-6; (b) KSZ's sigma solves its quadratic
 to 1e-12; (c) CCM's lambda at 1e17 GeV with the measured masses' couplings, (4/3) g3^2, is within 5% of the paper's
 0.356; (d) SW's m_h agrees with Buttazzo et al.'s linear lambda(M_P) = 0 formula (repo check) within 1 GeV.
@@ -108,6 +115,16 @@ def bisect(f, lo, hi, n=NBIS):
     return (lo + hi) / 2
 
 
+def scan_root(f, lo, hi, n):
+    """First sign change of f on an n-interval grid of [lo, hi] (inf counts by its sign), then bisection."""
+    xs = [lo + (hi - lo) * i / n for i in range(n + 1)]
+    fs = [f(x) for x in xs]
+    for (a, fa), (b, fb) in zip(zip(xs, fs), zip(xs[1:], fs[1:])):
+        if not (math.isnan(fa) or math.isnan(fb)) and fa * fb < 0:
+            return bisect(f, a, b, NBIS - 8)
+    return math.nan
+
+
 def beta_lambda(st, loops):
     return P.sm_rge(loops)(list(st), 6)[6]
 
@@ -156,17 +173,21 @@ def solve2(name, over, loops, shift, m_p, Y=10.0):
     def ft(t, h):
         st = state(t, h, over, mu, loops)
         return ct(st, loops, aux) if finite(st) else sgn * math.inf
-    for _ in range(14):
-        mh_new = bisect(lambda h: fh(h, mt), 5.0, 450.0)
-        if math.isnan(mh_new):
-            return {"fail": "no Higgs mass in 5-450 GeV satisfies the quartic condition at M_t = %.2f" % mt}
-        mt_new = bisect(lambda t: ft(t, mh_new), 40.0, 320.0)
-        if math.isnan(mt_new):
-            return {"fail": "no top mass in 40-320 GeV satisfies the top condition at m_h = %.2f" % mh_new}
-        done = abs(mt_new - mt) < 2e-3 and abs(mh_new - mh) < 2e-3
-        mt, mh = mt_new, mh_new
-        if done:
-            break
+    cache = {}
+
+    def h_of(t):
+        if t not in cache:
+            cache[t] = scan_root(lambda h: fh(h, t), 5.0, 450.0, 10)
+        return cache[t]
+
+    def F(t):
+        h = h_of(t)
+        return math.nan if math.isnan(h) else ft(t, h)
+    mt = scan_root(F, 60.0, 300.0, 8)
+    if math.isnan(mt):
+        return {"fail": "no top mass in 60-300 GeV meets both conditions"}
+    mh = h_of(mt)
+    done = True
     st = state(mt, mh, over, mu, loops)
     res = (abs(ct(st, loops, aux)), abs(ch(st, aux)))
     return {"M_t": mt, "m_h": mh, "mu": mu, "res": res, "converged": done}
@@ -176,7 +197,7 @@ def mh_for(cond, mt, over, mu, loops):
     def f(h):
         st = state(mt, h, over, mu, loops)
         return cond(st) if finite(st) else math.inf
-    return bisect(f, 5.0, 450.0)
+    return scan_root(f, 5.0, 450.0, 10)
 
 
 def min_lambda(mt, mh, over, loops, m_p, n=24):
