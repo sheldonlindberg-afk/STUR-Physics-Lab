@@ -238,6 +238,25 @@ def solve2(name, over, loops, shift, m_p, Y=10.0):
     return {"M_t": mt, "m_h": mh, "mu": mu, "res": res, "converged": done}
 
 
+def cached_job(job, run):
+    """Optional resume after an interrupted run: with SWEEP_CACHE set to a directory, each two-condition solve is
+    stored there under its job description and read back on the next run. Changes no number."""
+    d = os.environ.get("SWEEP_CACHE")
+    if not d:
+        return run()
+    import json
+    path = os.path.join(d, re.sub(r"[^A-Za-z0-9.+-]+", "_", repr(job)) + ".json")
+    if os.path.exists(path):
+        with open(path) as fh_:
+            return json.load(fh_)
+    r = run()
+    os.makedirs(d, exist_ok=True)
+    with open(path + ".tmp", "w") as fh_:
+        json.dump(r, fh_)
+    os.replace(path + ".tmp", path)
+    return r
+
+
 def mh_for(cond, mt, over, mu, loops):
     def f(h):
         st = state(mt, h, over, mu, loops)
@@ -289,7 +308,8 @@ def main():
         else:
             jobs += [(nm, None, 3, 1.0, 10.0), (nm, up, 3, 1.0, 10.0), (nm, dn, 3, 1.0, 10.0),
                      (nm, None, 3, shift, 10.0), (nm, None, 2, 1.0, 10.0)]
-    res = P._parallel_map(lambda i: solve2(jobs[i][0], jobs[i][1], jobs[i][2], jobs[i][3], m_p, jobs[i][4]), len(jobs))
+    res = P._parallel_map(lambda i: cached_job(jobs[i], lambda: solve2(jobs[i][0], jobs[i][1], jobs[i][2],
+                                                                        jobs[i][3], m_p, jobs[i][4])), len(jobs))
     by = {}
     for j, r in zip(jobs, res):
         by.setdefault(j[0], []).append(r)
