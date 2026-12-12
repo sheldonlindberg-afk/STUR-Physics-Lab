@@ -61,6 +61,11 @@ FIXED AFTER THE FIRST RUN (disclosed; the first run's output is in this file's h
   search returned "none" instead of "top too heavy", hiding the sign change. Fixed: when no Higgs mass meets the
   quartic condition and the couplings overflow at the measured m_h, the top condition counts as its overflow sign;
   the top grid has 16 intervals; the Higgs floor is 1 GeV.
+  (4) third run: KSZ again no solution, and self-check (a) failed for BHL. KSZ's root (131.26, 32.6) lies just
+  above the top mass below which no Higgs mass >= 1 GeV meets its quartic condition, so the grid pair around it was
+  (no solution, positive) and was skipped; BHL's quartic condition is so steep near its Landau pole that 26 bisection
+  steps left a residual above 1e-6. Fixed: a grid pair with one side undefined is narrowed to the edge of the defined
+  region (12 halvings) and then searched; bisection runs 40 steps. Self-check (a) itself is unchanged.
   Nothing else (conditions, errors, rules) was changed.
 SELF-CHECKS: (a) at every two-condition solution both conditions hold to 1e-6; (b) KSZ's sigma solves its quadratic
 to 1e-12; (c) CCM's lambda at 1e17 GeV with the measured masses' couplings, (4/3) g3^2, is within 5% of the paper's
@@ -121,12 +126,27 @@ def bisect(f, lo, hi, n=NBIS):
 
 
 def scan_root(f, lo, hi, n):
-    """First sign change of f on an n-interval grid of [lo, hi] (inf counts by its sign), then bisection."""
+    """First sign change of f on an n-interval grid of [lo, hi] (inf counts by its sign), then bisection. A grid pair
+    with one side undefined (nan) is narrowed to the edge of the defined region first."""
     xs = [lo + (hi - lo) * i / n for i in range(n + 1)]
     fs = [f(x) for x in xs]
     for (a, fa), (b, fb) in zip(zip(xs, fs), zip(xs[1:], fs[1:])):
+        if math.isnan(fa) != math.isnan(fb):
+            good, bad = (b, a) if math.isnan(fa) else (a, b)
+            for _ in range(12):
+                mid = (good + bad) / 2
+                if math.isnan(f(mid)):
+                    bad = mid
+                else:
+                    good = mid
+            a2, fa2 = good, f(good)
+            fb2 = fb if math.isnan(fa) else fa
+            other = b if math.isnan(fa) else a
+            if fa2 * fb2 < 0:
+                return bisect(f, min(a2, other), max(a2, other), 40)
+            continue
         if not (math.isnan(fa) or math.isnan(fb)) and fa * fb < 0:
-            return bisect(f, a, b, NBIS - 8)
+            return bisect(f, a, b, 40)
     return math.nan
 
 
