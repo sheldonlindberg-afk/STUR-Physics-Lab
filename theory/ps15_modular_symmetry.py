@@ -479,7 +479,10 @@ def data_seed(sol, cls, rng, extra, dat):
     u = []
     phi126 = 0.0
     for y, b, p_ in ((y10, fb[0], False), (y126, fb[1], ph)):
-        z, phi, _ = P._project(b, rot(w, y), kd, p_)
+        try:
+            z, phi, _ = P._project(b, rot(w, y), kd, p_)
+        except TypeError:  # the scalar solver found the Gram matrix singular (it returns None)
+            z = None
         if z is None or not all(cmath.isfinite(x) for x in z):
             # post-registration fix: the class's couplings are linearly dependent at the tau the seed fit reached
             # (no unique projection); the seed becomes an ordinary random start, so every class keeps its count
@@ -557,6 +560,14 @@ def fit_class(n, cls, dat):
     return out
 
 
+def _guarded(n, cls, dat):
+    try:
+        return fit_class(n, cls, dat)
+    except Exception:
+        import traceback
+        return traceback.format_exc()
+
+
 def _fits(via, dat):
     """As theory/ps15_family_symmetry._fits, with MODULAR_FIT_CACHE and MODULAR_FIT_BUDGET."""
     path = os.environ.get("MODULAR_FIT_CACHE")
@@ -572,7 +583,10 @@ def _fits(via, dat):
     batch = 4 * (os.cpu_count() or 1)
     while todo and time.time() - t0 < budget:
         part, todo = todo[:batch], todo[batch:]
-        for k_, f_ in zip(part, S._parallel_map(lambda j_: fit_class(part[j_], via[part[j_]], dat), len(part))):
+        for k_, f_ in zip(part, S._parallel_map(lambda j_: _guarded(part[j_], via[part[j_]], dat), len(part))):
+            if isinstance(f_, str):  # stop rather than let the parallel map fall back to refitting serially
+                print(f"[cache] class {k_} failed:\n{f_}", file=sys.stderr, flush=True)
+                sys.exit(4)
             done[k_] = f_
         with open(path + ".tmp", "wb") as fh:
             pickle.dump(done, fh)
