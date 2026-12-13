@@ -227,7 +227,19 @@ def data_at_mi():
                  "s23sq": (p_["s23sq"], S.sig("nu_s23sq_" + o)),
                  "ratio": (r_, r_ * math.hypot(S.sig("nu_dm21") / p_["dm21"], s3 / abs(p_["dm3l"]))),
                  "dm3l": abs(p_["dm3l"]), "dm21": p_["dm21"], "delta": (S.inp("nu_delta_" + o), S.sig("nu_delta_" + o))}
-    return {"M_I": sol["M_I"], "ms": y["masses"], "V": v_t,
+    # each observable's error (added after the registered run, which held all 13 to tol = 1 %): the quark masses'
+    # input errors with Part Y's running floor, as Part Y4 floats them; the CKM entries' from the Wolfenstein inputs
+    # (leading order); every error at least tol (the lepton masses are held at tol, as in Part Y)
+    tol, floor = S.num("yukawa_fit_mass_rel"), S.num("yukawa_ratio_theory_rel")
+    q_ = lambda n_: max(tol, math.hypot(S.sig(n_) / S.inp(n_), floor))
+    lam, a_, rho, eta = (S.inp(n_) for n_ in ("CKM_lambda", "CKM_A", "CKM_rhobar", "CKM_etabar"))
+    e_lam, e_a, e_eta = (S.sig(n_) / S.inp(n_) for n_ in ("CKM_lambda", "CKM_A", "CKM_etabar"))
+    r_ = math.hypot(rho, eta)
+    e_r = math.hypot(rho * S.sig("CKM_rhobar"), eta * S.sig("CKM_etabar")) / r_ ** 2
+    rel = {"u": [q_(n_) for n_ in ("m_u", "m_c", "M_t")], "d": [q_(n_) for n_ in ("m_d", "m_s", "m_b")],
+           "e": [tol] * 3, "V_us": max(tol, e_lam), "V_cb": max(tol, math.hypot(e_a, 2 * e_lam)),
+           "V_ub": max(tol, math.hypot(e_a, 3 * e_lam, e_r)), "J": max(tol, math.hypot(2 * e_a, 6 * e_lam, e_eta))}
+    return {"M_I": sol["M_I"], "ms": y["masses"], "V": v_t, "rel": rel,
             "targets": {"V_us": abs(v_t[0][1]), "V_cb": abs(v_t[1][2]), "V_ub": abs(v_t[0][2]),
                         "J": (v_t[0][1] * v_t[1][2] * v_t[0][2].conjugate() * v_t[1][1].conjugate()).imag},
             "nu": nu, "tol": S.num("yukawa_fit_mass_rel")}
@@ -238,10 +250,10 @@ def data_at_mi():
 
 def resid_charged(u, cls, fb, dat):
     o = charged_obs(matrices(u, cls, fb))
-    ms, tol, t = dat["ms"], dat["tol"], dat["targets"]
-    r = [math.log(o[s_][i] / ms[s_][i]) / tol for s_ in "ude" for i in range(3)]
-    r += [math.log(o[k_] / t[k_]) / tol for k_ in ("V_us", "V_cb", "V_ub")]
-    r.append((o["J"] - t["J"]) / (tol * abs(t["J"])))
+    ms, rel, t = dat["ms"], dat["rel"], dat["targets"]
+    r = [math.log(o[s_][i] / ms[s_][i]) / rel[s_][i] for s_ in "ude" for i in range(3)]
+    r += [math.log(o[k_] / t[k_]) / rel[k_] for k_ in ("V_us", "V_cb", "V_ub")]
+    r.append((o["J"] - t["J"]) / (rel["J"] * abs(t["J"])))
     return r
 
 
