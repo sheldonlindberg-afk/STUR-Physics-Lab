@@ -48,6 +48,15 @@ METHOD.
      I + II; starts from the class's 4 best charged points plus 16 fresh ones, the best 4 refined by 8 kicks
      (a lighter search than step 2: four fits per class). 17 data. delta, the lightest mass and the
      Majorana phases are not fitted: they are the predictions.
+  CHANGED AFTER THE REGISTERED RUN (commits 8d5d1ad, fc662f0, 07cd2f5; the registered run's output is not recorded):
+  that run excluded every class, the unconstrained one included (charged chi^2 5308), which the general sum rule
+  provably reaches (a point built from an exact solution: 4.7): a search failure, which self-check (h) now catches.
+  (i) Errors: the quark masses at their input errors with Part Y's 2 % running floor (as Part Y4 floats them), the
+  CKM entries at errors propagated from the Wolfenstein inputs, each at least yukawa_fit_mass_rel (1 %); the lepton
+  masses at 1 %. The registration held all 13 at 1 %, tighter than m_u, m_d, m_s are known.
+  (ii) Starts built from the data, added to the ones above: exact solutions of the general sum rule (Part Y2's
+  structured starts for the charged data; Part Y4's own search for all 17), each placed in the family basis W that
+  brings it closest to the class's space and projected onto it: 32 per class (charged), 8 per class and fit.
 
 HYPOTHESES AND VERDICT RULES (fixed now)
   N1  (counts, informational) Per representation: classes, viable classes, and how many relate the charged-fermion
@@ -73,7 +82,8 @@ Inv(1) = all six; (d) every class from S4 (3) also comes from S4 (3') and every 
 (e) the exact rank: Part E3's routine on the diagonal supports gives the same r_c as the class of diagonal spaces,
 the unconstrained class gives (13, 18, 19), and two random points agree for every class; p is prime and = 11 mod 12;
 (f) the PMNS extraction recovers NuFIT's angles and delta from M_nu = U diag(m) U^T (the fits' convention); (g) J of the data's CKM at
-M_I is positive (the convention delta is read in).
+M_I is positive (the convention delta is read in); (h) (added) the unconstrained class reaches the charged data, and the
+full data wherever the general search finds fits.
     python3 theory/ps15_family_symmetry.py > results/theory/ps15_family_symmetry.txt
 """
 import cmath
@@ -409,14 +419,16 @@ def general_full_solutions(dat, kind, order):
                 hs.append(u)
             if c < cur[0]:
                 cur = (c, u)
-        return hs
-    for hs in S._parallel_map(polish, min(int(S.num("yukawa_nu_polish")), len(ranked))):
+        return cur[0], hs
+    best = ranked[0][0] if ranked else math.inf
+    for c_, hs in S._parallel_map(polish, min(int(S.num("yukawa_nu_polish")), len(ranked))):
         hits += hs
+        best = min(best, c_)
     out = []
     for u in hits:
         _, (y10, y126, c, d), _ = _reduced(u, dat, kind)
         out.append((y10, y126, c, d, list(u[9:11])))
-    return {"sols": out, "best": ranked[0][0] if ranked else math.inf}
+    return {"sols": out, "best": best}
 
 
 def _unitary(w):
@@ -732,8 +744,23 @@ def main():
         c_["viable"] = a_["masses"] and a_["cp"] and a_["y126_invertible"]
         c_["layout"] = layout(c_)
     dat = data_at_mi()
-    dat["general"] = general_solutions(dat)
-    dat["general_full"] = {(k_, o_): general_full_solutions(dat, k_, o_) for k_ in ("I", "I+II") for o_ in ("NO", "IO")}
+    pools = os.environ.get("FAMILY_FIT_CACHE", "") and os.environ["FAMILY_FIT_CACHE"] + ".pools"
+    if pools and os.path.exists(pools):
+        import pickle
+        with open(pools, "rb") as fh:
+            dat["general"], dat["general_full"] = pickle.load(fh)
+    else:
+        dat["general"] = general_solutions(dat)
+        dat["general_full"] = {(k_, o_): general_full_solutions(dat, k_, o_) for k_ in ("I", "I+II")
+                               for o_ in ("NO", "IO")}
+        if pools:
+            import pickle
+            with open(pools, "wb") as fh:
+                pickle.dump((dat["general"], dat["general_full"]), fh)
+    print(f"General sum rule (no family symmetry), fitted first: {len(dat['general'])} charged solutions of "
+          f"{GEN_STARTS} starts; with the neutrinos (Part Y4's search) "
+          + ", ".join(f"{o_} type {k_} {len(g_['sols'])} fits (best chi^2 {g_['best']:.3g})"
+                      for (k_, o_), g_ in dat["general_full"].items()))
     print(f"PS+15's M_I = {dat['M_I']:.3e} GeV (two loops); data there: SM matrix running, tolerance {dat['tol']:g}")
     print()
     print("N1. THE CLASSES")
@@ -810,9 +837,12 @@ def main():
             and c_["f126"]["kind"] == "C"]
     checks.append(("(h) the search reaches the data where it must: the unconstrained class (the general sum rule, "
                    "which Part Y2 fits) within 3 sigma",
-                   len(gen_) == 1 and gen_[0]["fit"]["verdict_c"]["survives"] and len(dat["general"]) > 0,
-                   f"{len(dat['general'])} exact general solutions of {GEN_STARTS} starts; unconstrained class chi^2 "
-                   + ", ".join(f"{c_['fit']['chi2_c']:.2f}" for c_ in gen_)))
+                   len(gen_) == 1 and gen_[0]["fit"]["verdict_c"]["survives"] and len(dat["general"]) > 0
+                   and all(gen_[0]["fit"]["full"][k_]["chi2"] < 9 for k_, g_ in dat["general_full"].items() if g_["sols"]),
+                   f"{len(dat['general'])} exact general solutions of {GEN_STARTS} starts; unconstrained class charged chi^2 "
+                   + ", ".join(f"{c_['fit']['chi2_c']:.2g}" for c_ in gen_) + "; with the neutrinos, where the general "
+                   "search finds fits: " + ", ".join(f"{k_[1]} {k_[0]} {gen_[0]['fit']['full'][k_]['chi2']:.2g}"
+                                                     for k_, g_ in dat["general_full"].items() if g_["sols"] and gen_)))
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name} ({detail})")
     print(f"  {sum(ok for _, ok, _ in checks)}/{len(checks)} checks pass")
