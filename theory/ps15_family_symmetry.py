@@ -466,6 +466,35 @@ def basis_text(f):
     return ", ".join(out)
 
 
+def _fits(via, dat):
+    """Every viable class's fit. With FAMILY_FIT_CACHE set to a file, fits are kept there class by class and a
+    run stops after FAMILY_FIT_BUDGET seconds (resume by running again); each class's fit is seeded by its own
+    index, so the results are the same however the run is split."""
+    path = os.environ.get("FAMILY_FIT_CACHE")
+    if not path:
+        return S._parallel_map(lambda k_: fit_class(k_, via[k_], dat), len(via))
+    import pickle
+    done = {}
+    if os.path.exists(path):
+        with open(path, "rb") as fh:
+            done = pickle.load(fh)
+    budget, t0 = float(os.environ.get("FAMILY_FIT_BUDGET", "inf")), time.time()
+    todo = [k_ for k_ in range(len(via)) if k_ not in done]
+    batch = 4 * (os.cpu_count() or 1)
+    while todo and time.time() - t0 < budget:
+        part, todo = todo[:batch], todo[batch:]
+        for k_, f_ in zip(part, S._parallel_map(lambda j_: fit_class(part[j_], via[part[j_]], dat), len(part))):
+            done[k_] = f_
+        with open(path + ".tmp", "wb") as fh:
+            pickle.dump(done, fh)
+        os.replace(path + ".tmp", path)
+        print(f"[cache] {len(done)} of {len(via)} classes fitted ({time.time() - t0:.0f} s)", file=sys.stderr, flush=True)
+    if len(done) < len(via):
+        print(f"[cache] incomplete: {len(done)} of {len(via)}; run again to continue", file=sys.stderr)
+        sys.exit(3)
+    return [done[k_] for k_ in range(len(via))]
+
+
 def main():
     t0 = time.perf_counter()
     print("=" * 78)
@@ -503,7 +532,7 @@ def main():
     print()
     print("N2-N3. THE FITS (charged: 13 data at M_I; full: 17 with the neutrinos, NO and IO, type I and I + II)")
     print("-" * 78)
-    fits = S._parallel_map(lambda k_: fit_class(k_, via[k_], dat), len(via))
+    fits = _fits(via, dat)
     surv_c, surv = [], []
     for c_, f_ in zip(via, fits):
         c_["fit"] = f_
