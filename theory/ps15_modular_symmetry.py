@@ -10,8 +10,8 @@ model with PS+15's minimal Yukawa content predict relations among the masses and
 Where it does, what does it predict for delta, the lightest neutrino mass and m_bb?
 
 DEVELOPMENT RUNS (before registration, disclosed). The ranks of every class were computed while the 60-digit rank
-code was tested (862 viable). To time and debug the fits, nine single classes were fitted to the real data (viable
-indices 0, 200, 300, 400, 600, 650 and 800 among them; one, index 600, an S4 class with r_c = 13, fitted exactly), and
+code was tested (862 viable). To time and debug the fits, seven single classes were fitted to the real data (viable
+indices 0, 200, 300, 400, 600, 650 and 800; one, index 600, an S4 class with r_c = 13, fitted exactly), and
 one end-to-end pass with all other fits stubbed ran self-check (h) on two badly fitting classes: their synthetic data
 were not recovered (best-fit points with large, cancelling couplings, where 400 LM iterations do not climb back from a
 1e-3 perturbation; the scalar LM stalls at the same chi^2). No search setting was changed after those runs.
