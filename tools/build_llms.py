@@ -16,7 +16,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 FILES = {"prod": "results/production_v2_2.txt", "sim": "results/sims/so10_flavour.txt",
          "uni": "results/unified/so10_ps15.txt", "inv": "results/inverse/so10_ps15_inverse.txt",
          "ssr": "results/split/split_susy_resistance.txt", "gau": "results/theory/split_gaugino_unification.txt",
-         "trip": "results/theory/split_triplet_hypothesis.txt", "lam3": "results/theory/ps15_lambda3.txt"}
+         "trip": "results/theory/split_triplet_hypothesis.txt", "lam3": "results/theory/ps15_lambda3.txt",
+         "edge": "results/theory/edge_principle.txt", "soft": "results/theory/soft_edge.txt",
+         "egl": "results/theory/edge_gluino.txt"}
 N = r"[0-9.]+(?:e[+-]?\d+)?"
 RULES = {
     "g_lo": ("ssr", r"gluino lies between ([0-9.]+) and"),
@@ -49,6 +51,16 @@ RULES = {
     "etaB": ("prod", r"\(([0-9.]+) \+/- [0-9.]+\) x 10\^-10"),
     "mnu": ("prod", r"sum = ([0-9.]+) \+/- [0-9.]+ meV \(the smallest"),
     "tau_msusy": ("prod", r"MSSM above M_S \(Part I\) [0-9.e+]+ [0-9.]+ [0-9.]+ [0-9.]+ ({n}) \+/-".format(n=N)),
+    "l2_tau": ("prod", r"with gravity [0-9.e+]+ -[0-9.]+ [0-9.]+ -\d+ (\d+) "),
+    "h9_cut": ("prod", r"SM, Higgs minimally coupled \(xi = 0\) N_eff = \d+: Lambda = ([0-9.]+) M_P"),
+    "e_stab": ("edge", r"stability edge \(min lambda = 0 below M_P\): M_t = ([0-9.]+) GeV"),
+    "e_inst": ("edge", r"instability edge \(a bubble in our past light cone\): M_t = ([0-9.]+) GeV"),
+    "e_E": ("edge", r"E stability edge: pull \+[0-9.]+ sigma \(inputs\), \+([0-9.]+) sigma"),
+    "s_mt": ("soft", r"point prediction \(threshold-free M_I\): M_t\^S = ([0-9.]+) GeV"),
+    "s_err": ("soft", r"total ([0-9.]+) GeV\. Measured"),
+    "eg_mg": ("egl", r"edge row: M_g = ([0-9.]+) \+-"),
+    "eg_err": ("egl", r"edge row: M_g = [0-9.]+ \+- ([0-9.]+) TeV"),
+    "eg_ct": ("egl", r"c tau = ([0-9.e+]+ to [0-9.e+]+) m: detector-stable"),
     "ps_MI": ("prod", r"\bPS (?:-?[0-9.]+ )+?[^ ]*?\s*"),  # replaced below by the chain parser
 }
 del RULES["ps_MI"]
@@ -138,6 +150,8 @@ TEMPLATE = """\
   on tau(p -> e+ pi0) at the central M_t ({ifloor1} yr at M_t - 1 sigma).
 
 ## Files
+- final/stur_final.py: the final sim, everything in one run (PS+15 with every condition, the resistance principle at every
+  threshold, PS+15's full error budget, its dark matter under LZ 2024, gravity), built by tools/build_final.py; output in results/final/
 - production_v2_2.py: the simulation (Parts A-Z); expected output results/production_v2_2.txt, with proofs in results/production_v2_2_certified.txt
 - sims/so10_flavour.py: the same script with SO(10) in place of 3-3-1, plus PS+15; sims/so10_flavour.diff is its exact diff; output in results/sims/
 - unified/so10_ps15.py and inverse/so10_ps15_inverse.py: PS+15 alone and run backwards, built by tools/build_unified.py and tools/build_inverse.py
@@ -153,8 +167,16 @@ TEMPLATE = """\
   it to {k_min}-{k_max} M_GUT
 - theory/ps15_lambda3.py: PS+15's GUT-scalar quartics turn strong at the reduced Planck mass at two loops (|c| = 1 at
   {s_base} GeV, {s_l3} GeV with the lambda^3 terms, which are {s_r1} of the one-loop running there)
+- Parts H8, H9, L2 of production_v2_2.py: alpha = Z_0/(2 R_K); spacetime's stiffness induced by the SM's loops needs a cutoff
+  of {h9_cut} M_P (G traded, not derived); the electroweak vacuum is metastable with lifetime 1e{l2_tau} yr (bounce with gravity)
+- theory/edge_principle.py, soft_edge.py, edge_gluino.py (each registered before computing): the vacuum is stable for
+  M_t < {e_stab} GeV and decays within the universe's age above {e_inst}; "exactly on the edge" at M_P is excluded at {e_E}
+  sigma; the edge at PS+15's M_I predicts M_t = {s_mt} +- {s_err} GeV; in split SUSY the edge fixes the gluino at {eg_mg} +-
+  {eg_err} TeV with c tau = {eg_ct} m (detector-stable), a number unification alone does not fix
+- theory/helix_chirality.py: a three-fold helix on a circle is never chiral; S^1/Z_2 or T^2/Z_3 is, three generations at flux 6
 - tests/: the no-tuning rule, the pinned numbers, and tests/test_docs.py (the documents agree with the outputs)
-- index.html, assets/site-data.js: the website and the numbers it shows (tools/site_data.py, tools/sim_values.py)
+- index.html: the home page, the headline result and the final sim (final/stur_final.py, output results/final/stur_final.txt)
+- map.html, assets/site-data.js: the site map, every other sim and result, and the numbers it shows (tools/site_data.py, tools/sim_values.py)
 - archive/: notes and the 3-3-1 paper from the earlier codebase
 """
 

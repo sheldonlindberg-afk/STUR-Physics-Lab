@@ -176,7 +176,7 @@ def test_counting_engine_expected_output():
 def test_site_quotes_the_counting_engine():
     """index.html's #gluino card: its split-SUSY numbers are data-sim spans (tests/test_docs.py checks them against the
     split sim's output); the counting engine's are quoted in prose and checked here."""
-    html = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "index.html")))
+    html = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "map.html")))
     sec = html[html.index('id="gluino"'):html.index("<footer>")]
     eng = _read(os.path.join(ROOT, "results", "theory", "counting_engine.txt"))
     assert re.search(r"from 13 \(", sec) and "from 13 (each choice" in eng
@@ -413,3 +413,271 @@ def test_roadmap_quotes_the_top_mass_prediction():
     road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
     mt = re.search(r"LEDGER: M_t = ([0-9.]+) \+/- ([0-9.]+) \(inputs\) \+/- ([0-9.]+) \(theory\)", text).groups()
     assert f"M_t = {mt[0]} +/- {mt[1]} (inputs) +/- {mt[2]} (theory) GeV" in road, mt
+
+
+def test_edge_principle_output():
+    """theory/edge_principle.py (registered before computing): its committed output passes its checks, and the verdicts
+    follow the registered rules from the printed pulls."""
+    text = _read(os.path.join(ROOT, "results", "theory", "edge_principle.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    e = re.search(r"E  stability edge:  pull \+?(-?[0-9.]+) sigma \(inputs\), \+?(-?[0-9.]+) sigma \(with theory\): (\w+)",
+                  text)
+    assert e and (e.group(3) == "excluded") == (abs(float(e.group(2))) >= 3)
+    stab, inst = (float(v) for v in re.findall(r"edge\s+\(.*?\): M_t = ([0-9.]+) GeV", text))
+    assert stab < 172.57 < inst
+
+
+def test_soft_edge_output():
+    """theory/soft_edge.py (registered before computing): checks pass; the verdict follows the registered band rule."""
+    text = _read(os.path.join(ROOT, "results", "theory", "soft_edge.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    lo, hi, meas, verdict = re.search(r"survival band, widened by .*?: ([0-9.]+) to ([0-9.]+) GeV; measured ([0-9.]+):"
+                                      r" (\w+)", text).groups()
+    assert (verdict == "survives") == (float(lo) <= float(meas) <= float(hi))
+
+
+def test_edge_gluino_output():
+    """theory/edge_gluino.py (registered before computing): checks pass; G2 and G3 follow their registered rules from
+    the printed numbers."""
+    text = _read(os.path.join(ROOT, "results", "theory", "edge_gluino.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    lo, hi = (float(v) for v in re.search(r"c tau = ([0-9.e+-]+) to ([0-9.e+-]+) m", text).groups())
+    holds = re.search(r"registered prediction \(detector-stable for every N\): (\w+)", text).group(1)
+    assert (holds == "holds") == (min(lo, hi) >= 10)
+    pull, verdict = re.search(r"pull above the limit ([+-][0-9.]+) sigma; probability below the limit [0-9.]+: ([\w ]+)",
+                              text).groups()
+    assert (verdict == "excluded") == (float(pull) < -3)
+
+
+def test_double_edge_output():
+    """theory/double_edge.py (registered before computing): checks pass; the registered verdict follows from the printed
+    slopes (one sign over the searched range, which contains the measured top)."""
+    text = _read(os.path.join(ROOT, "results", "theory", "double_edge.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    slopes = [float(v) for v in re.findall(r"and there beta_lambda = ([+-][0-9.e+-]+)", text)]
+    assert len(slopes) == 3 and (all(b < 0 for b in slopes) or all(b > 0 for b in slopes))
+    assert "DD excluded" in text
+
+
+def test_gravity_top_output():
+    """theory/gravity_top.py (registered before computing): checks pass; each verdict follows from its printed pull."""
+    text = _read(os.path.join(ROOT, "results", "theory", "gravity_top.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    pt, ph = (float(v) for v in re.findall(r"measured \w+ = [0-9.]+ \+/- [0-9.]+: pull ([+-][0-9.]+) sigma", text))
+    top, higgs = re.search(r"top: (\w+); Higgs: (\w+);", text).groups()
+    assert (top == "survives") == (abs(pt) < 3) and (higgs == "survives") == (abs(ph) < 3)
+
+
+def test_gravity_needs_output():
+    """theory/gravity_needs.py (registered before computing): checks pass; Q2's verdict follows the sign of c_b."""
+    text = _read(os.path.join(ROOT, "results", "theory", "gravity_needs.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    cb = float(re.search(r"c_b = ([+-][0-9.e+-]+)", text).group(1))
+    assert ("bottom allowed" in text) == (cb < 0)
+
+
+def test_asg_gravity_output():
+    """theory/asg_gravity.py: reproduces the published fixed points and exponents (every check passes)."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_gravity.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and int(m.group(1)) >= 9 and "[FAIL]" not in text
+
+
+def test_asg_prediction_output():
+    """theory/asg_prediction.py (registered before computing): checks pass; every top pull printed obeys the 3-sigma
+    rule and the overall verdict counts the survivors."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_prediction.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    for pull, verdict in re.findall(r"\(pull ([+-][0-9.]+)\).*?: (survives|excluded)", text):
+        if abs(float(pull)) >= 3:
+            assert verdict == "excluded"
+    n = int(re.search(r"\((\d+) of 4 fixed points survive\)", text).group(1))
+    assert ("): fails (" in text) == (n == 0)
+
+
+def test_helix_chirality_output():
+    """theory/helix_chirality.py: checks pass; the circle is never chiral, the reflection gives one chiral mode, and
+    every flux sector's counts add up to M."""
+    text = _read(os.path.join(ROOT, "results", "theory", "helix_chirality.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    for left, right in re.findall(r"massless: (\d+) left, (\d+) right", text):
+        assert left == right
+    assert all(r == "0" for r in re.findall(r"right-handed: (\d+)", text))
+    for flux, counts in re.findall(r"M = +(\d+): ((?:\d+ at \d+ deg ?)+)", text):
+        assert sum(int(n) for n in re.findall(r"(\d+) at", counts)) == int(flux)
+
+
+def test_asg_content_output():
+    """theory/asg_content.py (registered before computing): checks pass; every verdict follows its rule (a content
+    with a fixed point where G f_y < 0 is 'quarks possible')."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_content.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    for line in re.findall(r"^  \S.*(?:1L|full)  .*-> .*$", text, re.M):
+        gfys = [float(x) for x in re.findall(r"; ([+-][0-9.]+)\)", line)]
+        if not gfys:
+            assert line.endswith("no fixed point")
+        else:
+            assert line.endswith("quarks possible") == any(x < 0 for x in gfys)
+
+
+def test_asg_fermions_output():
+    """theory/asg_fermions.py (registered before computing): checks pass; H-F1's verdict follows the 3-sigma rule and
+    every H-F3 verdict follows its pulls."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_fermions.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    pull, verdict = re.search(r"pull = ([+-][0-9.]+) -> H-F1 (SURVIVES|EXCLUDED)", text).groups()
+    assert (verdict == "SURVIVES") == (abs(float(pull)) < 3)
+    for pt, ph, v in re.findall(r"\(pull ([+-][0-9.]+)\), m_h = [0-9.]+ \(pull ([+-][0-9.]+) .*-> (SURVIVES|EXCLUDED)", text):
+        assert (v == "SURVIVES") == (abs(float(pt)) < 3 and abs(float(ph)) < 3)
+
+
+def test_asg_closest_output():
+    """theory/asg_closest.py (registered before computing): checks pass and H-C1's verdict follows chi^2 < 11.83."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_closest.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    chi2, verdict = re.search(r"chi\^2 = ([0-9.]+) for 2 degrees of freedom.*-> (SURVIVES|EXCLUDED)", text).groups()
+    assert (verdict == "SURVIVES") == (float(chi2) < 11.83)
+
+
+def test_fR_gravity_output():
+    """theory/fR_gravity.py: the f(R)-with-matter engine reproduces Alkofer-Saueressig's tables."""
+    text = _read(os.path.join(ROOT, "results", "theory", "fR_gravity.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+
+
+def test_asg_fR_output():
+    """theory/asg_fR.py (registered before computing): checks pass; each verdict follows its R1-R3 lines and the
+    headline follows the two named cases."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_fR.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    blocks = re.split(r"\n\n(?=\S.*\(N_S, N_D, N_V\))", text.split("SUMMARY")[0])[1:]
+    for b in blocks:
+        conv = re.findall(r"-> (CONVERGES|does not converge)", b)
+        v = re.search(r"VERDICT: (Type I \w+); (Type II .*)", b).groups()
+        assert (v[0] == "Type I stable") == (conv[0] == "CONVERGES")
+        assert v[1].startswith("Type II stable") == ("CONVERGES" in conv[1:])
+    unstable = all(re.search(name + r" +Type I \w+ +Type II unstable", text) for name in ("the closest case", "the extra fermions"))
+    assert ("both Type II unstable" in text) == bool(unstable)
+
+
+def test_yukawa_gravity_output():
+    """theory/yukawa_gravity.py: the diagram engine reproduces Eichhorn-Held 1705.02342 at every comparison point."""
+    text = _read(os.path.join(ROOT, "results", "theory", "yukawa_gravity.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+
+
+def test_asg_yukawa_fR_output():
+    """theory/asg_yukawa_fR.py (registered before computing): checks pass; H-Y1 follows the sign of G f_y; H-Y2
+    follows its sign-and-1% rule; H-Y3 labels follow each sign; H-Y4 follows the sign of G f_lambda."""
+    text = _read(os.path.join(ROOT, "results", "theory", "asg_yukawa_fR.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    fy = float(re.search(r"H-Y1: SM, N = 8, scheme A: G f_y = ([+-][0-9.]+)", text).group(1))
+    assert ("drives the top massless" in text) == (fy > 0)
+    rows = re.findall(r"^  SM +(\d) +([ABC]) .* ([+-][0-9.]+) +[+-][0-9.]+$", text, re.M)
+    signs = {float(v) > 0 for n, s, v in rows if int(n) >= 2}
+    vals = {(int(n), s): float(v) for n, s, v in rows}
+    chg = abs(vals[(8, "A")] / vals[(6, "A")] - 1)
+    robust = len(signs) == 1 and chg < 0.01
+    assert ("-> ROBUST" in text) == robust
+    for name, v, lab in re.findall(r"([\w +()]+?): G f_y = ([+-][0-9.]+) \((\w+)\)", text.split("H-Y3:")[1].split("\n")[0]):
+        assert (lab == "massless") == (float(v) > 0)
+    fl = float(re.search(r"G f_lambda = 2 eta_phi = ([+-][0-9.]+)", text).group(1))
+    assert ("lambda irrelevant" in text) == (fl > 0)
+
+
+def test_induced_gravity_output():
+    """theory/induced_gravity.py (registered before computing): checks pass; IG1 passes exactly the contents with
+    N_W = 4 N_V; IG2 follows the signs of S in both gauges; m_t,max lies below the measured top iff S > 0."""
+    text = _read(os.path.join(ROOT, "results", "theory", "induced_gravity.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    for name, ns, nw, nv, verdict in re.findall(r"^  (\S.*?) +(\d+) +(\d+) +(\d+) +-?\d+ +-?\d+ +xi_req .*-> (\w+ IG1)", text, re.M):
+        assert (verdict == "PASSES IG1") == (int(nw) == 4 * int(nv)), name
+    s = [float(x) for x in re.findall(r"vector weight -[34]: +S = ([+-][0-9.]+) GeV", text)]
+    mts = re.findall(r"m_t,max = ([0-9.]+) GeV vs measured ([0-9.]+)", text)
+    assert len(s) == 2 and len(mts) == 2
+    for sv, (mx, meas) in zip(s, mts):
+        assert (sv > 0) == (float(mx) < float(meas))
+    if all(x > 0 for x in s):
+        assert "stiffness is repulsive (antigravity)" in text
+    elif all(x < 0 for x in s):
+        assert "stiffness is attractive" in text
+
+
+def test_induced_gravity_beyond_output():
+    """theory/induced_gravity_beyond.py (registered before computing): checks pass; B1 withdraws IG2 iff the two
+    coefficients agree; B4's summary follows its rows."""
+    text = _read(os.path.join(ROOT, "results", "theory", "induced_gravity_beyond.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    pairs = re.findall(r"S/v\^2 = ([+-][0-9.]+) +16 pi\^2 gamma_H = ([+-][0-9.]+)", text)
+    assert len(pairs) == 2
+    assert ("IG2 (its sign verdict and m_t,max) is WITHDRAWN" in text) == all(abs(float(a) - float(b)) < 1e-9 for a, b in pairs)
+    passing = re.findall(r"^  (\S.*?) +sum n = +\+?0 passes", text, re.M)
+    line = re.search(r"B4: passing the vacuum-energy kappa\^4 condition: (.*?);", text).group(1)
+    assert line == (", ".join(passing) if passing else "none")
+
+
+def test_theory_sweep_output():
+    """theory/theory_sweep.py (registered before computing): checks pass; every verdict follows its rule (p >= 0.0027
+    for two conditions, |pull| < 3 for one); the survivors line lists exactly the theories marked SURVIVES."""
+    text = _read(os.path.join(ROOT, "results", "theory", "theory_sweep.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    for p, v in re.findall(r"^  \w+ +[0-9.]+ +[0-9.]+ .* ([0-9.e+-]+)  (SURVIVES|EXCLUDED)$", text, re.M):
+        assert (v == "SURVIVES") == (float(p) >= 0.0027)
+    for pull, v in re.findall(r"pull ([+-][0-9.]+) -> (SURVIVES|EXCLUDED)", text):
+        assert (v == "SURVIVES") == (abs(float(pull)) < 3)
+    wash = text.split("THE WASH")[1].split("SURVIVORS")[0]
+    surv = re.findall(r"^  (\S+) +p = .* SURVIVES$", wash, re.M)
+    line = re.search(r"SURVIVORS: (.*)", text).group(1)
+    assert line == (", ".join(surv) if surv else "none")
+
+
+def test_ps15_scored_output():
+    """theory/ps15_scored.py (registered before computing): checks pass; one-condition verdicts follow |pull| < 3,
+    MPP at M_I follows p >= 0.0027, the look-elsewhere label follows its rule, and the survivors line lists exactly
+    the rows marked SURVIVES."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_scored.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    for pull, v in re.findall(r"pull ([+-][0-9.]+) -> (SURVIVES|EXCLUDED)", text):
+        assert (v == "SURVIVES") == (abs(float(pull)) < 3)
+    p, v = re.search(r"chi\^2 = [0-9.]+, p = ([0-9.e+-]+) -> (SURVIVES|EXCLUDED)", text).groups()
+    assert (v == "SURVIVES") == (float(p) >= 0.0027)
+    b7, lab = re.search(r"best of 7: ([0-9.]+) -> (SIGNIFICANT|NOT SIGNIFICANT)", text).groups()
+    assert (lab == "SIGNIFICANT") == (float(b7) < 0.0027)
+    wash = text.split("THE WASH")[1].split("SURVIVORS")[0]
+    surv = re.findall(r"^  (\S+) +p = .* SURVIVES$", wash, re.M)
+    assert re.search(r"SURVIVORS: (.*)", text).group(1) == (", ".join(surv) if surv else "none")
+
+
+def test_ps15_direct_detection_output():
+    """theory/ps15_direct_detection.py (registered before computing): checks pass; D2's verdict follows |pull| < 3;
+    D1's label follows its count; the passing count is the strip minus every listed failure."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_direct_detection.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) and "[FAIL]" not in text
+    pull, v = re.search(r"D2 .*pull ([+-][0-9.]+) -> (SURVIVES|EXCLUDED)", text).groups()
+    assert (v == "SURVIVES") == (abs(float(pull)) < 3)
+    n_dd, lab = re.search(r"also passes LZ: (HOLDS|FAILS) \((\d+) above LZ\)", text).groups()[::-1]
+    assert (lab == "HOLDS") == (n_dd == "0")
+    nums = [int(k) for k in re.search(r"(\d+) points: unbounded at the doublet's mass (\d+); unbounded or non-perturbative "
+                                      r"before M_I (\d+); charged state not heavier (\d+); splitting >= M/x_f (\d+); above "
+                                      r"LZ (\d+); passing every condition (\d+)", text).groups()]
+    assert nums[0] == sum(nums[1:])

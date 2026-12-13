@@ -1,0 +1,45 @@
+==============================================================================
+GRAVITY FIXES THE TOP WITH A FEW MORE FERMIONS: THEN WHAT IS THE HIGGS MASS? (type II, Einstein-Hilbert)
+==============================================================================
+Measured M_t = 172.57 +/- 0.29, m_h = 125.20 +/- 0.11 GeV; alpha_s = 0.1180 +/- 0.0009.
+
+H-F1  (M_t, m_h) along the fermion count N_D (N_S = 4, N_V = 12)
+  scheme  variant        N_D=25.25 M_t    m_h    N_D=25.5  M_t    m_h    N_D=25.75 M_t    m_h   N_D*     m_h*
+  1L      central        G*=2.627 165.76 115.65   G*=2.747 172.86 130.94   G*=2.877 178.41 142.51  25.4887   130.33
+  1L      alpha_s +1s    G*=2.627 166.30 116.04   G*=2.747 173.41 131.32   G*=2.877 178.96 142.87  25.4675   129.54
+  1L      alpha_s -1s    G*=2.627 165.22 115.25   G*=2.747 172.31 130.56   G*=2.877 177.85 142.14  25.5104   131.12
+  1L      reduced M_P    G*=2.627 164.14 112.54   G*=2.747 171.39 128.09   G*=2.877 177.08 139.92  25.5467   130.58
+  1L      2-loop         G*=2.627 165.62 115.59   G*=2.747 172.72 130.89   G*=2.877 178.28 142.46  25.4939   130.56
+  full    central        G*=2.572 161.72 106.64   G*=2.687 169.77 124.37   G*=2.813 175.97 137.47  25.6037   130.36
+  full    alpha_s +1s    G*=2.572 162.25 107.04   G*=2.687 170.32 124.75   G*=2.813 176.52 137.84  25.5825   129.58
+  full    alpha_s -1s    G*=2.572 161.18 106.23   G*=2.687 169.23 123.98   G*=2.813 175.42 137.09  25.6257   131.15
+  full    reduced M_P    G*=2.572 160.02 103.42   G*=2.687 168.24 121.40   G*=2.813 174.58 134.76  25.6625   130.61
+  full    2-loop         G*=2.572 161.58 106.58   G*=2.687 169.64 124.31   G*=2.813 175.84 137.42  25.6090   130.60
+
+  Theory error budget on m_h* (GeV) and on N_D*:
+    scheme (half the 1L-full difference)     0.02   0.0575
+    alpha_s (larger shift)                   0.79   0.0218
+    transition at the reduced M_P            0.25   0.0584
+    2-loop vs 3-loop                         0.23   0.0053
+    measured top error x dm_h/dM_t           0.62   0.0114
+  1L: N_D* = 25.4887, m_h* = 130.33; full: N_D* = 25.6037, m_h* = 130.36; dm_h/dM_t = 2.13
+  PREDICTION: m_h = 130.35 +/- 1.06 (theory) GeV at the measured top; measured 125.20 +/- 0.11
+  pull = -4.84 -> H-F1 EXCLUDED
+
+H-F2  Counting
+  N_D* = 25.5462 +/- 0.0857: 51.09 +/- 0.17 Weyl fermions, 3.09 beyond SM + 3 nu_R
+  whole Weyl counts within 3 sigma: [51] (N_D = [25.5])
+  whole Weyl counts within 1 sigma: [51]
+
+H-F3  SM + 3 nu_R + PS+15's inert doublet (N_S 8, N_D 24, N_V 12)
+  1L: (2.989, -4.208), G f_y = -0.002874: M_t = 170.26 (pull +8.0), m_h = 125.30 (pull -0.1 with the H-F1 theory error) -> EXCLUDED
+  full: (2.901, -4.057), G f_y = -0.002493: M_t = 164.78 (pull +26.9), m_h = 113.41 (pull +11.1 with the H-F1 theory error) -> EXCLUDED
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] the central 1L and full points at N_D = 25.5 reproduce the disclosed diagnostic (172.86/130.94, 169.77/124.37) (172.86, 124.37)
+  [PASS] the continuation starts on Table III's SM point ((1.7621, -2.3988))
+==============================================================================
+  2/2 checks pass
+==============================================================================
+Elapsed: 834.7 s

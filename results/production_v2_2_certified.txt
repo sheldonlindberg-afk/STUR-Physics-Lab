@@ -175,7 +175,7 @@ PART C. EVERY TEXTURE-ZERO PATTERN THAT MAKES A PREDICTION
   Certificates (at m_t(m_t)): 80 of 82 exclusions are proved over the
     whole parameter space (every point of every family, both phases), by interval bounds on
     the matrix entries, perturbation bounds on the eigenvectors and branch-and-bound;
-    668 s.
+    562 s.
     Not proved (excluded by the numerical search only): 00X/0XX/XXX / 00X/0XX/XX0; 00X/0XX/XX0 / 00X/0XX/XXX
     A survival needs no certificate: the search exhibits a point that fits.
 
@@ -347,6 +347,42 @@ PART H. WHERE QUANTUM THEORY AND GRAVITY MEET (established physics)
       S_dS x rho_Lambda / rho_Planck           3.7500e-01   log10    -0.43   = 3/8 exactly: the 10^122 and 10^-123 are one fact
       (hbar^2 H0/(G c))^(1/3) / m_pi           4.2868e-01   log10    -0.37   Weinberg 1972: same order as 1; unexplained
       H5 smallest entangled mass / m_pi        6.3859e-01   log10    -0.19   same combination as Weinberg's (t0 ~ 1/H0)
+  H8. Resistance: an interaction's strength = the vacuum's impedance / twice the quantum of resistance
+      quantum of resistance (quantum Hall step) R_K = h/e^2 = 25812.807459 ohm
+      impedance of free space Z_0 = mu_0 c = 376.730314 ohm
+      Z_0 / (2 R_K) = 7.2973525693e-03 = alpha  (identity: since the 2019 SI, mu_0 is fixed by alpha)
+      gravity built the same way (charge e -> mass m): Z_G = 4 pi G/c = 2.7977e-18 m^2/(kg s),
+      alpha_G(m) = Z_G m^2/(2 h) = G m^2/(hbar c) = (m/m_P)^2. Gravity's charge is the mass, so its strength
+      is not one number:
+        electron       alpha_G = 1.7518e-45
+        proton         alpha_G = 5.9061e-39
+        Stoney mass    alpha_G = 7.2974e-03
+        Planck mass    alpha_G = 1.0000e+00
+      alpha_G = 1 at m = 2.1764e-08 kg (the Planck mass): there spacetime's resistance
+        matches the quantum's, and gravity's quantum effects are no longer small
+      alpha_G = alpha at the Stoney mass sqrt(alpha) m_P = 1.8592e-09 kg: two such masses with
+        charge e attract by gravity exactly as hard as they repel electrically
+      spacetime's stiffness: Planck force c^4/G = 1.2103e+44 N; in Einstein's equations
+        G_mu_nu = (8 pi G/c^4) T_mu_nu the stiffness is c^4/(8 pi G) = 4.8155e+42 N
+      a black hole's horizon (membrane paradigm, Znajek 1977, Damour 1978): surface resistance 376.73 ohm
+        = Z_0 exactly, 0.014595 R_K (= 2 alpha)
+      Status: identities among measured constants. They locate where gravity's resistance is
+        comparable to the quantum's (the Planck mass); they do not derive G, alpha or any mass.
+  H9. Bottom up: spacetime's stiffness induced by the quantum fields (Sakharov 1967)
+      One loop of every field on a curved background, cut off at proper time 1/Lambda^2, produces
+      Einstein's term: 1/G = N_eff Lambda^2/(12 pi), N_eff = N_scalar (1 - 6 xi) + N_Weyl - 4 N_vector.
+      heat-kernel coefficients (tr a_1 / R): real scalar 1/6, Dirac squared -1/3, vector with ghosts -2/3
+      Standard Model content: 4 real scalars, 45 Weyl fermions, 12 vectors: scalars and fermions stiffen spacetime, vectors soften it
+        SM, Higgs minimally coupled (xi = 0)       N_eff =   1: Lambda = 6.140 M_P = 7.496e+19 GeV
+        SM, Higgs conformally coupled (xi = 1/6)   N_eff =  -3: negative, the induced G has the wrong sign (no solution)
+        SM + 3 right-handed neutrinos (xi = 0)     N_eff =   4: Lambda = 3.070 M_P = 3.748e+19 GeV
+      So the measured G is reproduced only if the fields' description holds up to a few Planck masses:
+        G is traded for Lambda, not derived. The coefficient depends on the regulator (dimensional
+        regularization gives zero); a finite, regulator-free version needs heavy fields with
+        constrained masses (Frolov, Fursaev, Zelnikov 1996), and G then follows from those masses.
+      The same loops give a vacuum energy (a_0): bosons 28 and fermions 90 degrees of freedom, 3.10e+78 GeV^4
+        at the SM's Lambda, against the measured 2.51e-47 GeV^4: too large by 10^125. Inducing spacetime's stiffness
+        and its vacuum energy are one calculation: the bottom-up route meets the cosmological-constant problem.
   RESULT: every number above is calculated from G, hbar, c, k_B and measured masses. Two of
     the apparent large-number coincidences are exact identities (alpha_G = (m_p/M_P)^2 and
     S_dS rho_Lambda/rho_P = 3/8). One has a known mechanism (the proton/Planck hierarchy from
@@ -501,13 +537,36 @@ PART L. STANDARD MODEL CRITICALITY: THE HIGGS MASS FROM ONE CONDITION AT THE PLA
       M_h = 130.7 GeV and M_t = 174.3 GeV (measured 125.2 and 172.57; QCD pole/MS-bar ratio of the measured top kept)
   Read backwards, with the measured M_h (Part L's central order): lambda(M_P) = -0.0098, beta_lambda(M_P) = +1.6e-04
       lambda turns negative at mu = 6.20e+10 GeV: the electroweak vacuum is not the
-      lowest state. Whether it is long-lived (metastable) needs the tunnelling rate, not
-      calculated here.
+      lowest state. Whether it is long-lived (metastable) needs the tunnelling rate: Part L2.
   RESULT: one condition at the Planck scale gives the Higgs mass to 3 percent with nothing adjusted:
     128.3 GeV against 125.20. Against two-loop running with one-loop matching (same QCD),
     the higher orders move it by +0.76 GeV and do not close the gap: the measured Higgs mass makes lambda slightly
     negative at M_P and the SM vacuum is not stable. The top mass dominates the input error; the
     second condition (beta_lambda = 0) lands near the measured top mass.
+
+PART L2. HOW HARD THE HIGGS RESISTS TUNNELLING: THE DECAY RATE OF OUR VACUUM
+------------------------------------------------------------------------------
+  Where lambda < 0 our vacuum can decay by nucleating a bubble of the lower state. The bounce of
+  V = lambda h^4/4 (Fubini 1976) has every size R and action S = 8 pi^2/(3|lambda|); the running
+  coupling lambda(1/R) picks the size. Gravity resists the bubble: Delta S = 256 pi^3/(45 (R M_red)^2
+  lambda^2) for a minimally coupled Higgs (Isidori, Rychkov, Strumia, Tetradis 2008). Probability of a
+  bubble in our past light cone p = max_R (t0/R)^4 exp(-S); lifetime tau from max_R (tau/R)^4 exp(-S) = 1.
+  Measured m_h, Part L's three-loop running and SMDR-anchored matching; no one-loop prefactor.
+  lambda < 0 from mu_0 = 6.20e+10 GeV to M_P.
+                        1/R = mu (GeV)    lambda    action S   log10 p     log10 tau (yr)
+      without gravity     5.48e+17        -0.01011     2602.8       -892         233
+      with gravity        1.03e+16        -0.00973     2738.5       -958         250
+  Input errors (log10 tau with gravity, at -1 / +1 sigma):
+      M_t              324 / 200
+      alpha_s_MZ       191 / 344
+  Gravity raises the smallest action from 2603 to 2738 and moves the most likely bubble
+    from mu = 5.5e+17 to 1.0e+16 GeV: it suppresses bubbles near the Planck size, where
+    lambda is most negative.
+  RESULT: the Higgs resists tunnelling with an action of about 2738. The chance that our vacuum has
+    decayed anywhere in our past light cone is 10^-958; its lifetime is 10^250 years. The
+    vacuum is metastable: not the lowest state, but its resistance to tunnelling is overwhelming. The
+    full next-to-leading-order calculation (Andreassen, Frost, Schwartz 2018) finds 10^161 years, with a
+    range of hundreds of orders of magnitude from the top mass alone.
 
 PART M. WHICH HIGH-ENERGY HYPOTHESIS SURVIVES EVERY CONDITION AT ONCE?
 ------------------------------------------------------------------------------
@@ -1193,7 +1252,7 @@ PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
     strong CP open : theta-bar bounded, not explained (Part O)
     fermion masses trade : the Yukawa couplings are free parameters
     dark matter open : no dark-matter candidate; Omega_c is an input (Part A)
-    vacuum stability open : metastable: lambda turns negative at 6.2e+10 GeV (Part L)
+    vacuum stability pass : metastable, lifetime 10^250 yr (Part L2)
   minimal SUSY SU(5)
     gauge unification trade : M_S chosen by the measured alpha (Part I)
     b-tau unification trade : tan(beta) chosen by b-tau (Part J)
@@ -1306,7 +1365,7 @@ PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
   proton, neutrino or dark sector), and no stage joins it to an SO(10) chain, so nothing it fixes is credited
   in the ledger (Part Z).
   SM to M_P: fails gauge unification, b-tau unification, Higgs mass, baryon
-    asymmetry; trades 2, open 3, passes 1.
+    asymmetry; trades 2, open 2, passes 2.
   minimal SUSY SU(5): fails Higgs mass, proton decay, fermion masses; trades
     5, open 1, passes 1.
   SO(10) via PS: fails fermion masses; trades 5, open 3, passes 1. Thresholds
@@ -1468,6 +1527,14 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
       takes: planck_units
       assumes: lambda(M_P) = 0; three-loop running, matching anchored to
         SMDR, four-loop QCD
+  vacuum_decay (L2, numerical)
+      inputs: G_F, M_W, M_Z, M_t, alpha_em, alpha_em_inv_MZ, alpha_s_MZ, c,
+        e_charge, h, m_b, m_c, m_d, m_e, m_mu_MeV, m_s, m_tau_MeV, m_u,
+        mu_light, s2_hat_Z
+      takes: cosmology, criticality
+      assumes: measured m_h; tree-level Fubini bounce at lambda(1/R),
+        three-loop running; gravity at leading order, Higgs minimally
+        coupled; no one-loop prefactor
   uv_joint_test (M, numerical)
       inputs: G_F, M_W, M_Z, M_t, alpha_em, alpha_em_inv_MZ, alpha_s_MZ, c,
         e_charge, m_b, m_c, m_d, m_e, m_mu_MeV, m_s, m_tau_MeV, m_u,
@@ -1555,8 +1622,8 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
         Part L's Higgs mass
   scorecard (U, conditional)
       inputs: none
-      takes: higgs_mssm, criticality, uv_joint_test, neutrinos, proton_decay,
-        baryon_asymmetry, so10, dark_matter, so10_yukawa
+      takes: higgs_mssm, criticality, vacuum_decay, uv_joint_test, neutrinos,
+        proton_decay, baryon_asymmetry, so10, dark_matter, so10_yukawa
       assumes: the SM, minimal SUSY SU(5) and four SO(10) chains (two loops),
         each condition judged by the stage that computes it; a condition an
         unknown absorbs is a trade, one the theory does not impose
@@ -1589,9 +1656,9 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
         nu_s13sq_NO, nu_s23sq_IO, nu_s23sq_NO, s2_hat_Z
       takes: cosmology, gauge_unification, flavour, texture_survey,
         gauge_331, flavour_symmetry_331, quantum_gravity, yukawa_relations,
-        higgs_mssm, criticality, uv_joint_test, mass_formulas, strong_cp,
-        neutrinos, proton_decay, baryon_asymmetry, so10, dark_matter,
-        so10_yukawa, closed_cosmology, dark_sector
+        higgs_mssm, criticality, vacuum_decay, uv_joint_test, mass_formulas,
+        strong_cp, neutrinos, proton_decay, baryon_asymmetry, so10,
+        dark_matter, so10_yukawa, closed_cosmology, dark_sector
       assumes: tests the calculation, not the physics
   Numbers calculated once and handed on:
     M_S, M_GUT = 2536.5, 1.1459e+16 GeV, from
@@ -1607,26 +1674,27 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
   Changing one measured input recalculates every stage it reaches, for example:
     M_t: flavour, texture_survey, survey_certificates, flavour_symmetry_331,
       quantum_gravity, yukawa_relations, higgs_mssm, criticality,
-      uv_joint_test, mass_formulas, strong_cp, neutrinos, proton_decay,
-      baryon_asymmetry, so10, dark_matter, so10_yukawa, w_mass, scorecard,
-      closed_cosmology, dark_sector, ledger
+      vacuum_decay, uv_joint_test, mass_formulas, strong_cp, neutrinos,
+      proton_decay, baryon_asymmetry, so10, dark_matter, so10_yukawa, w_mass,
+      scorecard, closed_cosmology, dark_sector, ledger
     alpha_s_MZ: gauge_unification, flavour, texture_survey,
       survey_certificates, flavour_symmetry_331, quantum_gravity,
-      yukawa_relations, higgs_mssm, criticality, uv_joint_test,
+      yukawa_relations, higgs_mssm, criticality, vacuum_decay, uv_joint_test,
       mass_formulas, strong_cp, neutrinos, proton_decay, anomalies,
       baryon_asymmetry, so10, dark_matter, so10_yukawa, w_mass, scorecard,
       closed_cosmology, dark_sector, ledger
     G: cosmology, planck_units, quantum_gravity, yukawa_relations,
-      higgs_mssm, criticality, uv_joint_test, strong_cp, neutrinos,
-      proton_decay, anomalies, baryon_asymmetry, so10, dark_matter,
-      so10_yukawa, w_mass, scorecard, closed_cosmology, dark_sector, ledger
-    H0: cosmology, quantum_gravity, neutrinos, baryon_asymmetry, so10,
-      dark_matter, so10_yukawa, scorecard, closed_cosmology, dark_sector,
-      ledger
+      higgs_mssm, criticality, vacuum_decay, uv_joint_test, strong_cp,
+      neutrinos, proton_decay, anomalies, baryon_asymmetry, so10,
+      dark_matter, so10_yukawa, w_mass, scorecard, closed_cosmology,
+      dark_sector, ledger
+    H0: cosmology, quantum_gravity, vacuum_decay, neutrinos,
+      baryon_asymmetry, so10, dark_matter, so10_yukawa, scorecard,
+      closed_cosmology, dark_sector, ledger
   Global consistency of the stage assumptions:
     MSSM above M_S  : gauge_unification, yukawa_relations, higgs_mssm, proton_decay
     3-3-1 above its scale: gauge_331, flavour_symmetry_331
-    SM up to M_P    : criticality, w_mass
+    SM up to M_P    : criticality, vacuum_decay, w_mass
     SM up to M_I, SO(10): so10, dark_matter, so10_yukawa, closed_cosmology, dark_sector
     These field contents exclude each other. No stage chooses: Parts M and U test every
     hypothesis against the conditions.
@@ -1757,6 +1825,9 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] Hawking temperature = Unruh temperature at the horizon's surface gravity  (rel diff 0.0e+00)
   [PASS] de Sitter entropy: area law A/(4 l_P^2) = Part A's pi c^5/(G hbar H^2)  (rel diff 0.0e+00)
   [PASS] Identity: S_dS x (rho_Lambda / rho_Planck) = 3/8 exactly  (rel diff 0.0e+00)
+  [PASS] Part L2: the Fubini bounce solves h'' + 3h'/r = lambda h^3 and its action by quadrature is 8 pi^2/(3|lambda|)  (action rel dev 2.8e-11, field equation 2.5e-06)
+  [PASS] H9 induced gravity: heat-kernel a_0 weights count the same bosons and fermions as g* (Part S); N_eff Lambda^2/(12 pi) at the solved Lambda gives back 1/G  (dof 28, 90; G rel 0.0e+00)
+  [PASS] H8 resistance identities: alpha = Z_0/(2 R_K); alpha_G = Z_G m^2/(2h) = G m^2/(hbar c), 1 at m_P, alpha at the Stoney mass  (max rel diff 2.8e-11)
   [PASS] Entanglement entropy: reduced density matrix = concurrence formula  (abs diff 1.1e-16)
   [PASS] Two-loop gauge coefficients from field content = textbook matrices (SM and MSSM)
   [PASS] Unification solver at one loop = closed-form solution (every M_S, and pure SM)  (max rel diff 6.2e-13)
@@ -1795,7 +1866,7 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] Left-right running: the symmetric matching at M_I keeps the masses and |V|; after the left-right run the four couplings meet at the chain's M_GUT (each with its MS-bar vector constant T_i/12 pi)  (masses 3.0e-11, couplings 1.3e-12)
   [PASS] SO(10) 10 + 126: the sum rule M_e = c1 M_d + c2 M_u and the Dirac matrix M_D = M_u + (3 + c1)/c2 (M_d - M_e) hold exactly at a random point  (max rel dev 3.2e-15)
   [PASS] SO(10) chains: the general two-loop formula on the SM content = sm_gauge_b, sm_two_loop_b; the Newton solver at one loop = the linear solution  (rel diff 3.3e-10)
-  [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (30 stages, 94 edges)
-  80/80 checks pass
+  [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (31 stages, 98 edges)
+  83/83 checks pass
 ==============================================================================
-Elapsed: 2968.6 s
+Elapsed: 2076.2 s

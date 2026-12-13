@@ -1,0 +1,33 @@
+==============================================================================
+THE DOUBLE EDGE: LAMBDA = 0 AND BETA_LAMBDA = 0 AT THE FIRST THRESHOLD (PS+15's M_I)
+==============================================================================
+Inputs: the gauge couplings (alpha_s = 0.1180 +/- 0.0009) and M_I = 5.660e+10 GeV (band 1.7e+09-1.3e+12).
+Neither the Higgs nor the top mass is an input.
+
+  no solution: beta_lambda does not vanish with lambda = 0 at M_I for M_t in (150.0, 200.0) GeV
+    M_t = 150.00: lambda(M_I) = 0 needs m_h = 84.86 GeV, and there beta_lambda = -1.31e-06
+    M_t = 200.00: lambda(M_I) = 0 needs m_h = 175.29 GeV, and there beta_lambda = -8.10e-03
+    M_t = 172.57: lambda(M_I) = 0 needs m_h = 125.16 GeV, and there beta_lambda = -1.65e-03
+
+VERDICT (rules fixed in the docstring)
+------------------------------------------------------------------------------
+  the measured top lies inside the searched range, and on the lambda = 0 curve beta_lambda keeps one sign:
+  DD excluded (no pair of masses with both conditions near the measured ones)
+
+ADDED AFTER THE FIRST RUN (not registered): where the double edge would put the masses
+------------------------------------------------------------------------------
+  M_I            m_h =   84.80 GeV, M_t =  149.97 GeV
+  M_I band low   m_h =   73.35 GeV, M_t =  143.39 GeV
+  M_I band high  m_h =   94.08 GeV, M_t =  155.07 GeV
+  M_P            m_h =  131.66 GeV, M_t =  174.18 GeV
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] on the lambda = 0 curve beta_lambda has one sign over the registered top range (-1.31e-06, -8.10e-03)
+  [PASS] lambda(M_P) = 0 at the measured top reproduces Part L's critical Higgs mass (128.34 against 128.34)
+  [PASS] the widened solver at M_P lands within 1 GeV of Part L's double criticality (M_t 174.18 against Part L's 174.26, which uses its own matching order)
+  [PASS] at the extended solution lambda(M_I) and beta_lambda(M_I) both vanish (lambda 5.5e-14, beta -4.8e-17)
+==============================================================================
+  4/4 checks pass
+==============================================================================
+Elapsed: 1445.7 s

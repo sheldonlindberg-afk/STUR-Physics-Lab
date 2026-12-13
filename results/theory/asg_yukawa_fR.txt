@@ -1,0 +1,33 @@
+==============================================================================
+GRAVITY'S PUSH ON THE TOP YUKAWA AT THE f(R) FIXED POINT (exponential split, physical gauge, Type I)
+==============================================================================
+  content               N  scheme   g_1       g_2      G*     eta_psi    eta_phi/2    D_y       G f_y     G f_lambda
+  SM                    1  A      -5.8264  +0.0000  0.539  +0.03933  +0.20739  +0.03218  +0.27890  +0.82956
+  SM                    2  A      -5.2122  +1.1455  0.603  +1.28294  +0.24555  -0.58008  +0.94841  +0.98221
+  SM                    4  A      -5.2577  +1.1550  0.598  +1.27545  +0.24400  -0.57673  +0.94273  +0.97600
+  SM                    6  A      -5.2611  +1.1571  0.597  +1.26511  +0.24233  -0.57197  +0.93547  +0.96934
+  SM                    8  A      -5.2646  +1.1592  0.597  +1.25438  +0.24061  -0.56704  +0.92795  +0.96244
+  SM                    8  B      -5.2646  +1.1592  0.597  +1.23459  +0.20104  -0.56704  +0.86859  +0.80415
+  SM                    8  C      -5.2646  +1.1592  0.597  +0.07915  +0.15829  +0.00000  +0.23744  +0.63316
+  SM + 3 nu_R           8  A      -5.5141  +1.2141  0.570  +1.19835  +0.22984  -0.54172  +0.88647  +0.91935
+  SM + inert doublet    8  A      -4.8169  +1.0340  0.652  +1.63263  +0.30575  -0.73987  +1.19850  +1.22301
+  the closest case      8  A      -5.0665  +1.0875  0.620  +1.55302  +0.29083  -0.70380  +1.14005  +1.16332
+  the extra fermions    8  A      -5.7636  +1.2689  0.545  +1.14715  +0.22000  -0.51858  +0.84857  +0.87998
+  minimal SU(5)         8  A      -2.9692  +0.5569  1.058  +11.20904  +2.29099  -5.03177  +8.46826  +9.16397
+
+H-Y1: SM, N = 8, scheme A: G f_y = +0.92795 -> gravity drives the top massless in this setting
+H-Y2: sign the same at N = 2..8 and in schemes B, C: True; change N = 6 -> 8: 0.81% -> ROBUST
+H-Y3: SM + 3 nu_R: G f_y = +0.88647 (massless); SM + inert doublet: G f_y = +1.19850 (massless); the closest case: G f_y = +1.14005 (massless); the extra fermions: G f_y = +0.84857 (massless); minimal SU(5): G f_y = +8.46826 (massless)
+H-Y4: SM quartic push G f_lambda = 2 eta_phi = +0.96244 -> lambda irrelevant, pulled to 0 at the Planck scale
+
+For comparison, the Einstein-Hilbert linear-split value the repo used (Eichhorn-Held f_y at the SM type II fixed
+point, theory/asg_gravity.py): G f_y = +0.0042 (1L-II), -0.0011 (1L-Ia, quoted fixed point).
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] the SM tower is the converged Type I fixed point of fR_gravity (g1 at N = 8 = -5.2646) (-5.2646)
+  [PASS] both graviton modes are traceless, so sqrt(g) = 1 and no vertex carries sqrt(g) (max trace 4.4e-16)
+==============================================================================
+  2/2 checks pass
+==============================================================================
+Elapsed: 209.8 s

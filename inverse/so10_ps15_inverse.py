@@ -353,6 +353,9 @@ NUMERICS: Dict[str, Any] = {
     "resistance_mh_table": 5,         # resistance sim, R2: Higgs masses tabulated for inverting lambda_SM(M_I)
     "resistance_mh_step": "0.025",    # resistance sim, R2: their relative spacing, downward from the measured m_h
     "resistance_engine_tol": "1e-3",  # resistance sim: the one-loop doublet engine must follow the SM running this closely (a check)
+    "final_strip_l3": 81,             # final sim, F2: lambda_3 points in the perturbative box along LZ's strip
+    "final_strip_lambda_L": "0.01",   # final sim, F2: |lambda_L| on the strip's edges (inside LZ 2024's smallest cap)
+    "final_threshold_factor": 2,      # final sim, F1: a threshold's position varied by this factor up and down
     "split_scan_points": 14,          # Part T17 and the split sim: grid points in ln M_g before bisecting for R's gluino
     "t15g_draws": 200,                # Part T15g: random two-field potentials checking the vacuum condition
     "potential_lambda_max": 1,        # Part T9: |lambda_a| (normalized quartics) at most this (perturbative box, assumed)

@@ -311,6 +311,17 @@ def test_quantum_gravity():
     assert abs(en["concurrence"] - 1) < 1e-12 and abs(en["entropy_bits"] - 1) < 1e-12
     assert abs(en["m_min_MeV"] - 89.13) < 0.05
     assert 0.2 < qg["transmutation"]["Lambda5_GeV"] < 0.25
+    rs = qg["resistance"]
+    assert abs(rs["R_K_ohm"] - 25812.80745) < 1e-4 and abs(rs["Z0_ohm"] - 376.730313) < 1e-5
+    assert abs(rs["alpha_from_impedances"] - qg["numbers"]["alpha"]) < 1e-15
+    assert abs(rs["alpha_G"]["Planck mass"] - 1) < 1e-12
+    assert abs(rs["alpha_G"]["proton"] / alpha_g - 1) < 1e-12
+    assert abs(rs["horizon_resistance_ohm"] - rs["Z0_ohm"]) < 1e-12
+    ig = qg["induced_gravity"]
+    assert (ig["N_scalar"], ig["N_weyl"], ig["N_vector"]) == (4, 45, 12)
+    assert [c["N_eff"] for c in ig["cases"]] == [1, -3, 4]
+    assert abs(ig["cases"][0]["Lambda_over_M_P"] - math.sqrt(12 * math.pi)) < 1e-12
+    assert 124 < ig["log10_rho_ratio"] < 126
 
 
 def test_alpha_from_unification():
@@ -377,6 +388,22 @@ def test_sm_criticality():
     assert 125 < cr["double"]["m_h"] < 135 and 170 < cr["double"]["M_t"] < 177
     pr = P.sm_lambda_profile(cr, 125.20)
     assert -0.03 < pr["lambda_MP"] < 0 and 1e9 < pr["mu_zero"] < 1e12
+
+
+def test_vacuum_decay():
+    """Part L2: the measured Higgs and top masses make the vacuum metastable, with a lifetime far beyond the age of the
+    universe; gravity only raises the action; the Fubini bounce is checked by quadrature and its field equation."""
+    vd = RESULT["vacuum_decay"]
+    c = vd["central"]
+    assert not c["stable"] and 1e9 < c["mu0"] < 1e12
+    assert c["gravity"]["S"] >= c["flat"]["S"] > 1000
+    assert c["gravity"]["log10_tau_yr"] >= c["flat"]["log10_tau_yr"] > 100
+    assert c["gravity"]["log10_p"] < -100
+    bc = vd["bounce_check"]
+    assert abs(bc["action_quadrature"] / bc["action_formula"] - 1) < 1e-9 and bc["eom_rel_dev"] < 1e-4
+    # a heavier top makes lambda more negative: a shorter lifetime
+    lo, hi = vd["varied"]["M_t"]
+    assert hi["gravity"]["log10_tau_yr"] < c["gravity"]["log10_tau_yr"]
 
 
 def test_four_loop_qcd():
@@ -533,6 +560,8 @@ def test_scorecard():
             assert r["N"]["status"] != "pass" and r["V"]["status"] != "pass"
     ph = sc["chain_higgs"]["PS"]
     assert 125 < ph["m_h"] < 127 and abs(ph["pull"]) < 2
+    # the SM's vacuum: metastable, and it passes survival (Part L2): a heavier top would have failed
+    assert sc["rows"]["SM to M_P"]["V"]["status"] == "pass" and "Part L2" in sc["rows"]["SM to M_P"]["V"]["detail"]
 
 
 def test_so10_chains():
@@ -892,9 +921,10 @@ def test_website_data_is_current():
 
 
 def test_every_page_value_is_filled():
-    """Every number index.html marks with data-v is filled from assets/site-data.js, so no stale typed-in
-    value can survive a rerun; README states the current number of self-checks."""
-    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    """Every number the site map (map.html, the former home page) marks with data-v is filled from assets/site-data.js,
+    so no stale typed-in value can survive a rerun; README states the current number of self-checks."""
+    html = open(os.path.join(ROOT, "map.html"), encoding="utf-8").read()
+    assert "data-v=" not in open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     script = html[html.index('<script src="assets/site-data.js"></script>'):]
     keys = set(re.findall(r'data-v="([^"]+)"', html))
     filled = set(re.findall(r'"([a-z]+\.?[A-Za-z0-9]*)":', script)) | set(re.findall(r'vals\["([^"]+)"\]', script))

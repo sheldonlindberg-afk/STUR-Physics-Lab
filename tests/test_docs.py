@@ -41,7 +41,7 @@ SIM = read("results", "sims", "so10_flavour.txt")
 README = read("README.md")
 ROADMAP = read("ROADMAP.md")
 LLMS = read("llms.txt")
-INDEX = read("index.html")
+INDEX = read("index.html") + "\n" + read("map.html")     # the home page and the site map
 
 # the chain table of Part T5 in the report: name, then M_I and M_GUT at one loop, at two loops, and tau_p
 CHAINS = {}
@@ -123,7 +123,8 @@ def test_every_number_on_a_sim_card_is_the_one_its_output_prints():
     assert not re.search(r'<span data-sim="\w+">', INDEX)
     counts = {n: len(re.findall(rf'<span data-sim="{n}" data-key=', INDEX)) for n in sim_values.RULES}
     assert counts == {"so10_flavour": 61, "unified": 16, "inverse": 16, "resistance": 17, "split": 20,
-                      "gauginos": 12, "triplet": 6, "lambda3": 10}, counts
+                      "gauginos": 12, "triplet": 6, "lambda3": 10, "main": 12, "edge": 8,
+                      "soft": 8, "egluino": 12, "chiral": 1, "dedge": 7, "gtop": 5, "gneeds": 3, "asgg": 1, "asgp": 5, "asgc": 1, "asgf": 7, "asgx": 3, "fRg": 1, "asgfr": 3, "ygr": 1, "asgy": 4, "indg": 1, "igb": 2, "swp": 7, "p15": 9, "pdd": 4, "fin": 23}, counts
 
 
 def test_unification_sigmas_are_quoted_to_one_decimal():

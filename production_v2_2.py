@@ -48,7 +48,11 @@ WHAT IT CALCULATES
   Part H, where quantum theory and gravity meet: Planck units, the one-loop
     quantum correction to Newton's law, Hawking and de Sitter horizons, the
     Unruh effect, gravity-mediated entanglement, the logarithmic origin of the
-    proton/Planck hierarchy, and the large dimensionless numbers with their status.
+    proton/Planck hierarchy, the large dimensionless numbers with their status,
+    and resistance: each coupling as the vacuum's impedance over the quantum of
+    resistance, alpha = Z_0/(2 R_K) and alpha_G(m) = Z_G m^2/(2 h).
+    Bottom up, Sakharov's induced gravity: the Standard Model's one-loop
+    contribution to spacetime's stiffness and the cutoff that reproduces G.
   Part I, whether alpha can be calculated from the other numbers: grand
     unification of the three gauge couplings at one and two loops, for the SM
     and the MSSM with its unknown superpartner scale scanned, plus a test of the
@@ -316,6 +320,8 @@ NUMERICS: Dict[str, Any] = {
     "crit_tol": "1e-10",              # relative tolerance of the root solves (Part L)
     "crit_iterations": 40,
     "crit_steps_per_efold": 50,       # RK4 steps per e-fold for Part L's runs to the Planck scale
+    "bounce_scan_points": 240,        # Part L2: bubble sizes 1/mu scanned, log-spaced from mu_0 to M_P
+    "bounce_simpson_intervals": 800,  # Part L2: quadrature of the Fubini bounce's action (self-check)
     "check_b0_points": 200000,       # midpoint quadrature points for the B0 check
     "check_b0_tol": "1e-5",          # (the integrand has integrable log singularities above threshold)
     "crit_yt_step": "1e-2",           # first relative step in y_t when bracketing beta_lambda = 0
@@ -643,6 +649,9 @@ STAGES: Dict[str, Dict[str, str]] = {
                    "assumes": "M_S from Part I, tan(beta) from Part J, one-loop stop threshold"},
     "criticality": {"part": "L", "level": "conditional", "uv": "SM up to M_P",
                     "assumes": "lambda(M_P) = 0; three-loop running, matching anchored to SMDR, four-loop QCD"},
+    "vacuum_decay": {"part": "L2", "level": "numerical", "uv": "SM up to M_P",
+                     "assumes": "measured m_h; tree-level Fubini bounce at lambda(1/R), three-loop running; gravity at "
+                                "leading order, Higgs minimally coupled; no one-loop prefactor"},
     "uv_joint_test": {"part": "M", "level": "numerical",
                       "assumes": "every hypothesis against every set of conditions; unknowns on a grid "
                                  "plus exact roots and edges; theory errors = last-order shifts"},
@@ -3100,6 +3109,87 @@ def quantum_gravity(cosmo: Dict[str, Any], flav: Dict[str, Any], planck: Dict[st
         # Weinberg (1972): (hbar^2 H0 / (G c))^(1/3) is close to the pion mass
         "weinberg_over_m_pi": (hbar ** 2 * h0 / (g * c)) ** (1 / 3) * c ** 2 / mev / x["m_pi_MeV"],
         "m_min_entangle_over_m_pi": out["entanglement"]["m_min_MeV"] / x["m_pi_MeV"],
+    }
+
+    # H8. Resistance: each interaction's strength as a ratio of the vacuum's impedance to the quantum
+    #     of resistance. Electromagnetism: the von Klitzing constant R_K = h/e^2 (the quantum Hall
+    #     step) and the impedance of free space Z_0 = mu_0 c. Since the 2019 SI, mu_0 = 2 alpha h/(e^2 c),
+    #     so alpha = Z_0/(2 R_K) is an identity, not a measurement of alpha. Gravity built the same way:
+    #     Z_G = 4 pi G/c (the gravitoelectromagnetic analogue of Z_0, charge e -> mass m) gives
+    #     alpha_G(m) = Z_G m^2/(2 h) = G m^2/(hbar c) = (m/m_P)^2. The "charge" of gravity is the mass,
+    #     so its strength is not one number: it reaches 1 at the Planck mass and equals alpha at the
+    #     Stoney mass sqrt(alpha) m_P. Spacetime's stiffness in Einstein's equations, c^4/(8 pi G), is
+    #     the Planck force c^4/G over 8 pi. A black hole's horizon, in the membrane paradigm (Znajek 1977,
+    #     Damour 1978), is a conductor with surface resistance 4 pi/c (Gaussian) = Z_0 (SI).
+    h_pl, e_ch = x["h"], x["e_charge"]
+    r_k = h_pl / e_ch ** 2
+    z0 = 2 * alpha * h_pl / e_ch ** 2
+    z_g = 4 * math.pi * g / c
+
+    def alpha_g_of(m: float) -> float:
+        return z_g * m ** 2 / (2 * h_pl)
+    out["resistance"] = {
+        "R_K_ohm": r_k, "Z0_ohm": z0, "alpha_from_impedances": z0 / (2 * r_k),
+        "Z_G_m2_per_kg_s": z_g,
+        "alpha_G": {"electron": alpha_g_of(x["m_e"]), "proton": alpha_g_of(m_p),
+                    "Stoney mass": alpha_g_of(math.sqrt(alpha) * mp_planck), "Planck mass": alpha_g_of(mp_planck)},
+        "alpha_G_proton_direct": g * m_p ** 2 / (hbar * c),
+        "m_alpha_G_one_kg": math.sqrt(2 * h_pl / z_g),
+        "m_Stoney_kg": math.sqrt(alpha) * mp_planck,
+        "m_Stoney_direct_kg": math.sqrt(e_ch ** 2 * z0 / (2 * h_pl) * hbar * c / g),
+        "planck_force_N": c ** 4 / g,
+        "einstein_stiffness_N": c ** 4 / (8 * math.pi * g),
+        "horizon_resistance_ohm": z0,
+        "horizon_over_R_K": z0 / r_k,
+    }
+
+    # H9. Bottom up: spacetime's stiffness induced by the quantum fields (Sakharov 1967). One loop of
+    #     every field on a curved background, with a proper-time cutoff s >= 1/Lambda^2, gives the
+    #     Einstein-Hilbert term. Heat kernel: for a Laplace-type operator of rank r with endomorphism E,
+    #     tr a_1 = (r/6) R + tr E. Real scalar (E = xi R): 1/6 - xi; Dirac squared (E = -R/4, r = 4):
+    #     -1/3; vector in Feynman gauge (E = -Ric, r = 4) with its two ghost scalars: -1/3 - 2/6 = -2/3.
+    #     With the weights of the effective action (real boson +1/2 ln det, Weyl fermion -1/4 ln det D^2),
+    #     1/(16 pi G) = Lambda^2/(16 pi^2) Sum w c, i.e. 1/G = N_eff Lambda^2/(12 pi), with
+    #     N_eff = N_scalar (1 - 6 xi) + N_Weyl - 4 N_vector. Masses enter only as m^2/Lambda^2 and are
+    #     dropped. The same loops give the a_0 term, a vacuum energy |n_B - n_F| Lambda^4/(64 pi^2).
+    rank_scalar, rank_spinor, rank_vector = 1, 4, 4
+    c_scalar = lambda xi: Fr(rank_scalar, 6) - xi                   # tr E = xi R
+    c_dirac2 = Fr(rank_spinor, 6) - Fr(rank_spinor, 4)             # tr E = -(r/4) R
+    c_vector = Fr(rank_vector, 6) - 1 - 2 * c_scalar(Fr(0))        # tr E = -R, minus two ghosts
+    w_boson, w_weyl = Fr(1, 2), Fr(-1, 4)
+    n_weyl = sum(d3 * d2 * copies for _, d3, d2, _, kind, copies in SM_FIELDS if kind == "weyl")
+    n_scalar = sum(2 * d3 * d2 * copies for _, d3, d2, _, kind, copies in SM_FIELDS if kind == "complex_scalar")
+    n_vector = sum(n * n - 1 for n in (2, 3)) + 1
+    n_nu_r = sum(copies for name, _, _, _, _, copies in SM_FIELDS if name == "L")
+
+    def n_eff(xi: Fr, extra_weyl: int = 0) -> Fr:
+        tot = (n_scalar * w_boson * c_scalar(xi) + (n_weyl + extra_weyl) * w_weyl * c_dirac2
+               + n_vector * w_boson * c_vector)
+        return 12 * tot                                             # in units of one real scalar's 1/12
+    e_p_gev = planck["E_P_GeV"]
+    cases = []
+    for label, xi, extra in (("SM, Higgs minimally coupled (xi = 0)", Fr(0), 0),
+                             ("SM, Higgs conformally coupled (xi = 1/6)", Fr(1, 6), 0),
+                             ("SM + 3 right-handed neutrinos (xi = 0)", Fr(0), n_nu_r)):
+        ne = n_eff(xi, extra)
+        lam_over_mp = math.sqrt(12 * math.pi / float(ne)) if ne > 0 else None
+        cases.append({"label": label, "N_eff": ne, "Lambda_over_M_P": lam_over_mp,
+                      "Lambda_GeV": lam_over_mp * e_p_gev if lam_over_mp else None, "positive": ne > 0})
+    # the vacuum energy the same loops give, at the SM's Lambda, against the measured rho_Lambda
+    dof_b = n_scalar + 2 * n_vector                                 # physical: vector 4 - 2 ghosts
+    dof_f = 2 * n_weyl
+    a0_sum = n_scalar * w_boson + n_vector * (w_boson * rank_vector - 2 * w_boson) + n_weyl * w_weyl * rank_spinor
+    lam_sm = cases[0]["Lambda_GeV"]
+    rho_ind_gev4 = abs(float(a0_sum)) * lam_sm ** 4 / (32 * math.pi ** 2)
+    hbar_c_gev_m = hbar * c / gev
+    rho_l_gev4 = rho_l * c ** 2 / gev * hbar_c_gev_m ** 3
+    out["induced_gravity"] = {
+        "c_scalar_minimal": c_scalar(Fr(0)), "c_dirac_squared": c_dirac2, "c_vector_with_ghosts": c_vector,
+        "N_scalar": n_scalar, "N_weyl": n_weyl, "N_vector": n_vector, "cases": cases,
+        "G_back_rel": float(cases[0]["N_eff"]) * (cases[0]["Lambda_over_M_P"]) ** 2 / (12 * math.pi),
+        "dof_bosons": dof_b, "dof_fermions": dof_f, "a0_weight_sum": a0_sum,
+        "rho_induced_GeV4": rho_ind_gev4, "rho_Lambda_GeV4": rho_l_gev4,
+        "log10_rho_ratio": math.log10(rho_ind_gev4 / rho_l_gev4),
     }
     return out
 
@@ -5837,6 +5927,93 @@ def instability_scale(crit: Dict[str, Any], m_h: float, overrides: Dict[str, flo
         else:
             hi = mid
     return math.exp((lo + hi) / 2)
+
+
+# --- L2. How hard the Higgs resists tunnelling: the decay rate of the electroweak vacuum.
+# Where lambda < 0 the potential V = lambda h^4/4 has no barrier at large h, and the vacuum decays by
+# nucleating a bubble. The bounce (Fubini 1976; Lipatov 1977) is h(r) = sqrt(8/|lambda|) R/(R^2 + r^2), for
+# every size R, with Euclidean action S = 8 pi^2/(3 |lambda|): the size is free at tree level, and the
+# running coupling at mu = 1/R picks it (Isidori, Ridolfi, Strumia 2001). Gravity resists the bubble: at
+# leading order in 1/(R M_P_reduced)^2 it adds Delta S = 256 pi^3/(45 (R M_P_reduced)^2 lambda^2) for a
+# minimally coupled Higgs (Isidori, Rychkov, Strumia, Tetradis 2008, eq. 19). The probability that a bubble
+# nucleated in our past light cone is p = max_R (t0/R)^4 exp(-S); the vacuum's lifetime tau solves
+# max_R (tau/R)^4 exp(-S) = 1, i.e. ln(tau) = min_mu (S/4 - ln mu). Not included: the one-loop prefactor
+# (Andreassen, Frost, Schwartz 2018), which moves ln(tau) by a few percent of S/4.
+BOUNCE_GRAVITY_NUM, BOUNCE_GRAVITY_DEN = 256, 45     # Delta S_grav = (256/45) pi^3 / ((R M_red)^2 lambda^2)
+
+
+def fubini_bounce_check(lam: float, r_size: float) -> Dict[str, float]:
+    """The bounce's action by quadrature against 8 pi^2/(3|lambda|), and its field equation by finite differences."""
+    amp = math.sqrt(8 / abs(lam))
+    phi = lambda r: amp * r_size / (r_size ** 2 + r ** 2)
+    dphi = lambda r: -2 * amp * r_size * r / (r_size ** 2 + r ** 2) ** 2
+    n = int(num("bounce_simpson_intervals"))
+
+    def integrand(u: float) -> float:                      # r = R tan u maps [0, inf) to [0, pi/2)
+        if u >= math.pi / 2:
+            return 0.0
+        r = r_size * math.tan(u)
+        jac = r_size / math.cos(u) ** 2
+        return 2 * math.pi ** 2 * r ** 3 * (dphi(r) ** 2 / 2 + lam * phi(r) ** 4 / 4) * jac
+    hu = (math.pi / 2) / n
+    simpson = integrand(0) + integrand(math.pi / 2)
+    simpson += sum((4 if k % 2 else 2) * integrand(k * hu) for k in range(1, n))
+    action = simpson * hu / 3
+    worst = 0.0
+    for k in (1, 2, 3):                                     # phi'' + 3 phi'/r = V'(phi) = lambda phi^3
+        r = k * r_size / 2
+        h = r * math.sqrt(num("check_fd_rel_step"))
+        d2 = (phi(r + h) - 2 * phi(r) + phi(r - h)) / h ** 2
+        worst = max(worst, abs((d2 + 3 * dphi(r) / r) / (lam * phi(r) ** 3) - 1))
+    return {"action_quadrature": action, "action_formula": 8 * math.pi ** 2 / (3 * abs(lam)), "eom_rel_dev": worst}
+
+
+def vacuum_decay(crit: Dict[str, Any], cosmo: Dict[str, Any]) -> Dict[str, Any]:
+    x = _float_inputs()
+    hbar_gev_s = x["h"] / (2 * math.pi) / (x["e_charge"] * 10 ** 9)
+    t0 = float(cosmo["age_Gyr"]) * 31557600 * 10 ** 9 / hbar_gev_s          # age in GeV^-1
+    m_red = crit["planck"]["M_P_reduced"]
+    mp = crit["planck"]["M_P"]
+    sec_per_yr = 31557600
+    mh = _comparison("m_h")[0]
+
+    def scan(overrides: Dict[str, float] | None) -> Dict[str, Any]:
+        mu0 = instability_scale(crit, mh, overrides)
+        if not math.isfinite(mu0):
+            return {"mu0": mu0, "stable": True}
+        big_mt, _, full = anchored_state(overrides, mh, crit.get("smdr"))
+        n = int(num("bounce_scan_points"))
+        steps = int(num("crit_steps_per_efold"))
+        state, mu_prev = full[:7], big_mt
+        best = {False: None, True: None}
+        for k in range(1, n + 1):
+            mu = math.exp(math.log(mu0) + (math.log(mp) - math.log(mu0)) * k / n)
+            state = run_sm(state, mu_prev, mu, 3, steps)
+            mu_prev = mu
+            lam = state[6]
+            if lam >= 0:
+                continue
+            s0 = 8 * math.pi ** 2 / (3 * abs(lam))
+            for grav in (False, True):
+                s_ = s0 + (BOUNCE_GRAVITY_NUM * math.pi ** 3 * mu ** 2 / (BOUNCE_GRAVITY_DEN * m_red ** 2 * lam ** 2)
+                           if grav else 0)
+                ln_tau = s_ / 4 - math.log(mu)
+                ln_p = 4 * math.log(t0 * mu) - s_
+                if best[grav] is None or ln_tau < best[grav]["ln_tau"]:
+                    best[grav] = {"mu": mu, "lambda": lam, "S": s_, "ln_tau": ln_tau, "ln_p": ln_p}
+        out_ = {"mu0": mu0, "stable": False}
+        for grav, b in best.items():
+            key = "gravity" if grav else "flat"
+            out_[key] = dict(b, log10_tau_yr=(b["ln_tau"] + math.log(hbar_gev_s / sec_per_yr)) / math.log(10),
+                             log10_p=b["ln_p"] / math.log(10))
+        return out_
+    central = scan(None)
+    varied = {}
+    for name in ("M_t", "alpha_s_MZ"):
+        varied[name] = [scan({name: inp(name) + k * sig(name)}) for k in (-1, 1)]
+    return {"central": central, "varied": varied, "age_GeV_inv": t0,
+            "bounce_check": fubini_bounce_check(central["flat"]["lambda"] if not central["stable"] else -1.0,
+                                                1 / central["flat"]["mu"] if not central["stable"] else 1.0)}
 
 
 def chain_vacuum(crit: Dict[str, Any], chains: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
@@ -8642,7 +8819,7 @@ def final_ledger(score: Dict[str, Any], s10: Dict[str, Any], s10y: Dict[str, Any
 # the scale where the SM ends: computed with Part L's own running and matching.
 def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any], pdk: Dict[str, Any],
               nus: Dict[str, Any], bau: Dict[str, Any], s10: Dict[str, Any], scp: Dict[str, Any],
-              dm: Dict[str, Any], s10y: Dict[str, Any]) -> Dict[str, Any]:
+              dm: Dict[str, Any], s10y: Dict[str, Any], vdecay: Dict[str, Any] | None = None) -> Dict[str, Any]:
     mh, mh_s, _ = _comparison("m_h")
     surv = num("survival_sigma")
     rows: Dict[str, Dict[str, Dict[str, Any]]] = {}
@@ -8760,6 +8937,11 @@ def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any]
     rows["SM to M_P"]["D"] = entry("open", "no dark-matter candidate; Omega_c is an input (Part A)")
     rows["minimal SUSY SU(5)"]["D"] = entry("trade", "the lightest superpartner, not calculated here")
     rows["SM to M_P"]["V"] = entry("open", f"metastable: lambda turns negative at {vac['mu0']:.1e} GeV (Part L)")
+    if vdecay and not vdecay["central"]["stable"]:
+        # the condition the universe imposes is survival: a heavier top (Part L2's instability side) would fail it
+        g_ = vdecay["central"]["gravity"]
+        rows["SM to M_P"]["V"] = entry("pass" if g_["log10_p"] < 0 else "fail",
+                                       f"metastable, lifetime 10^{g_['log10_tau_yr']:.0f} yr (Part L2)")
     rows["minimal SUSY SU(5)"]["V"] = entry("pass", "lambda is fixed positive by supersymmetry above M_S")
     # --- every SO(10) chain at two loops (Part T5)
     m3 = nus["orderings"]["NO"]["seesaw"]["m_heaviest_eV"] * 10 ** -9
@@ -9208,6 +9390,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
         alpha_unif.get("M_S_for_measured_alpha", {}).get("M_GUT_GeV"), planck["E_P_GeV"]))
     higgs = _stage("higgs_mssm", lambda: higgs_mass_mssm(flav, alpha_unif, yukawa))
     crit = _stage("criticality", lambda: sm_criticality(planck["E_P_GeV"]))
+    vdecay = _stage("vacuum_decay", lambda: vacuum_decay(crit, cosmo))
     joint = _stage("uv_joint_test", lambda: uv_joint_test(flav, alpha_unif, yukawa, crit))
     masses = _stage("mass_formulas", lambda: mass_formulas(flav))
     scp = _stage("strong_cp", lambda: strong_cp(flav, survey, scales, alpha_unif, planck))
@@ -9219,7 +9402,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
     dm = _stage("dark_matter", lambda: dark_matter(scp, s10, planck, bau))
     s10y = _stage("so10_yukawa", lambda: so10_yukawa_tests(flav, s10))
     mw = _stage("w_mass", lambda: {**w_mass_test(crit), "z_pole": sin2_eff_test(crit), "z_widths": z_pole_test(crit)})
-    score = _stage("scorecard", lambda: scorecard(joint, higgs, crit, pdk, nus, bau, s10, scp, dm, s10y))
+    score = _stage("scorecard", lambda: scorecard(joint, higgs, crit, pdk, nus, bau, s10, scp, dm, s10y, vdecay))
 
     def survivor_chains() -> List[str]:
         """The surviving SO(10) chains; if none survives, every chain with the fewest fails (Part U: ties are carried,
@@ -9382,6 +9565,27 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
                    f"rel diff {rel:.1e}"))
     rel = abs(qg["numbers"]["S_dS_times_rho_ratio"] / (3 / 8) - 1)
     checks.append(("Identity: S_dS x (rho_Lambda / rho_Planck) = 3/8 exactly", rel < tol, f"rel diff {rel:.1e}"))
+    rs = qg["resistance"]
+    rel = max(abs(rs["alpha_from_impedances"] / xf["alpha_em"] - 1),
+              abs(rs["alpha_G"]["proton"] / rs["alpha_G_proton_direct"] - 1),
+              abs(rs["m_alpha_G_one_kg"] / qg["planck"]["m_P_kg"] - 1),
+              abs(rs["m_Stoney_direct_kg"] / rs["m_Stoney_kg"] - 1),
+              abs(rs["alpha_G"]["Stoney mass"] / xf["alpha_em"] - 1))
+    bc = vdecay["bounce_check"]
+    rel = abs(bc["action_quadrature"] / bc["action_formula"] - 1)
+    checks.append(("Part L2: the Fubini bounce solves h'' + 3h'/r = lambda h^3 and its action by quadrature is"
+                   " 8 pi^2/(3|lambda|)", rel < tol and bc["eom_rel_dev"] < math.sqrt(num("check_fd_tol")),
+                   f"action rel dev {rel:.1e}, field equation {bc['eom_rel_dev']:.1e}"))
+    ig = qg["induced_gravity"]
+    rd = relativistic_dof()
+    ok = (Fr(ig["dof_bosons"]) == rd["bosons"] and Fr(ig["dof_fermions"]) == rd["fermions"]
+          and ig["a0_weight_sum"] == Fr(ig["dof_bosons"] - ig["dof_fermions"], 2)
+          and abs(ig["G_back_rel"] - 1) < tol)
+    checks.append(("H9 induced gravity: heat-kernel a_0 weights count the same bosons and fermions as g* (Part S);"
+                   " N_eff Lambda^2/(12 pi) at the solved Lambda gives back 1/G", ok,
+                   f"dof {ig['dof_bosons']}, {ig['dof_fermions']}; G rel {abs(ig['G_back_rel'] - 1):.1e}"))
+    checks.append(("H8 resistance identities: alpha = Z_0/(2 R_K); alpha_G = Z_G m^2/(2h) = G m^2/(hbar c), 1 at m_P,"
+                   " alpha at the Stoney mass", rel < tol, f"max rel diff {rel:.1e}"))
     en = qg["entanglement"]
     rel = abs(en["entropy_bits"] - en["entropy_formula_bits"])
     checks.append(("Entanglement entropy: reduced density matrix = concurrence formula", rel < tol,
@@ -9654,7 +9858,7 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
                    f"{len(lin['order'])} stages, {sum(len(u) for u in lin['uses'].values())} edges"))
     return {"scales": scales, "cosmology": cosmo, "flavour": flav, "survey": survey, "yukawa_331": yuk, "one_running": mrun,
             "symmetry": symm, "closure": closure, "quantum_gravity": qg, "alpha_unification": alpha_unif,
-            "alpha_numerology": alpha_num, "yukawa": yukawa, "higgs": higgs, "criticality": crit,
+            "alpha_numerology": alpha_num, "yukawa": yukawa, "higgs": higgs, "criticality": crit, "vacuum_decay": vdecay,
             "joint": joint, "mass_formulas": masses, "strong_cp": scp, "neutrinos": nus, "proton_decay": pdk,
             "anomalies": anom, "baryon_asymmetry": bau, "so10": s10, "scorecard": score,
             "dark_matter": dm, "w_mass": mw, "closed_cosmology": closed, "so10_yukawa": s10y, "ledger": ledger,
@@ -10091,6 +10295,52 @@ def report(res: Dict[str, Any]) -> str:
     ]
     for name, val, status in rows:
         w(f"      {name:<38} {val:12.4e}   log10 {math.log10(val):8.2f}   {status}")
+    rs = qg["resistance"]
+    w("  H8. Resistance: an interaction's strength = the vacuum's impedance / twice the quantum of resistance")
+    w(f"      quantum of resistance (quantum Hall step) R_K = h/e^2 = {rs['R_K_ohm']:.6f} ohm")
+    w(f"      impedance of free space Z_0 = mu_0 c = {rs['Z0_ohm']:.6f} ohm")
+    w(f"      Z_0 / (2 R_K) = {rs['alpha_from_impedances']:.10e} = alpha  (identity: since the 2019 SI, mu_0 is"
+      " fixed by alpha)")
+    w(f"      gravity built the same way (charge e -> mass m): Z_G = 4 pi G/c = {rs['Z_G_m2_per_kg_s']:.4e} m^2/(kg s),")
+    w("      alpha_G(m) = Z_G m^2/(2 h) = G m^2/(hbar c) = (m/m_P)^2. Gravity's charge is the mass, so its strength")
+    w("      is not one number:")
+    for name, val in rs["alpha_G"].items():
+        w(f"        {name:<14} alpha_G = {val:.4e}")
+    w(f"      alpha_G = 1 at m = {rs['m_alpha_G_one_kg']:.4e} kg (the Planck mass): there spacetime's resistance")
+    w("        matches the quantum's, and gravity's quantum effects are no longer small")
+    w(f"      alpha_G = alpha at the Stoney mass sqrt(alpha) m_P = {rs['m_Stoney_kg']:.4e} kg: two such masses with")
+    w("        charge e attract by gravity exactly as hard as they repel electrically")
+    w(f"      spacetime's stiffness: Planck force c^4/G = {rs['planck_force_N']:.4e} N; in Einstein's equations")
+    w(f"        G_mu_nu = (8 pi G/c^4) T_mu_nu the stiffness is c^4/(8 pi G) = {rs['einstein_stiffness_N']:.4e} N")
+    w(f"      a black hole's horizon (membrane paradigm, Znajek 1977, Damour 1978): surface resistance"
+      f" {rs['horizon_resistance_ohm']:.2f} ohm")
+    w(f"        = Z_0 exactly, {rs['horizon_over_R_K']:.6f} R_K (= 2 alpha)")
+    w("      Status: identities among measured constants. They locate where gravity's resistance is")
+    w("        comparable to the quantum's (the Planck mass); they do not derive G, alpha or any mass.")
+    ig = qg["induced_gravity"]
+    w("  H9. Bottom up: spacetime's stiffness induced by the quantum fields (Sakharov 1967)")
+    w("      One loop of every field on a curved background, cut off at proper time 1/Lambda^2, produces")
+    w("      Einstein's term: 1/G = N_eff Lambda^2/(12 pi), N_eff = N_scalar (1 - 6 xi) + N_Weyl - 4 N_vector.")
+    w(f"      heat-kernel coefficients (tr a_1 / R): real scalar {ig['c_scalar_minimal']}, Dirac squared"
+      f" {ig['c_dirac_squared']}, vector with ghosts {ig['c_vector_with_ghosts']}")
+    w(f"      Standard Model content: {ig['N_scalar']} real scalars, {ig['N_weyl']} Weyl fermions,"
+      f" {ig['N_vector']} vectors: scalars and fermions stiffen spacetime, vectors soften it")
+    for cs in ig["cases"]:
+        if cs["positive"]:
+            w(f"        {cs['label']:<42} N_eff = {str(cs['N_eff']):>3}: Lambda = {cs['Lambda_over_M_P']:.3f} M_P"
+              f" = {cs['Lambda_GeV']:.3e} GeV")
+        else:
+            w(f"        {cs['label']:<42} N_eff = {str(cs['N_eff']):>3}: negative, the induced G has the wrong"
+              " sign (no solution)")
+    w("      So the measured G is reproduced only if the fields' description holds up to a few Planck masses:")
+    w("        G is traded for Lambda, not derived. The coefficient depends on the regulator (dimensional")
+    w("        regularization gives zero); a finite, regulator-free version needs heavy fields with")
+    w("        constrained masses (Frolov, Fursaev, Zelnikov 1996), and G then follows from those masses.")
+    w(f"      The same loops give a vacuum energy (a_0): bosons {ig['dof_bosons']} and fermions {ig['dof_fermions']}"
+      f" degrees of freedom, {ig['rho_induced_GeV4']:.2e} GeV^4")
+    w(f"        at the SM's Lambda, against the measured {ig['rho_Lambda_GeV4']:.2e} GeV^4: too large by"
+      f" 10^{ig['log10_rho_ratio']:.0f}. Inducing spacetime's stiffness")
+    w("        and its vacuum energy are one calculation: the bottom-up route meets the cosmological-constant problem.")
     w("  RESULT: every number above is calculated from G, hbar, c, k_B and measured masses. Two of")
     w("    the apparent large-number coincidences are exact identities (alpha_G = (m_p/M_P)^2 and")
     w("    S_dS rho_Lambda/rho_P = 3/8). One has a known mechanism (the proton/Planck hierarchy from")
@@ -10278,8 +10528,7 @@ def report(res: Dict[str, Any]) -> str:
           f" beta_lambda(M_P) = {pr['beta_MP']:+.1e}")
         if math.isfinite(pr["mu_zero"]):
             w(f"      lambda turns negative at mu = {pr['mu_zero']:.2e} GeV: the electroweak vacuum is not the")
-            w("      lowest state. Whether it is long-lived (metastable) needs the tunnelling rate, not")
-            w("      calculated here.")
+            w("      lowest state. Whether it is long-lived (metastable) needs the tunnelling rate: Part L2.")
         w(f"  RESULT: one condition at the Planck scale gives the Higgs mass to"
           f" {100 * abs(c_['m_h'] / mh - 1):.0f} percent with nothing adjusted:")
         w(f"    {c_['m_h']:.1f} GeV against {mh:.2f}. Against two-loop running with one-loop matching (same QCD),")
@@ -10288,6 +10537,41 @@ def report(res: Dict[str, Any]) -> str:
         w("    negative at M_P and the SM vacuum is not stable. The top mass dominates the input error; the")
         w("    second condition (beta_lambda = 0) lands near the measured top mass.")
         w("")
+    vd = res["vacuum_decay"]
+    w("PART L2. HOW HARD THE HIGGS RESISTS TUNNELLING: THE DECAY RATE OF OUR VACUUM")
+    w("-" * 78)
+    w("  Where lambda < 0 our vacuum can decay by nucleating a bubble of the lower state. The bounce of")
+    w("  V = lambda h^4/4 (Fubini 1976) has every size R and action S = 8 pi^2/(3|lambda|); the running")
+    w("  coupling lambda(1/R) picks the size. Gravity resists the bubble: Delta S = 256 pi^3/(45 (R M_red)^2")
+    w("  lambda^2) for a minimally coupled Higgs (Isidori, Rychkov, Strumia, Tetradis 2008). Probability of a")
+    w("  bubble in our past light cone p = max_R (t0/R)^4 exp(-S); lifetime tau from max_R (tau/R)^4 exp(-S) = 1.")
+    w("  Measured m_h, Part L's three-loop running and SMDR-anchored matching; no one-loop prefactor.")
+    c2 = vd["central"]
+    if c2["stable"]:
+        w("  lambda stays positive up to M_P: the vacuum is stable and there is no bounce.")
+    else:
+        w(f"  lambda < 0 from mu_0 = {c2['mu0']:.2e} GeV to M_P.")
+        w("                        1/R = mu (GeV)    lambda    action S   log10 p     log10 tau (yr)")
+        for key, lab in (("flat", "without gravity"), ("gravity", "with gravity")):
+            b = c2[key]
+            w(f"      {lab:<17} {b['mu']:10.2e}        {b['lambda']:+.5f}  {b['S']:9.1f}  {b['log10_p']:9.0f}"
+              f"   {b['log10_tau_yr']:9.0f}")
+        w("  Input errors (log10 tau with gravity, at -1 / +1 sigma):")
+        for name, pair in vd["varied"].items():
+            vals = ["stable" if v_["stable"] else f"{v_['gravity']['log10_tau_yr']:.0f}" for v_ in pair]
+            w(f"      {name:<11} {vals[0]:>8} / {vals[1]}")
+        g_ = c2["gravity"]
+        f_ = c2["flat"]
+        w(f"  Gravity raises the smallest action from {f_['S']:.0f} to {g_['S']:.0f} and moves the most likely bubble")
+        w(f"    from mu = {f_['mu']:.1e} to {g_['mu']:.1e} GeV: it suppresses bubbles near the Planck size, where")
+        w("    lambda is most negative.")
+        w(f"  RESULT: the Higgs resists tunnelling with an action of about {g_['S']:.0f}. The chance that our vacuum has")
+        w(f"    decayed anywhere in our past light cone is 10^{g_['log10_p']:.0f}; its lifetime is 10^{g_['log10_tau_yr']:.0f}"
+          " years. The")
+        w("    vacuum is metastable: not the lowest state, but its resistance to tunnelling is overwhelming. The")
+        w("    full next-to-leading-order calculation (Andreassen, Frost, Schwartz 2018) finds 10^161 years, with a")
+        w("    range of hundreds of orders of magnitude from the top mass alone.")
+    w("")
     jt = res["joint"]
     w("PART M. WHICH HIGH-ENERGY HYPOTHESIS SURVIVES EVERY CONDITION AT ONCE?")
     w("-" * 78)

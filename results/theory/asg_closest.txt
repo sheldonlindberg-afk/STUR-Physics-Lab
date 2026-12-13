@@ -1,0 +1,37 @@
+==============================================================================
+THE CLOSEST CASE WITH A THEORY ERROR ON THE TOP: SM + 3 nu_R + PS+15's inert doublet (N_S 8, N_D 24, N_V 12)
+==============================================================================
+Measured M_t = 172.57 +/- 0.29, m_h = 125.20 +/- 0.11 GeV; alpha_s = 0.1180 +/- 0.0009.
+
+  scheme  (G*, Lambda*)       G f_y      variant        M_t       m_h
+  1L      (2.9886, -4.2081)  -0.002874  central         170.26   125.30
+  1L      (2.9886, -4.2081)  -0.002874  alpha_s +1s     170.81   125.68
+  1L      (2.9886, -4.2081)  -0.002874  alpha_s -1s     169.72   124.92
+  1L      (2.9886, -4.2081)  -0.002874  reduced M_P     168.72   122.30
+  1L      (2.9886, -4.2081)  -0.002874  2-loop          170.13   125.25
+  full    (2.9010, -4.0572)  -0.002493  central         164.78   113.41
+  full    (2.9010, -4.0572)  -0.002493  alpha_s +1s     165.32   113.81
+  full    (2.9010, -4.0572)  -0.002493  alpha_s -1s     164.24   113.02
+  full    (2.9010, -4.0572)  -0.002493  reduced M_P     163.12   110.23
+  full    (2.9010, -4.0572)  -0.002493  2-loop          164.64   113.36
+
+  Theory error vectors (dM_t, dm_h) in GeV:
+    s1 scheme (half 1L - full)         ( +2.741,  +5.943)
+    s2 alpha_s (larger shift)          ( -0.544,  -0.391)
+    s3 transition at the reduced M_P   ( -1.605,  -3.097)
+    s4 2-loop vs 3-loop                ( -0.137,  -0.054)
+  PREDICTION: M_t = 167.52 +/- 3.24, m_h = 119.36 +/- 6.71 GeV (correlation +0.988; errors include the measured ones)
+
+H-C1 (the verdict): chi^2 = 21.09 for 2 degrees of freedom, p = 2.6e-05 -> EXCLUDED
+H-C2 (reported, looser): pull on M_t = +1.56, on m_h = +0.87
+  (H-C3 recomputed after the first run in the metric without the scheme error; identical, as it must be: C = N + s1 s1^T)
+H-C3 (reported): the data sit at scheme coordinate t = -0.06 (+1 = 1L, -1 = full); the miss off the scheme line is chi^2 = 21.09 on the other errors, at M_t, m_h = (167.36, 119.02) on the line
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] the central points reproduce asg_fermions' H-F3 (170.26/125.30, 164.78/113.41) (170.26/125.30, 164.78/113.41)
+  [PASS] the covariance is positive definite (det = 11.4)
+==============================================================================
+  2/2 checks pass
+==============================================================================
+Elapsed: 309.9 s

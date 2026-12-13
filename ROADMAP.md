@@ -561,7 +561,199 @@ Still open, in order:
       already carries confine the triplet to 0.47 <= M_HC / M_GUT <= 2.42 (the ends interpolated in ln k, estimates),
       and H_T's k = 1 lies inside it.
 
-## Later
+## Round 8: the vacuum's resistance, measured (December 2026)
+
+- [x] Part H8 (production_v2_2.py): each coupling as the vacuum's impedance over the quantum of resistance, the
+      Energy Resistance Principle of STUR v7 rebuilt from INPUTS: alpha = Z_0/(2 R_K) (an identity since the 2019 SI),
+      alpha_G(m) = Z_G m^2/(2h) = (m/M_P)^2, equal to 1 at the Planck mass; the horizon's surface resistance is Z_0.
+- [x] Part H9: Sakharov's induced gravity. The SM's one-loop count is N_eff = 4 + 45 - 48 = 1, so the measured G needs
+      a cutoff of 6.1 M_P: G is traded for the cutoff, not derived, and the same loops give a vacuum energy 1e125 too
+      large.
+- [x] Part L2: the tunnelling rate of the electroweak vacuum (Fubini bounce at lambda(1/R), gravity's correction).
+      Action 2738, lifetime 1e250 years (1e200 to 1e324 over M_t +- 1 sigma), probability of a bubble in our past light
+      cone 1e-958. The Higgs resists tunnelling overwhelmingly, but the vacuum is metastable, not absolutely stable as
+      STUR v7 stated.
+- [x] The edge principle (theory/edge_principle.py, registered at 79fd684 before computing;
+      results/theory/edge_principle.txt). Stability edge M_t = 171.02 GeV, instability edge 178.31 GeV; the measured
+      top sits 21% into the metastable band. E (on the stability edge) is excluded at 3.03 sigma, D (the dominant,
+      longest-lived vacuum, M_t below the edge) at the same 3.03 sigma, I (on the instability edge) at 10.9 sigma.
+      Landing this close to the stability edge with no principle: 0.017 (uniform M_t) or 0.003 (log-uniform). So
+      nature sits near the edge but measurably past it: neither "exactly on the edge" nor "deep inside" holds, and the
+      closeness is a coincidence at the 1-in-60 to 1-in-300 level. Open: a soft-edge principle that predicts the
+      offset would be a new hypothesis, to be registered before it is computed.
+- [x] The soft edge (theory/soft_edge.py, registered at 4f3515d; results/theory/soft_edge.txt): lambda_SM = 0 at
+      PS+15's first threshold M_I = 5.66e10 GeV (from unification alone) predicts M_t = 172.59 +- 0.49 GeV against the
+      measured 172.57 (-0.05 sigma), i.e. an offset of +1.57 GeV past the Planck-scale edge against the measured
+      +1.55. Over M_I's threshold band the prediction spans 171.90-173.86 GeV (a top with no principle lands there with
+      probability 0.011). Survives. The point agreement is far inside its error, so the fair measure is the band;
+      with PS+15's dark-matter doublet the prediction becomes a floor. Same content as the resistance sim's R1 for
+      PS+15, now in the top-mass direction and with the thresholds.
+- [x] A second edge test: the split-SUSY gluino (theory/edge_gluino.py, registered at ff7b989;
+      results/theory/edge_gluino.txt). G1: with tan beta free, unification alone gives M_g = 2.46, 2.01, 1.58, 1.22 TeV
+      at tan beta = 1, 1.5, 2, 3 (no solution above 1.1 TeV from tan beta = 5): a spread of 1.24 TeV, twice the edge
+      row's error, so the 2.46 TeV gluino is the edge's prediction and not unification's. G2: the edge's own
+      observable is the lifetime: M_S = 4.5e7 GeV gives c tau = 19-168 m (N = 1/3-3 in Gambino-Giudice-Slavich eq. 63),
+      a detector-stable R-hadron, as registered; without the edge the gluino decays displaced (tan beta = 1.5) or
+      promptly (2, 3). G3: 2.46 +- 0.64 TeV sits +0.41 sigma above the 2.2 TeV R-hadron limit (probability 0.34 of
+      lying below it): allowed. G4: M_t moves it by +-0.07 TeV, 11% of its error: independent of the top mass. 5/5
+      checks. Not registered, noted: the no-edge rows are prompt or displaced gluinos at 1.2-2.0 TeV, a range the LHC's
+      prompt searches already press on, so the data lean toward tan beta near 1. Conditional throughout on the
+      spectrum (wino at the Higgsino mass, colour-triplet Higgs at M_GUT), which can lift the gluino to 190 TeV.
+- [x] The double edge (theory/double_edge.py, registered at 69a8d13; results/theory/double_edge.txt): lambda = 0 AND
+      beta_lambda = 0 at PS+15's M_I, so neither the Higgs nor the top mass is an input. Excluded by its registered
+      rule: on the lambda(M_I) = 0 curve beta_lambda keeps one sign for M_t = 150-200 GeV, which contains the measured
+      top. Located after the run (not registered, and after fixing a solver bug the widened search exposed): the double
+      edge sits at m_h = 84.8 GeV, M_t = 150.0 GeV (73-94 and 143-155 over M_I's thresholds); at M_P the same code gives
+      131.7 and 174.2 (Part L: 174.3). So the edge fixes one number, not two: a principle that calculates the Higgs
+      sector needs something besides the edge.
+- [x] Gravity's resistance fixes the top (theory/gravity_top.py, registered at 88672e2; results/theory/gravity_top.txt).
+      Asymptotically safe gravity above M_P (one loop, f_g from the hypercharge fixed point, f_y from m_b, top and
+      bottom Yukawas at interacting fixed points as in Eichhorn-Held 1803.04027) plus the edge at M_P
+      (Shaposhnikov-Wetterich). Inputs: gauge couplings and m_b only. Predicts M_t = 182.3 GeV and m_h = 148.2 GeV:
+      excluded at 7.6 and 9.6 sigma. The fixed-point relation y_t^2 - y_b^2 = g'^2/3 is not reached at M_P (0.189
+      against 0.076): the strong coupling is still large there, and the tiny measured bottom Yukawa forces f_y to the
+      edge of the bottom's fixed point. Eichhorn-Held's 171 GeV used a different branch (bottom asymptotically free,
+      f_y a free parameter), which predicts nothing without computing f_y. A first-principles f_y from the gravity
+      side is what this route needs.
+- [x] What gravity needs (theory/gravity_needs.py, registered at 673ac2d; results/theory/gravity_needs.txt). The
+      published branch (bottom asymptotically free, f_y free) run backwards. Q1: the measured top needs f_y =
+      -0.000466 +- 0.000014, negative (gravity screening the Yukawas). Q2: at that f_y the bottom Yukawa's zero is
+      IR-attractive (c_b = +3.9e-4): the bottom would be massless. Q3: with lambda irrelevant (f_lambda > 0, the
+      Shaposhnikov-Wetterich case) lambda(M_P) stays near 0 (Part L's 128.3 GeV); the measured -0.0098 needs lambda
+      relevant, so gravity predicts no Higgs mass. Q3's registered formula had the wrong sign for its own rule and was
+      fixed after the first run (disclosed; Q1 and Q2 unaffected). One loop above M_P. With gravity_top.py: at one
+      loop, Standard Model + asymptotically safe gravity cannot give the measured top, bottom and Higgs together on
+      either branch; Q3's tension is Part L's (2.95 sigma with theory errors), Q1-Q2's is sharp.
+      Correction (found building asg_gravity.py): Q1-Q2 hold for hypercharge at its own gravity fixed point. In
+      Eichhorn-Held's setting every gauge coupling is asymptotically free, and there a negative push on the Yukawas
+      allows both top and bottom; the "neither branch" statement is limited to the hypercharge-fixed-point setup. The
+      computed fixed points below settle the question without that assumption.
+- [x] Asymptotically safe gravity, built (theory/asg_gravity.py; results/theory/asg_gravity.txt): Dona-Eichhorn-Percacci's
+      Einstein-Hilbert system with graviton, ghost and matter anomalous dimensions (type II cutoff, one loop and full),
+      reproducing their Tables I and III and critical exponents (9/9 checks), plus Eichhorn-Held's gravitational pushes
+      on gauge, Yukawa and quartic couplings. f_y changes sign at Lambda* = -3.279 (Eichhorn-Held: about -3.3).
+- [x] The top and Higgs from gravity's computed fixed point (theory/asg_prediction.py, registered at ec2d733;
+      results/theory/asg_prediction.txt). No gravitational strength is free. Type II (computed, Lambda* = -2.40, -2.35):
+      G f_y > 0, the top is driven massless. Type Ia (quoted, Lambda* = -3.59, -3.50): M_t = 132.1 and 119.5 GeV
+      (pulls 19 and 26 sigma), and the Higgs would sit below 40 GeV. 0 of 4 fixed points survive: in the
+      Einstein-Hilbert truncation with Standard Model matter, asymptotically safe gravity does not give the top. A first
+      run misread the Higgs bracket failure as a missing fixed point; fixed and disclosed (verdicts unchanged).
+- [x] The repo's particle contents in the gravity solver (theory/asg_content.py, registered at 0517419;
+      results/theory/asg_content.txt). Fixed point tracked from the SM's (type II, 1L and full) plus a multi-start
+      search. SM, SM + 3 nu_R, SM + inert doublet: fixed points exist but G f_y > 0 (quarks massless); the right-handed
+      neutrinos come closest (Lambda* = -3.20 vs the -3.28 needed). MSSM/split SUSY and SUSY SU(5): no fixed point in
+      1L, and in full only one near Lambda = 1/2 with G f_y >> 0. Minimal SU(5): quarks impossible. SO(10) PS+15 (514
+      real scalars): no fixed point in either scheme, the track is lost 4% of the way from the SM. No content in the
+      repo gives the top. A post-run diagnostic (disclosed) found that a few more Dirac fermions push Lambda* past the
+      sign change, which led to the registered test below.
+- [x] Gravity fixes the top with a few more fermions: then the Higgs? (theory/asg_fermions.py, registered at dc92517 with
+      the diagnostic disclosed; results/theory/asg_fermions.txt). H-F1: setting the fermion count by the measured top
+      (N_D* = 25.55, i.e. 51 Weyl, 3 beyond SM + 3 nu_R) predicts m_h = 130.35 +/- 1.06 GeV in both schemes: pull -4.8,
+      EXCLUDED. H-F3 (the repo's own content, SM + 3 nu_R + PS+15's inert doublet, not seen before): 1L gives
+      M_t = 170.26 and m_h = 125.30, full gives 164.78 and 113.41; both EXCLUDED by the registered rule (top pulls +8
+      and +27 on the measured error). The 1L point is the closest any content has come; the 5.5 GeV scheme spread on
+      the top shows the truncation error is far larger than the measured error, and a test with a registered top
+      theory error is the next step.
+- [x] The closest case with a theory error on the top (theory/asg_closest.py, registered at ea78c84;
+      results/theory/asg_closest.txt). SM + 3 nu_R + PS+15's doublet: M_t = 167.52 +/- 3.24, m_h = 119.36 +/- 6.71 GeV,
+      correlation +0.99 (every error, the scheme most of all, moves the top and the Higgs together, about 2 GeV of Higgs
+      per GeV of top). Separate pulls +1.6 and +0.9, but the registered correlated test gives chi^2 = 21.1 for 2 dof
+      (p = 3e-5): EXCLUDED. The measured point lies off the line the theory moves along. Across every content tried,
+      this gravity sets m_h near 130 GeV whenever it gives the measured top.
+- [x] Beyond Einstein-Hilbert: f(R) gravity with matter, built (theory/fR_gravity.py; results/theory/fR_gravity.txt):
+      Alkofer-Saueressig 1802.00498's flow to order R^N with N_S, N_D, N_V, Type I, II and the interpolating Type i,
+      reproducing their Table 3, the SM Type I fixed point to N = 9 and pure gravity to N = 8 (20/20 checks).
+- [x] Do the fixed points behind the top predictions survive R^2 ... R^8? (theory/asg_fR.py, registered at bc8bc71;
+      results/theory/asg_fR.txt). No. For the SM, SM + nu_R, SM + doublet, the closest case and the extra fermions
+      the Type II fixed point (the cutoff class every top prediction used) is not the gravity-type one (that is lost
+      on the way from Type I, at c = 0.38-0.42 for N = 2) and its matter-dominated replacement drifts with N (g_1 from
+      -2.4 at N = 1 to -6.9 at N = 8, changes 4.4% then 0.8%: fails the registered 1% rule). The Type I fixed point
+      converges for all of them (and minimal SU(5)), but there the cosmological constant leaves the propagators and no
+      gravitational push on the Yukawa coupling is published, so no top prediction can be made yet. MSSM, SUSY SU(5)
+      and SO(10) PS+15: no fixed point at all (our MSSM counts real scalars, 98; the paper's 49 passes Type I).
+      Caveat stated in the script: this Type II is the paper's scheme, not Dona-Eichhorn-Percacci's. What it needs
+      next: the gravity-Yukawa coupling computed in the Type I f(R) setting, which nobody has published.
+- [x] Gravity's push on the Yukawa coupling, as a diagram engine (theory/yukawa_gravity.py;
+      results/theory/yukawa_gravity.txt): the one-loop graviton diagrams (fermion and scalar self-energies, the Yukawa
+      triangle) evaluated numerically for any graviton propagator, reproducing Eichhorn-Held 1705.02342's f_y and its
+      threshold integrals at 28/28 points, including nonzero R^2 couplings and anomalous dimension (RG-adjusted cutoff).
+- [x] New calculation: gravity's push on the top Yukawa at the f(R) Type I fixed point, exponential split, physical
+      gauge (theory/asg_yukawa_fR.py, registered at 6265c46; results/theory/asg_yukawa_fR.txt). Not published before.
+      Here sqrt(g) = 1 and no vertex carries a graviton, so G f_y = eta_psi + eta_phi/2 + D_y. SM: G f_y = +0.928 at
+      N = 8 (+0.948, +0.943, +0.935 at N = 2, 4, 6; change 0.81%; same sign without the RG adjustment, +0.869, and with
+      the TT mode only, +0.237): ROBUST, and positive, so gravity drives the top massless. Same for SM + nu_R (+0.886),
+      SM + doublet (+1.199), the closest case (+1.140), the extra fermions (+0.849), minimal SU(5) (+8.47). The Higgs
+      quartic is pulled to 0 at the Planck scale (G f_lambda = +0.962). The traceless scalar mode dominates (eta_psi
+      +1.25 of the total). Caveat: leading order; NLO work in another setting (2510.09572) finds gravity anti-screens
+      Yukawa couplings, so the sign of f_y is truncation-dependent. Verdict: in the one beyond-EH setting that converges,
+      gravity at this order cannot give a massive top for any content in the repo.
+- [x] Gravity without a graviton: Sakharov's induced gravity made cutoff-free (theory/induced_gravity.py, registered
+      at b1b76cc; results/theory/induced_gravity.txt). Spacetime's stiffness 1/G is every field's resistance to
+      curvature, 1/G = (1/12 pi) sum w [kappa^2 - m^2 ln(kappa^2/m^2)]. IG1: the kappa^2 term cancels for any
+      regulator, at the only one-loop-stable Higgs coupling (conformal, xi = 1/6), iff N_Weyl = 4 N_vector. Of the
+      repo's nine contents exactly two pass: SM + 3 nu_R and the closest case (48 = 4 x 12; noted before by Boyle-Turok
+      2110.06258 for the Weyl anomaly). IG2: for them the leftover stiffness is -S ln kappa^2 with S = sum w m^2, and
+      with the measured masses S > 0 (top +178,700 GeV^2 against W and Z -85,000 or -64,000 by gauge): gravity comes
+      out REPULSIVE. It would attract only for m_t < 119 GeV (Feynman gauge) or 103 GeV (unitary); heavy Majorana nu_R
+      make it worse. [IG2 WITHDRAWN by induced_gravity_beyond: S is the Higgs field's renormalization.] IG3 (the
+      cutoff version, H9): at minimal coupling every content but minimal SU(5) (antigravity) needs kappa between
+      0.31 M_P (PS+15) and 6.1 M_P (SM). What it would need: about 2.8e39 GeV^2 of vector mass-squared, e.g. 33 heavy
+      vectors at 0.38 M_P with the N_W = 4 N_V balance kept. Not included: two-loop xi running, the vacuum-energy sum
+      rules.
+- [x] Induced gravity's caveats (theory/induced_gravity_beyond.py, registered at 3f41e15;
+      results/theory/induced_gravity_beyond.txt). CORRECTION to induced_gravity.py: IG2's S (top against W, Z) equals
+      the Higgs field's anomalous dimension term by term (B1, both scales), so at xi = 1/6 it is absorbed into the
+      measured v: IG2's "repulsive" verdict and its m_t < 119 / 103 GeV bound are WITHDRAWN. What survives: with only
+      SM-like fields the cutoff-free stiffness is -v^2/6, 1.7e-33 of the measured one (B2: a heavy sector is needed
+      whatever the top weighs). xi beyond one loop (B3): a drift of -0.016 (kappa = 10 M_P) would supply G through
+      the returning kappa^2 term, i.e. the cutoff version, by the registered rule "a modest drift could supply it".
+      Vacuum energy (B4): the kappa^4 term cancels only for the MSSM and SUSY SU(5) (boson = fermion dof), which fail
+      IG1; SM + 3 nu_R needs 68 extra conformal scalars. A bug in B4's summary line (a fixed string) was fixed after
+      the first run and is marked in the output.
+- [x] Every theory, one scoring (theory/theory_sweep.py, registered at 43a6c5d; results/theory/theory_sweep.txt).
+      Fourteen scored theories with a definite top or Higgs condition, one 3-loop engine, errors from alpha_s, the
+      Planck scale and loop order, verdict at 3 sigma. SURVIVORS: none. Closest: lambda(M_P) = 0 (m_h 128.34, pull
+      -3.18), stability (-3.25), SUSY at M_P (-3.27); then HKO (166.8, 116.3; p 9.3e-4), MPP (174.2, 131.7;
+      p 4.2e-4), AS-EH, Veltman (-4.4 sigma); KSZ, BHL (231.2, 241.2), CCM, CCMnu, Veltman at the EW scale and CW miss
+      by tens of sigma or more. Solver fixes (1)-(5) after successive runs and one self-check change (6: BHL's
+      residual relative to its size, a double-precision floor next to lambda's pole) are disclosed in the docstring
+      and commit messages; no condition, error or verdict rule changed.
+- [x] PS+15 and the resistance principle, same scoring (theory/ps15_scored.py, registered at b1fb829;
+      results/theory/ps15_scored.txt). The sweep's engine and 3-sigma rules applied to the repository's candidate.
+      R at M_I = 5.66e10 GeV: m_h = 125.15 +/- 1.35 GeV (alpha_s, the other gauge inputs, M_t, M_I x2, loop order of
+      the running and of the threshold's own solve), pull +0.03, SURVIVES; stability to M_I the same number; PS+15
+      with its doublet gives a band [112.9, 125.0] GeV over 75 of the 473 allowed coupling points (398 fall far lower),
+      SURVIVES, but only 32 of 473 (6.8%) land within 3 sigma. MPP at M_I fails (M_t 150.0, m_h 84.8; p 2e-77): the
+      threshold alone does not do it. Look-elsewhere: f = 0.0053, best of 7 = 0.036, NOT SIGNIFICANT. Gravity:
+      PS+15's 33 heavy vectors supply 5.2e-5 of induced gravity's need (CANNOT). Direct detection on the doublet is
+      not applied (not in the repo's scan). 5/5 checks pass; nothing changed after the run.
+- [x] PS+15's doublet under direct detection, with R (theory/ps15_direct_detection.py, registered at 9cf7444;
+      results/theory/ps15_direct_detection.txt). R along LZ 2024's strip (|lambda_L| <= 0.01; lambda_2 x 5, lambda_3 x
+      81) with stability, perturbativity to M_I, the freeze-out mass and T15i's charged-partner conditions: 369 of
+      1215 points pass every condition, none fails LZ (D1). R's band [112.78, 125.04] GeV, pull +0.12, SURVIVES (D2).
+      96 of 369 (26%; ps15_scored's 6.8% counted the coarse R2 grid, a different measure) lie within 3 sigma; within 1 sigma M = 573-618 GeV,
+      lambda_2 <= 0.25, lambda_3 -0.025 to +0.125, charged splitting 0.23-3.90 GeV (D3, the prediction). Scattering
+      is loop-level (<= 1e-47 cm^2, 1.7-5.1x below LZ). Self-check (b) was loosened from exact equality to 1e-12 after
+      the first run (rounding only; numbers unchanged).
+- [x] The final sim and the result-first site (final/stur_final.py, built by tools/build_final.py from
+      tools/final_layer.py; results/final/stur_final.txt; tests/test_final.py). One file runs the unified sim's every
+      stage, then R's thresholds, Higgs masses, doublet and scan, the error budget (F1), the LZ strip (F2) and the
+      gravity ratio (F3), and opens its report with THE RESULT: m_h = 125.15 +/- 1.39 GeV at PS+15's M_I (+0.03
+      sigma); 369 of 1215 strip points pass, none fails LZ; within 1 sigma the dark matter weighs 573-635 GeV with a
+      0.2-4.4 GeV charged partner, its loop-level scattering 1.7-1.9x below LZ 2024 there. The F2 numbers differ
+      slightly from ps15_direct_detection's because F1's sigma (1.39) includes the threshold's own uncertainty. The
+      unified sim's model-graph check is redone after the added stages run. index.html now carries only this result;
+      every other sim and result moved to map.html.
+- [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
+      C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
+      massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.
+      C3: on T^2/Z_3 (the geometry with three fixed points) the 120-degree rotation of the extra plane fixes the 4D
+      handedness, one mode per field. C4: with M flux quanta the Z_3 sectors hold (1,1), (1,2,1), (3,2,1), (3,2,3),
+      (3,4,3), (5,4,3) zero modes for M = 2-12 (even); exactly three generations first at M = 6. Two registered C1
+      checks assumed no exactly massless mode and were corrected after the first run (the profile's zero average gives
+      one massless pair); one C2 check failed on a basis truncation and was fixed. Possible, not forced: the flux and
+      the sector are choices.
+
 - GUT and superpartner thresholds beyond tree level: the heavy vectors' MS-bar constants are in (T5c, T17); the
   two-loop GUT thresholds are kind B below; the one-loop gaugino matching is in the wino item above.
 

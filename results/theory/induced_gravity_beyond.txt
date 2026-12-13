@@ -1,0 +1,40 @@
+==============================================================================================================
+INDUCED GRAVITY BEYOND THE FIRST PASS: THE LOG TERM, xi BEYOND ONE LOOP, THE VACUUM-ENERGY SUM RULES
+==============================================================================================================
+B1  S/v^2 from the heat-kernel weights (unitary gauge) against 16 pi^2 gamma_H (Landau gauge)
+  mu = M_t  S/v^2 = +1.5659816905   16 pi^2 gamma_H = +1.5659816905
+  mu = M_P  S/v^2 = -0.3123777455   16 pi^2 gamma_H = -0.3123777455
+B1: equal: S is the Higgs field's wave-function renormalization, absorbed into the measured v at xi = 1/6; IG2 (its sign verdict and m_t,max) is WITHDRAWN
+
+B2  the physical cutoff-free stiffness of SM-like content (N_eff = 0 at xi = 1/6, logs absorbed)
+  conformal condensate: Delta M^2 = -v^2/6 = -10104 GeV^2 (repulsive) = 1.7e-33 of M_P,red^2
+  finite one-loop pieces: order v^2 3 y_t^2 / 16 pi^2 = 996 GeV^2 = 1.7e-34 of M_P,red^2
+B2: SM-like content cannot induce gravity cutoff-free, whatever the top's mass: a heavy sector is needed
+
+B3  xi beyond one loop: the drift d = xi - 1/6 that would supply the measured G through the returning kappa^2 term
+  SM + 3 nu_R          N_S = 4: d = -1.571 at kappa = M_P, -0.0157 at kappa = 10 M_P
+  the closest case     N_S = 8: d = -0.785 at kappa = M_P, -0.0079 at kappa = 10 M_P
+B3: a modest drift of xi could supply it
+
+B4  vacuum energy: kappa^4 term sum n = N_S + 2 N_V - 2 N_W (finite only if 0)
+  SM                   sum n =   -62 fails
+  SM + 3 nu_R          sum n =   -68 fails -> needs 68 extra conformal real scalars (0 in N_eff at xi = 1/6: IG1 survives)
+  SM + inert doublet   sum n =   -58 fails
+  the closest case     sum n =   -64 fails -> needs 64 extra conformal real scalars (0 in N_eff at xi = 1/6: IG1 survives)
+  the extra fermions   sum n =   -74 fails
+  MSSM                 sum n =    +0 passes
+  SUSY SU(5)           sum n =    +0 passes
+  minimal SU(5)        sum n =    -8 fails
+  SO(10) PS+15         sum n =  +508 fails
+  SM + 3 nu_R, kappa^2 term of the vacuum energy: sum n m^2 = -278231 GeV^2 (top -12 m_t^2 = -357365): not 0; the extra scalars' masses would have to supply +278231 GeV^2
+B4: passing the vacuum-energy kappa^4 condition: MSSM, SUSY SU(5); passing both it and IG1: none  [summary line fixed after the first run: it was a fixed string and wrongly said none]
+
+SELF-CHECKS
+--------------------------------------------------------------------------------------------------------------
+  [PASS] sum n for the SM = 4 + 24 - 90 = -62 (-62)
+  [PASS] running y_t at m_t(m_t) = sqrt(2) m_t(m_t)/v (0.93506 vs 0.93502)
+  [PASS] N_eff = 1 needs kappa = 6.14 M_P (IG3) (6.140)
+==============================================================================================================
+  3/3 checks pass
+==============================================================================================================
+Elapsed: 121.9 s

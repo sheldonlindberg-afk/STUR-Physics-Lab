@@ -103,7 +103,7 @@ def test_published_diff_is_current(name):
 @pytest.mark.parametrize("name", NAMES)
 def test_website_has_the_copy_button(name):
     """The numbers on the sim's card are checked against its expected output by tests/test_docs.py (tools/sim_values.py)."""
-    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    html = "".join(open(os.path.join(ROOT, p_), encoding="utf-8").read() for p_ in ("index.html", "map.html"))
     assert f'data-src="sims/{name}.py"' in html, "the sim has no Copy button on the website"
 
 

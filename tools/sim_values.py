@@ -20,7 +20,30 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "split": "results/split/split_susy_resistance.txt",
          "gauginos": "results/theory/split_gaugino_unification.txt",
          "triplet": "results/theory/split_triplet_hypothesis.txt",
-         "lambda3": "results/theory/ps15_lambda3.txt"}
+         "lambda3": "results/theory/ps15_lambda3.txt",
+         "main": "results/production_v2_2.txt",
+         "edge": "results/theory/edge_principle.txt",
+         "soft": "results/theory/soft_edge.txt",
+         "egluino": "results/theory/edge_gluino.txt",
+         "chiral": "results/theory/helix_chirality.txt",
+         "dedge": "results/theory/double_edge.txt",
+         "gtop": "results/theory/gravity_top.txt",
+         "gneeds": "results/theory/gravity_needs.txt",
+         "asgp": "results/theory/asg_prediction.txt",
+         "asgg": "results/theory/asg_gravity.txt",
+         "asgc": "results/theory/asg_content.txt",
+         "asgf": "results/theory/asg_fermions.txt",
+         "asgx": "results/theory/asg_closest.txt",
+         "fRg": "results/theory/fR_gravity.txt",
+         "asgfr": "results/theory/asg_fR.txt",
+         "ygr": "results/theory/yukawa_gravity.txt",
+         "asgy": "results/theory/asg_yukawa_fR.txt",
+         "indg": "results/theory/induced_gravity.txt",
+         "igb": "results/theory/induced_gravity_beyond.txt",
+         "swp": "results/theory/theory_sweep.txt",
+         "p15": "results/theory/ps15_scored.txt",
+         "pdd": "results/theory/ps15_direct_detection.txt",
+         "fin": "results/final/stur_final.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -192,6 +215,182 @@ RULES = {
         "pole": rf"nearest reference\): {_N}, {_N}, ({_N})",
         "checks": r"(\d+/\d+) checks pass",
     },
+    "main": {
+        "alpha": r"Z_0 / \(2 R_K\) = ([0-9.e+-]+) = alpha",
+        "ag_p": r"proton alpha_G = ([0-9.e+-]+)",
+        "neff": r"SM, Higgs minimally coupled \(xi = 0\) N_eff = (\d+):",
+        "cut": r"SM, Higgs minimally coupled \(xi = 0\) N_eff = \d+: Lambda = ([0-9.]+) M_P",
+        "vac": r"too large by 10\^(\d+)\.",
+        "mu0": r"lambda < 0 from mu_0 = ([0-9.e+]+) GeV to M_P",
+        "S": r"with gravity [0-9.e+]+ -[0-9.]+ ([0-9.]+) ",
+        "logp": r"with gravity [0-9.e+]+ -[0-9.]+ [0-9.]+ (-\d+) ",
+        "tau": r"with gravity [0-9.e+]+ -[0-9.]+ [0-9.]+ -\d+ (\d+) ",
+        "tau_lo": r"M_t (\d+) / \d+ alpha_s_MZ",
+        "tau_hi": r"M_t \d+ / (\d+) alpha_s_MZ",
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "edge": {
+        "stab": r"stability edge \(min lambda = 0 below M_P\): M_t = ([0-9.]+) GeV",
+        "inst": r"instability edge \(a bubble in our past light cone\): M_t = ([0-9.]+) GeV",
+        "pct": r"(\d+)% of the way across the band",
+        "E": r"E stability edge: pull \+[0-9.]+ sigma \(inputs\), \+([0-9.]+) sigma \(with theory\)",
+        "I": r"I \(instability edge\) excluded at ([0-9.]+) sigma",
+        "pa": r"PRIOR_A, uniform in M_t: ([0-9.]+)",
+        "pb": r"PRIOR_B, uniform in ln M_t from 1 GeV: ([0-9.]+)",
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "soft": {
+        "mt": r"point prediction \(threshold-free M_I\): M_t\^S = ([0-9.]+) GeV",
+        "err": r"total ([0-9.]+) GeV\. Measured",
+        "pull": r"pull (-?[0-9.]+) sigma",
+        "lo": r"band over M_I's thresholds: M_t\^S = ([0-9.]+) to",
+        "hi": r"band over M_I's thresholds: M_t\^S = [0-9.]+ to ([0-9.]+) GeV",
+        "off": r"offset from the Planck-scale stability edge: predicted (\+[0-9.]+) GeV",
+        "p": r"threshold band with probability ([0-9.]+)",
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "egluino": {
+        "mg": r"1\.0 [0-9.e+]+ ([0-9.]+) [0-9.e+-]+ [0-9.e+-]+ detector-stable <- the edge",
+        "ms": r"1\.0 ([0-9.e+]+) [0-9.]+ [0-9.e+-]+ [0-9.e+-]+ detector-stable <- the edge",
+        "g15": r"1\.5 [0-9.e+]+ ([0-9.]+) ",
+        "g3": r"3\.0 [0-9.e+]+ ([0-9.]+) ",
+        "spread": r"spread ([0-9.]+) TeV against",
+        "ct_lo": r"c tau = ([0-9.e+]+) to [0-9.e+]+ m: detector-stable",
+        "ct_hi": r"c tau = [0-9.e+]+ to ([0-9.e+]+) m: detector-stable",
+        "err": r"edge row: M_g = [0-9.]+ \+- ([0-9.]+) TeV",
+        "pull": r"pull above the limit (\+[0-9.]+) sigma",
+        "pbelow": r"probability below the limit ([0-9.]+):",
+        "mt": r"moves M_g by \+-([0-9.]+) TeV",
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "chiral": {
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "asgg": {
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "asgp": {
+        "lam2": r"SM 1L-II [0-9.]+ (-[0-9.]+) ",
+        "lamIa": r"SM 1L-Ia [0-9.]+ (-[0-9.]+) ",
+        "mt1": r"SM 1L-Ia: M_t = ([0-9.]+) \+-",
+        "mt2": r"SM full-Ia: M_t = ([0-9.]+) \+-",
+        "n": r"\((\d+ of 4) fixed points survive\)",
+    },
+    "asgc": {
+        "nur": r"SM \+ 3 nu_R +4 +24 +12 +1L +\([0-9.]+, (-[0-9.]+);",
+    },
+    "fRg": {
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "ygr": {
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "asgy": {
+        "fy": r"H-Y1: SM, N = 8, scheme A: G f_y = ([+-][0-9.]+)",
+        "chg": r"change N = 6 -> 8: ([0-9.]+%)",
+        "fyc": r"the closest case: G f_y = ([+-][0-9.]+)",
+        "flam": r"G f_lambda = 2 eta_phi = ([+-][0-9.]+)",
+    },
+    "fin": {
+        "mh": r"Survives\. At PS\+15's threshold, M_I = [0-9.e+]+ GeV, R gives m_h = ([0-9.]+) \+/-",
+        "sig": r"R gives m_h = [0-9.]+ \+/- ([0-9.]+) GeV against",
+        "pull": r"against the measured [0-9.]+: ([+-][0-9.]+) sigma \(F1\)",
+        "mi": r"At PS\+15's threshold, M_I = ([0-9.e+]+) GeV",
+        "mp": r"The same condition at the Planck mass gives ([0-9.]+) GeV",
+        "npass": r"under direct detection: ([0-9]+) of [0-9]+ points",
+        "blo": r"R's Higgs band there is ([0-9.]+)-[0-9.]+ GeV",
+        "bhi": r"R's Higgs band there is [0-9.]+-([0-9.]+) GeV",
+        "bpull": r"GeV, ([+-][0-9.]+) sigma from the measured mass \(F2\)",
+        "n3": r"What it predicts: ([0-9]+) of [0-9]+ allowed points",
+        "npass2": r"What it predicts: [0-9]+ of ([0-9]+) allowed points",
+        "mlo": r"Within 1 sigma the dark-matter particle weighs ([0-9]+)-[0-9]+ GeV",
+        "mhi": r"Within 1 sigma the dark-matter particle weighs [0-9]+-([0-9]+) GeV",
+        "mlo2": r"Within 1 sigma the dark-matter particle weighs ([0-9]+)-[0-9]+ GeV",
+        "mhi2": r"Within 1 sigma the dark-matter particle weighs [0-9]+-([0-9]+) GeV",
+        "dlo": r"with a charged partner ([0-9.]+)-[0-9.]+ GeV heavier",
+        "dhi": r"with a charged partner [0-9.]+-([0-9.]+) GeV heavier",
+        "llo": r"at most [0-9.e+-]+ cm\^2, ([0-9.]+)-[0-9.]+x below LZ",
+        "lhi": r"at most [0-9.e+-]+ cm\^2, [0-9.]+-([0-9.]+)x below LZ",
+        "f1": r"a random threshold does as well with probability ([0-9.]+), the best of",
+        "fn": r"the best of [0-9]+ with ([0-9.]+) \(R3\)",
+        "grav": r"heavy vectors supply ([0-9.e+-]+) of what induced gravity needs",
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "pdd": {
+        "frac": r"within 3 sigma \([0-9.]+ GeV\): [0-9]+ of [0-9]+ \(([0-9.]+%);",
+        "mlo": r"within 1 sigma: M = ([0-9]+)-[0-9]+ GeV",
+        "mhi": r"within 1 sigma: M = [0-9]+-([0-9]+) GeV",
+        "pull": r"D2 .*? pull ([+-][0-9.]+) ->",
+    },
+    "p15": {
+        "mh": r"R AT M_I .*? m_h = ([0-9.]+) \+/- [0-9.]+ GeV: pull",
+        "sig": r"R AT M_I .*? m_h = [0-9.]+ \+/- ([0-9.]+) GeV: pull",
+        "pull": r"R AT M_I .*? GeV: pull ([+-][0-9.]+) ->",
+        "mppt": r"THE MULTIPLE-POINT PRINCIPLE AT M_I.*? M_t = ([0-9.]+) \+/-",
+        "mpph": r"THE MULTIPLE-POINT PRINCIPLE AT M_I.*? m_h = ([0-9.]+) \+/-",
+        "frac": r"of the measured m_h: [0-9]+ of [0-9]+ \(([0-9.]+%)\)",
+        "le": r"best of 7: ([0-9.]+) ->",
+        "grav": r"need [0-9.e+]+ GeV\^2: ratio ([0-9.e+-]+) ->",
+        "surv": r"SURVIVORS: ([^ ]+, [^ ]+, \S+)",
+    },
+    "swp": {
+        "sw": r"SW m_h = ([0-9.]+) \+/- [0-9.]+ GeV: pull",
+        "swpull": r"SW m_h = [0-9.]+ \+/- [0-9.]+ GeV: pull (-[0-9.]+)",
+        "mppt": r"\(M_t and m_h predicted\) .*? MPP ([0-9.]+) [0-9.]+ ",
+        "mpph": r"\(M_t and m_h predicted\) .*? MPP [0-9.]+ ([0-9.]+) ",
+        "mppp": r"MPP p = ([0-9.e+-]+) ",
+        "surv": r"SURVIVORS: (\w+)",
+    },
+    "igb": {
+        "ratio": r"Delta M\^2 = -v\^2/6 = -[0-9]+ GeV\^2 \(repulsive\) = ([0-9.e-]+) of M_P",
+        "d10": r"SM \+ 3 nu_R +N_S = 4: d = [+-][0-9.]+ at kappa = M_P, ([+-][0-9.]+) at kappa = 10 M_P",
+    },
+    "indg": {
+        "mtf": r"vector weight -4: +S = [+-][0-9.]+ GeV\^2 .*?m_t,max = ([0-9.]+) GeV",
+        "mtu": r"vector weight -3: +S = [+-][0-9.]+ GeV\^2 .*?m_t,max = ([0-9.]+) GeV",
+        "ps": r"SO\(10\) PS\+15 +xi = 0: kappa = ([0-9.]+) M_P",
+    },
+    "asgfr": {
+        "c2": r"the closest case \(N_S.*? R2 Type II gravity-type: lost on the way to Type II at N = 2: c = ([0-9.]+)",
+        "g1a": r"the closest case \(N_S.*? R3 Type II matter-dominated: g1 by order = (-[0-9.]+),",
+        "g1b": r"the closest case \(N_S.*? R3 Type II matter-dominated: g1 by order = [-0-9., ]*?(-[0-9.]+) \(EH",
+    },
+
+    "asgx": {
+        "mt": r"PREDICTION: M_t = ([0-9.]+) \+/-",
+        "mh": r"PREDICTION: M_t = [0-9.]+ \+/- [0-9.]+, m_h = ([0-9.]+)",
+        "chi2": r"chi\^2 = ([0-9.]+) for 2 degrees",
+    },
+    "asgf": {
+        "mh": r"PREDICTION: m_h = ([0-9.]+) \+/-",
+        "err": r"PREDICTION: m_h = [0-9.]+ \+/- ([0-9.]+)",
+        "pull": r"pull = ([+-][0-9.]+) -> H-F1",
+        "weyl": r": ([0-9.]+) \+/- [0-9.]+ Weyl fermions",
+        "f3mt": r"1L: \([0-9.]+, -[0-9.]+\), G f_y = -[0-9.]+: M_t = ([0-9.]+)",
+        "f3mh": r"1L: \([0-9.]+, -[0-9.]+\), G f_y = -[0-9.]+: M_t = [0-9.]+ \(pull [+-][0-9.]+\), m_h = ([0-9.]+)",
+        "f3mtf": r"full: \([0-9.]+, -[0-9.]+\), G f_y = -[0-9.]+: M_t = ([0-9.]+)",
+    },
+    "gneeds": {
+        "fy": r"f_y = ([+-][0-9.]+) \+-",
+        "cb": r"c_b = ([+-][0-9.e+-]+)",
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "gtop": {
+        "mt": r"M_t = ([0-9.]+) GeV \(alpha_s",
+        "mh": r"m_h = ([0-9.]+) GeV \(alpha_s",
+        "pt": r"measured M_t = [0-9.]+ \+/- [0-9.]+: pull -?([0-9.]+) sigma",
+        "ph": r"measured m_h = [0-9.]+ \+/- [0-9.]+: pull -?([0-9.]+) sigma",
+        "checks": r"(\d+/\d+) checks pass",
+    },
+    "dedge": {
+        "mh": r"M_I m_h = ([0-9.]+) GeV, M_t = [0-9.]+ GeV M_I band",
+        "mt": r"M_I m_h = [0-9.]+ GeV, M_t = ([0-9.]+) GeV M_I band",
+        "mh_lo": r"band low m_h = ([0-9.]+) GeV",
+        "mh_hi": r"band high m_h = ([0-9.]+) GeV",
+        "mt_lo": r"band low m_h = [0-9.]+ GeV, M_t = ([0-9.]+) GeV",
+        "mt_hi": r"band high m_h = [0-9.]+ GeV, M_t = ([0-9.]+) GeV",
+        "checks": r"(\d+/\d+) checks pass",
+    },
 }
 
 
@@ -208,9 +407,15 @@ def extract(name):
     return out
 
 
+PAGES = ("index.html", "map.html")      # the home page and the site map
+
+
 def page(path=None):
-    with open(path or os.path.join(ROOT, "index.html"), encoding="utf-8") as fh:
-        return fh.read()
+    """One page, or (no path) every page of the site joined, as the checks read them."""
+    if path:
+        with open(path, encoding="utf-8") as fh:
+            return fh.read()
+    return "\n".join(page(os.path.join(ROOT, p_)) for p_ in PAGES)
 
 
 def mismatches(html):
@@ -233,15 +438,20 @@ def rewrite(html):
 
 
 if __name__ == "__main__":
-    path = os.path.join(ROOT, "index.html")
-    html = page(path)
+    bad_all, n_spans = [], 0
+    for name_ in PAGES:
+        path = os.path.join(ROOT, name_)
+        html = page(path)
+        if "--check" in sys.argv:
+            bad_all += [(name_,) + b for b in mismatches(html)]
+            continue
+        new = rewrite(html)
+        n_spans += len(SPAN.findall(new))
+        if new != html:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(new)
     if "--check" in sys.argv:
-        bad = mismatches(html)
-        for b in bad:
+        for b in bad_all:
             print("MISMATCH", b)
-        sys.exit(1 if bad else 0)
-    new = rewrite(html)
-    if new != html:
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(new)
-    print(f"{len(SPAN.findall(new))} spans, {sum(len(v) for v in RULES.values())} rules")
+        sys.exit(1 if bad_all else 0)
+    print(f"{n_spans} spans, {sum(len(v) for v in RULES.values())} rules")

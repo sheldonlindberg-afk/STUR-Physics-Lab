@@ -1,0 +1,34 @@
+==============================================================================
+WHAT GRAVITY NEEDS: THE STRENGTHS THE MEASURED TOP AND HIGGS REQUIRE (asymptotic safety, one loop above M_P)
+==============================================================================
+Sign of the quartic's gravity term corrected after the first run (+f_lambda lambda, f_lambda > 0 = irrelevant, as
+the registered rule states; the registered formula had the opposite sign). Q1 and Q2 do not involve it.
+Measured: M_t = 172.57 +/- 0.29 GeV, m_h = 125.20 GeV. At M_P they reach y_t = 0.3799, lambda = -0.00983.
+
+Q1  TOP: the gravitational strength on the Yukawas
+------------------------------------------------------------------------------
+  f_y = -0.000466 +- 0.000014 (from M_t +- 1 sigma); the top's UV fixed point y_t* = 0.2352
+  for comparison, the branch with both quarks at fixed points (theory/gravity_top.py) needs no f_y and gives 182 GeV
+
+Q2  BOTTOM: can the bottom have a mass at this f_y?
+------------------------------------------------------------------------------
+  c_b = +3.91e-04 (>= 0: y_b = 0 attracts towards the IR, y_b(M_P) = 0): the measured top forbids a bottom mass (one loop)
+
+Q3  HIGGS: the gravitational strength on the quartic
+------------------------------------------------------------------------------
+  no f_lambda in (1e-05, 1.0) gives lambda(M_P) = -0.00983 on the critical trajectory: the measured Higgs needs lambda relevant: gravity predicts no Higgs mass
+  f_lambda -> 1: lambda(M_P) = -0.00008 (the limit lambda* -> 0, Part L's 128.34 GeV)
+
+RESULT
+------------------------------------------------------------------------------
+  Q2: the measured top forbids a bottom mass (one loop). Q3: the measured Higgs needs lambda relevant: gravity predicts no Higgs mass.
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] the trajectory is critical: a 10% UV kick and a longer UV run leave y_t and lambda at M_P unchanged (y_t 0.379892/0.379895/0.379892, lambda -0.000078/-0.000078/-0.000078)
+  [PASS] at f_y the critical y_t(M_P) equals the measured-run value (0.379892 against 0.379892)
+  [PASS] the UV point is a fixed point: y_t's and lambda's betas vanish there (-2.7e-20, 2.1e-16)
+==============================================================================
+  3/3 checks pass
+==============================================================================
+Elapsed: 127.0 s

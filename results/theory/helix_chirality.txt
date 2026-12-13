@@ -1,0 +1,73 @@
+==============================================================================
+HANDEDNESS FROM THE HELIX: CAN A THREE-FOLD EXTRA DIMENSION MAKE QUARKS CHIRAL?
+==============================================================================
+C1. A circle with the three-fold profile m = a cos(3 theta) (v7's helix as a 5D mass background)
+------------------------------------------------------------------------------
+   a    lightest six 4D masses (units of 1/R)                       lightest per Z_3 sector k = 0, 1, 2
+    2   1.31e-16 5.83e-01 5.83e-01 2.75e+00 2.75e+00 3.41e+00   7.65e-17 5.83e-01 5.83e-01   massless: 1 left, 1 right
+    4   5.20e-16 2.22e-01 2.22e-01 3.98e+00 3.98e+00 4.37e+00   3.34e-16 2.22e-01 2.22e-01   massless: 1 left, 1 right
+    6   7.50e-16 7.32e-02 7.32e-02 5.23e+00 5.23e+00 5.48e+00   5.16e-16 7.32e-02 7.32e-02   massless: 1 left, 1 right
+    8   7.53e-16 2.25e-02 2.25e-02 6.37e+00 6.37e+00 6.50e+00   8.92e-16 2.25e-02 2.25e-02   massless: 1 left, 1 right
+  Three zero crossings up and three down. Because the profile averages to zero around the circle, exp(-int m)
+  and exp(+int m) are both periodic: one exactly massless left-handed AND one right-handed mode (sector k = 0),
+  plus two light Dirac pairs (sectors 1, 2) whose masses fall exponentially with a. Left and right always come
+  in equal numbers: on a circle the light modes are not chiral, whatever the profile.
+  (Registered checks corrected after the first run: they assumed no exactly massless mode, which the
+  zero average of the profile contradicts; see the commit history.)
+
+C2. The circle folded by a reflection (S^1/Z_2), m = a sin(3 theta) odd under it
+------------------------------------------------------------------------------
+  a = 2: D maps 97 left-handed (even) modes onto 99 right-handed (odd) ones; massless left-handed modes: 1, right-handed: 0, profile overlap with exp(-int m) 1.000000
+  a = 4: D maps 97 left-handed (even) modes onto 99 right-handed (odd) ones; massless left-handed modes: 1, right-handed: 0, profile overlap with exp(-int m) 1.000000
+  a = 6: D maps 97 left-handed (even) modes onto 99 right-handed (odd) ones; massless left-handed modes: 1, right-handed: 0, profile overlap with exp(-int m) 1.000000
+  a = 8: D maps 97 left-handed (even) modes onto 99 right-handed (odd) ones; massless left-handed modes: 1, right-handed: 0, profile overlap with exp(-int m) 1.000000
+  One exactly massless left-handed mode: chirality appears once the circle is folded by a reflection.
+
+C3. The torus rotated by 120 degrees (T^2/Z_3: three fixed points), no flux
+------------------------------------------------------------------------------
+  eta = exp(i 60 deg): massless 4D mode right
+  eta = exp(i 180 deg): massless 4D mode none
+  eta = exp(i 300 deg): massless 4D mode left
+  The 6D spinor's spin in the extra plane is its 4D handedness, and the 120-degree rotation keeps one of
+  the two: a rotation of the extra dimensions picks the quark's handedness. One mode per field, not three.
+
+C4. T^2/Z_3 with M flux quanta: zero modes per Z_3 sector (each sector = chiral generations of a field there)
+------------------------------------------------------------------------------
+  M =  1: the theta functions do not close under the rotation (fit residual 9.5e-01): needs Scherk-Schwarz phases
+  M =  2: 1 at 0 deg 1 at 240 deg   (total 2, rotation cubed constant to 3e-15)
+  M =  3: the theta functions do not close under the rotation (fit residual 6.7e-01): needs Scherk-Schwarz phases
+  M =  4: 1 at 0 deg 2 at 120 deg 1 at 240 deg   (total 4, rotation cubed constant to 3e-15)
+  M =  5: the theta functions do not close under the rotation (fit residual 6.4e-01): needs Scherk-Schwarz phases
+  M =  6: 3 at 0 deg 2 at 120 deg 1 at 240 deg   (total 6, rotation cubed constant to 2e-14)
+  M =  7: the theta functions do not close under the rotation (fit residual 4.7e-01): needs Scherk-Schwarz phases
+  M =  8: 3 at 0 deg 2 at 120 deg 3 at 240 deg   (total 8, rotation cubed constant to 3e-14)
+  M =  9: the theta functions do not close under the rotation (fit residual 5.3e-01): needs Scherk-Schwarz phases
+  M = 10: 3 at 0 deg 4 at 120 deg 3 at 240 deg   (total 10, rotation cubed constant to 8e-14)
+  M = 11: the theta functions do not close under the rotation (fit residual 3.4e-01): needs Scherk-Schwarz phases
+  M = 12: 5 at 0 deg 4 at 120 deg 3 at 240 deg   (total 12, rotation cubed constant to 1e-13)
+
+RESULT
+------------------------------------------------------------------------------
+  A circle cannot make quarks chiral (C1): v7's three-fold helix on a circle gives equal numbers of left- and
+  right-handed light modes, one massless pair and two light Dirac pairs, not chiral fermions. Folding by a reflection (C2) or rotating a torus (C3) does make
+  them chiral, and on T^2/Z_3 the 120-degree rotation of the extra plane is what fixes the handedness.
+  Exactly three generations (C4) occur for M = 6, 8, 10, 12 in some sector; the smallest is M = 6.
+  Three is possible, not forced: the flux and the sector are choices.
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] C1: three light 4D modes well below the fourth (three-fold profile, largest a) (2.25e-02 against 6.37e+00)
+  [PASS] C1: as many massless left-handed as right-handed modes for every a (a circle has index 0) (1 left, 1 right at a = 8)
+  [PASS] C1: the light Dirac masses fall as a grows
+  [PASS] C2: exactly one massless chiral mode, and it is exp(-integral of m) (kernel 1, overlap 1.00000000, basis 4.9e-15)
+  [PASS] C3: each eta is a cube root of -1 and keeps at most one chirality
+  [PASS] C4 M = 2: the rotation closes on the 2 zero modes and its cube is a phase (residual 1.5e-15)
+  [PASS] C4 M = 4: the rotation closes on the 4 zero modes and its cube is a phase (residual 2.5e-15)
+  [PASS] C4 M = 6: the rotation closes on the 6 zero modes and its cube is a phase (residual 4.6e-15)
+  [PASS] C4 M = 8: the rotation closes on the 8 zero modes and its cube is a phase (residual 4.0e-15)
+  [PASS] C4 M = 10: the rotation closes on the 10 zero modes and its cube is a phase (residual 4.6e-15)
+  [PASS] C4 M = 12: the rotation closes on the 12 zero modes and its cube is a phase (residual 5.6e-15)
+==============================================================================
+  11/11 checks pass
+==============================================================================
+Elapsed: 29.3 s

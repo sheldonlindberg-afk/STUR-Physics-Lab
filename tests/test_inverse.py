@@ -135,7 +135,7 @@ def test_full_run():
 
 def test_website_has_the_copy_button():
     """The numbers on the inverse card are checked against the expected output by tests/test_docs.py (tools/sim_values.py)."""
-    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    html = "".join(open(os.path.join(ROOT, p_), encoding="utf-8").read() for p_ in ("index.html", "map.html"))
     assert 'data-src="inverse/so10_ps15_inverse.py"' in html, "the inverse sim has no Copy button on the website"
 
 

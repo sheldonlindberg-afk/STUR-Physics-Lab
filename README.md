@@ -2,12 +2,12 @@
   <img src="assets/logo.svg" alt="" width="120"/>
 </p>
 
-<h1 align="center">STUR Physics Lab: one simulation</h1>
+<h1 align="center">STUR Physics Lab</h1>
 
 <p align="center">
-  <strong><a href="production_v2_2.py">production_v2_2.py</a>: one script, Python standard library only, nothing tuned, nothing fitted.</strong><br>
-  Every number it prints is calculated from measured inputs, and the measured results it is judged against never enter the calculation.<br>
-  Independent work, not peer reviewed.
+  <strong><a href="final/stur_final.py">final/stur_final.py</a>: one file that runs the whole chain, from measured constants to the Higgs mass and the dark matter.</strong><br>
+  Python standard library only. Every number it prints is calculated from measured inputs; the measured results it is judged against are kept apart and used only to judge.<br>
+  Independent research, published openly for anyone to run, check and review.
 </p>
 
 <p align="center">
@@ -17,7 +17,54 @@
 
 ---
 
-## Run it
+## What this is
+
+STUR, Sheldon's Theory of Unified Resistance, is one idea about how nature behaves: it pushes until
+something resists. This lab turns that idea into a precise rule and tests it.
+
+- **The rule.** The Higgs field gives particles their mass. At the energy where new heavy particles
+  appear, the rule says that field sits exactly on the edge of tipping into instability. That edge fixes
+  the Higgs boson's mass, and every number in the calculation comes from measurement.
+- **The theory it tests.** A grand unified theory, in which the forces of particle physics merge into one
+  at very high energy: SO(10) broken through Pati–Salam with a light (15,2,2), "PS+15", the version that
+  passes every other test here. It also contains a dark-matter candidate.
+- **How.** One Python program starts from measured constants and calculates everything else. Anyone can
+  copy it, run it, and trace every number back to its inputs.
+
+## The result
+
+| | |
+|---|---|
+| Higgs mass the rule gives at PS+15's threshold | 125.15 ± 1.39 GeV against the measured 125.20 ± 0.11: +0.03σ |
+| The same rule at the Planck mass | 128.34 GeV, +3.0σ, like every published Planck-scale condition |
+| With every limit on the dark matter applied, LZ 2024 included | 369 of 1215 points pass, none fails LZ; Higgs band 112.78–125.04 GeV, +0.12σ |
+| What it predicts, within 1σ of the Higgs mass | dark matter at 573–635 GeV with a charged partner 0.2–4.4 GeV heavier: a weak doublet with small Higgs couplings |
+| Where to look | scattering 1.7–1.9× below LZ 2024's reach at those masses; a disappearing track at colliders |
+| Still open | a random threshold lands this close with probability 0.005 (best of 7: 0.036); PS+15's heavy particles supply 5.2e-05 of what induced gravity needs |
+
+```
+python3 final/stur_final.py                    # the final sim: the result first, then every condition
+```
+
+Built by `tools/build_final.py` from the main SO(10) sim's routines; expected output
+[results/final/stur_final.txt](results/final/stur_final.txt), 55 self-checks, about 50 minutes on four cores.
+The website's home page shows this result; every other sim and result is on its
+[site map](https://sheldonlindberg-afk.github.io/STUR-Physics-Lab/map.html).
+
+## What's in the repository
+
+| Where | What |
+|---|---|
+| `final/stur_final.py` | the final sim: everything in one file |
+| `production_v2_2.py` | the main simulation the work grew from (sections below) |
+| `sims/so10_flavour.py` | the SO(10) sim every built sim copies its routines from |
+| `unified/`, `inverse/`, `resistance/`, `split/` | narrower sims built from it, one question each |
+| `theory/` | focused tests, each registered (hypotheses and pass rules committed) before it was run |
+| `results/` | the expected output of every sim and test |
+| `tests/` | the checks: the rules on numbers, every output, every number quoted in the docs and on the site |
+| `index.html`, `map.html` | the website: the result, and the site map |
+
+## The main simulation: production_v2_2.py
 
 ```
 python3 production_v2_2.py                     # full report, about 20 minutes (four cores)
@@ -30,7 +77,7 @@ python3 production_v2_2.py --certify            # also prove every texture exclu
 Or copy the file (the [website](https://sheldonlindberg-afk.github.io/STUR-Physics-Lab/) has a
 **Copy Python script** button; on GitHub use *Copy raw file*) and paste it into any Python 3.8+
 runner, notebook or AI assistant's code tool. The expected output is
-[results/production_v2_2.txt](results/production_v2_2.txt). It ends with 80 self-checks, which test
+[results/production_v2_2.txt](results/production_v2_2.txt). It ends with 83 self-checks, which test
 the calculation itself, not its agreement with data.
 
 ## The rule
@@ -314,12 +361,27 @@ coefficient 41/(10π), quoted from Bjerrum-Bohr, Donoghue and Holstein 2003.
 | H5 Smallest mass gravity can ever entangle | (πħ²/(G c t₀))^(1/3) = 89 MeV/c² (0.095 m_p): maximal entanglement within the age of the universe at the closest allowed separation, the Compton wavelength. Zero if gravity is classical: the open test |
 | H6 Why gravity is weak | the proton mass comes from Λ_QCD = 0.226 GeV, set by logarithmic running: ln(M_P/Λ) = 45.4 |
 | H7 Large numbers | each one labelled as identity, known mechanism, measured input, or open |
+| H8 Resistance | α = Z₀/(2R_K): the vacuum's impedance (376.73 Ω) over twice the quantum Hall step (25,813 Ω). Gravity built the same way, Z_G = 4πG/c, gives α_G(m) = Z_G m²/(2h) = (m/M_P)²: 1 at the Planck mass, α at the Stoney mass 1.86×10⁻⁹ kg. Spacetime's stiffness c⁴/(8πG) = 4.8×10⁴² N; a black hole's horizon has surface resistance Z₀ (membrane paradigm) |
+| H9 Induced gravity (bottom up) | Sakharov 1967: one loop of every field makes spacetime stiff, 1/G = N_eff Λ²/(12π) with N_eff = N_scalar + N_Weyl − 4 N_vector. The Standard Model gives N_eff = 4 + 45 − 48 = 1, so the measured G needs Λ = 6.1 M_P (3.1 M_P with right-handed neutrinos; a conformally coupled Higgs gives the wrong sign). The same loops give a vacuum energy 10¹²⁵ times the measured one |
 
 The pattern that emerges is that two famous "coincidences" are exact identities:
 α_G = (m_p/M_P)², and S_dS · ρ_Λ/ρ_Planck = 3/8. So the 10¹²² entropy and the 10⁻¹²³
 vacuum energy are one fact. The weakness of gravity for a proton has a known cause,
 logarithmic running. What remains open: α, the Yukawa couplings, ρ_Λ, and whether gravity
 carries entanglement (H5), which is the measurement that would decide whether gravity is quantum.
+
+H8 restates each interaction's strength as a resistance ratio, as the Energy Resistance Principle of the
+earlier STUR v7 framework first proposed. For electromagnetism, the vacuum's impedance
+over twice the quantum of resistance is α exactly (an identity since the 2019 SI). Gravity's version is not one
+number, because its charge is the mass: spacetime's resistance matches the quantum's at the Planck mass, which is
+where a quantum theory of gravity becomes unavoidable. These are identities among measured constants; they locate
+the Planck scale but do not derive G, α or any mass.
+
+H9 tries the other direction: build spacetime's stiffness from the quantum fields, as Sakharov proposed. Scalars and
+fermions stiffen spacetime and gauge fields soften it; in the Standard Model they nearly cancel, leaving one unit.
+Reproducing the measured G then needs the fields to hold up to about six Planck masses. So G is traded for a cutoff,
+not derived, and the coefficient depends on how the loops are cut off. The same loops give a vacuum energy 10¹²⁵
+times too large: making spacetime stiff from the bottom up and the cosmological-constant problem are one calculation.
 
 A coincidence to watch: the smallest mass gravity can entangle within the age of the universe
 (H5) is 0.64 m_π. It is the same combination of ħ, G, c and the Hubble time as Weinberg's 1972
@@ -435,6 +497,23 @@ theory errors (Part M). The measured Higgs mass puts λ(M_P) at −0.0098, turni
 6 × 10¹⁰ GeV: the Standard Model sits just on the unstable side. Both Planck-scale conditions
 together (λ = β_λ = 0, at two loops) give M_h = 130.7 GeV and M_t = 174.3 GeV. Not included: the
 electroweak and mixed three-loop thresholds, and four-loop running beyond pure QCD.
+
+**Part L2: how hard the Higgs resists tunnelling.** Where λ < 0 our vacuum can decay by nucleating a
+bubble of the lower state. The bounce of V = λh⁴/4 (Fubini 1976) has action S = 8π²/(3|λ|) at every
+size R; the running λ(1/R), from Part L, picks the size, and gravity adds its own resistance,
+ΔS = 256π³/(45 (R M̄_P)² λ²) for a minimally coupled Higgs (Isidori, Rychkov, Strumia, Tetradis 2008).
+A self-check integrates the bounce's action and tests its field equation.
+
+| | most likely bubble, 1/R | action S | chance it has happened in our past light cone | lifetime |
+|---|---|---|---|---|
+| without gravity | 5.5 × 10¹⁷ GeV | 2603 | 10⁻⁸⁹² | 10²³³ years |
+| **with gravity** | 1.0 × 10¹⁶ GeV | **2738** | **10⁻⁹⁵⁸** | **10²⁵⁰ years** |
+
+The top mass moves the lifetime from 10³²⁴ (−1σ) to 10²⁰⁰ years (+1σ), α_s from 10¹⁹¹ to 10³⁴⁴. So the
+vacuum is metastable: not the lowest state, but its resistance to tunnelling is overwhelming. Gravity
+suppresses Planck-size bubbles and adds about 135 to the action. The full next-to-leading-order result
+(Andreassen, Frost, Schwartz 2018) is 10¹⁶¹ years for a top mass of 173.1 GeV, half a GeV heavier than
+today's average, which the +1σ row here approaches; this script leaves out the one-loop prefactor.
 
 All scales come from the algorithm. Parts B and C run at m_t(m_t) and at Part I's M_S. Part J
 uses Part I's M_GUT and Part H's M_Planck. Part K uses Part I's M_S and Part J's tan β. The tan β range and the "large" top coupling come
@@ -1012,7 +1091,7 @@ the condition (λ(M_I) = 0, Part T6).
 | proton decay | pass (no GUT) | **fail** (p → ν̄K⁺) | pass (9×10³⁴ yr) | pass (1×10³⁶ yr) | **fail** (7×10³² yr) |
 | baryon asymmetry | fail | trade | trade | trade (M₁ ≤ 12.6 M_I) | trade |
 | strong CP | open | open | trade (axion) | trade | trade |
-| vacuum stability | open | pass | open | trade | trade |
+| vacuum stability | pass (metastable, 10²⁵⁰ yr, Part L2) | pass | open | trade | trade |
 | dark matter | open | trade | trade (69% + angle) | open (0.7%) | open (12%) |
 | fermion masses | trade | **fail** | **fail** (selection rule) | trade (8 unknowns) | trade |
 

@@ -1,0 +1,36 @@
+A second test of the edge principle: the split-SUSY gluino (registered in the docstring before computing)
+spectrum: wino + Higgsinos at M_DM = 1183 GeV, colour-triplet Higgs at M_GUT, measured m_h and M_t
+
+G1  WHAT THE EDGE ADDS: tan beta free, M_S from the matching at each tan beta, M_g from unification
+  tan beta   M_S (GeV)    M_g (TeV)   tau (s, N=1)   c tau (m)   class
+       1.0   4.528e+07        2.46       1.87e-07    5.61e+01   detector-stable   <- the edge
+       1.5   7.801e+06        2.01       4.52e-10    1.35e-01   displaced
+       2.0   9.098e+05        1.58       2.82e-13    8.46e-05   prompt
+       3.0   9.031e+04        1.22       9.87e-17    2.96e-08   prompt
+       5.0   no solution with M_g between 1.1 TeV and 10000 TeV
+      10.0   no solution with M_g between 1.1 TeV and 10000 TeV
+      50.0   no solution with M_g between 1.1 TeV and 10000 TeV
+  M_g over the grid: 1.22 to 2.46 TeV; spread 1.24 TeV against the edge row's error 0.64 TeV: the gluino mass is a prediction of the edge
+  the lightest gluino on the grid is at tan beta = 3.0
+
+G2  THE EDGE'S OWN OBSERVABLE: the gluino lifetime (hep-ph/0506214 eq. 63, N from 0.33 to 3)
+  at the edge: tau = 6.24e-08 to 5.61e-07 s, c tau = 1.87e+01 to 1.68e+02 m: detector-stable
+  registered prediction (detector-stable for every N): holds
+  nucleosynthesis (tau < 100 s): ok
+  without the edge (tan beta > 1 on the grid, N = 1): displaced, prompt
+
+G3  THE LHC (long-lived R-hadrons, M_g > 2.2 TeV, arXiv:2502.06694)
+  edge row: M_g = 2.46 +- 0.64 TeV; pull above the limit +0.41 sigma; probability below the limit 0.34: allowed
+  without the edge: 1 of 4 grid rows lie above the limit (central values)
+
+G4  INDEPENDENCE FROM THE TOP MASS
+  M_t +-1 sigma moves M_g by +-0.072 TeV, 11% of the total error 0.64 TeV: independent
+
+CHECKS
+  [ok] the tan beta = 1 row reproduces split_susy_resistance.txt's central M_g (2.459 against 2.46 TeV)
+  [ok] r_scale_tb at tan beta = 1 equals split_susy_resistance.r_scale
+  [ok] at the solution unification's M_S equals the matching scale
+  [ok] M_S falls as tan beta grows (a larger matching lambda is met lower)
+  [ok] the lifetime formula returns 4 s at its reference point
+  5/5 checks pass
+Elapsed: 576 s
