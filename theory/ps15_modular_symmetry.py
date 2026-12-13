@@ -114,6 +114,10 @@ P_MAX = 3.0
 # ---------------------------------------------------------------------------------------------------------------------
 # classes
 
+def _tau_str(t_):
+    return "none (every start failed)" if t_ is None else f"{t_.real:+.3f} + {t_.imag:.3f}i"
+
+
 def tau_of(p0, p1):
     x = 0.5 * math.sin(p0)
     return complex(x, math.sqrt(1 - x * x) + math.exp(min(p1, P_MAX)))
@@ -897,8 +901,8 @@ def main():
           f"{len(pred_c)} that relate them, {sum(c_ in surv_c for c_ in pred_c)} survive")
     for c_ in sorted(pred_c, key=lambda c_: c_["fit"]["verdict_c"]["n_sigma"])[:5]:
         t_ = c_["fit"]["tau_c"]
-        print(f"      {c_['fit']['verdict_c']['n_sigma']:6.1f} sigma (r_c {c_['rank']['rank_c']}, tau = {t_.real:+.3f} + "
-              f"{t_.imag:.3f}i): {describe(c_)}")
+        print(f"      {c_['fit']['verdict_c']['n_sigma']:6.1f} sigma (r_c {c_['rank']['rank_c']}, tau = {_tau_str(t_)}): "
+              f"{describe(c_)}")
     n_pred = [c_ for c_ in surv if any(v_["verdict"]["survives"] and v_["verdict"]["dof"] >= 1
                                        for v_ in c_["fit"]["full"].values())]
     print(f"  M3: {len(surv)} classes survive with the neutrinos; {len(n_pred)} of them with dof >= 1 (a prediction)")
@@ -926,7 +930,7 @@ def main():
             t_ = v_["tau"]
             tag = "PREDICTS" if v_["verdict"]["dof"] >= 1 else "consistent, no prediction"
             line = (f"    {order}, type {kind}: chi^2 {v_['chi2']:.2f}, dof {v_['verdict']['dof']}, "
-                    f"{v_['verdict']['n_sigma']:.1f} sigma: {tag}; tau = {t_.real:+.3f} + {t_.imag:.3f}i")
+                    f"{v_['verdict']['n_sigma']:.1f} sigma: {tag}; tau = {_tau_str(t_)}")
             if p_:
                 line += (f"; {v_['n_hits']} fits: delta {p_['delta'][0]:.0f}-{p_['delta'][1]:.0f} deg (pull "
                          f"{p_['delta_pull'][0]:.1f}-{p_['delta_pull'][1]:.1f}), m_light {p_['m_light'][0]:.1e}-"
