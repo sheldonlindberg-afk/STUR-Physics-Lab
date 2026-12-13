@@ -17,10 +17,10 @@ vacuum: at the scale where a hypothesis's particle content changes, lambda_low(t
 the edge of stability. It adds no free number and predicts the Higgs mass.
   R1-R4: R at every hypothesis's threshold, PS+15's dark matter as a ceiling, look-elsewhere, R on the scorecard
          (the resistance sim's stages, unchanged).
-  F1: PS+15's full error budget, the threshold's own errors included (the budget results/theory/theory_sweep.txt
-      scores every published theory with: none of them survives; at the Planck mass R is one of them).
-  F2: the dark matter under direct detection: R along the strip LZ 2024 allows, with every limit on the doublet;
-      the Higgs band there and the doublet the measured m_h selects.
+  F1: PS+15's full error budget: every error the sim computes for R at M_I, each one sigma (the GUT thresholds' spread
+      of M_I from the potential's spectrum, the order of the chain's solve, the unknown one-loop matching at M_I).
+  F2: the dark matter under direct detection: R along the strip LZ 2024 allows, with every limit on the doublet,
+      the neutral H0-A0 splitting included; the Higgs band there and the doublet the measured m_h selects.
   F3: gravity: PS+15's heavy vectors against what induced gravity needs (they fall far short).
 
 THE SAME ALGORITHM, STREAMLINED. Every routine and every table below is copied unchanged from
@@ -120,7 +120,8 @@ STAGES: Dict[str, Dict[str, Any]] = {
     "resistance_scan": {"part": "R3", "level": "conditional",
                         "assumes": "a threshold uniform in ln mu over [M_t, M_P] (the look-elsewhere prior)"},
     "final_budget": {"part": "F1", "level": "conditional",
-                     "assumes": "R at PS+15's M_I; the threshold's position uncertain by final_threshold_factor"},
+                     "assumes": "R at PS+15's M_I; the threshold's position spread by the potential's GUT spectrum (T15h); "
+                                "an unknown one-loop matching |delta lambda| <= 1/16 pi^2 at M_I (T15g); each error one sigma"},
     "final_direct_detection": {"part": "F2", "level": "conditional",
                                "assumes": "R2's doublet; T15i's charged-partner conditions and LZ 2024; lambda_5 = 0"},
     "final_gravity": {"part": "F3", "level": "conditional",
@@ -1083,24 +1084,48 @@ def resistance_scan(higgs: Dict[str, Any], doublet: Dict[str, Any]) -> Dict[str,
 # =============================================================================
 # F. THE FINAL STAGES: PS+15 SCORED, ITS DARK MATTER UNDER DIRECT DETECTION, GRAVITY
 # =============================================================================
-def final_budget(crit: Dict[str, Any], thr: Dict[str, Any], higgs: Dict[str, Any]) -> Dict[str, Any]:
-    """F1. PS+15's R1 Higgs mass with the threshold's own errors added: M_I moved by final_threshold_factor each way
-    (half the difference), and its two-loop solve against one loop."""
+def final_budget(crit: Dict[str, Any], thr: Dict[str, Any], higgs: Dict[str, Any], t15b: Dict[str, Any]) -> Dict[str, Any]:
+    """F1. PS+15's R1 Higgs mass with every error the sim computes for it, each taken as one sigma:
+    (a) the GUT-scale thresholds' spread of M_I, read from the potential's spectrum (Part T15h's 1/6 and 5/6 quantiles,
+        R solved there by Part T15g): the larger distance from the threshold-free m_h, since the spectrum also shifts the
+        median (Part T7's +-1 box is the fallback when T15h has no viable potential, and is reported alongside);
+    (b) the order of the chain's solve: the one-loop M_I against the two-loop one;
+    (c) the unknown one-loop matching of lambda at M_I, |delta lambda| <= 1/(16 pi^2) (Part T15g's size, either sign):
+        R solved with lambda_SM(M_I) = +-delta, half the difference;
+    plus R1's input and theory errors and the measured error. (Before this version F1 moved M_I by a factor 2 only and
+    left (c) out, which made its sigma about half of what the sim's own stages compute.)"""
     ps_t = [r_ for r_ in thr["rows"] if r_["label"] == "SO(10) via PS+15"][0]
     ps_h = [r_ for r_ in higgs["rows"] if r_["label"] == "SO(10) via PS+15"][0]
-    f_ = num("final_threshold_factor")
+    g15 = t15b["t15g"]
+    m_i = ps_t["mu"]
     sol2 = solve_chain(so10_chains()["PS+15"], _float_inputs(), 2)
     sol1 = solve_chain(so10_chains()["PS+15"], _float_inputs(), 1)
-    tasks = [(ps_t["mu"] * f_, None, 3, 3, 4, True), (ps_t["mu"] / f_, None, 3, 3, 4, True),
-             (sol1["M_I"], None, 3, 3, 4, True)]
-    up, dn, one = _parallel_map(lambda i: _res_solve(crit, tasks[i]), len(tasks))
     c_ = ps_h["m_h"]
-    pos, order = (up - dn) / 2, c_ - one
-    sig_full = math.sqrt(ps_h["s_in"] ** 2 + ps_h["s_th"] ** 2 + pos ** 2 + order ** 2 + higgs["m_h_err"] ** 2)
-    pull = (higgs["m_h"] - c_) / sig_full
-    return {"M_I": ps_t["mu"], "M_I_1loop": sol1["M_I"], "M_GUT": sol2["M_GUT"], "m_h": c_, "s_in": ps_h["s_in"],
-            "s_th": ps_h["s_th"], "position": pos, "order": order, "m_h_up": up, "m_h_dn": dn, "sig": sig_full,
-            "pull": pull, "survives": abs(pull) < num("survival_sigma")}
+    mh = higgs["m_h"]
+    delta = g15["delta"]
+    iters, tol = int(num("crit_iterations")), num("crit_tol")
+
+    def r_at(target: float, at: float) -> float:
+        return _bracketed_root(lambda m_: lambda_at_scale(crit, m_, at) - target, mh * 9 / 10, mh * 11 / 10, tol, iters)
+    tasks = [(sol1["M_I"], None, 3, 3, 4, True)]
+    one = _parallel_map(lambda i: _res_solve(crit, tasks[i]), len(tasks))[0]
+    m_up, m_dn = _parallel_map(lambda i: r_at((delta, -delta)[i], m_i), 2)
+    t7 = g15.get("thresholds")
+    pot = g15.get("potential")
+    src = pot or t7
+    ends = (src["m_h_bound"][0], src["m_h_bound"][-1])
+    pos = max(abs(e_ - c_) for e_ in ends)
+    order = c_ - one
+    match = (m_up - m_dn) / 2
+    sig_full = math.sqrt(ps_h["s_in"] ** 2 + ps_h["s_th"] ** 2 + pos ** 2 + order ** 2 + match ** 2
+                         + higgs["m_h_err"] ** 2)
+    pull = (mh - c_) / sig_full
+    return {"M_I": m_i, "M_I_1loop": sol1["M_I"], "M_GUT": sol2["M_GUT"], "m_h": c_, "s_in": ps_h["s_in"],
+            "s_th": ps_h["s_th"], "position": pos, "position_src": "T15h" if pot else "T7",
+            "position_M_I": (src["M_I"][0], src["M_I"][-1]), "position_m_h": ends,
+            "t7_M_I": tuple(t7["M_I"]) if t7 else None, "t7_m_h": tuple(t7["m_h_bound"]) if t7 else None,
+            "order": order, "match": match, "delta": delta, "m_h_match": (m_dn, m_up), "g15_M_I": g15["M_I"],
+            "g15_m_h": g15["m_h_bound"], "sig": sig_full, "pull": pull, "survives": abs(pull) < num("survival_sigma")}
 
 
 def _final_setup(crit: Dict[str, Any], m_h: float, m_i: float) -> Dict[str, Any]:
@@ -1133,10 +1158,14 @@ def _final_point(su: Dict[str, Any], l2: float, l3: float, l4: float) -> Dict[st
 
 
 def final_direct_detection(crit: Dict[str, Any], higgs: Dict[str, Any], dbl: Dict[str, Any],
-                           budget: Dict[str, Any]) -> Dict[str, Any]:
+                           budget: Dict[str, Any], t15b: Dict[str, Any]) -> Dict[str, Any]:
     """F2. R along the strip LZ allows, |lambda_L| <= final_strip_lambda_L, with T15i's conditions: the charged
     partner heavier (tree splitting from lambda_4 plus the radiative one) and not within M/x_f (no co-annihilation the
-    relic calculation leaves out); Higgs-portal scattering against LZ 2024."""
+    relic calculation leaves out); Higgs-portal scattering against LZ 2024; and the neutral splitting (Part T15d).
+    The strip has lambda_5 = 0, so H0 and A0 are degenerate at tree level and Z exchange would scatter them on xenon far
+    above LZ. PS+15 splits them at second order, Delta m = k126 k10^2 x 2 <H>^2 v_R/(M_I M) (T15d, M_s = M_I); a point
+    passes only if some k126 k10^2 inside the couplings' box (|k| <= potential_lambda_max) puts Delta m above xenon's
+    inelastic threshold mu v_max^2/2 and below T_f = M/x_f (the freeze-out assumed a degenerate doublet)."""
     mh = higgs["m_h"]
     su = _final_setup(crit, mh, budget["M_I"])
     x = _float_inputs()
@@ -1157,7 +1186,17 @@ def final_direct_detection(crit: Dict[str, Any], higgs: Dict[str, Any], dbl: Dic
     pts = [(l2, l3, 2 * ll - l3, ll) for l2 in l2_grid for l3 in l3_grid for ll in (-edge, 0, edge)]
     res = _parallel_map(lambda i: _final_point(su, *pts[i][:3]), len(pts))
     count = {"unbounded at its mass": 0, "unbounded or non-perturbative before M_I": 0, "charged state not heavier": 0,
-             "splitting >= M/x_f": 0, "above LZ": 0}
+             "splitting >= M/x_f": 0, "neutral splitting out of reach": 0, "above LZ": 0}
+    sp_ = t15b["t15d"]["splitting"]
+    unit_m = sp_["delta_at_unit_GeV"] * sp_["M_eta"]       # Delta m x M at k126 k10^2 = 1 (T15d's working point M_I)
+    m_xe = x["A_r_Xe"] * x["u_kg"] * x["c"] ** 2 / gev
+    v_max = (x["v_esc_km_s"] + x["v_earth_km_s"]) * 1000 / x["c"]
+    k_box = lam_max ** 3
+
+    def neutral(m_: float, x_f: float) -> Tuple[float, float]:
+        """The k126 k10^2 range that splits H0 from A0 past xenon's threshold and below T_f, at mass m_."""
+        unit = unit_m / m_
+        return m_ * m_xe / (m_ + m_xe) * v_max ** 2 / 2 / unit, m_ / x_f / unit
     passing = []
     for (l2, l3, l4, ll), r_ in zip(pts, res):
         if r_ is None:
@@ -1174,15 +1213,24 @@ def final_direct_detection(crit: Dict[str, Any], higgs: Dict[str, Any], dbl: Dic
         if delta >= r_["M"] / r_["x_f"]:
             count["splitting >= M/x_f"] += 1
             continue
+        k_lo, k_hi = neutral(r_["M"], r_["x_f"])
+        if not k_lo < min(k_hi, k_box):
+            count["neutral splitting out of reach"] += 1
+            continue
         sv = s_si(ll, r_["M"])
         if sv >= lz_limit(r_["M"]):
             count["above LZ"] += 1
             continue
-        passing.append(dict(r_, lam_l=ll, delta=delta, sigma_SI=sv))
+        passing.append(dict(r_, lam_l=ll, delta=delta, sigma_SI=sv, k_lo=k_lo, k_hi=k_hi))
     fin = [p_ for p_ in passing if math.isfinite(p_["bound"])]
     sig = budget["sig"]
     out = {"n": len(pts), "count": count, "n_pass": len(passing), "n_low": len(passing) - len(fin), "sig": sig,
-           "l2_grid": l2_grid, "n3": n3, "edge": edge}
+           "l2_grid": l2_grid, "n3": n3, "edge": edge, "k_box": k_box,
+           "k_needed": ((min(p_["k_lo"] for p_ in passing), max(p_["k_lo"] for p_ in passing)) if passing else None),
+           "k_ceiling": (min(p_["k_hi"] for p_ in passing) if passing else None)}
+    # check: at T15d's own mass and x_f the per-point routine gives T15d's k126 k10^2 floor (same formula, rescaled)
+    k_ref = neutral(sp_["M_eta"], sp_["M_eta"] / sp_["delta_max_GeV"])
+    out["k_dev"] = max(abs(k_ref[0] / sp_["k_product_min"] - 1), abs(k_ref[1] / sp_["k_product_max"] - 1))
     if fin:
         lo, hi = min(p_["bound"] for p_ in fin), max(p_["bound"] for p_ in fin)
         pull = 0.0 if lo <= mh <= hi else (mh - (hi if mh > hi else lo)) / sig
@@ -1243,14 +1291,15 @@ def predictions(res: Dict[str, Any]) -> List[Dict[str, str]]:
     b_, dd = res["final_budget"], res["final_direct_detection"]
     out.append({"quantity": "m_h, SO(10) via PS+15, full error budget (F1)",
                 "value": f"{b_['m_h']:.2f} +/- {b_['sig']:.2f} GeV",
-                "fixed_by": "R1's errors plus the threshold's position and the order of its solve"})
+                "fixed_by": "R1's errors plus the threshold's position (the potential's GUT spectrum), the order of its "
+                            "solve and the one-loop matching at M_I"})
     g1 = dd["groups"]["1 sigma"]
     if g1["n"]:
         out.append({"quantity": "the dark-matter doublet the measured m_h selects (F2, within 1 sigma)",
                     "value": f"M = {g1['M'][0]:.0f}-{g1['M'][1]:.0f} GeV, charged partner {g1['delta'][0]:.2f}-"
                              f"{g1['delta'][1]:.2f} GeV heavier, lambda_2 {g1['l2'][0]:g}-{g1['l2'][1]:g}, lambda_3 "
                              f"{g1['l3'][0]:+.3f} to {g1['l3'][1]:+.3f}",
-                    "fixed_by": "R at M_I with every limit on the doublet, LZ 2024 included"})
+                    "fixed_by": "R at M_I with every limit on the doublet, LZ 2024 and the neutral splitting included"})
     return out
 
 
@@ -1305,8 +1354,16 @@ def self_checks_resistance(res: Dict[str, Any], steps: int) -> List[Tuple[str, b
         worst_p = max(worst_p, *(abs(back_[k] / q_[k] - 1) for k in ("s12sq", "s13sq", "s23sq", "delta")))
     add("PMNS matrix: angles and delta recovered exactly from the matrix built from them", worst_p < tol, f"max rel dev {worst_p:.1e}")
     b_, dd = res["final_budget"], res["final_direct_detection"]
-    add("F1: moving M_I down and up moves R's Higgs mass down and up (the curve rises below its peak)",
-        b_["m_h_dn"] < b_["m_h"] < b_["m_h_up"], f"{b_['m_h_dn']:.2f} < {b_['m_h']:.2f} < {b_['m_h_up']:.2f} GeV")
+    add("F1: the spectrum's low and high M_I bracket R's Higgs mass (the curve rises below its peak), and lambda(M_I) = "
+        "-delta, +delta bracket it too",
+        b_["position_m_h"][0] < b_["m_h"] < b_["position_m_h"][1] and b_["m_h_match"][0] < b_["m_h"] < b_["m_h_match"][1],
+        f"{b_['position_m_h'][0]:.2f} < {b_['m_h']:.2f} < {b_['position_m_h'][1]:.2f}; {b_['m_h_match'][0]:.2f} < "
+        f"{b_['m_h']:.2f} < {b_['m_h_match'][1]:.2f} GeV")
+    add("F1: T15g's working point is R1's PS+15 threshold, and its lambda_SM(M_I) = 0 mass is R1's (two routes)",
+        abs(b_["g15_M_I"] / b_["M_I"] - 1) < tol and abs(b_["g15_m_h"] / b_["m_h"] - 1) < tol_l,
+        f"M_I {b_['g15_M_I']:.4e} against {b_['M_I']:.4e} GeV; m_h {b_['g15_m_h']:.3f} against {b_['m_h']:.3f} GeV")
+    add("F2: the per-point neutral-splitting window at T15d's mass and x_f is T15d's k126 k10^2 window", dd["k_dev"] < tol,
+        f"max rel dev {dd['k_dev']:.1e}")
     add("F2: the rebuilt per-point routine reproduces R2's lambda_1 shift", dd["routine_n"] >= 3 and dd["routine_dev"] < tol,
         f"{dd['routine_n']} points, max rel dev {dd['routine_dev']:.1e}")
     add("F2: the LZ interpolation returns the three published limits", dd["lz_dev"] < tol, f"max rel dev {dd['lz_dev']:.1e}")
@@ -1347,8 +1404,9 @@ def report_resistance(res: Dict[str, Any]) -> str:
     if dd["band"]:
         g1, g3 = dd["groups"]["1 sigma"], dd["groups"]["3 sigma"]
         w(_wrap(f"With its dark matter, under direct detection: {dd['n_pass']} of {dd['n']} points on LZ 2024's strip pass "
-                f"every limit and none fails LZ; R's Higgs band there is {dd['band'][0]:.2f}-{dd['band'][1]:.2f} GeV, "
-                f"{dd['pull']:+.2f} sigma from the measured mass (F2).", 2))
+                f"every limit and none fails LZ, the neutral splitting included (it needs k126 k10^2 >= "
+                f"{dd['k_needed'][1]:.0e}, a coupling product the theory allows but does not fix); R's Higgs band there is "
+                f"{dd['band'][0]:.2f}-{dd['band'][1]:.2f} GeV, {dd['pull']:+.2f} sigma from the measured mass (F2).", 2))
         if g1["n"]:
             w(_wrap(f"What it predicts: {g3['n']} of {dd['n_pass']} allowed points land within 3 sigma. Within 1 sigma the "
                     f"dark-matter particle weighs {g1['M'][0]:.0f}-{g1['M'][1]:.0f} GeV, near the light end of what its "
@@ -1436,10 +1494,17 @@ def report_resistance(res: Dict[str, Any]) -> str:
     b_ = res["final_budget"]                           # (b_ above is R2's best point)
     w("F1. PS+15'S FULL ERROR BUDGET")
     w("-" * 78)
-    w(_wrap(f"R1's PS+15 row: m_h = {b_['m_h']:.2f} GeV, inputs {b_['s_in']:.2f}, theory {b_['s_th']:.2f}. The threshold's own: "
-            f"M_I x {num('final_threshold_factor'):g} and / {num('final_threshold_factor'):g} give {b_['m_h_up']:.2f} and "
-            f"{b_['m_h_dn']:.2f} GeV ({b_['position']:+.2f}); the one-loop solve's M_I = {b_['M_I_1loop']:.2e} GeV moves it by "
-            f"{b_['order']:+.2f}. Total sigma {b_['sig']:.2f} GeV with the measured error: pull {b_['pull']:+.2f} -> "
+    src_txt = ("the potential's GUT spectrum (Part T15h, 1/6 and 5/6 of the viable potentials)" if b_["position_src"] == "T15h"
+               else "Part T7's threshold box")
+    w(_wrap(f"R1's PS+15 row: m_h = {b_['m_h']:.2f} GeV, inputs {b_['s_in']:.2f}, theory {b_['s_th']:.2f}. The threshold's "
+            f"position: {src_txt} puts M_I at {b_['position_M_I'][0]:.1e}-{b_['position_M_I'][1]:.1e} GeV and R at "
+            f"{b_['position_m_h'][0]:.2f}-{b_['position_m_h'][1]:.2f} GeV, {b_['position']:.2f} at the farther end"
+            + (f" (T7's box, {b_['t7_M_I'][0]:.1e}-{b_['t7_M_I'][1]:.1e} GeV, would give {b_['t7_m_h'][0]:.2f}-"
+               f"{b_['t7_m_h'][1]:.2f})" if b_["t7_M_I"] and b_["position_src"] == "T15h" else "")
+            + f". The order of its solve: the one-loop M_I = {b_['M_I_1loop']:.2e} GeV moves it by {b_['order']:+.2f}. "
+            f"The matching at M_I: an unknown one-loop threshold |delta lambda| <= 1/16 pi^2 = {b_['delta']:.4f} (T15g) "
+            f"gives {b_['m_h_match'][0]:.2f}-{b_['m_h_match'][1]:.2f} GeV ({b_['match']:.2f}). Each taken as one sigma: total "
+            f"{b_['sig']:.2f} GeV with the measured error, pull {b_['pull']:+.2f} -> "
             f"{'SURVIVES' if b_['survives'] else 'EXCLUDED'} ({s3:.0f} sigma).", 2))
     w("")
     w("F2. THE DARK MATTER UNDER DIRECT DETECTION")
@@ -1447,6 +1512,12 @@ def report_resistance(res: Dict[str, Any]) -> str:
     w(_wrap(f"The strip: lambda_2 in {{{', '.join(f'{v_:g}' for v_ in dd['l2_grid'])}}}, lambda_3 over {dd['n3']} points in "
             f"the box, lambda_L in {{-{dd['edge']:g}, 0, +{dd['edge']:g}}}, lambda_4 = 2 lambda_L - lambda_3; {dd['n']} points. "
             + "; ".join(f"{k_} {v_}" for k_, v_ in dd["count"].items()) + f"; passing every condition {dd['n_pass']}.", 2))
+    if dd["k_needed"]:
+        w(_wrap("The neutral splitting (lambda_5 = 0 leaves H0 and A0 degenerate at tree level; Z exchange would then scatter "
+                "far above LZ): PS+15 splits them at second order (T15d), and every passing point needs k126 k10^2 >= "
+                f"{dd['k_needed'][0]:.1e}-{dd['k_needed'][1]:.1e} (at most {dd['k_ceiling']:.1e} to stay below T_f), inside "
+                f"the couplings' box ({dd['k_box']:g}). The couplings are not computed: this is an assumption the theory can "
+                "meet, not a prediction.", 2))
     if dd["band"]:
         w(_wrap(f"R's m_h over them: {dd['band'][0]:.2f}-{dd['band'][1]:.2f} GeV"
                 + (f" ({dd['n_low']} more far lower)" if dd["n_low"] else "")
@@ -1493,8 +1564,8 @@ def run(prec: int | None = None) -> Dict[str, Any]:
     higgs = _stage("resistance_higgs", lambda: resistance_higgs(crit, thr, planck))
     dbl = _stage("resistance_doublet", lambda: resistance_doublet(crit, higgs, thr))
     scan = _stage("resistance_scan", lambda: resistance_scan(higgs, dbl))
-    budget = _stage("final_budget", lambda: final_budget(crit, thr, higgs))
-    dd = _stage("final_direct_detection", lambda: final_direct_detection(crit, higgs, dbl, budget))
+    budget = _stage("final_budget", lambda: final_budget(crit, thr, higgs, res["so10_ps15_scan"]))
+    dd = _stage("final_direct_detection", lambda: final_direct_detection(crit, higgs, dbl, budget, res["so10_ps15_scan"]))
     grav = _stage("final_gravity", lambda: final_gravity(planck, budget))
     res.update({"gauge_unification": unif, "resistance_thresholds": thr, "resistance_higgs": higgs,
                 "resistance_doublet": dbl, "resistance_scan": scan, "final_budget": budget,
