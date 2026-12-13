@@ -753,6 +753,19 @@ Still open, in order:
       checks assumed no exactly massless mode and were corrected after the first run (the profile's zero average gives
       one massless pair); one C2 check failed on a basis truncation and was fixed. Possible, not forced: the flux and
       the sector are choices.
+- [x] The final sim's F1 and F2, corrected (registered at b6793b3; results/final/stur_final.txt). F1 moved M_I by a
+      factor 2 only and left out the matching at M_I, so its sigma was about half of what the sim's own stages compute.
+      It now takes each computed error as one sigma: the GUT thresholds' spread of M_I from the potential's spectrum
+      (T15h's 1/6 and 5/6 quantiles, R at 124.71-126.45 GeV: 1.30 at the farther end; T7's box would give
+      122.96-126.43), the one- against two-loop solve (-0.99), and the unknown one-loop matching |delta lambda| <=
+      1/16 pi^2 (R at 123.20-127.02 GeV: 1.91). Sigma 1.39 -> 2.67 GeV, pull +0.03 -> +0.02: survives. F2's strip
+      has lambda_5 = 0, so H0 and A0 were degenerate and Z exchange would have scattered far above LZ; a point now
+      passes only if T15d's second-order splitting, with k126 k10^2 in the box, clears xenon's inelastic threshold
+      and stays below T_f. It removes no point (needed: 1.5e-06-5.4e-06, ceiling 0.11): still 369, the condition now
+      stated as an assumption on couplings the theory does not compute. With the wider sigma: F2's pull +0.06, 126
+      points within 3 sigma (was 96), within 1 sigma M = 573-676 GeV (was 573-635) with a 0.2-5.3 GeV charged
+      partner, loop scattering 1.7-2.1x below LZ 2024. NUMERICS' final_threshold_factor (shared by every built sim)
+      is no longer read.
 
 - GUT and superpartner thresholds beyond tree level: the heavy vectors' MS-bar constants are in (T5c, T17); the
   two-loop GUT thresholds are kind B below; the one-loop gaugino matching is in the wino item above.

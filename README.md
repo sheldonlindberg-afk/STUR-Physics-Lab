@@ -35,11 +35,11 @@ something resists. This lab turns that idea into a precise rule and tests it.
 
 | | |
 |---|---|
-| Higgs mass the rule gives at PS+15's threshold | 125.15 ± 1.39 GeV against the measured 125.20 ± 0.11: +0.03σ |
+| Higgs mass the rule gives at PS+15's threshold | 125.15 ± 2.67 GeV against the measured 125.20 ± 0.11: +0.02σ (every error the sim computes, the GUT thresholds and the matching at the threshold included) |
 | The same rule at the Planck mass | 128.34 GeV, +3.0σ, like every published Planck-scale condition |
-| With every limit on the dark matter applied, LZ 2024 included | 369 of 1215 points pass, none fails LZ; Higgs band 112.78–125.04 GeV, +0.12σ |
-| What it predicts, within 1σ of the Higgs mass | dark matter at 573–635 GeV with a charged partner 0.2–4.4 GeV heavier: a weak doublet with small Higgs couplings |
-| Where to look | scattering 1.7–1.9× below LZ 2024's reach at those masses; a disappearing track at colliders |
+| With every limit on the dark matter applied, LZ 2024 included | 369 of 1215 points pass, none fails LZ, given a small neutral splitting the theory allows (k126·k10² ≥ 5e-06); Higgs band 112.78–125.04 GeV, +0.06σ |
+| What it predicts, within 1σ of the Higgs mass | dark matter at 573–676 GeV with a charged partner 0.2–5.3 GeV heavier: a weak doublet with small Higgs couplings |
+| Where to look | scattering 1.7–2.1× below LZ 2024's reach at those masses; a disappearing track at colliders |
 | Still open | a random threshold lands this close with probability 0.005 (best of 7: 0.036); PS+15's heavy particles supply 5.2e-05 of what induced gravity needs |
 
 ```
@@ -47,7 +47,7 @@ python3 final/stur_final.py                    # the final sim: the result first
 ```
 
 Built by `tools/build_final.py` from the main SO(10) sim's routines; expected output
-[results/final/stur_final.txt](results/final/stur_final.txt), 55 self-checks, about 50 minutes on four cores.
+[results/final/stur_final.txt](results/final/stur_final.txt), 57 self-checks, about 50 minutes on four cores.
 The website's home page shows this result; every other sim and result is on its
 [site map](https://sheldonlindberg-afk.github.io/STUR-Physics-Lab/map.html).
 

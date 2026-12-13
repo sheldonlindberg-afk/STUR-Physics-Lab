@@ -12,18 +12,20 @@ The principle R: at the scale where a hypothesis's particle content changes,
 THE RESULT
 ------------------------------------------------------------------------------
   Survives. At PS+15's threshold, M_I = 5.66e+10 GeV, R gives m_h = 125.15
-    +/- 1.39 GeV against the measured 125.20: +0.03 sigma (F1). The same
+    +/- 2.67 GeV against the measured 125.20: +0.02 sigma (F1). The same
     condition at the Planck mass gives 128.34 GeV, +3.0 sigma, like every
     published Planck-scale condition.
   With its dark matter, under direct detection: 369 of 1215 points on LZ
-    2024's strip pass every limit and none fails LZ; R's Higgs band there is
-    112.78-125.04 GeV, +0.12 sigma from the measured mass (F2).
-  What it predicts: 96 of 369 allowed points land within 3 sigma. Within 1
-    sigma the dark-matter particle weighs 573-635 GeV, near the light end of
-    what its abundance allows, with a charged partner 0.2-4.4 GeV heavier and
+    2024's strip pass every limit and none fails LZ, the neutral splitting
+    included (it needs k126 k10^2 >= 5e-06, a coupling product the theory
+    allows but does not fix); R's Higgs band there is 112.78-125.04 GeV,
+    +0.06 sigma from the measured mass (F2).
+  What it predicts: 126 of 369 allowed points land within 3 sigma. Within 1
+    sigma the dark-matter particle weighs 573-676 GeV, near the light end of
+    what its abundance allows, with a charged partner 0.2-5.3 GeV heavier and
     small couplings to the Higgs: the simplest version of this dark matter,
     interacting almost only through the weak force.
-  Testable: its scattering is then loop-level, at most 1e-47 cm^2, 1.7-1.9x
+  Testable: its scattering is then loop-level, at most 1e-47 cm^2, 1.7-2.1x
     below LZ 2024 at those masses; the few-GeV charged partner leaves a
     disappearing track at colliders.
   Not yet significant: a random threshold does as well with probability
@@ -115,9 +117,14 @@ R4. R AS A ROW OF THE SCORECARD
 F1. PS+15'S FULL ERROR BUDGET
 ------------------------------------------------------------------------------
   R1's PS+15 row: m_h = 125.15 GeV, inputs 0.82, theory 0.40. The threshold's
-    own: M_I x 2 and / 2 give 125.48 and 124.80 GeV (+0.34); the one-loop
-    solve's M_I = 5.65e+11 GeV moves it by -0.99. Total sigma 1.39 GeV with
-    the measured error: pull +0.03 -> SURVIVES (3 sigma).
+    position: the potential's GUT spectrum (Part T15h, 1/6 and 5/6 of the
+    viable potentials) puts M_I at 2.4e+10-1.4e+12 GeV and R at 124.71-126.45
+    GeV, 1.30 at the farther end (T7's box, 1.7e+09-1.3e+12 GeV, would give
+    122.96-126.43). The order of its solve: the one-loop M_I = 5.65e+11 GeV
+    moves it by -0.99. The matching at M_I: an unknown one-loop threshold
+    |delta lambda| <= 1/16 pi^2 = 0.0063 (T15g) gives 123.20-127.02 GeV
+    (1.91). Each taken as one sigma: total 2.67 GeV with the measured error,
+    pull +0.02 -> SURVIVES (3 sigma).
 
 F2. THE DARK MATTER UNDER DIRECT DETECTION
 ------------------------------------------------------------------------------
@@ -125,14 +132,21 @@ F2. THE DARK MATTER UNDER DIRECT DETECTION
     points in the box, lambda_L in {-0.01, 0, +0.01}, lambda_4 = 2 lambda_L -
     lambda_3; 1215 points. unbounded at its mass 363; unbounded or
     non-perturbative before M_I 470; charged state not heavier 13; splitting
-    >= M/x_f 0; above LZ 0; passing every condition 369.
-  R's m_h over them: 112.78-125.04 GeV (221 more far lower); pull +0.12 with
+    >= M/x_f 0; neutral splitting out of reach 0; above LZ 0; passing every
+    condition 369.
+  The neutral splitting (lambda_5 = 0 leaves H0 and A0 degenerate at tree
+    level; Z exchange would then scatter far above LZ): PS+15 splits them at
+    second order (T15d), and every passing point needs k126 k10^2 >=
+    1.5e-06-5.4e-06 (at most 1.1e-01 to stay below T_f), inside the
+    couplings' box (1). The couplings are not computed: this is an assumption
+    the theory can meet, not a prediction.
+  R's m_h over them: 112.78-125.04 GeV (221 more far lower); pull +0.06 with
     F1's sigma -> SURVIVES.
-  Within 3 sigma: 96 points; M = 573-725 GeV, lambda_2 0.0625-0.25, lambda_3
-    -0.025 to +0.250, charged splitting 0.23-5.98 GeV, R's m_h 121.16-125.04
+  Within 3 sigma: 126 points; M = 573-839 GeV, lambda_2 0.0625-0.25, lambda_3
+    -0.025 to +0.350, charged splitting 0.23-7.02 GeV, R's m_h 117.40-125.04
     GeV.
-  Within 1 sigma: 54 points; M = 573-635 GeV, lambda_2 0.0625-0.25, lambda_3
-    -0.025 to +0.150, charged splitting 0.23-4.40 GeV, R's m_h 123.81-125.04
+  Within 1 sigma: 78 points; M = 573-676 GeV, lambda_2 0.0625-0.25, lambda_3
+    -0.025 to +0.200, charged splitting 0.23-5.27 GeV, R's m_h 122.59-125.04
     GeV.
 
 F3. GRAVITY
@@ -159,10 +173,12 @@ PREDICTIONS
       fixed by: lambda = 0 at M_I = 5.659e+10 GeV
   m_h, SO(10) via PS+15 with its dark-matter doublet: <= 125.01 GeV (a ceiling: the doublet's couplings are free)
       fixed by: lambda_1 = 0 at M_I over 473 allowed coupling points
-  m_h, SO(10) via PS+15, full error budget (F1): 125.15 +/- 1.39 GeV
-      fixed by: R1's errors plus the threshold's position and the order of its solve
-  the dark-matter doublet the measured m_h selects (F2, within 1 sigma): M = 573-635 GeV, charged partner 0.23-4.40 GeV heavier, lambda_2 0.0625-0.25, lambda_3 -0.025 to +0.150
-      fixed by: R at M_I with every limit on the doublet, LZ 2024 included
+  m_h, SO(10) via PS+15, full error budget (F1): 125.15 +/- 2.67 GeV
+      fixed by: R1's errors plus the threshold's position (the potential's GUT spectrum), the order
+        of its solve and the one-loop matching at M_I
+  the dark-matter doublet the measured m_h selects (F2, within 1 sigma): M = 573-676 GeV, charged partner 0.23-5.27 GeV heavier, lambda_2 0.0625-0.25, lambda_3 -0.025 to +0.200
+      fixed by: R at M_I with every limit on the doublet, LZ 2024 and the neutral splitting
+        included
 
 ==============================================================================
 PART II. THE COMPLETE HYPOTHESIS: EVERY CONDITION (the unified sim's stages)
@@ -495,7 +511,7 @@ SELF-CHECKS
     no cross term; nubar pi+ is eq. 549 (max rel dev 1.0e-15)
   [PASS] PS+15 at two loops: the solved M_I, M_GUT and alpha_GUT satisfy the matching conditions
     (residual 8.7e-10)
-  [PASS] Model graph: every stage registered, acyclic, and run in dependency order (27 stages, 80
+  [PASS] Model graph: every stage registered, acyclic, and run in dependency order (27 stages, 83
     edges)
   [PASS] The inert doublet adds (1/10, 1/6, 0) to the SM's b_i (a complex scalar doublet,
     hypercharge 1/2) (b = ('21/5', '-3', '-7'))
@@ -512,8 +528,13 @@ SELF-CHECKS
   [PASS] R3: m_h(lambda(mu) = 0) rises monotonically from M_t to the SM's turnover (peak 128.36
     GeV)
   [PASS] R3: the look-elsewhere fractions lie in [0, 1] and grow with the band (0.0053 <= 0.327)
-  [PASS] F1: moving M_I down and up moves R's Higgs mass down and up (the curve rises below its
-    peak) (124.80 < 125.15 < 125.48 GeV)
+  [PASS] F1: the spectrum's low and high M_I bracket R's Higgs mass (the curve rises below its
+    peak), and lambda(M_I) = -delta, +delta bracket it too (124.71 < 125.15 < 126.45; 123.20 <
+    125.15 < 127.02 GeV)
+  [PASS] F1: T15g's working point is R1's PS+15 threshold, and its lambda_SM(M_I) = 0 mass is R1's
+    (two routes) (M_I 5.6590e+10 against 5.6590e+10 GeV; m_h 125.155 against 125.155 GeV)
+  [PASS] F2: the per-point neutral-splitting window at T15d's mass and x_f is T15d's k126 k10^2
+    window (max rel dev 0.0e+00)
   [PASS] F2: the rebuilt per-point routine reproduces R2's lambda_1 shift (5 points, max rel dev
     0.0e+00)
   [PASS] F2: the LZ interpolation returns the three published limits (max rel dev 7.0e-15)
@@ -521,6 +542,6 @@ SELF-CHECKS
     above LZ)
   [PASS] F2: LZ's cap on |lambda_L| rises with the doublet's mass (0.0128 to 0.0687)
 ==============================================================================
-  55/55 checks pass
+  57/57 checks pass
 ==============================================================================
-Elapsed: 1747.6 s
+Elapsed: 1363.9 s
