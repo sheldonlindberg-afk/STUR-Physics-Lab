@@ -15,6 +15,9 @@ indices 0, 200, 300, 400, 600, 650 and 800; one, index 600, an S4 class with r_c
 one end-to-end pass with all other fits stubbed ran self-check (h) on two badly fitting classes: their synthetic data
 were not recovered (best-fit points with large, cancelling couplings, where 400 LM iterations do not climb back from a
 1e-3 perturbation; the scalar LM stalls at the same chi^2). No search setting was changed after those runs.
+POST-REGISTRATION FIX (disclosed). The first registered run stopped in its first batch: at the tau a data seed's
+W-and-tau fit reached, one class's coupling matrices were linearly dependent and the seed's final projection had no
+unique solution. Such a seed is now replaced by an ordinary random start (data_seed); nothing else changed.
 
 THE FRAMEWORK. PS+15 is not supersymmetric, so the couplings are not required to be holomorphic: they are
 polyharmonic Maass forms of level N (Qu and Ding, arXiv:2406.02527, "non-holomorphic modular flavor symmetry"),
@@ -448,7 +451,7 @@ def build_mp():
 # ---------------------------------------------------------------------------------------------------------------------
 # fits
 
-def data_seed(sol, cls, rng, extra):
+def data_seed(sol, cls, rng, extra, dat):
     """A general solution, in the family basis and at the tau that bring it closest to the class, projected."""
     y10, y126, c_, d_ = sol[:4]
     kd = cls["kind"]
@@ -477,6 +480,10 @@ def data_seed(sol, cls, rng, extra):
     phi126 = 0.0
     for y, b, p_ in ((y10, fb[0], False), (y126, fb[1], ph)):
         z, phi, _ = P._project(b, rot(w, y), kd, p_)
+        if z is None or not all(cmath.isfinite(x) for x in z):
+            # post-registration fix: the class's couplings are linearly dependent at the tau the seed fit reached
+            # (no unique projection); the seed becomes an ordinary random start, so every class keeps its count
+            return _start(cls, dat, rng, extra)
         for x in z:
             u += [max(math.log(abs(x)) if x != 0 else -lmax, -lmax), cmath.phase(x) if kd == "C" else (0.0 if x >= 0 else math.pi)]
         if p_:
@@ -508,7 +515,7 @@ def _start(cls, dat, rng, extra):
 
 def charged_search(cls, dat, rng, sols):
     rc = lambda U: resid_charged_np(U, cls, dat)
-    seeded = [data_seed(sols[j_ % len(sols)], cls, rng, 0) for j_ in range(P.DATA_SEEDS)] if sols else []
+    seeded = [data_seed(sols[j_ % len(sols)], cls, rng, 0, dat) for j_ in range(P.DATA_SEEDS)] if sols else []
     starts = [_start(cls, dat, rng, 0) for _ in range(int(S.num("so10_texture_fit_starts")))] + seeded
     return _search_np(rc, starts, rng, int(S.num("so10_texture_fit_polish")), int(S.num("so10_texture_fit_kicks")))
 
@@ -532,7 +539,7 @@ def fit_class(n, cls, dat):
             st = [list(s_) + _start(cls, dat, rng, extra)[len(s_):] for s_ in seeds]
             st += [_start(cls, dat, rng, extra) for _ in range(P.STARTS_N)]
             pool = dat["general_full"][(kind, order)]["sols"]
-            st += [data_seed(pool[(n + j_) % len(pool)], cls, rng, extra) for j_ in range(P.DATA_SEEDS_N)] if pool else []
+            st += [data_seed(pool[(n + j_) % len(pool)], cls, rng, extra, dat) for j_ in range(P.DATA_SEEDS_N)] if pool else []
             rf = lambda U, kind=kind, order=order: resid_full_np(U, cls, dat, kind, order)
             (c_, u_), _, hits = _search_np(rf, st, rng, P.POLISH_N, P.KICKS_N)
             v_ = S._joint_verdict(c_, 17, min(r_, 17))
