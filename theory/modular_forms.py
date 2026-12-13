@@ -513,6 +513,59 @@ def couplings(mults: List[Dict], level: int, frep: str, hrep: str):
     return out
 
 
+class FastBasis:
+    """basis_at's values alone (no derivatives), vectorized over every function the couplings use: the fits call
+    this once per residual. Agrees with basis_at to rounding (theory/ps15_modular_symmetry.py, self-check (e))."""
+
+    def __init__(self, invs, mults, level):
+        used = sorted({inv["mult"] for inv in invs})
+        off, fns = {}, []
+        for mi in used:
+            off[mi] = len(fns)
+            fns += list(mults[mi]["fns"])
+        self.level, self.n = level, len(invs)
+        nf = len(fns)
+        nq = max(len(f.hol) for f in fns) if fns else 1
+        self.hol = np.zeros((nf, nq))
+        for i, f in enumerate(fns):
+            self.hol[i, :len(f.hol)] = f.hol
+        self.m = np.arange(nq)
+        g = [(i, c, s, a, mm) for i, f in enumerate(fns) for c, s, a, mm in f.gam]
+        self.g_i = np.array([t[0] for t in g], int)
+        self.g_c = np.array([t[1] for t in g], float)
+        self.g_s = np.array([t[2] for t in g], int)
+        self.g_a = np.array([t[3] for t in g], float)
+        self.g_m = np.array([t[4] for t in g], float)
+        self.g_fact = np.array([math.factorial(s - 1) for s in self.g_s], float)
+        smax = int(self.g_s.max()) if len(g) else 1
+        self.g_mask = (np.arange(smax)[None, :] < self.g_s[:, None]).astype(float)
+        self.g_ifact = np.array([1.0 / math.factorial(j) for j in range(smax)])
+        yp = [(i, c, p) for i, f in enumerate(fns) for c, p in f.ypow]
+        self.p_i = np.array([t[0] for t in yp], int)
+        self.p_c = np.array([t[1] for t in yp], float)
+        self.p_p = np.array([t[2] for t in yp], float)
+        self.C = np.zeros((len(invs), nf, 3, 3))
+        for s_, inv in enumerate(invs):
+            o = off[inv["mult"]]
+            for a, cm in enumerate(inv["C"]):
+                self.C[s_, o + a] = cm
+
+    def __call__(self, tau):
+        lv = self.level
+        t = cmath.exp(2j * math.pi * tau / lv)
+        val = self.hol @ (t ** self.m)
+        y = tau.imag
+        if len(self.g_i):
+            z = self.g_a * y
+            zp = z[:, None] ** np.arange(self.g_mask.shape[1])[None, :] * self.g_ifact[None, :]
+            # Gamma(s, z) e^{2 pi i m tau / N} with the exponents combined (each factor alone overflows at large y)
+            ex = np.exp(-z + 2j * math.pi * self.g_m * tau / lv)
+            np.add.at(val, self.g_i, self.g_c * self.g_fact * (zp * self.g_mask).sum(1) * ex)
+        if len(self.p_i):
+            np.add.at(val, self.p_i, self.p_c * y ** self.p_p)
+        return np.einsum("sfij,f->sij", self.C, val)
+
+
 def basis_at(invs, mults, tau, level):
     """The coupling matrices B_s(tau) = sum_a Y_a(tau) C_s,a and their x, y derivatives."""
     out = []

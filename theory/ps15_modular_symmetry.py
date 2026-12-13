@@ -45,9 +45,8 @@ METHOD (the earlier scan's, unchanged where not stated).
      (theory/modular_ranks.py: the forms, lifts and couplings rebuilt from exact integer q-series with mpmath; tau
      derivatives analytic), at two random points that must agree, with every singular-value gap at least 1e20
      (double precision is not enough: its Jacobians are too ill-conditioned to give stable ranks). mpmath is
-     needed only for this step
-     between the last nonzero and the first zero singular value (rows normalized); viable as before (M_u, M_d,
-     M_e, Y126 nonsingular, quark CP violation possible, at a random point; relative thresholds 1e-9).
+     needed only for this step. Viable as before (M_u, M_d, M_e, Y126 nonsingular, quark CP violation possible, at
+     a random point; relative thresholds 1e-30 at 60 digits).
   2. Charged fit of every viable class, 13 data at PS+15's M_I with each observable's error (the earlier scan's
      data_at_mi): the earlier search (64 random starts, 400 iterations, best 8 refined by 20 kicks) plus 32 starts
      built from exact solutions of the general sum rule (the same pool), each placed in the family basis W and at
@@ -55,6 +54,8 @@ METHOD (the earlier scan's, unchanged where not stated).
      tau is a fit parameter: Re tau = sin(p)/2, Im tau = sqrt(1 - Re tau^2) + exp(p') (p' <= 3).
   3. Full fit of every class that survives step 2, 17 data, NO and IO, type I and I + II: the earlier full search
      (4 charged seeds, 16 fresh starts, 8 seeds from the general neutrino fits, best 4 refined by 8 kicks).
+  Steps 2 and 3 evaluate the residuals and the Levenberg-Marquardt steps in numpy, all n + 1 points of a
+  forward-difference Jacobian at once (the earlier scan's pure-Python LM, step for step; self-check (i)).
 
 HYPOTHESES AND VERDICT RULES (fixed now; the earlier scan's N1-N5 with modular classes)
   M1  (counts, informational) Per group: classes, viable, r_c < 13, r_I < 19, r_II < 19.
@@ -81,7 +82,8 @@ ones; (f) the 60-digit rank reproduces the exact ranks of
 theory/family_rank.py on the earlier scan's A4 classes (fixed bases), and agrees at two points with gap >= 1e20 for
 every class; (g) the PMNS extraction and J > 0 (as before); (h) the pipeline recovers an exact solution: for the
 three predictive classes closest to the data, synthetic data made at each one's best charged point (same errors) are
-refitted by the whole step 2 (general solutions of the synthetic data as seeds, new random starts): chi^2 < 1.
+refitted by the whole step 2 (general solutions of the synthetic data as seeds, new random starts): chi^2 < 1;
+(i) the vectorized fit code reproduces the scalar code (residuals within 1e-3 sigma, W-fit pieces within 1e-9).
     python3 theory/ps15_modular_symmetry.py > results/theory/ps15_modular_symmetry.txt
 (long: run it in chunks with MODULAR_FIT_CACHE=<file> and MODULAR_FIT_BUDGET=<seconds>; each class is seeded by
 its own index, so the result does not depend on how the run is split.)
@@ -150,11 +152,9 @@ def bases(cls, tau):
     if key not in memo:
         if len(memo) > 256:
             memo.clear()
-        fb = []
-        for f in (cls["f10"], cls["f126"]):
-            fb.append([[[complex(z) for z in row] for row in b[0]]
-                       for b in MF.basis_at(f["inv"], f["mults"], tau, cls["level"])])
-        memo[key] = fb
+        if "_fast" not in cls:
+            cls["_fast"] = [MF.FastBasis(f["inv"], f["mults"], cls["level"]) for f in (cls["f10"], cls["f126"])]
+        memo[key] = [fb_(tau).tolist() for fb_ in cls["_fast"]]
     return memo[key]
 
 
@@ -185,6 +185,204 @@ def resid_full(u, cls, dat, kind, order):
     r += [(lo["angles"][k_] - nd[k_][0]) / nd[k_][1] for k_ in ("s12sq", "s13sq", "s23sq")]
     r.append((lo["ratio"] - nd["ratio"][0]) / nd["ratio"][1])
     return r
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# the same residuals and Levenberg-Marquardt, vectorized over points (numpy): a forward-difference Jacobian is one call.
+# Same layout, same observables, same cost rules, same damping schedule as resid_charged / resid_full and
+# so10_flavour._levenberg_marquardt; eigenvectors from numpy's eigh. Self-check (i) compares them point by point.
+
+def _bases_np(cls, taus):
+    """Coupling matrices at each row's tau: arrays (B, n10, 3, 3), (B, n126, 3, 3)."""
+    if "_fast" not in cls:
+        cls["_fast"] = [MF.FastBasis(f["inv"], f["mults"], cls["level"]) for f in (cls["f10"], cls["f126"])]
+    memo = cls.setdefault("_npmemo", {})
+    if len(memo) > 512:
+        memo.clear()
+    out10, out126 = [], []
+    for p0, p1 in taus:
+        key = (float(p0), float(p1))
+        if key not in memo:
+            t = tau_of(*key)
+            memo[key] = (cls["_fast"][0](t), cls["_fast"][1](t))
+        out10.append(memo[key][0])
+        out126.append(memo[key][1])
+    return np.array(out10), np.array(out126)
+
+
+def _coef_np(l_, a_, kind):
+    return np.exp(l_) * (np.exp(1j * a_) if kind == "C" else np.cos(a_))
+
+
+def matrices_np(U, cls):
+    lay = cls["layout"]
+    n10, n126 = lay["n10"], lay["n126"]
+    i = tau_at(cls)
+    b10, b126 = _bases_np(cls, U[:, i:i + 2])
+    z10 = _coef_np(U[:, 0:2 * n10:2], U[:, 1:2 * n10:2], cls["f10"]["kind"])
+    z126 = _coef_np(U[:, 2 * n10:2 * (n10 + n126):2], U[:, 2 * n10 + 1:2 * (n10 + n126):2], cls["f126"]["kind"])
+    y10 = np.einsum("bn,bnij->bij", z10, b10.reshape(len(U), n10, 3, 3))
+    y126 = np.einsum("bn,bnij->bij", z126, b126.reshape(len(U), n126, 3, 3))
+    k = 2 * (n10 + n126)
+    c = (np.exp(U[:, k]) * np.exp(1j * U[:, k + 1]))[:, None, None]
+    d = (np.exp(U[:, k + 2]) * np.exp(1j * U[:, k + 3]))[:, None, None]
+    if lay["phi126"]:
+        y126 = y126 * np.exp(1j * U[:, 2 * lay["pairs"]])[:, None, None]
+    return {"u": y10 + y126, "d": c * y10 + d * y126, "e": c * y10 - 3 * d * y126, "D": y10 - 3 * y126, "126": y126}
+
+
+def _hh(m):
+    return m @ np.conj(np.swapaxes(m, 1, 2))
+
+
+def resid_charged_np(U, cls, dat, mats=None):
+    mats = matrices_np(U, cls) if mats is None else mats
+    ms, rel, t = dat["ms"], dat["rel"], dat["targets"]
+    cols, vec = [], {}
+    for s_ in "ude":
+        w, v = np.linalg.eigh(_hh(mats[s_]))
+        m_ = np.sqrt(np.maximum(w, 0))
+        cols += [np.log(m_[:, i] / ms[s_][i]) / rel[s_][i] for i in range(3)]
+        vec[s_] = v
+    V = np.conj(np.swapaxes(vec["u"], 1, 2)) @ vec["d"]
+    for k_, (i, j) in (("V_us", (0, 1)), ("V_cb", (1, 2)), ("V_ub", (0, 2))):
+        cols.append(np.log(np.abs(V[:, i, j]) / t[k_]) / rel[k_])
+    J = (V[:, 0, 1] * V[:, 1, 2] * np.conj(V[:, 0, 2]) * np.conj(V[:, 1, 1])).imag
+    cols.append((J - t["J"]) / (rel["J"] * abs(t["J"])))
+    return np.stack(cols, 1)
+
+
+def _smax_np(m):
+    return np.sqrt(np.linalg.eigvalsh(_hh(m))[:, -1])
+
+
+def resid_full_np(U, cls, dat, kind, order):
+    mats = matrices_np(U, cls)
+    r = resid_charged_np(U, cls, dat, mats)
+    det = np.linalg.det(mats["126"])
+    ok = det != 0
+    inv = np.full_like(mats["126"], np.nan)
+    if ok.any():
+        inv[ok] = np.linalg.inv(mats["126"][ok])
+    K = mats["D"] @ inv @ np.swapaxes(mats["D"], 1, 2)
+    if kind == "I":
+        mn = K
+    else:
+        th, ph = U[:, -2], U[:, -1]
+        mn = (np.cos(th) / _smax_np(K))[:, None, None] * K + \
+            (np.sin(th) * np.exp(1j * ph) / _smax_np(mats["126"]))[:, None, None] * mats["126"]
+    _, ue = np.linalg.eigh(_hh(mats["e"]))
+    en, un = np.linalg.eigh(_hh(mn))
+    cols = [0, 1, 2] if order == "NO" else [1, 2, 0]
+    pm = np.conj(np.swapaxes(ue, 1, 2)) @ un[:, :, cols]
+    ue3 = np.abs(pm[:, 0, 2]) ** 2
+    ang = {"s12sq": np.abs(pm[:, 0, 1]) ** 2 / (1 - ue3), "s13sq": ue3, "s23sq": np.abs(pm[:, 1, 2]) ** 2 / (1 - ue3)}
+    m2 = en[:, cols]
+    ratio = (m2[:, 1] - m2[:, 0]) / ((m2[:, 2] - m2[:, 0]) if order == "NO" else (m2[:, 1] - m2[:, 2]))
+    nd = dat["nu"][order]
+    extra = [(ang[k_] - nd[k_][0]) / nd[k_][1] for k_ in ("s12sq", "s13sq", "s23sq")]
+    extra.append((ratio - nd["ratio"][0]) / nd["ratio"][1])
+    return np.concatenate([r, np.stack(extra, 1)], 1)
+
+
+def _unitary_np(W):
+    """ps15_family_symmetry._unitary for each row of W (B, 18)."""
+    cols = []
+    for j in range(3):
+        v = W[:, 6 * j:6 * j + 6:2] + 1j * W[:, 6 * j + 1:6 * j + 6:2]
+        for q in cols:
+            v = v - (np.conj(q) * v).sum(1)[:, None] * q
+        cols.append(v / np.sqrt((np.abs(v) ** 2).sum(1))[:, None])
+    return np.stack(cols, 2)
+
+
+def _project_np(bas, Y, kind, phase):
+    """ps15_family_symmetry._project's residual matrix for each row: bas (B, n, 3, 3), Y (B, 3, 3)."""
+    g = np.einsum("baij,bcij->bac", np.conj(bas), bas)
+    h = np.einsum("baij,bij->ba", np.conj(bas), Y)
+    ph = np.zeros(len(Y))
+    if kind == "C":
+        z = np.linalg.solve(g, h[..., None])[..., 0]
+    else:
+        if phase:
+            zc = np.linalg.solve(g, h[..., None])[..., 0]
+            ph = np.angle((zc * zc).sum(1)) / 2
+        hr = (h * np.exp(-1j * ph)[:, None]).real
+        z = np.linalg.solve(g.real, hr[..., None])[..., 0]
+    fit = np.einsum("ba,baij->bij", z, bas) * np.exp(1j * ph)[:, None, None]
+    return Y - fit
+
+
+def lm_np(resid_b, u, iters):
+    """so10_flavour._levenberg_marquardt, step for step, with the n + 1 points of each Jacobian in one call."""
+    lmax, mu, h = S.num("yukawa_lm_log_max"), S.num("yukawa_lm_mu0"), S.num("yukawa_lm_step")
+    floor, mu_max, stop = S.num("yukawa_lm_diag_floor"), S.num("yukawa_lm_mu_max"), S.num("yukawa_lm_chi2_stop")
+
+    def cost(Y):
+        with np.errstate(all="ignore"):
+            try:
+                R = resid_b(Y)
+            except (ZeroDivisionError, ValueError, OverflowError, TypeError, np.linalg.LinAlgError):
+                R = np.full((len(Y), 1), np.inf)
+            c_ = (R * R).sum(1)
+        c_[~np.isfinite(c_)] = np.inf
+        c_[np.maximum(np.abs(Y[:, 0]), np.abs(Y[:, 2])) > lmax] = np.inf
+        return c_, R
+    u = np.array(u, float)
+    n = len(u)
+    cs, rs = cost(u[None, :])
+    c, r = cs[0], rs[0]
+    if not math.isfinite(c):
+        return list(u), float(c)
+    for _ in range(iters):
+        cy, ry = cost(u[None, :] + h * np.eye(n))
+        if not np.isfinite(cy).all():
+            return list(u), float(c)
+        jac = (ry - r[None, :]) / h
+        jtj = jac @ jac.T
+        g = jac @ r
+        dg = np.diag(jtj)
+        while True:
+            a_ = jtj + np.diag(mu * np.maximum(dg, floor))
+            try:
+                step = np.linalg.solve(a_, -g)
+            except np.linalg.LinAlgError:
+                step = None
+            if step is not None:
+                cs, rs = cost((u + step)[None, :])
+                cy1 = cs[0]
+            else:
+                cy1 = math.inf
+            if cy1 < c:
+                u, r, c, mu = u + step, rs[0], cy1, mu / 3
+                break
+            mu *= 4
+            if mu > mu_max:
+                return list(u), float(c)
+        if c < stop:
+            break
+    return list(u), float(c)
+
+
+def _search_np(resid_b, starts, rng, polish, kicks):
+    """ps15_family_symmetry._search with lm_np."""
+    lm = lambda u0: lm_np(resid_b, u0, int(S.num("so10_texture_fit_iters")))
+    found = sorted(((c, u) for u, c in (lm(u0) for u0 in starts)), key=lambda t: t[0])
+    hits = [u for c, u in found if c < 9]
+    best = found[0] if found else (math.inf, None)
+    for c0, u0 in found[:polish]:
+        cur = (c0, u0)
+        if cur[1] is None or not math.isfinite(c0):
+            continue
+        for _ in range(kicks):
+            u, c = lm([v_ + rng.uniform(-1, 1) for v_ in cur[1]])
+            if c < 9:
+                hits.append(u)
+            if c < cur[0]:
+                cur = (c, u)
+        if cur[0] < best[0]:
+            best = cur
+    return best, found, hits
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -237,15 +435,19 @@ def data_seed(sol, cls, rng, extra):
     rot = lambda w, y: (lambda W: [[sum(W[k][i] * y[k][l] * W[l][j] for k in range(3) for l in range(3))
                                     for j in range(3)] for i in range(3)])(P._unitary(w))
 
-    def resid(w):
-        fb = bases(cls, tau_of(w[18], w[19]))
+    ys = (np.array(y10, complex), np.array(y126, complex))
+
+    def resid(Wb):
+        b10, b126 = _bases_np(cls, Wb[:, 18:20])
+        Ub = _unitary_np(Wb[:, :18])
         r = []
-        for y, b, p_, nn in ((y10, fb[0], False, n10), (y126, fb[1], ph, n126)):
-            res = P._project(b, rot(w, y), kd, p_)[2]
-            r += [x.real / nn for i in range(3) for x in res[i][i:]] + [x.imag / nn for i in range(3) for x in res[i][i:]]
-        return r
+        for y, b, p_, nn in ((ys[0], b10, False, n10), (ys[1], b126, ph, n126)):
+            res = _project_np(b, np.swapaxes(Ub, 1, 2) @ y[None] @ Ub, kd, p_)
+            r += [res[:, iu[0], iu[1]].real / nn, res[:, iu[0], iu[1]].imag / nn]
+        return np.concatenate(r, 1)
+    iu = np.triu_indices(3)
     w0 = [rng.uniform(-1, 1) for _ in range(18)] + [rng.uniform(-math.pi / 2, math.pi / 2), rng.uniform(-4, 0.7)]
-    w, _ = S._levenberg_marquardt(resid, w0, P.W_ITERS)
+    w, _ = lm_np(resid, w0, P.W_ITERS)
     fb = bases(cls, tau_of(w[18], w[19]))
     lmax = S.num("yukawa_lm_log_max") - 1
     u = []
@@ -282,10 +484,10 @@ def _start(cls, dat, rng, extra):
 
 
 def charged_search(cls, dat, rng, sols):
-    rc = lambda u: resid_charged(u, cls, dat)
+    rc = lambda U: resid_charged_np(U, cls, dat)
     seeded = [data_seed(sols[j_ % len(sols)], cls, rng, 0) for j_ in range(P.DATA_SEEDS)] if sols else []
     starts = [_start(cls, dat, rng, 0) for _ in range(int(S.num("so10_texture_fit_starts")))] + seeded
-    return P._search(rc, starts, rng, int(S.num("so10_texture_fit_polish")), int(S.num("so10_texture_fit_kicks")))
+    return _search_np(rc, starts, rng, int(S.num("so10_texture_fit_polish")), int(S.num("so10_texture_fit_kicks")))
 
 
 def fit_class(n, cls, dat):
@@ -308,8 +510,8 @@ def fit_class(n, cls, dat):
             st += [_start(cls, dat, rng, extra) for _ in range(P.STARTS_N)]
             pool = dat["general_full"][(kind, order)]["sols"]
             st += [data_seed(pool[(n + j_) % len(pool)], cls, rng, extra) for j_ in range(P.DATA_SEEDS_N)] if pool else []
-            rf = lambda u, kind=kind, order=order: resid_full(u, cls, dat, kind, order)
-            (c_, u_), _, hits = P._search(rf, st, rng, P.POLISH_N, P.KICKS_N)
+            rf = lambda U, kind=kind, order=order: resid_full_np(U, cls, dat, kind, order)
+            (c_, u_), _, hits = _search_np(rf, st, rng, P.POLISH_N, P.KICKS_N)
             v_ = S._joint_verdict(c_, 17, min(r_, 17))
             preds = []
             for h_ in hits:
@@ -471,12 +673,16 @@ def self_checks(cls_all, mults, dat):
                           [b.flatten() for b, _, _ in MF.basis_at(MF.couplings(mults["S4"]["out"][k], 4, "3", h),
                                                                   mults["S4"]["out"][k], 0.13 + 1.07j, 4)])
               for k in MF.WEIGHTS for h in ("1", "1'"))
+    fdev = 0.0
     span_ok, span_n = 0, 0  # the float couplings span what the 60-digit ones span (the fits use the former)
     for (g, h, k), mi in sorted(MP_INVS.items()):
         lev = GROUPS[g]
         fi = MF.couplings(mults[g]["out"][k], lev, "3", h)
         for tau in (0.17 + 1.09j, -0.29 + 1.21j):
             bf = [b.flatten() for b, _, _ in MF.basis_at(fi, mults[g]["out"][k], tau, lev)]
+            fast = MF.FastBasis(fi, mults[g]["out"][k], lev)(tau)
+            fdev = max([fdev] + [float(np.abs(x - y.reshape(3, 3)).max() / max(np.abs(y).max(), 1e-300))
+                                 for x, y in zip(fast, bf)])
             bm = [np.array([complex(x) for row in b for x in row]) for b, _, _ in
                   MR.basis_at(mi, MP_MULTS[g]["out"][k], MR.mp.mpc(tau.real, tau.imag), lev)]
             nrm = lambda v: v / max(np.abs(v).max(), 1e-300)
@@ -503,10 +709,11 @@ def self_checks(cls_all, mults, dat):
             perm_ok &= good
     add("(e) couplings: S covariance B(S tau) = tau^k rho_H(S)^-1 S B S; gCP B(-tau*) = conj B; Ding-King-Lu's counts "
         "(A4, trivial 10: 3, 5, 5 at weights 6, 8, 10); S4 3' = 3; A4 (1', h x 1') = (1, h) up to a family permutation; "
-        "the double-precision couplings span the 60-digit ones (theory/modular_ranks.py, built independently)",
-        cov < 1e-9 and cpw < 1e-12 and dkl == [3, 5, 5] and s4p and perm_ok and span_ok == span_n,
+        "the double-precision couplings span the 60-digit ones (theory/modular_ranks.py, built independently); the fits' "
+        "vectorized evaluation (FastBasis) = basis_at",
+        cov < 1e-9 and cpw < 1e-12 and dkl == [3, 5, 5] and s4p and perm_ok and span_ok == span_n and fdev < 1e-12,
         f"covariance {cov:.1e}, gCP {cpw:.1e}, counts {dkl}, 3'=3 {s4p}, permutation {perm_ok}, "
-        f"float = mp spans {span_ok} of {span_n}")
+        f"float = mp spans {span_ok} of {span_n}, FastBasis deviation {fdev:.1e}")
     # (f) the mp rank against the exact one (theory/family_rank.py), on the earlier scan's A4 classes (fixed
     # bases, converted exactly from Q(zeta12) to 60 digits)
     from fractions import Fraction
@@ -553,6 +760,34 @@ def self_checks(cls_all, mults, dat):
                     abs((a_["delta"] - p_["delta"] + math.pi) % (2 * math.pi) - math.pi))
     add("(g) the PMNS extraction recovers NuFIT's angles and delta; the data's J at M_I > 0",
         worst < 1e-9 and dat["targets"]["J"] > 0, f"max dev {worst:.1e}; J = {dat['targets']['J']:.3e}")
+    # (i) the vectorized residuals (used by every fit) against the scalar ones, at random starts of every 20th class
+    rng = random.Random(SEED + 9)
+    dc = df = dw = 0.0
+    for c_ in [c_ for c_ in cls_all if c_["viable"]][::20]:
+        for _ in range(4):
+            u = _start(c_, dat, rng, 2)
+            dc = max(dc, float(np.abs(np.array(resid_charged(u[:-2], c_, dat))
+                                      - resid_charged_np(np.array([u[:-2]]), c_, dat)[0]).max()))
+            for kind in ("I", "I+II"):
+                uu = u if kind == "I+II" else u[:-2]
+                for order in ("NO", "IO"):
+                    df = max(df, float(np.abs(np.array(resid_full(uu, c_, dat, kind, order))
+                                              - resid_full_np(np.array([uu]), c_, dat, kind, order)[0]).max()))
+            w = [rng.uniform(-1, 1) for _ in range(18)] + [rng.uniform(-1.5, 1.5), rng.uniform(-4, 0.7)]
+            fb = bases(c_, tau_of(w[18], w[19]))
+            b10, b126 = _bases_np(c_, np.array([w[18:20]]))
+            un = _unitary_np(np.array([w[:18]]))[0]
+            us = np.array(P._unitary(w))
+            dw = max(dw, float(np.abs(un - us).max()))
+            y = np.array([[rng.uniform(-1, 1) + 1j * rng.uniform(-1, 1) for _ in range(3)] for _ in range(3)])
+            y = y + y.T
+            for b_s, b_n, ph in ((fb[0], b10, False), (fb[1], b126, c_["layout"]["phi126"])):
+                r1 = np.array(P._project(b_s, y.tolist(), c_["kind"], ph)[2])
+                r2 = _project_np(b_n, y[None], c_["kind"], ph)[0]
+                dw = max(dw, float(np.abs(r1 - r2).max() / np.abs(y).max()))
+    add("(i) the vectorized fit (numpy) = the scalar code: residuals at random starts within 1e-3 sigma (charged; "
+        "full: eigenvectors of ill-conditioned random starts differ at that level), unitary and projection within 1e-9",
+        dc < 1e-3 and df < 1e-3 and dw < 1e-9, f"charged {dc:.1e}, full {df:.1e}, W fit {dw:.1e}")
     return checks
 
 
@@ -703,7 +938,7 @@ def main():
     print("-" * 78)
     checks = self_checks(cls_all, mults, dat)
     rec = recovery_check(via, dat)
-    checks.append(("(h) the pipeline recovers an exact solution: synthetic data at the best charged point of the three "
+    checks.insert(len(checks) - 1, ("(h) the pipeline recovers an exact solution: synthetic data at the best charged point of the three "
                    "predictive classes closest to the data, refitted by the whole step 2: chi^2 < 1",
                    len(rec) == 3 and all(r_[2] < 1 for r_ in rec),
                    "; ".join(f"real-data chi^2 {r_[1]:.3g} -> synthetic refit {r_[2]:.2g} ({r_[3]} general solutions)"
