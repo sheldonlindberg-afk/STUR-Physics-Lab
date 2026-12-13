@@ -55,7 +55,9 @@ METHOD (the earlier scan's, unchanged where not stated).
   3. Full fit of every class that survives step 2, 17 data, NO and IO, type I and I + II: the earlier full search
      (4 charged seeds, 16 fresh starts, 8 seeds from the general neutrino fits, best 4 refined by 8 kicks).
   Steps 2 and 3 evaluate the residuals and the Levenberg-Marquardt steps in numpy, all n + 1 points of a
-  forward-difference Jacobian at once (the earlier scan's pure-Python LM, step for step; self-check (i)).
+  forward-difference Jacobian at once (the earlier scan's pure-Python LM, step for step), and take masses and mixing
+  from singular value decompositions (the earlier scan's closed-form eigenvalues of M M^dagger lose up to a few per
+  cent of the lightest mass to rounding; self-check (i)).
 
 HYPOTHESES AND VERDICT RULES (fixed now; the earlier scan's N1-N5 with modular classes)
   M1  (counts, informational) Per group: classes, viable, r_c < 13, r_I < 19, r_II < 19.
@@ -83,7 +85,9 @@ theory/family_rank.py on the earlier scan's A4 classes (fixed bases), and agrees
 every class; (g) the PMNS extraction and J > 0 (as before); (h) the pipeline recovers an exact solution: for the
 three predictive classes closest to the data, synthetic data made at each one's best charged point (same errors) are
 refitted by the whole step 2 (general solutions of the synthetic data as seeds, new random starts): chi^2 < 1;
-(i) the vectorized fit code reproduces the scalar code (residuals within 1e-3 sigma, W-fit pieces within 1e-9).
+(i) the vectorized fit code's residuals agree with a 40-digit evaluation within 1e-4 sigma wherever they are well
+posed in double precision (>= 90% of random starts; the earlier scan's closed-form eigenvalues are shown alongside),
+and its W-fit pieces with the scalar code within 1e-9.
     python3 theory/ps15_modular_symmetry.py > results/theory/ps15_modular_symmetry.txt
 (long: run it in chunks with MODULAR_FIT_CACHE=<file> and MODULAR_FIT_BUDGET=<seconds>; each class is seeded by
 its own index, so the result does not depend on how the run is split.)
@@ -235,29 +239,36 @@ def matrices_np(U, cls):
     return {"u": y10 + y126, "d": c * y10 + d * y126, "e": c * y10 - 3 * d * y126, "D": y10 - 3 * y126, "126": y126}
 
 
-def _hh(m):
-    return m @ np.conj(np.swapaxes(m, 1, 2))
+def _svd_asc(m):
+    """Singular values (ascending) and the matching left singular vectors (columns): the masses and the
+    eigenvectors of M M^dagger, accurate for hierarchical masses (eigenvalues of M M^dagger in closed form, as the
+    scalar code does, lose the lightest mass to rounding: up to a few per cent for m_u at large m_t)."""
+    u_, s_, _ = np.linalg.svd(m)
+    return s_[:, ::-1], u_[:, :, ::-1]
+
+
+def charged_obs_np(U, cls, mats=None):
+    mats = matrices_np(U, cls) if mats is None else mats
+    out, vec = {}, {}
+    for s_ in "ude":
+        out[s_], vec[s_] = _svd_asc(mats[s_])
+    V = np.conj(np.swapaxes(vec["u"], 1, 2)) @ vec["d"]
+    out.update({"V_us": np.abs(V[:, 0, 1]), "V_cb": np.abs(V[:, 1, 2]), "V_ub": np.abs(V[:, 0, 2]),
+                "J": (V[:, 0, 1] * V[:, 1, 2] * np.conj(V[:, 0, 2]) * np.conj(V[:, 1, 1])).imag, "V": V})
+    return out
 
 
 def resid_charged_np(U, cls, dat, mats=None):
-    mats = matrices_np(U, cls) if mats is None else mats
+    o = charged_obs_np(U, cls, mats)
     ms, rel, t = dat["ms"], dat["rel"], dat["targets"]
-    cols, vec = [], {}
-    for s_ in "ude":
-        w, v = np.linalg.eigh(_hh(mats[s_]))
-        m_ = np.sqrt(np.maximum(w, 0))
-        cols += [np.log(m_[:, i] / ms[s_][i]) / rel[s_][i] for i in range(3)]
-        vec[s_] = v
-    V = np.conj(np.swapaxes(vec["u"], 1, 2)) @ vec["d"]
-    for k_, (i, j) in (("V_us", (0, 1)), ("V_cb", (1, 2)), ("V_ub", (0, 2))):
-        cols.append(np.log(np.abs(V[:, i, j]) / t[k_]) / rel[k_])
-    J = (V[:, 0, 1] * V[:, 1, 2] * np.conj(V[:, 0, 2]) * np.conj(V[:, 1, 1])).imag
-    cols.append((J - t["J"]) / (rel["J"] * abs(t["J"])))
+    cols = [np.log(o[s_][:, i] / ms[s_][i]) / rel[s_][i] for s_ in "ude" for i in range(3)]
+    cols += [np.log(o[k_] / t[k_]) / rel[k_] for k_ in ("V_us", "V_cb", "V_ub")]
+    cols.append((o["J"] - t["J"]) / (rel["J"] * abs(t["J"])))
     return np.stack(cols, 1)
 
 
 def _smax_np(m):
-    return np.sqrt(np.linalg.eigvalsh(_hh(m))[:, -1])
+    return np.linalg.svd(m, compute_uv=False)[:, 0]
 
 
 def resid_full_np(U, cls, dat, kind, order):
@@ -275,8 +286,9 @@ def resid_full_np(U, cls, dat, kind, order):
         th, ph = U[:, -2], U[:, -1]
         mn = (np.cos(th) / _smax_np(K))[:, None, None] * K + \
             (np.sin(th) * np.exp(1j * ph) / _smax_np(mats["126"]))[:, None, None] * mats["126"]
-    _, ue = np.linalg.eigh(_hh(mats["e"]))
-    en, un = np.linalg.eigh(_hh(mn))
+    _, ue = _svd_asc(mats["e"])
+    sn, un = _svd_asc(mn)
+    en = sn ** 2
     cols = [0, 1, 2] if order == "NO" else [1, 2, 0]
     pm = np.conj(np.swapaxes(ue, 1, 2)) @ un[:, :, cols]
     ue3 = np.abs(pm[:, 0, 2]) ** 2
@@ -764,35 +776,93 @@ def self_checks(cls_all, mults, dat):
                     abs((a_["delta"] - p_["delta"] + math.pi) % (2 * math.pi) - math.pi))
     add("(g) the PMNS extraction recovers NuFIT's angles and delta; the data's J at M_I > 0",
         worst < 1e-9 and dat["targets"]["J"] > 0, f"max dev {worst:.1e}; J = {dat['targets']['J']:.3e}")
-    # (i) the vectorized residuals (used by every fit) against the scalar ones, at random starts of every 20th class
+    # (i) the vectorized residuals (used by every fit) against a 40-digit evaluation of the same observables from
+    # the same double-precision mass matrices; the scalar code of the earlier scan alongside, for information
+    # Points where the observables are ill-posed in double precision (a relative change of 1e-14 in the parameters
+    # moves a residual by more than 1e-6 sigma: near-degenerate masses at random starts) are counted, not compared.
     rng = random.Random(SEED + 9)
-    dc = df = dw = 0.0
+    gen = np.random.default_rng(SEED)
+    dn, ds, dw, n_ok, n_all = 0.0, 0.0, 0.0, 0, 0
     for c_ in [c_ for c_ in cls_all if c_["viable"]][::20]:
         for _ in range(4):
             u = _start(c_, dat, rng, 2)
-            dc = max(dc, float(np.abs(np.array(resid_charged(u[:-2], c_, dat))
-                                      - resid_charged_np(np.array([u[:-2]]), c_, dat)[0]).max()))
-            for kind in ("I", "I+II"):
+            for kind, order in ((None, None), ("I", "NO"), ("I", "IO"), ("I+II", "NO"), ("I+II", "IO")):
                 uu = u if kind == "I+II" else u[:-2]
-                for order in ("NO", "IO"):
-                    df = max(df, float(np.abs(np.array(resid_full(uu, c_, dat, kind, order))
-                                              - resid_full_np(np.array([uu]), c_, dat, kind, order)[0]).max()))
+                if kind is None:
+                    f_np = lambda U: resid_charged_np(U, c_, dat)
+                    sca = np.array(resid_charged(uu, c_, dat))
+                else:
+                    f_np = lambda U, kind=kind, order=order: resid_full_np(U, c_, dat, kind, order)
+                    sca = np.array(resid_full(uu, c_, dat, kind, order))
+                Up = np.array([uu]) * (1 + 1e-14 * gen.standard_normal((8, len(uu))))
+                with np.errstate(all="ignore"):
+                    spread = float(np.ptp(f_np(np.vstack([np.array([uu]), Up])), 0).max())
+                n_all += 1
+                if not spread < 1e-6:
+                    continue
+                n_ok += 1
+                mats = {k_: v_[0] for k_, v_ in matrices_np(np.array([uu]), c_).items()}
+                ref = _resid_mp(mats, uu, dat, kind, order)
+                dn = max(dn, float(np.abs(f_np(np.array([uu]))[0] - ref).max()))
+                ds = max(ds, float(np.abs(sca - ref).max()))
             w = [rng.uniform(-1, 1) for _ in range(18)] + [rng.uniform(-1.5, 1.5), rng.uniform(-4, 0.7)]
             fb = bases(c_, tau_of(w[18], w[19]))
             b10, b126 = _bases_np(c_, np.array([w[18:20]]))
-            un = _unitary_np(np.array([w[:18]]))[0]
-            us = np.array(P._unitary(w))
-            dw = max(dw, float(np.abs(un - us).max()))
+            dw = max(dw, float(np.abs(_unitary_np(np.array([w[:18]]))[0] - np.array(P._unitary(w))).max()))
             y = np.array([[rng.uniform(-1, 1) + 1j * rng.uniform(-1, 1) for _ in range(3)] for _ in range(3)])
             y = y + y.T
             for b_s, b_n, ph in ((fb[0], b10, False), (fb[1], b126, c_["layout"]["phi126"])):
                 r1 = np.array(P._project(b_s, y.tolist(), c_["kind"], ph)[2])
                 r2 = _project_np(b_n, y[None], c_["kind"], ph)[0]
                 dw = max(dw, float(np.abs(r1 - r2).max() / np.abs(y).max()))
-    add("(i) the vectorized fit (numpy) = the scalar code: residuals at random starts within 1e-3 sigma (charged; "
-        "full: eigenvectors of ill-conditioned random starts differ at that level), unitary and projection within 1e-9",
-        dc < 1e-3 and df < 1e-3 and dw < 1e-9, f"charged {dc:.1e}, full {df:.1e}, W fit {dw:.1e}")
+    add("(i) the vectorized fit code (numpy, singular value decompositions): residuals at random starts within 1e-4 "
+        "sigma of a 40-digit evaluation wherever they are well posed in double precision (at least 90% of the points); "
+        "its W-fit pieces = the scalar code's within 1e-9",
+        dn < 1e-4 and dw < 1e-9 and n_ok >= 0.9 * n_all,
+        f"numpy {dn:.1e} sigma at {n_ok} of {n_all} points; W fit {dw:.1e}; the earlier scan's scalar code "
+        f"(closed-form eigenvalues) {ds:.1e} sigma")
     return checks
+
+
+def _resid_mp(mats, u, dat, kind, order):
+    """resid_charged / resid_full at 40 digits from the given double-precision matrices (self-check (i))."""
+    mp = MR.mp
+    with mp.workdps(40):
+        M = {k_: mp.matrix([[mp.mpc(complex(x)) for x in row] for row in v_]) for k_, v_ in mats.items()}
+
+        def svd_asc(m):
+            u_, s_, _ = mp.svd_c(m)
+            o = sorted(range(3), key=lambda k: s_[k])
+            return [s_[k] for k in o], [[u_[i, k] for i in range(3)] for k in o]  # vec[k][i]
+        ms, rel, t = dat["ms"], dat["rel"], dat["targets"]
+        r, vec = [], {}
+        for s_ in "ude":
+            sv, vec[s_] = svd_asc(M[s_])
+            r += [mp.log(sv[i] / ms[s_][i]) / rel[s_][i] for i in range(3)]
+        v = [[mp.fsum(mp.conj(vec["u"][i][k]) * vec["d"][j][k] for k in range(3)) for j in range(3)] for i in range(3)]
+        r += [mp.log(abs(v[i][j]) / t[k_]) / rel[k_] for k_, (i, j) in (("V_us", (0, 1)), ("V_cb", (1, 2)),
+                                                                        ("V_ub", (0, 2)))]
+        jj = mp.im(v[0][1] * v[1][2] * mp.conj(v[0][2]) * mp.conj(v[1][1]))
+        r.append((jj - t["J"]) / (rel["J"] * abs(t["J"])))
+        if kind is not None:
+            K = M["D"] * mp.inverse(M["126"]) * M["D"].T
+            if kind == "I":
+                mn = K
+            else:
+                smax = lambda m: max(mp.svd_c(m, compute_uv=False))
+                mn = (mp.cos(u[-2]) / smax(K)) * K + (mp.sin(u[-2]) * mp.expj(u[-1]) / smax(M["126"])) * M["126"]
+            _, ue = svd_asc(M["e"])
+            sn, un = svd_asc(mn)
+            cols = (0, 1, 2) if order == "NO" else (1, 2, 0)
+            pm = [[mp.fsum(mp.conj(ue[i][k]) * un[cols[j]][k] for k in range(3)) for j in range(3)] for i in range(3)]
+            ue3 = abs(pm[0][2]) ** 2
+            ang = {"s12sq": abs(pm[0][1]) ** 2 / (1 - ue3), "s13sq": ue3, "s23sq": abs(pm[1][2]) ** 2 / (1 - ue3)}
+            m2 = [sn[c] ** 2 for c in cols]
+            ratio = (m2[1] - m2[0]) / ((m2[2] - m2[0]) if order == "NO" else (m2[1] - m2[2]))
+            nd = dat["nu"][order]
+            r += [(ang[k_] - nd[k_][0]) / nd[k_][1] for k_ in ("s12sq", "s13sq", "s23sq")]
+            r.append((ratio - nd["ratio"][0]) / nd["ratio"][1])
+        return np.array([float(x) for x in r])
 
 
 def recovery_check(via, dat):
@@ -801,10 +871,10 @@ def recovery_check(via, dat):
                   key=lambda c_: c_["fit"]["chi2_c"])[:3]
     res = []
     for n, c_ in enumerate(pred):
-        o = P.charged_obs(matrices(c_["fit"]["u_c"], c_))
+        o = charged_obs_np(np.array([c_["fit"]["u_c"]]), c_)  # the observables the fits use
         d2 = dict(dat)
-        d2["ms"] = {s_: list(o[s_]) for s_ in "ude"}
-        d2["targets"] = {k_: o[k_] for k_ in ("V_us", "V_cb", "V_ub", "J")}
+        d2["ms"] = {s_: [float(x) for x in o[s_][0]] for s_ in "ude"}
+        d2["targets"] = {k_: float(o[k_][0]) for k_ in ("V_us", "V_cb", "V_ub", "J")}
         d2["V"] = None
         sols = synthetic_general(c_, d2)
         rng = S._UniformStream(SEED + 104729 * (n + 1))
@@ -816,12 +886,7 @@ def recovery_check(via, dat):
 def synthetic_general(c_, d2):
     """Exact general solutions for synthetic data (Part Y2's construction, which takes the CKM matrix in the
     standard form): the standard-form matrix with the synthetic point's |V_us|, |V_cb|, |V_ub|, J and |V_cd|."""
-    mats = matrices(c_["fit"]["u_c"], c_)
-    vecs = {}
-    for s_ in "ud":
-        h = S._mm_dag(mats[s_])
-        vecs[s_] = [S._herm3_eigvec(h, e_) for e_ in S._herm3_eigvals(h)]
-    v = [[sum(vecs["u"][i][k].conjugate() * vecs["d"][j][k] for k in range(3)) for j in range(3)] for i in range(3)]
+    v = charged_obs_np(np.array([c_["fit"]["u_c"]]), c_)["V"][0].tolist()
     s13 = abs(v[0][2])
     c13 = math.sqrt(1 - s13 ** 2)
     s12, s23 = abs(v[0][1]) / c13, abs(v[1][2]) / c13
