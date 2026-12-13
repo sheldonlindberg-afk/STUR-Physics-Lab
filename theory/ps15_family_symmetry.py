@@ -93,6 +93,10 @@ import family_rank as R  # noqa: E402
 STARTS_N, SEEDS_N, POLISH_N, KICKS_N = 16, 4, 4, 8      # full fit: fresh starts, charged seeds, refined, kicks each
 # the charged fit uses Part E4's own search (NUMERICS so10_texture_fit_starts, _iters, _polish, _kicks: 64, 400, 8, 20)
 SEED = 20261213
+# added after the registered run (see the Result commit): starts built from the data. GEN_STARTS structured starts
+# (Part Y2's) for exact solutions of the general sum rule; DATA_SEEDS starts per class, each one of those solutions
+# in the family basis W that brings it closest to the class (W_ITERS LM iterations), projected onto it
+GEN_STARTS, DATA_SEEDS, W_ITERS = 512, 32, 60
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -271,6 +275,121 @@ def _search(resid, starts, rng, polish, kicks):
     return best, found, hits
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# starts built from the data (added after the registered run: its random starts miss even the unconstrained class)
+
+def quark_mats(dat, w):
+    """M_u real diagonal; M_d = Psi V diag(m_d e^{2ia}, m_s e^{2ib}, m_b) V^T Psi (Part Y2); w = (a, b, psi1, psi2)."""
+    ms, V = dat["ms"], dat["V"]
+    a, b, p1, p2 = w
+    D = [ms["d"][0] * cmath.exp(2j * a), ms["d"][1] * cmath.exp(2j * b), ms["d"][2]]
+    ps = [cmath.exp(1j * p1), cmath.exp(1j * p2), 1]
+    mu = [[(ms["u"][i] if i == j else 0) for j in range(3)] for i in range(3)]
+    md = [[ps[i] * sum(V[i][k] * D[k] * V[j][k] for k in range(3)) * ps[j] for j in range(3)] for i in range(3)]
+    return mu, md
+
+
+def _lepton_resid(u, dat):
+    c1, c2 = cmath.rect(math.exp(u[0]), u[1]), cmath.rect(math.exp(u[2]), u[3])
+    mu, md = quark_mats(dat, u[4:8])
+    me = [[c1 * md[i][j] + c2 * mu[i][j] for j in range(3)] for i in range(3)]
+    m = [math.sqrt(max(e_, 0)) for e_ in S._herm3_eigvals(S._mm_dag(me))]
+    return [math.log(m[i] / dat["ms"]["e"][i]) / dat["tol"] for i in range(3)]
+
+
+def general_solutions(dat):
+    """Exact solutions of the general sum rule (quarks exact, M_e = c1 M_d + c2 M_u within tolerance) from Part Y2's
+    structured starts, as (Y10, Y126, c, d): c = c2/(1 - c1), d = -c2/(3 + c1)."""
+    rng = S._UniformStream(SEED + 1)
+    ms = dat["ms"]
+    starts = []
+    for _ in range(GEN_STARTS):
+        c1m = rng.uniform(1, 8) * ms["e"][1] / ms["d"][1] / 3
+        a1 = rng.uniform(0, 2 * math.pi)
+        c2m = abs(c1m * ms["d"][2] - ms["e"][2]) / ms["u"][2] * rng.uniform(1 / 2, 2)
+        starts.append([math.log(c1m), a1, math.log(c2m), a1 + math.pi + rng.uniform(-1 / 2, 1 / 2),
+                       rng.uniform(0, math.pi), rng.uniform(0, math.pi), rng.uniform(0, 2 * math.pi),
+                       rng.uniform(0, 2 * math.pi)])
+    res = S._parallel_map(lambda k_: S._levenberg_marquardt(lambda x: _lepton_resid(x, dat), starts[k_],
+                                                            int(S.num("so10_texture_fit_iters"))), len(starts))
+    sols = []
+    for u, c in res:
+        if not c < 1:
+            continue
+        c1, c2 = cmath.rect(math.exp(u[0]), u[1]), cmath.rect(math.exp(u[2]), u[3])
+        mu, md = quark_mats(dat, u[4:8])
+        c_, d_ = c2 / (1 - c1), -c2 / (3 + c1)
+        y126 = [[(md[i][j] - c_ * mu[i][j]) / (d_ - c_) for j in range(3)] for i in range(3)]
+        y10 = [[mu[i][j] - y126[i][j] for j in range(3)] for i in range(3)]
+        sols.append((y10, y126, c_, d_))
+    return sols
+
+
+def _unitary(w):
+    """Gram-Schmidt of the complex matrix with entries w[2k] + i w[2k+1] (columns)."""
+    cols = []
+    for j in range(3):
+        v = [complex(w[6 * j + 2 * i], w[6 * j + 2 * i + 1]) for i in range(3)]
+        for q in cols:
+            p_ = sum(x.conjugate() * y for x, y in zip(q, v))
+            v = [y - p_ * x for x, y in zip(q, v)]
+        nv = math.sqrt(sum(abs(x) ** 2 for x in v))
+        cols.append([x / nv for x in v])
+    return [[cols[j][i] for j in range(3)] for i in range(3)]
+
+
+def _project(basis, y, kind, phase):
+    """Least-squares coefficients of y on the basis: complex (kind C) or real (kind R; with phase, real ones times
+    one common phase). Returns (coefficients, phase, residual matrix)."""
+    n = len(basis)
+    if n == 0:
+        return [], 0.0, y
+    ip = lambda a, b: sum(a[i][j].conjugate() * b[i][j] for i in range(3) for j in range(3))
+    g = [[ip(basis[a], basis[b]) for b in range(n)] for a in range(n)]
+    h = [ip(basis[a], y) for a in range(n)]
+    z = S._solve_linear(g, h) if kind == "C" else None
+    ph = 0.0
+    if kind == "R":
+        if phase:
+            zc = S._solve_linear(g, h)
+            ph = cmath.phase(sum(x * x for x in zc)) / 2
+        hr = [(x * cmath.exp(-1j * ph)).real for x in h]
+        z = S._solve_linear([[x.real for x in r] for r in g], hr)
+    fit = [[sum(z[k] * basis[k][i][j] for k in range(n)) * cmath.exp(1j * ph) for j in range(3)] for i in range(3)]
+    return z, ph, [[y[i][j] - fit[i][j] for j in range(3)] for i in range(3)]
+
+
+def data_seed(sol, cls, fb, rng, extra):
+    """One general solution, in the family basis that brings it closest to the class, projected onto the class."""
+    y10, y126, c_, d_ = sol
+    k10, k126, ph = cls["f10"]["kind"], cls["f126"]["kind"], cls["layout"]["phi126"]
+    n10 = math.sqrt(sum(abs(x) ** 2 for r in y10 for x in r))
+    n126 = math.sqrt(sum(abs(x) ** 2 for r in y126 for x in r))
+    rot = lambda w, y: (lambda W: [[sum(W[k][i] * y[k][l] * W[l][j] for k in range(3) for l in range(3))
+                                    for j in range(3)] for i in range(3)])(_unitary(w))
+
+    def resid(w):
+        r = []
+        for y, b, kd, p_, nn in ((y10, fb[0], k10, False, n10), (y126, fb[1], k126, ph, n126)):
+            res = _project(b, rot(w, y), kd, p_)[2]
+            r += [x.real / nn for i in range(3) for x in res[i][i:]] + [x.imag / nn for i in range(3) for x in res[i][i:]]
+        return r
+    w0 = [rng.uniform(-1, 1) for _ in range(18)]
+    w, _ = S._levenberg_marquardt(resid, w0, W_ITERS)
+    lmax = S.num("yukawa_lm_log_max") - 1
+    u = []
+    for y, b, kd, p_ in ((y10, fb[0], k10, False), (y126, fb[1], k126, ph)):
+        z, phi, _ = _project(b, rot(w, y), kd, p_)
+        for x in z:
+            u += [max(math.log(abs(x)) if x != 0 else -lmax, -lmax), cmath.phase(x) if kd == "C" else (0.0 if x >= 0 else math.pi)]
+        if p_:
+            phi126 = phi
+    u += [math.log(abs(c_)), cmath.phase(c_), math.log(abs(d_)), cmath.phase(d_)]
+    if ph:
+        u.append(phi126)
+    return u + [rng.uniform(0, math.pi), rng.uniform(0, 2 * math.pi)][:extra]
+
+
 def fit_class(n, cls, dat):
     rng = S._UniformStream(SEED + 7919 * n)
     fb = (float_basis(cls["f10"]), float_basis(cls["f126"]))
@@ -289,7 +408,9 @@ def fit_class(n, cls, dat):
             u0.append(rng.uniform(0, 2 * math.pi))
         return u0 + [rng.uniform(0, math.pi), rng.uniform(0, 2 * math.pi)][:extra]
     rc = lambda u: resid_charged(u, cls, fb, dat)
-    (c_best, u_best), found, _ = _search(rc, [start(0) for _ in range(int(S.num("so10_texture_fit_starts")))], rng,
+    sols = dat["general"]
+    seeded = [data_seed(sols[(n + j_) % len(sols)], cls, fb, rng, 0) for j_ in range(DATA_SEEDS)] if sols else []
+    (c_best, u_best), found, _ = _search(rc, [start(0) for _ in range(int(S.num("so10_texture_fit_starts")))] + seeded, rng,
                                          int(S.num("so10_texture_fit_polish")), int(S.num("so10_texture_fit_kicks")))
     v_c = S._joint_verdict(c_best, 13, cls["rank"]["rank_c"])
     out = {"chi2_c": c_best, "verdict_c": v_c, "full": {}}
@@ -513,6 +634,7 @@ def main():
         c_["viable"] = a_["masses"] and a_["cp"] and a_["y126_invertible"]
         c_["layout"] = layout(c_)
     dat = data_at_mi()
+    dat["general"] = general_solutions(dat)
     print(f"PS+15's M_I = {dat['M_I']:.3e} GeV (two loops); data there: SM matrix running, tolerance {dat['tol']:g}")
     print()
     print("N1. THE CLASSES")
@@ -585,6 +707,13 @@ def main():
     print("SELF-CHECKS")
     print("-" * 78)
     checks = self_checks(reps, cls_all, dat)
+    gen_ = [c_ for c_ in via if c_["f10"]["dim"] == 6 and c_["f126"]["dim"] == 6 and c_["f10"]["kind"] == "C"
+            and c_["f126"]["kind"] == "C"]
+    checks.append(("(h) the search reaches the data where it must: the unconstrained class (the general sum rule, "
+                   "which Part Y2 fits) within 3 sigma",
+                   len(gen_) == 1 and gen_[0]["fit"]["verdict_c"]["survives"] and len(dat["general"]) > 0,
+                   f"{len(dat['general'])} exact general solutions of {GEN_STARTS} starts; unconstrained class chi^2 "
+                   + ", ".join(f"{c_['fit']['chi2_c']:.2f}" for c_ in gen_)))
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name} ({detail})")
     print(f"  {sum(ok for _, ok, _ in checks)}/{len(checks)} checks pass")
