@@ -1,0 +1,170 @@
+==============================================================================
+PS+15 WITH A NON-ABELIAN FAMILY SYMMETRY: EVERY CLASS, FITTED
+==============================================================================
+General sum rule (no family symmetry), fitted first: 9 charged solutions of 512 starts; with the neutrinos (Part Y4's search) NO type I 0 fits (best chi^2 143), IO type I 0 fits (best chi^2 1.77e+04), NO type I+II 8 fits (best chi^2 9.77e-07), IO type I+II 0 fits (best chi^2 9.06e+03)
+PS+15's M_I = 5.659e+10 GeV (two loops); data there: SM matrix running, tolerance 0.01
+
+N1. THE CLASSES
+------------------------------------------------------------------------------
+  representation        subgroups  options (complex / with CP)  classes  viable  r_c<13  r_I<19  r_II<19
+  A4 (3)                    10       26 (10 / 16)               180     111      34     111       96
+  S4 (3)                    30       74 (22 / 52)               868     483     180     483      449
+  S4 (3')                   30       74 (22 / 52)               868     483     180     483      449
+  S4 (2+1)                   6        9 (5 / 4)                56      40       6      40       28
+  S4 (2+1')                  6        9 (5 / 4)                56      40       6      40       28
+  Delta(27) (3)             19       18 (13 / 5)                86      50      28      50       47
+  Delta(27) (3bar)          19       18 (13 / 5)                86      50      28      50       47
+  all, merged: 1064 classes, 615 viable (222 relate the charged-fermion observables)
+
+N2-N3. THE FITS (charged: 13 data at M_I; full: 17 with the neutrinos, NO and IO, type I and I + II)
+------------------------------------------------------------------------------
+  N2: 43 of 615 viable classes reach the charged-fermion data within 3 sigma; of the 222 that relate them, 0 survive
+      closest predictive class: 19.4 sigma (10: Z2 x CP (dim 4); 126: Z2 x CP (dim 4); S4 (3), S4 (3'))
+  N3: 30 classes survive with the neutrinos; 0 of them with dof >= 1 (a prediction)
+  The closest classes with the neutrinos (best of NO/IO, type I/I+II):
+       0.0 sigma (NO, type I+II, chi^2 0.0, dof 0)  10: 1 (dim 6); 126: 1 (dim 6); A4 (3)
+       0.0 sigma (NO, type I+II, chi^2 0.0, dof 0)  10: 1 (dim 6); 126: Z2 (dim 4); S4 (3)
+       0.1 sigma (NO, type I+II, chi^2 0.0, dof 0)  10: 1 (dim 6); 126: Z2xZ2 (dim 3); A4 (3)
+       0.2 sigma (NO, type I+II, chi^2 0.0, dof 0)  10: 1 (dim 6); 126: Z2 (dim 4); S4 (2+1')
+       0.2 sigma (NO, type I+II, chi^2 0.0, dof 0)  10: 1 (dim 6); 126: Z2 (dim 4); S4 (2+1)
+       0.2 sigma (NO, type I+II, chi^2 0.0, dof 0)  10: 1 (dim 6); 126: Z2xZ2 (dim 3); S4 (3)
+       0.2 sigma (NO, type I+II, chi^2 0.1, dof 0)  10: 1 (dim 6); 126: Z2 x CP (dim 4); A4 (3)
+       0.3 sigma (NO, type I+II, chi^2 0.1, dof 0)  10: 1 (dim 6); 126: 1 x CP (dim 6); S4 (2+1')
+       0.3 sigma (NO, type I+II, chi^2 0.1, dof 0)  10: 1 (dim 6); 126: Z2 (dim 4); A4 (3)
+       0.5 sigma (NO, type I+II, chi^2 0.2, dof 0)  10: Z2 (dim 4); 126: 1 (dim 6); A4 (3)
+
+N4-N5. THE ANSWER
+------------------------------------------------------------------------------
+  10: 1 (dim 6); 126: 1 (dim 6); from A4 (3), S4 (3), S4 (3'), S4 (2+1), S4 (2+1'), Delta(27) (3), Delta(27) (3bar); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 0.00, dof 0, 0.0 sigma: consistent, no prediction; 8 fits: delta 90-230 deg (pull 0.3-3.6), m_light 4.5e-03-7.0e-03 eV, sum 0.065-0.069 eV, m_bb 7.3e-04-8.3e-04 eV
+  10: 1 (dim 6); 126: 1 x CP (dim 6); from A4 (3), S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1], [0 0 1i; 0 0 0; 1i 0 0], [0 0 0; 0 0 1i; 0 1i 0]
+    NO, type I+II: chi^2 7.60, dof 0, 2.8 sigma: consistent, no prediction; 2 fits: delta 171-213 deg (pull 0.0-1.2), m_light 7.2e-03-7.3e-03 eV, sum 0.069-0.069 eV, m_bb 7.7e-04-8.0e-04 eV
+  10: 1 (dim 6); 126: 1 x CP (dim 6); from A4 (3), S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 3.60, dof 0, 1.9 sigma: consistent, no prediction; 1 fits: delta 148-148 deg (pull 1.9-1.9), m_light 7.1e-03-7.1e-03 eV, sum 0.069-0.069 eV, m_bb 7.6e-04-7.6e-04 eV
+  10: 1 (dim 6); 126: Z2 (dim 4); from A4 (3), S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 0.09, dof 0, 0.3 sigma: consistent, no prediction; 4 fits: delta 143-233 deg (pull 0.3-2.1), m_light 6.7e-03-7.0e-03 eV, sum 0.068-0.069 eV, m_bb 7.8e-04-8.2e-04 eV
+  10: 1 (dim 6); 126: Z2 x CP (dim 4); from A4 (3), S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 0.05, dof 0, 0.2 sigma: consistent, no prediction; 3 fits: delta 90-213 deg (pull 0.0-3.6), m_light 4.5e-03-7.3e-03 eV, sum 0.065-0.069 eV, m_bb 7.3e-04-8.0e-04 eV
+  10: 1 (dim 6); 126: Z2 x CP (dim 4); from A4 (3), S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1], [0 1i 0; 1i 0 0; 0 0 0]
+    NO, type I+II: chi^2 1.05, dof 0, 1.0 sigma: consistent, no prediction; 5 fits: delta 130-229 deg (pull 0.3-2.5), m_light 6.4e-03-7.0e-03 eV, sum 0.068-0.069 eV, m_bb 7.4e-04-8.3e-04 eV
+  10: 1 (dim 6); 126: Z2xZ2 (dim 3); from A4 (3), S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 0.01, dof 0, 0.1 sigma: consistent, no prediction; 5 fits: delta 90-215 deg (pull 0.1-3.7), m_light 4.5e-03-7.1e-03 eV, sum 0.065-0.069 eV, m_bb 7.3e-04-8.1e-04 eV
+  10: 1 (dim 6); 126: Z2xZ2 x CP (dim 3); from A4 (3), S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 1.13, dof 0, 1.1 sigma: consistent, no prediction; 4 fits: delta 128-230 deg (pull 0.5-2.5), m_light 6.4e-03-7.0e-03 eV, sum 0.068-0.069 eV, m_bb 7.6e-04-8.3e-04 eV
+  10: Z2 (dim 4); 126: 1 (dim 6); from A4 (3), S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 0.23, dof 0, 0.5 sigma: consistent, no prediction; 2 fits: delta 92-130 deg (pull 2.5-3.6), m_light 4.6e-03-6.3e-03 eV, sum 0.065-0.068 eV, m_bb 7.3e-04-7.8e-04 eV
+  10: Z2 x CP (dim 4); 126: 1 (dim 6); from A4 (3), S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 5.58, dof 0, 2.4 sigma: consistent, no prediction; 1 fits: delta 145-145 deg (pull 2.0-2.0), m_light 6.8e-03-6.8e-03 eV, sum 0.069-0.069 eV, m_bb 8.3e-04-8.3e-04 eV
+  10: Z2 x CP (dim 4); 126: 1 (dim 6); from A4 (3), S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1], [0 1i 0; 1i 0 0; 0 0 0]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 6.33, dof 0, 2.5 sigma: consistent, no prediction; 1 fits: delta 287-287 deg (pull 2.2-2.2), m_light 3.6e-03-3.6e-03 eV, sum 0.063-0.063 eV, m_bb 7.1e-04-7.1e-04 eV
+  10: Z2xZ2 (dim 3); 126: 1 (dim 6); from A4 (3), S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 2.47, dof 0, 1.6 sigma: consistent, no prediction; 1 fits: delta 129-129 deg (pull 2.5-2.5), m_light 6.3e-03-6.3e-03 eV, sum 0.068-0.068 eV, m_bb 7.8e-04-7.8e-04 eV
+  10: 1 (dim 6); 126: 1 x CP (dim 6); from S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 1; 1 0 0; 1 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 1 0; 0 0 1], [0 -1i 1i; -1i 0 0; 1i 0 0], [0 0 0; 0 -1i 0; 0 0 1i]
+    NO, type I+II: chi^2 8.43, dof 0, 2.9 sigma: consistent, no prediction; 1 fits: delta 135-135 deg (pull 2.3-2.3), m_light 6.6e-03-6.6e-03 eV, sum 0.068-0.068 eV, m_bb 7.4e-04-7.4e-04 eV
+  10: 1 (dim 6); 126: Z2 x CP (dim 4); from S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [0 1 0; 1 0 0; 0 0 0], [1 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1], [-1i 0 0; 0 1i 0; 0 0 0]
+    NO, type I+II: chi^2 3.02, dof 0, 1.7 sigma: consistent, no prediction; 3 fits: delta 214-304 deg (pull 0.0-2.7), m_light 3.3e-03-7.0e-03 eV, sum 0.063-0.069 eV, m_bb 7.0e-04-8.1e-04 eV
+  10: 1 (dim 6); 126: Z2 (dim 4); from S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 1; 1 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 1], [0 0 0; 0 0 1; 0 1 0]
+    NO, type I+II: chi^2 0.00, dof 0, 0.0 sigma: consistent, no prediction; 5 fits: delta 119-230 deg (pull 0.3-2.8), m_light 5.7e-03-7.1e-03 eV, sum 0.067-0.069 eV, m_bb 7.5e-04-8.2e-04 eV
+  10: 1 (dim 6); 126: Z2 x CP (dim 4); from S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 1; 1 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 1], [0 0 0; 0 0 1; 0 1 0]
+    NO, type I+II: chi^2 2.24, dof 0, 1.5 sigma: consistent, no prediction; 1 fits: delta 297-297 deg (pull 2.5-2.5), m_light 3.0e-03-3.0e-03 eV, sum 0.062-0.062 eV, m_bb 7.0e-04-7.0e-04 eV
+  10: 1 (dim 6); 126: Z2xZ2 (dim 3); from S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 1 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 0.04, dof 0, 0.2 sigma: consistent, no prediction; 5 fits: delta 90-232 deg (pull 0.6-3.6), m_light 4.5e-03-7.1e-03 eV, sum 0.065-0.069 eV, m_bb 7.3e-04-8.3e-04 eV
+  10: 1 (dim 6); 126: Z2xZ2 x CP (dim 3); from S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 1 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 3.45, dof 0, 1.9 sigma: consistent, no prediction; 1 fits: delta 126-126 deg (pull 2.6-2.6), m_light 6.3e-03-6.3e-03 eV, sum 0.068-0.068 eV, m_bb 7.9e-04-7.9e-04 eV
+  10: Z2 (dim 4); 126: 1 (dim 6); from S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 1; 1 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 1], [0 0 0; 0 0 1; 0 1 0]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 2.35, dof 0, 1.5 sigma: consistent, no prediction; 1 fits: delta 129-129 deg (pull 2.5-2.5), m_light 6.3e-03-6.3e-03 eV, sum 0.068-0.068 eV, m_bb 7.8e-04-7.8e-04 eV
+  10: Z2xZ2 (dim 3); 126: 1 (dim 6); from S4 (3), S4 (3'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 1 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 0.98, dof 0, 1.0 sigma: consistent, no prediction; 1 fits: delta 284-284 deg (pull 2.2-2.2), m_light 3.6e-03-3.6e-03 eV, sum 0.063-0.063 eV, m_bb 7.1e-04-7.1e-04 eV
+  10: 1 (dim 6); 126: 1 x CP (dim 6); from S4 (2+1); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [0 1 0; 1 0 0; 0 0 0], [1 0 0; 0 1 0; 0 0 0], [0 0 1; 0 0 1; 1 1 0], [0 0 0; 0 0 0; 0 0 1], [-1i 0 0; 0 1i 0; 0 0 0], [0 0 -1i; 0 0 1i; -1i 1i 0]
+    NO, type I+II: chi^2 3.41, dof 0, 1.8 sigma: consistent, no prediction; 2 fits: delta 143-149 deg (pull 1.9-2.1), m_light 6.9e-03-7.1e-03 eV, sum 0.069-0.069 eV, m_bb 7.5e-04-7.6e-04 eV
+  10: 1 (dim 6); 126: 1 x CP (dim 6); from S4 (2+1), S4 (2+1'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 1.37, dof 0, 1.2 sigma: consistent, no prediction; 2 fits: delta 131-229 deg (pull 0.5-2.4), m_light 6.3e-03-6.7e-03 eV, sum 0.068-0.068 eV, m_bb 7.8e-04-8.3e-04 eV
+  10: 1 (dim 6); 126: Z2 (dim 4); from S4 (2+1); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 -0.5+0.866025i 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 -0.5-0.866025i; 1 -0.5-0.866025i 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 0.04, dof 0, 0.2 sigma: consistent, no prediction; 5 fits: delta 90-224 deg (pull 0.0-3.6), m_light 4.5e-03-7.3e-03 eV, sum 0.065-0.069 eV, m_bb 7.3e-04-8.2e-04 eV
+  10: Z2 (dim 4); 126: 1 (dim 6); from S4 (2+1); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 -0.5+0.866025i 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 -0.5-0.866025i; 1 -0.5-0.866025i 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 1.40, dof 0, 1.2 sigma: consistent, no prediction; 3 fits: delta 138-208 deg (pull 0.1-2.2), m_light 6.3e-03-7.4e-03 eV, sum 0.067-0.070 eV, m_bb 7.8e-04-8.0e-04 eV
+  10: 1 (dim 6); 126: 1 x CP (dim 6); from S4 (2+1'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [0 1 0; 1 0 0; 0 0 0], [1 0 0; 0 1 0; 0 0 0], [0 0 -1; 0 0 1; -1 1 0], [0 0 0; 0 0 0; 0 0 1], [-1i 0 0; 0 1i 0; 0 0 0], [0 0 1i; 0 0 1i; 1i 1i 0]
+    NO, type I+II: chi^2 0.09, dof 0, 0.3 sigma: consistent, no prediction; 2 fits: delta 145-289 deg (pull 2.0-2.3), m_light 3.3e-03-6.6e-03 eV, sum 0.063-0.068 eV, m_bb 7.0e-04-7.8e-04 eV
+  10: 1 (dim 6); 126: Z2 (dim 4); from S4 (2+1'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 -0.5+0.866025i 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0.5+0.866025i; 1 0.5+0.866025i 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 0.04, dof 0, 0.2 sigma: consistent, no prediction; 4 fits: delta 135-226 deg (pull 0.4-2.3), m_light 6.6e-03-7.0e-03 eV, sum 0.068-0.069 eV, m_bb 7.5e-04-8.4e-04 eV
+  10: 1 (dim 6); 126: Z2 x CP (dim 4); from S4 (2+1'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 1 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 -1; 1 -1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 0.83, dof 0, 0.9 sigma: consistent, no prediction; 2 fits: delta 145-150 deg (pull 1.8-2.0), m_light 6.7e-03-7.1e-03 eV, sum 0.068-0.069 eV, m_bb 7.6e-04-7.9e-04 eV
+  10: 1 x CP (dim 6); 126: 1 (dim 6); from S4 (2+1'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [0 1 0; 1 0 0; 0 0 0], [1 0 0; 0 1 0; 0 0 0], [0 0 -1; 0 0 1; -1 1 0], [0 0 0; 0 0 0; 0 0 1], [-1i 0 0; 0 1i 0; 0 0 0], [0 0 1i; 0 0 1i; 1i 1i 0]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 8.43, dof 0, 2.9 sigma: consistent, no prediction; 1 fits: delta 222-222 deg (pull 0.3-0.3), m_light 7.0e-03-7.0e-03 eV, sum 0.069-0.069 eV, m_bb 8.0e-04-8.0e-04 eV
+  10: Z2 (dim 4); 126: 1 (dim 6); from S4 (2+1'); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 -0.5+0.866025i 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0.5+0.866025i; 1 0.5+0.866025i 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 1.58, dof 0, 1.3 sigma: consistent, no prediction; 1 fits: delta 106-106 deg (pull 3.2-3.2), m_light 5.1e-03-5.1e-03 eV, sum 0.066-0.066 eV, m_bb 7.6e-04-7.6e-04 eV
+  10: 1 (dim 6); 126: 1 x CP (dim 6); from Delta(27) (3), Delta(27) (3bar); ranks r_c 13, r_I 18, r_II 19
+    Y10 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    Y126 basis: [1 0 0; 0 0 0; 0 0 0], [0 1 0; 1 0 0; 0 0 0], [0 0 1; 0 0 0; 1 0 0], [0 0 0; 0 1 0; 0 0 0], [0 0 0; 0 0 1; 0 1 0], [0 0 0; 0 0 0; 0 0 1]
+    NO, type I+II: chi^2 3.48, dof 0, 1.9 sigma: consistent, no prediction; 2 fits: delta 133-135 deg (pull 2.3-2.3), m_light 6.4e-03-6.7e-03 eV, sum 0.068-0.068 eV, m_bb 7.4e-04-7.9e-04 eV
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] (a) groups: order, classes, sum |chi|^2 (irreducible triplets), S4's 2+1 companion order 24, Delta(27) exponent 3 (A4 (3) (12, 4, 12); S4 (3) (24, 5, 24); S4 (3') (24, 5, 24); S4 (2+1) (6, 3, 12); S4 (2+1') (6, 3, 12); Delta(27) (3) (27, 11, 27); Delta(27) (3bar) (27, 11, 27))
+  [PASS] (b) subgroups: 10 (A4), 30 (S4), 6 (S3), 19 (Delta(27)); closures of triples add none ({'A4 (3)': 10, 'S4 (3)': 30, "S4 (3')": 30, 'S4 (2+1)': 6, "S4 (2+1')": 6, 'Delta(27) (3)': 19, 'Delta(27) (3bar)': 19}; new from triples 0)
+  [PASS] (c) Inv(G) = span(1) for A4 and S4, 0 for Delta(27); Inv(1) = all six ({'A4 (3)': (1, 6), 'S4 (3)': (1, 6), 'Delta(27) (3)': (0, 6)})
+  [PASS] (d) S4 (3) and (3') give the same classes; Delta(27) (3) and (3bar) the same (1064 classes)
+  [PASS] (e) exact rank: Part E3 on diagonal supports = the diagonal class; the unconstrained class (13, 18, 19); p prime, 11 mod 12, sqrt(3) exists; two random points agree (every class) (diagonal 9 against 9; general (13, 18, 19))
+  [PASS] (f) the PMNS extraction recovers NuFIT's angles and delta (NO, IO) from M_nu = U diag(m) U^T (max dev 3.2e-14)
+  [PASS] (g) the data's CKM at M_I has J > 0 (the convention delta is read in) (J = 3.728e-05)
+  [PASS] (h) the search reaches the data where it must: the unconstrained class (the general sum rule, which Part Y2 fits) within 3 sigma (9 exact general solutions of 512 starts; unconstrained class charged chi^2 4.9e-06; with the neutrinos, where the general search finds fits: NO I+II 0.00088)
+  8/8 checks pass
+Elapsed: 2601.5 s

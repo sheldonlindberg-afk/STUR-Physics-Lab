@@ -229,7 +229,11 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 1. [x] so10_flavour: SO(10) in place of 3-3-1 (Parts D, E, R). Symmetric Yukawas (exact spinor algebra) remove the
        Part C survivor's prediction; minimal SO(10) x Z_N (N <= 6) gives 15 predictive classes, all excluded by fits
        (> 100 sigma); family number bounded 3-5. Part E5: the 81 classes with one more Higgs field, fitted at PS+15's M_I, all excluded (closest 34 sigma).
-       Open: several light doublets; non-abelian family symmetries (A4, S4, Delta(27)) on the three 16s.
+       Non-abelian family symmetries (theory/ps15_family_symmetry.py, results/theory/ps15_family_symmetry.txt): A4, S4
+       and Delta(27) on the three 16s, every residual subgroup with and without residual CP, 1064 classes (615 viable,
+       222 relating the charged-fermion observables), each fitted at PS+15's M_I: none of the 222 reaches the charged data
+       (closest 19.4 sigma); 30 classes survive with the neutrinos (NO, type I+II), all with dof 0 (no prediction).
+       Open: several light doublets.
 2. [x] Part T14 (in so10_flavour): the two-step left-right chain SO(10) -> 3221 -> 3211 -> SM. M_R stays near 1e9 GeV
        for any M_BL, v_R <= M_R/g_R ~ 2e9 GeV: fails the neutrinos (37x short at the perturbative floor). Open: chains
        with SU(2)_R broken far higher, a 16_H for B - L, a 120 in the Yukawas.
@@ -276,6 +280,9 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 
 ## Phase 6: from survival to prediction (PS+15)
 - [x] Abelian flavour symmetries with one more Higgs field (Part E5): excluded. Next: a non-abelian family symmetry.
+- [x] A non-abelian family symmetry (A4, S4, Delta(27); 10 + 126): every class that relates the 13 charged-fermion
+      observables is excluded (closest 19.4 sigma); the 30 survivors relate nothing (dof 0). The flavour sector of
+      PS+15 with 10 + 126 is not made predictive by a family symmetry from these groups.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
@@ -870,7 +877,8 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
    of its own; the random-direction scan stands as the evidence.*
 
 **B. Large extensions, each a new hypothesis rather than a missing piece.** A 120 or a 16_H in the Yukawa or B - L
-sector; several light doublets; non-abelian family symmetries (A4, S4, Delta(27)); two-step chains with SU(2)_R
+sector; several light doublets; non-abelian family symmetries beyond A4, S4, Delta(27) with 10 + 126 (those are done:
+no predictive class survives); two-step chains with SU(2)_R
 broken higher; two-loop GUT thresholds and the one-loop potential; leptogenesis with flavour effects and scatterings;
 the full potential's boundedness on every direction (A8); the two-loop Yukawa terms of PS+15's whole GUT-scalar
 potential (its quartics turn strong at the gravity scale at one and two loops and with the lambda^3 terms, so they

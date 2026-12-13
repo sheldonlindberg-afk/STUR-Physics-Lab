@@ -681,3 +681,17 @@ def test_ps15_direct_detection_output():
                                       r"before M_I (\d+); charged state not heavier (\d+); splitting >= M/x_f (\d+); above "
                                       r"LZ (\d+); passing every condition (\d+)", text).groups()]
     assert nums[0] == sum(nums[1:])
+
+
+def test_family_symmetry_scan_result_and_roadmap():
+    """The family-symmetry scan (theory/ps15_family_symmetry.py, about eleven hours in chunks): all checks pass, no class
+    that relates the charged-fermion observables survives, and the roadmap quotes it."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_family_symmetry.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and m.group(1) == m.group(2) == "8"
+    assert "[FAIL]" not in text
+    assert "of the 222 that relate them, 0 survive" in text
+    assert "0 of them with dof >= 1" in text
+    assert "closest predictive class: 19.4 sigma" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "closest 19.4 sigma" in road

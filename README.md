@@ -1125,7 +1125,7 @@ Pati–Salam with a light (15,2,2).**
   fit of each to Part Y's masses and mixing at M_GUT misses by more than 100σ. With one more Higgs field there
   are 81 such classes, and Part E5 fits every one at PS+15's M_I (5.7 × 10¹⁰ GeV, the SM-run masses and mixing):
   none reaches the data, the closest (a single relation) by 34σ in the shipped search (extra seeds bring it to ~15σ, still
-  excluded). Abelian Z_N cannot make PS+15's flavour sector predictive; a non-abelian family symmetry is what is left. The family number is no longer calculated: SO(10) is anomaly-free
+  excluded). Abelian Z_N cannot make PS+15's flavour sector predictive. Nor can a non-abelian one (theory/ps15_family_symmetry.py): A4, S4 and Δ(27) on the three 16s, every residual subgroup with and without residual CP, give 1064 classes; of the 222 that relate the charged-fermion observables none reaches the data at M_I (closest 19.4σ), and the 30 that survive with the neutrinos (normal order, type I + II) relate nothing. The family number is no longer calculated: SO(10) is anomaly-free
   for any number; asymptotic freedom with the chain's scalars plus CP violation leave 3 to 5, and the weaker
   condition that the SO(10) coupling's Landau pole lie beyond M_P leaves 3 to 29 (bounded).
 * *Part T14, the two-step left-right chain* SO(10) → 3221 → 3211 → SM, with B − L breaking below SU(2)_R. The
