@@ -9,6 +9,13 @@ modular: the Yukawa couplings are modular forms of one complex modulus tau, whos
 model with PS+15's minimal Yukawa content predict relations among the masses and mixing, and do the data allow them?
 Where it does, what does it predict for delta, the lightest neutrino mass and m_bb?
 
+DEVELOPMENT RUNS (before registration, disclosed). The ranks of every class were computed while the 60-digit rank
+code was tested (862 viable). To time and debug the fits, nine single classes were fitted to the real data (viable
+indices 0, 200, 300, 400, 600, 650 and 800 among them; one, index 600, an S4 class with r_c = 13, fitted exactly), and
+one end-to-end pass with all other fits stubbed ran self-check (h) on two badly fitting classes: their synthetic data
+were not recovered (best-fit points with large, cancelling couplings, where 400 LM iterations do not climb back from a
+1e-3 perturbation; the scalar LM stalls at the same chi^2). No search setting was changed after those runs.
+
 THE FRAMEWORK. PS+15 is not supersymmetric, so the couplings are not required to be holomorphic: they are
 polyharmonic Maass forms of level N (Qu and Ding, arXiv:2406.02527, "non-holomorphic modular flavor symmetry"),
 which at weight k >= 3 are the ordinary modular forms and at k <= 2 add non-holomorphic ones (E2hat at k = 2, the
