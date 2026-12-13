@@ -69,7 +69,7 @@ HYPOTHESES AND VERDICT RULES (fixed now; the earlier scan's N1-N5 with modular c
   M5  (predictions, informational) For each surviving class: over its fits with chi^2 < 9, the ranges of delta,
       the lightest mass, sum m_nu and m_bb (dof = 0 classes are listed as consistent, not predictive).
 SELF-CHECKS: (a) the representation matrices satisfy S^2 = (ST)^3 = T^N = 1, generate groups of order 12 and 24,
-and sum d_r^2 = |G| with every irrep irreducible (sum |chi|^2 = |G|); (b) the weight-2 forms transform as their
+and sum d_r^2 = |G| with every irrep irreducible (sum |chi|^2 over the image = its order); (b) the weight-2 forms transform as their
 multiplets under S at sample points (residual < 1e-12) and lead with Qu-Ding's q-expansion coefficients (1, -6, -18;
 1, -8 sqrt3, 1, -4 sqrt2, -16 sqrt2); (c) holomorphic dimensions k + 1 (level 3) and 2k + 1 (level 4) for k = 2..10
 and the multiplet content of Qu-Ding's tables at k = 4, 6; (d) every lift is modular under S (residual < 1e-10) and
@@ -403,9 +403,8 @@ def self_checks(cls_all, mults, dat):
             els = MF.group_elements(r, lev)
             sizes.append(len(els))
             chi2 = sum(abs(np.trace(x)) ** 2 for x in els)
-            order = 12 if g == "A4" else 24
-            if d > 1:
-                ok &= abs(chi2 - order) < 1e-8
+            if d > 1:  # irreducible: sum |chi|^2 over the image = its order (S4's 2 is not faithful: image S3)
+                ok &= abs(chi2 - len(els)) < 1e-8
         order = 12 if g == "A4" else 24
         ok &= max(sizes) == order and sum(len(r["c"]) ** 2 for r in reps.values()) == order
         det.append(f"{g}: order {max(sizes)}, sum d^2 {sum(len(r['c']) ** 2 for r in reps.values())}")
