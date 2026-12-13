@@ -176,7 +176,7 @@ def test_counting_engine_expected_output():
 def test_site_quotes_the_counting_engine():
     """index.html's #gluino card: its split-SUSY numbers are data-sim spans (tests/test_docs.py checks them against the
     split sim's output); the counting engine's are quoted in prose and checked here."""
-    html = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "index.html")))
+    html = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "map.html")))
     sec = html[html.index('id="gluino"'):html.index("<footer>")]
     eng = _read(os.path.join(ROOT, "results", "theory", "counting_engine.txt"))
     assert re.search(r"from 13 \(", sec) and "from 13 (each choice" in eng

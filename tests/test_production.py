@@ -921,9 +921,10 @@ def test_website_data_is_current():
 
 
 def test_every_page_value_is_filled():
-    """Every number index.html marks with data-v is filled from assets/site-data.js, so no stale typed-in
-    value can survive a rerun; README states the current number of self-checks."""
-    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    """Every number the site map (map.html, the former home page) marks with data-v is filled from assets/site-data.js,
+    so no stale typed-in value can survive a rerun; README states the current number of self-checks."""
+    html = open(os.path.join(ROOT, "map.html"), encoding="utf-8").read()
+    assert "data-v=" not in open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     script = html[html.index('<script src="assets/site-data.js"></script>'):]
     keys = set(re.findall(r'data-v="([^"]+)"', html))
     filled = set(re.findall(r'"([a-z]+\.?[A-Za-z0-9]*)":', script)) | set(re.findall(r'vals\["([^"]+)"\]', script))

@@ -17,6 +17,21 @@
 
 ---
 
+## The result, and the final sim
+
+STUR's principle, with no new number: where a theory's particle content changes, the Higgs vacuum sits exactly on the
+edge of stability. For SO(10) via Pati-Salam with a light (15,2,2) (PS+15, the one hypothesis that fails no other
+condition) it gives the measured Higgs mass, scored with the same engine and error budget that excludes every published
+Planck-scale condition; with every limit on PS+15's dark matter applied, LZ 2024 included, it selects the simplest
+version of that dark matter, a weak doublet near the light end of its allowed mass range. **[final/stur_final.py](final/stur_final.py)**
+runs everything in one file (built by `tools/build_final.py`; expected output [results/final/stur_final.txt](results/final/stur_final.txt),
+about 50 minutes on four cores). The website's home page shows this result; every other sim and result is on its
+[site map](https://sheldonlindberg-afk.github.io/STUR-Physics-Lab/map.html).
+
+```
+python3 final/stur_final.py                    # the final sim: the result first, then every condition
+```
+
 ## Run it
 
 ```

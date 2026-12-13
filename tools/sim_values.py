@@ -42,7 +42,8 @@ FILES = {"so10_flavour": "results/sims/so10_flavour.txt",
          "igb": "results/theory/induced_gravity_beyond.txt",
          "swp": "results/theory/theory_sweep.txt",
          "p15": "results/theory/ps15_scored.txt",
-         "pdd": "results/theory/ps15_direct_detection.txt"}
+         "pdd": "results/theory/ps15_direct_detection.txt",
+         "fin": "results/final/stur_final.txt"}
 SPAN = re.compile(r'<span data-sim="(\w+)" data-key="([^"]+)">([^<]*)</span>')
 
 _N = r"[0-9.e+]+"        # a number as the reports print it: 5.66e+10, 125.15
@@ -290,6 +291,31 @@ RULES = {
         "fyc": r"the closest case: G f_y = ([+-][0-9.]+)",
         "flam": r"G f_lambda = 2 eta_phi = ([+-][0-9.]+)",
     },
+    "fin": {
+        "mh": r"Survives\. At PS\+15's threshold, M_I = [0-9.e+]+ GeV, R gives m_h = ([0-9.]+) \+/-",
+        "sig": r"R gives m_h = [0-9.]+ \+/- ([0-9.]+) GeV against",
+        "pull": r"against the measured [0-9.]+: ([+-][0-9.]+) sigma \(F1\)",
+        "mi": r"At PS\+15's threshold, M_I = ([0-9.e+]+) GeV",
+        "mp": r"The same condition at the Planck mass gives ([0-9.]+) GeV",
+        "npass": r"under direct detection: ([0-9]+) of [0-9]+ points",
+        "blo": r"R's Higgs band there is ([0-9.]+)-[0-9.]+ GeV",
+        "bhi": r"R's Higgs band there is [0-9.]+-([0-9.]+) GeV",
+        "bpull": r"GeV, ([+-][0-9.]+) sigma from the measured mass \(F2\)",
+        "n3": r"What it predicts: ([0-9]+) of [0-9]+ allowed points",
+        "npass2": r"What it predicts: [0-9]+ of ([0-9]+) allowed points",
+        "mlo": r"Within 1 sigma the dark-matter particle weighs ([0-9]+)-[0-9]+ GeV",
+        "mhi": r"Within 1 sigma the dark-matter particle weighs [0-9]+-([0-9]+) GeV",
+        "mlo2": r"Within 1 sigma the dark-matter particle weighs ([0-9]+)-[0-9]+ GeV",
+        "mhi2": r"Within 1 sigma the dark-matter particle weighs [0-9]+-([0-9]+) GeV",
+        "dlo": r"with a charged partner ([0-9.]+)-[0-9.]+ GeV heavier",
+        "dhi": r"with a charged partner [0-9.]+-([0-9.]+) GeV heavier",
+        "llo": r"at most [0-9.e+-]+ cm\^2, ([0-9.]+)-[0-9.]+x below LZ",
+        "lhi": r"at most [0-9.e+-]+ cm\^2, [0-9.]+-([0-9.]+)x below LZ",
+        "f1": r"a random threshold does as well with probability ([0-9.]+), the best of",
+        "fn": r"the best of [0-9]+ with ([0-9.]+) \(R3\)",
+        "grav": r"heavy vectors supply ([0-9.e+-]+) of what induced gravity needs",
+        "checks": r"(\d+/\d+) checks pass",
+    },
     "pdd": {
         "frac": r"within 3 sigma \([0-9.]+ GeV\): [0-9]+ of [0-9]+ \(([0-9.]+%);",
         "mlo": r"within 1 sigma: M = ([0-9]+)-[0-9]+ GeV",
@@ -381,9 +407,15 @@ def extract(name):
     return out
 
 
+PAGES = ("index.html", "map.html")      # the home page and the site map
+
+
 def page(path=None):
-    with open(path or os.path.join(ROOT, "index.html"), encoding="utf-8") as fh:
-        return fh.read()
+    """One page, or (no path) every page of the site joined, as the checks read them."""
+    if path:
+        with open(path, encoding="utf-8") as fh:
+            return fh.read()
+    return "\n".join(page(os.path.join(ROOT, p_)) for p_ in PAGES)
 
 
 def mismatches(html):
@@ -406,15 +438,20 @@ def rewrite(html):
 
 
 if __name__ == "__main__":
-    path = os.path.join(ROOT, "index.html")
-    html = page(path)
+    bad_all, n_spans = [], 0
+    for name_ in PAGES:
+        path = os.path.join(ROOT, name_)
+        html = page(path)
+        if "--check" in sys.argv:
+            bad_all += [(name_,) + b for b in mismatches(html)]
+            continue
+        new = rewrite(html)
+        n_spans += len(SPAN.findall(new))
+        if new != html:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(new)
     if "--check" in sys.argv:
-        bad = mismatches(html)
-        for b in bad:
+        for b in bad_all:
             print("MISMATCH", b)
-        sys.exit(1 if bad else 0)
-    new = rewrite(html)
-    if new != html:
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(new)
-    print(f"{len(SPAN.findall(new))} spans, {sum(len(v) for v in RULES.values())} rules")
+        sys.exit(1 if bad_all else 0)
+    print(f"{n_spans} spans, {sum(len(v) for v in RULES.values())} rules")

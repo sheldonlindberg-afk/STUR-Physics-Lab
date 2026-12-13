@@ -28,6 +28,8 @@
   on tau(p -> e+ pi0) at the central M_t (2.7e34 yr at M_t - 1 sigma).
 
 ## Files
+- final/stur_final.py: the final sim, everything in one run (PS+15 with every condition, the resistance principle at every
+  threshold, PS+15's full error budget, its dark matter under LZ 2024, gravity), built by tools/build_final.py; output in results/final/
 - production_v2_2.py: the simulation (Parts A-Z); expected output results/production_v2_2.txt, with proofs in results/production_v2_2_certified.txt
 - sims/so10_flavour.py: the same script with SO(10) in place of 3-3-1, plus PS+15; sims/so10_flavour.diff is its exact diff; output in results/sims/
 - unified/so10_ps15.py and inverse/so10_ps15_inverse.py: PS+15 alone and run backwards, built by tools/build_unified.py and tools/build_inverse.py
@@ -51,5 +53,6 @@
   0.64 TeV with c tau = 1.87e+01 to 1.68e+02 m (detector-stable), a number unification alone does not fix
 - theory/helix_chirality.py: a three-fold helix on a circle is never chiral; S^1/Z_2 or T^2/Z_3 is, three generations at flux 6
 - tests/: the no-tuning rule, the pinned numbers, and tests/test_docs.py (the documents agree with the outputs)
-- index.html, assets/site-data.js: the website and the numbers it shows (tools/site_data.py, tools/sim_values.py)
+- index.html: the home page, the headline result and the final sim (final/stur_final.py, output results/final/stur_final.txt)
+- map.html, assets/site-data.js: the site map, every other sim and result, and the numbers it shows (tools/site_data.py, tools/sim_values.py)
 - archive/: notes and the 3-3-1 paper from the earlier codebase

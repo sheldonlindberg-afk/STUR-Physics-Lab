@@ -735,6 +735,15 @@ Still open, in order:
       lambda_2 <= 0.25, lambda_3 -0.025 to +0.125, charged splitting 0.23-3.90 GeV (D3, the prediction). Scattering
       is loop-level (<= 1e-47 cm^2, 1.7-5.1x below LZ). Self-check (b) was loosened from exact equality to 1e-12 after
       the first run (rounding only; numbers unchanged).
+- [x] The final sim and the result-first site (final/stur_final.py, built by tools/build_final.py from
+      tools/final_layer.py; results/final/stur_final.txt; tests/test_final.py). One file runs the unified sim's every
+      stage, then R's thresholds, Higgs masses, doublet and scan, the error budget (F1), the LZ strip (F2) and the
+      gravity ratio (F3), and opens its report with THE RESULT: m_h = 125.15 +/- 1.39 GeV at PS+15's M_I (+0.03
+      sigma); 369 of 1215 strip points pass, none fails LZ; within 1 sigma the dark matter weighs 573-635 GeV with a
+      0.2-4.4 GeV charged partner, its loop-level scattering 1.7-1.9x below LZ 2024 there. The F2 numbers differ
+      slightly from ps15_direct_detection's because F1's sigma (1.39) includes the threshold's own uncertainty. The
+      unified sim's model-graph check is redone after the added stages run. index.html now carries only this result;
+      every other sim and result moved to map.html.
 - [x] Handedness from the helix (theory/helix_chirality.py, registered at c430b5f; results/theory/helix_chirality.txt).
       C1: on a circle (v7's geometry) a three-fold mass profile gives as many left- as right-handed light modes (one
       massless pair, two light Dirac pairs): never chiral. C2: folding by a reflection gives one massless chiral mode.
