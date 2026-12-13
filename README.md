@@ -2,12 +2,12 @@
   <img src="assets/logo.svg" alt="" width="120"/>
 </p>
 
-<h1 align="center">STUR Physics Lab: one simulation</h1>
+<h1 align="center">STUR Physics Lab</h1>
 
 <p align="center">
-  <strong><a href="production_v2_2.py">production_v2_2.py</a>: one script, Python standard library only, nothing tuned, nothing fitted.</strong><br>
-  Every number it prints is calculated from measured inputs, and the measured results it is judged against never enter the calculation.<br>
-  Independent work, not peer reviewed.
+  <strong><a href="final/stur_final.py">final/stur_final.py</a>: one file that runs the whole chain, from measured constants to the Higgs mass and the dark matter.</strong><br>
+  Python standard library only. Every number it prints is calculated from measured inputs; the measured results it is judged against are kept apart and used only to judge.<br>
+  Independent research, published openly for anyone to run, check and review.
 </p>
 
 <p align="center">
@@ -17,22 +17,54 @@
 
 ---
 
-## The result, and the final sim
+## What this is
 
-STUR's principle, with no new number: where a theory's particle content changes, the Higgs vacuum sits exactly on the
-edge of stability. For SO(10) via Pati-Salam with a light (15,2,2) (PS+15, the one hypothesis that fails no other
-condition) it gives the measured Higgs mass, scored with the same engine and error budget that excludes every published
-Planck-scale condition; with every limit on PS+15's dark matter applied, LZ 2024 included, it selects the simplest
-version of that dark matter, a weak doublet near the light end of its allowed mass range. **[final/stur_final.py](final/stur_final.py)**
-runs everything in one file (built by `tools/build_final.py`; expected output [results/final/stur_final.txt](results/final/stur_final.txt),
-about 50 minutes on four cores). The website's home page shows this result; every other sim and result is on its
-[site map](https://sheldonlindberg-afk.github.io/STUR-Physics-Lab/map.html).
+STUR, Sheldon's Theory of Unified Resistance, is one idea about how nature behaves: it pushes until
+something resists. This lab turns that idea into a precise rule and tests it.
+
+- **The rule.** The Higgs field gives particles their mass. At the energy where new heavy particles
+  appear, the rule says that field sits exactly on the edge of tipping into instability. That edge fixes
+  the Higgs boson's mass, and every number in the calculation comes from measurement.
+- **The theory it tests.** A grand unified theory, in which the forces of particle physics merge into one
+  at very high energy: SO(10) broken through Pati–Salam with a light (15,2,2), "PS+15", the version that
+  passes every other test here. It also contains a dark-matter candidate.
+- **How.** One Python program starts from measured constants and calculates everything else. Anyone can
+  copy it, run it, and trace every number back to its inputs.
+
+## The result
+
+| | |
+|---|---|
+| Higgs mass the rule gives at PS+15's threshold | 125.15 ± 1.39 GeV against the measured 125.20 ± 0.11: +0.03σ |
+| The same rule at the Planck mass | 128.34 GeV, +3.0σ, like every published Planck-scale condition |
+| With every limit on the dark matter applied, LZ 2024 included | 369 of 1215 points pass, none fails LZ; Higgs band 112.78–125.04 GeV, +0.12σ |
+| What it predicts, within 1σ of the Higgs mass | dark matter at 573–635 GeV with a charged partner 0.2–4.4 GeV heavier: a weak doublet with small Higgs couplings |
+| Where to look | scattering 1.7–1.9× below LZ 2024's reach at those masses; a disappearing track at colliders |
+| Still open | a random threshold lands this close with probability 0.005 (best of 7: 0.036); PS+15's heavy particles supply 5.2e-05 of what induced gravity needs |
 
 ```
 python3 final/stur_final.py                    # the final sim: the result first, then every condition
 ```
 
-## Run it
+Built by `tools/build_final.py` from the main SO(10) sim's routines; expected output
+[results/final/stur_final.txt](results/final/stur_final.txt), 55 self-checks, about 50 minutes on four cores.
+The website's home page shows this result; every other sim and result is on its
+[site map](https://sheldonlindberg-afk.github.io/STUR-Physics-Lab/map.html).
+
+## What's in the repository
+
+| Where | What |
+|---|---|
+| `final/stur_final.py` | the final sim: everything in one file |
+| `production_v2_2.py` | the main simulation the work grew from (sections below) |
+| `sims/so10_flavour.py` | the SO(10) sim every built sim copies its routines from |
+| `unified/`, `inverse/`, `resistance/`, `split/` | narrower sims built from it, one question each |
+| `theory/` | focused tests, each registered (hypotheses and pass rules committed) before it was run |
+| `results/` | the expected output of every sim and test |
+| `tests/` | the checks: the rules on numbers, every output, every number quoted in the docs and on the site |
+| `index.html`, `map.html` | the website: the result, and the site map |
+
+## The main simulation: production_v2_2.py
 
 ```
 python3 production_v2_2.py                     # full report, about 20 minutes (four cores)

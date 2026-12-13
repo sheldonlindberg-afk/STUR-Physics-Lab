@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>STUR Physics Lab</title>
-<meta name="description" content="Nature is pushed until something resists. Stated as one condition with no new number, the Higgs vacuum on the edge of stability where new particles switch on, it gives the measured Higgs mass for the one unified theory that fails no test, and it picks out the dark matter that underground detectors could find next.">
+<meta name="description" content="STUR Physics Lab: one idea, nature pushes until something resists, turned into a precise rule and run in one Python file. At the energy where new particles appear, the Higgs field sits on the edge of stability; for the unified theory that passes every other test, that gives the measured Higgs mass and picks out a dark-matter particle that the next underground detectors can reach.">
 <meta property="og:site_name" content="STUR Physics Lab">
 <meta property="og:title" content="STUR Physics Lab: the Higgs vacuum on the edge, and the dark matter it selects">
-<meta property="og:description" content="One condition, nothing fitted: the Higgs mass to 0.03 sigma, every published Planck-scale alternative excluded, and a dark-matter particle near 600 GeV that the next detectors can reach.">
+<meta property="og:description" content="One rule, every number calculated from measurement: the Higgs mass to 0.03 sigma, every published Planck-scale alternative excluded, and a dark-matter particle near 600 GeV that the next detectors can reach.">
 <meta property="og:url" content="https://sheldonlindberg-afk.github.io/STUR-Physics-Lab/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://sheldonlindberg-afk.github.io/STUR-Physics-Lab/">
@@ -131,10 +131,11 @@
   <header>
     <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="30" height="30">STUR Physics Lab</a>
     <nav aria-label="Sections">
+      <a href="#what">What this is</a>
       <a href="#result">The result</a>
       <a href="#predicts">What it predicts</a>
       <a href="#testable">Testable</a>
-      <a href="#limits">Limits</a>
+      <a href="#limits">Still open</a>
       <a href="#path">How we got here</a>
       <a href="#run">Run it</a>
       <a href="map.html">Site map</a>
@@ -142,7 +143,7 @@
   </header>
 
   <h1 id="top">Nature pushes until something resists. Here that fixes the Higgs mass, and picks the dark matter.</h1>
-  <p class="lede">STUR's principle, stated with no new number: where a theory's particle content changes, the Higgs vacuum sits exactly on the edge of stability. Put to the one unified theory that fails no other test (SO(10) via Pati&ndash;Salam, "PS+15"), it gives the measured Higgs mass, and with every limit on the theory's dark matter applied, it says which dark matter nature chose. One Python file runs all of it, from the measured constants up, with nothing tuned and nothing fitted.</p>
+  <p class="lede">STUR is one idea about how nature behaves: it pushes until something resists. This lab turns that idea into a precise rule and runs it, in one Python file, against the most measured particle in physics: the Higgs boson. The rule predicts the Higgs mass, and it picks out which dark-matter particle nature uses.</p>
 
   <div class="hero" aria-label="Headline result">
     <div class="stat"><div class="label">Higgs mass the principle predicts</div>
@@ -154,6 +155,17 @@
     <div class="stat"><div class="label">The dark matter it selects</div>
       <div class="value"><span data-sim="fin" data-key="mlo">573</span>&ndash;<span data-sim="fin" data-key="mhi">635</span> <span class="unit">GeV</span></div>
       <div class="note">within 1&sigma; of the Higgs mass, every limit applied</div></div>
+  </div>
+
+  <p class="kicker">In plain terms</p>
+  <h2 id="what">What this is</h2>
+  <div class="card">
+    <ul class="patterns">
+      <li><span class="chip info">the idea</span>STUR, Sheldon's Theory of Unified Resistance: nature pushes until something pushes back. Applied to the Higgs field, the field that gives particles their mass, the rule says the field sits exactly on the edge of tipping over, at the energy where new heavy particles appear. That edge fixes the Higgs boson's mass, and every number in the calculation comes from measurement.</li>
+      <li><span class="chip info">the theory it tests</span>A grand unified theory, in which the forces of particle physics merge into one at very high energy. The version used here, called PS+15, is the one that passes every other test in this lab. It also contains a candidate for dark matter, the invisible matter that outweighs ordinary matter about five to one.</li>
+      <li><span class="chip info">how it works</span>One Python program starts from measured constants (particle masses, the strengths of the forces, the temperature of the cosmic background light) and calculates everything else from them. The measured results it is graded against are kept in a separate table and used only for grading. Anyone can copy the file, run it, and see where every number comes from.</li>
+      <li><span class="chip info">what you'll find</span>The final sim, which runs the whole chain and opens its report with the result below; the main simulation it grew from; dozens of focused tests, each written down before it was run, so the rules for passing were fixed in advance; the expected output of every run; and automatic checks that every number on this page matches those outputs.</li>
+    </ul>
   </div>
 
   <p class="kicker">The result</p>
@@ -183,12 +195,12 @@
     </ul>
   </div>
 
-  <p class="kicker">Honest limits</p>
-  <h2 id="limits">What it does not yet show</h2>
+  <p class="kicker">Still open</p>
+  <h2 id="limits">What comes next</h2>
   <div class="card">
     <ul class="patterns">
-      <li><span class="chip warn">not yet significant</span>The Standard Model's Higgs coupling is flat at high energy, so a threshold placed at random would land this close with probability <span data-sim="fin" data-key="f1">0.005</span>, and the best of the seven theories tried with <span data-sim="fin" data-key="fn">0.036</span>. Suggestive, not proof.</li>
-      <li><span class="chip bad">gravity</span>The theory's heavy particles supply only <span data-sim="fin" data-key="grav">5.2e-05</span> of what gravity would need if it were induced by them. Gravity is not explained here.</li>
+      <li><span class="chip warn">significance</span>The Higgs coupling changes slowly at high energy, so a threshold placed at random lands this close with probability <span data-sim="fin" data-key="f1">0.005</span>, and the best of the seven theories tried with <span data-sim="fin" data-key="fn">0.036</span>. The match is suggestive; finding the dark-matter particle where it is predicted would make it decisive.</li>
+      <li><span class="chip bad">gravity</span>The theory's heavy particles supply <span data-sim="fin" data-key="grav">5.2e-05</span> of what gravity would need if it were induced by them, so gravity's strength needs another source: the next open problem.</li>
       <li><span class="chip info">checks</span><span data-sim="fin" data-key="checks">55/55</span> self-checks pass in the final sim, covering every stage from the measured constants to the dark matter.</li>
     </ul>
   </div>
@@ -198,7 +210,7 @@
   <div class="card">
     <ul class="patterns">
       <li><span class="chip bad">the field</span>Every published idea that fixes the Higgs or top mass at one high-energy scale (the multiple-point principle, asymptotic-safety gravity, Connes's geometry, top condensation, Veltman's condition, Planck-scale supersymmetry and more) was run through one three-loop engine and scored the same way. Survivors: <span data-sim="swp" data-key="surv">none</span>. <a href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab/blob/main/results/theory/theory_sweep.txt">The sweep</a>.</li>
-      <li><span class="chip good">STUR's principle</span>The same scoring applied to PS+15 and the resistance principle: it survives, and the multiple-point principle moved to the same threshold fails badly, so it is the edge-of-stability condition, not the threshold alone. <a href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab/blob/main/results/theory/ps15_scored.txt">The scoring</a>, <a href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab/blob/main/results/theory/ps15_direct_detection.txt">the dark matter under LZ</a>.</li>
+      <li><span class="chip good">STUR's principle</span>The same scoring applied to PS+15 and the resistance principle: it survives, and the multiple-point principle moved to the same threshold fails badly, so the edge-of-stability condition does the work, beyond the choice of threshold. <a href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab/blob/main/results/theory/ps15_scored.txt">The scoring</a>, <a href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab/blob/main/results/theory/ps15_direct_detection.txt">the dark matter under LZ</a>.</li>
       <li><span class="chip info">everything else</span>The ladder from the measured constants, unification, quark textures, neutrinos, the scorecard and the ledger, and every earlier sim are on the <a href="map.html">site map</a>.</li>
     </ul>
   </div>
@@ -217,7 +229,7 @@
   </div>
 
   <footer>
-    Independent work, not peer reviewed. CC0 1.0 (public domain). Every number on this page is checked against the final sim's expected output by <code>tools/sim_values.py</code>. Every other sim and result: <a href="map.html">site map</a>. Source, tests and history:
+    Independent research, published openly for anyone to run, check and review. CC0 1.0 (public domain). Every number on this page is checked against the final sim's expected output by <code>tools/sim_values.py</code>. Every other sim and result: <a href="map.html">site map</a>. Source, tests and history:
     <a href="https://github.com/sheldonlindberg-afk/STUR-Physics-Lab">GitHub</a>.
   </footer>
 </main>
