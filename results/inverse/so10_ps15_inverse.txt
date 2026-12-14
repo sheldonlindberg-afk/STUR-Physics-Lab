@@ -1,7 +1,7 @@
 ==============================================================================
 STUR Physics Lab, inverse v1 (SO(10) via Pati-Salam with a light (15,2,2), solved from the data; routines from sims/so10_flavour.py): nothing tuned, nothing fitted
 ==============================================================================
-Inputs: 74 measured or defined constants (INPUTS). Comparisons: 37 measured results, never used in a calculation.
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 38 measured results, never used in a calculation.
 SO(10) -> SU(4) x SU(2)_L x SU(2)_R at M_GUT -> SM at M_I, with the 126's
   (15,2,2) near M_I, the inert doublet of a 16 as the dark matter and a PQ
   singlet for strong CP (PS+15: the hypothesis that fails no condition,
@@ -79,6 +79,45 @@ I5. THE FERMION MASSES -> THE YUKAWAS (Part Y at the solution's M_I)
     types I + II  best chi^2      0.0 for 13 data, 17 unknowns; fits within 3 sigma: 62
   The fits leave the Dirac CP phase between 114 and 347 deg: more unknowns than data, so a range.
 
+I6. THE TOP MASS -> THE PROTON FLOOR (I3 at the vacuum ceiling of each M_t)
+------------------------------------------------------------------------------
+  A lower top mass keeps lambda_SM positive higher up, so it raises the
+    vacuum's ceiling on M_I and lowers the floor on tau(e+ pi0). I3's search,
+    repeated at the ceiling of each M_t on a grid (a lower M_t's feasible set
+    holds every higher one's, so the floors are made monotone), gives the
+    floor as a function of M_t; where it meets an experiment's reach is the
+    top mass below which that experiment can see PS+15's proton decay.
+  heavy masses^2 >= 1e-01 of the box: d ln tau_min / d ln mu0 = -1.42; 1.88 in ln tau per sigma(M_t); monotone repairs 0
+      M_t (GeV)    171.70   171.84   171.99   172.13   172.28   172.42   172.57   172.72   172.86
+      mu0 (GeV)   4.6e+12  1.8e+12  8.0e+11  3.8e+11  2.0e+11  1.1e+11  6.2e+10  3.7e+10  2.3e+10
+      tau_min (yr)6.8e+32  6.8e+32  2.7e+33  9.9e+33  3.4e+34  9.7e+34  2.3e+35  5.4e+35  1.3e+36
+      other inputs, 1 sigma each, in ln tau_min: alpha_s -1.44, alpha_em +0.01, sin2 +0.01, m_h -0.32, lattice +0.10 / -0.13; together 1.49
+      floor = Super-K (2.4e+34 yr) at M_t = 172.24 GeV (-1.14 sigma; the other inputs: 172.07-172.44)
+      floor = Hyper-K 3 sigma (6.3e+34 yr) at M_t = 172.37 GeV (-0.71 sigma; the other inputs: 172.18-172.60)
+      floor = Hyper-K 90 % CL (7.8e+34 yr) at M_t = 172.39 GeV (-0.60 sigma; the other inputs: 172.20-172.64)
+  heavy masses^2 >= 1e-02 of the box: d ln tau_min / d ln mu0 = -1.69; 2.25 in ln tau per sigma(M_t); monotone repairs 0
+      M_t (GeV)    171.70   171.84   171.99   172.13   172.28   172.42   172.57   172.72   172.86
+      mu0 (GeV)   4.6e+12  1.8e+12  8.0e+11  3.8e+11  2.0e+11  1.1e+11  6.2e+10  3.7e+10  2.3e+10
+      tau_min (yr)1.1e+32  6.4e+32  2.7e+33  1.0e+34  2.7e+34  8.1e+34  1.8e+35  5.4e+35  9.1e+35
+      other inputs, 1 sigma each, in ln tau_min: alpha_s -1.80, alpha_em +0.01, sin2 +0.00, m_h -0.38, lattice +0.10 / -0.13; together 1.85
+      floor = Super-K (2.4e+34 yr) at M_t = 172.26 GeV (-1.05 sigma; the other inputs: 172.03-172.54)
+      floor = Hyper-K 3 sigma (6.3e+34 yr) at M_t = 172.39 GeV (-0.61 sigma; the other inputs: 172.13-172.68)
+      floor = Hyper-K 90 % CL (7.8e+34 yr) at M_t = 172.42 GeV (-0.52 sigma; the other inputs: 172.16-172.70)
+  heavy masses^2 >= 1e-03 of the box: d ln tau_min / d ln mu0 = -1.69; 2.25 in ln tau per sigma(M_t); monotone repairs 0
+      M_t (GeV)    171.70   171.84   171.99   172.13   172.28   172.42   172.57   172.72   172.86
+      mu0 (GeV)   4.6e+12  1.8e+12  8.0e+11  3.8e+11  2.0e+11  1.1e+11  6.2e+10  3.7e+10  2.3e+10
+      tau_min (yr)1.1e+32  6.4e+32  2.7e+33  7.4e+33  2.7e+34  8.1e+34  1.8e+35  5.4e+35  9.1e+35
+      other inputs, 1 sigma each, in ln tau_min: alpha_s -1.80, alpha_em +0.01, sin2 +0.00, m_h -0.38, lattice +0.10 / -0.13; together 1.85
+      floor = Super-K (2.4e+34 yr) at M_t = 172.27 GeV (-1.04 sigma; the other inputs: 172.04-172.54)
+      floor = Hyper-K 3 sigma (6.3e+34 yr) at M_t = 172.39 GeV (-0.61 sigma; the other inputs: 172.17-172.68)
+      floor = Hyper-K 90 % CL (7.8e+34 yr) at M_t = 172.42 GeV (-0.52 sigma; the other inputs: 172.19-172.70)
+  nubar K+: tau = 79.7 x tau(e+ pi0) whatever the potential (I4), so its
+    floor reaches Hyper-K's nubar K+ reach (3.2e+34 yr) only at M_t = 171.81
+    GeV (-2.64 sigma) (grid's lowest M_t: >= 9.1e+33 yr). Hyper-K reaches e+
+    pi0 2.4 times further than nubar K+ while PS+15 puts nubar K+ 80 times
+    further out: e+ pi0 must come first, and a nubar K+ signal without it is
+    not PS+15's dimension-six decay.
+
 PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED
 ------------------------------------------------------------------------------
   tau(p -> e+ pi0), M_t central: >= 2.3e+35, >= 1.8e+35, >= 1.8e+35 yr for heavy masses^2 >= 1e-01, 1e-02, 1e-03 of the box
@@ -89,6 +128,9 @@ PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED
       fixed by: alpha_i(M_Z), m_h, M_t, eta_B through the window in M_I (I1-I3); still depends on:
         how far a heavy mass may be tuned below its natural value; |couplings| <= 1; alpha_s moves
         ln tau by +/- 0.42
+  the top mass where the e+ pi0 floor meets each experiment: Super-K at M_t = 172.27 GeV (other inputs: 172.04-172.54); Hyper-K 3 sigma at M_t = 172.39 GeV (other inputs: 172.17-172.68); Hyper-K 90 % CL at M_t = 172.42 GeV (other inputs: 172.19-172.70) (M_t now 172.57 +/- 0.29)
+      fixed by: the vacuum ceiling at each M_t through I3's potential (I6); still depends on: heavy
+        masses^2 >= 1e-03 of the box; |couplings| <= 1; the other inputs at leading order
   tau(p -> nubar K+)/tau(e+ pi0): 79.7 +/- 19 (over the heavy spectrum 79.3-80)
       fixed by: the CKM matrix and the lattice matrix elements (I4); still depends on: nothing of
         the potential or the fits (symmetric Yukawas); e+ pi0 takes the mixings at one
@@ -128,11 +170,16 @@ SELF-CHECKS
     (15,2,2) light condition holds at every scan point (nonlinearity 6 %, residual 0e+00)
   [PASS] I3: every reported extreme satisfies its constraints when re-evaluated, no feasible scan
     point lies beyond it, and the data's window only removes points (9 constrained searches)
+  [PASS] I6: the top-mass grid's rows at the central M_t and at M_t - 1 sigma are I3's own minima,
+    and every grid minimum satisfies its constraints when re-evaluated (6 rows, max rel dev
+    0.0e+00)
+  [PASS] I6: the vacuum's ceiling falls as M_t rises and rises with m_h and alpha_s (each override
+    reaches the running) (mu0 4.6e+12 -> 2.3e+10 over the grid)
   [PASS] I4: the channel ratios do not depend on the GUT-scale thresholds (every heavy multiplet's
     two-loop solve) (max relative spread 8.8e-03)
   [PASS] PMNS matrix: angles and delta recovered exactly from the matrix built from them (max rel
     dev 4.4e-16)
 ==============================================================================
-  14/14 checks pass
+  16/16 checks pass
 ==============================================================================
-Elapsed: 2133.2 s
+Elapsed: 937.3 s

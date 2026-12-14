@@ -299,8 +299,17 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       relation tried cuts that set away. Larger groups (Delta(54), Delta(96), T', ...) would change which relations are
       imposed, not that one is: deprioritized, not excluded. Predictive effort moves to what PS+15 already fixes without
       the flavour fit: proton decay (the e+ pi0 floor and the fixed channel ratios) and the Higgs and top bounds.
-- [ ] The proton floor as a function of M_t (inverse sim, stage I6): tau(e+ pi0)_min over the top mass's range, the M_t
-      below which Hyper-K can see e+ pi0, alpha_s folded in; nubar K+ at ~80 x e+ pi0 as the channel test.
+- [x] The proton floor as a function of M_t (inverse sim, stage I6, December 2026): I3's constrained minimum of
+      tau(e+ pi0) at the vacuum ceiling of each M_t, -3 to +1 sigma. The floor moves by 2.25 in ln tau per sigma(M_t)
+      (heavy masses^2 >= 1e-3 of the box); it meets Hyper-K's 90 % CL reach (7.8e34) at M_t = 172.42 GeV (-0.52 sigma)
+      and its 3 sigma reach (6.3e34) at 172.39, and Super-K's limit (2.4e34) at 172.27 GeV (-1.04 sigma). So within
+      PS+15 Super-K already needs M_t >~ 172.3 GeV, and Hyper-K (10 years) sees e+ pi0 only if M_t < ~172.4 GeV.
+      alpha_s, m_h, alpha_em, sin2 and the lattice at leading order: +/- 1.85 in ln tau, +/- 0.25 GeV on each
+      crossing (Super-K 172.04-172.54; Hyper-K 90 % 172.19-172.70), alpha_s dominant. nubar K+ = 79.7 x e+ pi0, so
+      e+ pi0 must come first: the nubar K+ floor reaches Hyper-K only at M_t = 171.81 (-2.6 sigma). Dated test: a
+      top mass settled near 172.6 GeV with no e+ pi0 at Hyper-K is consistent; M_t below ~172.3 GeV is excluded by
+      Super-K within PS+15 unless a heavy mass is tuned further than 1e-3; any nubar K+ signal before e+ pi0
+      falsifies the dimension-six picture. The M_t grid is coarse (0.5 sigma, linear in between).
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -

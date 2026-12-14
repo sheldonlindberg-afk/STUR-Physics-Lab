@@ -1262,7 +1262,7 @@ excluded is not repeated: it is computed here and in the main script. Expected o
 PS+15 run backwards. The data are constraints and the unknowns are solved for; what the data leave free is mapped onto
 what is still to be measured. Built like the unified sim, by
 [`tools/build_inverse.py`](tools/build_inverse.py) from [`tools/inverse_layer.py`](tools/inverse_layer.py) and the
-sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.py)). Five stages:
+sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.py)). Six stages:
 * *I1.* α_i(M_Z) → M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, 1/α_GUT = 33.47 (exactly determined); the inputs'
   errors give ±0.42 in ln τ_p, almost all from α_s.
 * *I2.* m_h and M_t → λ_SM(M_I) and the vacuum's ceiling M_I < μ₀ = 6.2 × 10¹⁰ GeV (2.3 × 10¹⁰–2.0 × 10¹¹ over
@@ -1275,8 +1275,13 @@ sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.p
 * *I4.* τ(ν̄K⁺)/τ(e⁺π⁰) = 79.7 ± 19 and τ(ν̄π⁺)/τ(e⁺π⁰) = 1.04 ± 0.28 (lattice, CKM), steady to 1% over the heavy
   spectrum.
 * *I5.* The 10 + 126 fits at the solution's M_I: 62, δ_CP between 114° and 347°.
+* *I6.* I3's floor at the vacuum ceiling of each top mass (M_t − 3σ to + 1σ): 2.25 in ln τ per σ(M_t). **The floor
+  meets Hyper-K's 90% reach at M_t = 172.42 GeV (−0.52σ) and Super-K's limit at 172.27 GeV (−1.04σ)**: within PS+15,
+  Super-K already needs M_t ≳ 172.3 GeV, and Hyper-K sees e⁺π⁰ only if M_t ≲ 172.4 GeV (α_s, m_h and the lattice at
+  leading order: ±0.25 GeV on each crossing). ν̄K⁺ at 80 × e⁺π⁰ reaches Hyper-K only at M_t = 171.8 GeV, so e⁺π⁰ must
+  come first; a ν̄K⁺ signal without it is not PS+15's dimension-six decay.
 
-14 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
+16 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 
 **[resistance/resistance_principle.py](resistance/resistance_principle.py): the resistance sim, one principle put to
 every hypothesis.** The earlier codebase's intuition, that nature is pushed until something resists and the measured
