@@ -292,6 +292,15 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 - [ ] A modular family symmetry (A4 = Gamma_3, S4 = Gamma_4; 10 + 126): run, inconclusive. No relating class reached
       the data (closest 38.6 sigma), but the search fails its own recovery check (h) on exactly those classes, so the
       exclusion is not established. Next: a search that recovers synthetic data at the closest classes' best points.
+- [x] Decision (December 2026): PS+15's flavour sector is taken as fitted (traded), not derived. Three family-symmetry
+      routes found no predictive class: abelian Z_N (closest 34 sigma), non-abelian A4, S4, Delta(27) (19.4 sigma),
+      modular A4, S4 (38.6 sigma, inconclusive). With 10 + 126 the unconstrained sum rule already fits the data only on
+      a thin set (9 exact charged solutions of 512 starts; neutrinos only in normal order, type I + II), and every
+      relation tried cuts that set away. Larger groups (Delta(54), Delta(96), T', ...) would change which relations are
+      imposed, not that one is: deprioritized, not excluded. Predictive effort moves to what PS+15 already fixes without
+      the flavour fit: proton decay (the e+ pi0 floor and the fixed channel ratios) and the Higgs and top bounds.
+- [ ] The proton floor as a function of M_t (inverse sim, stage I6): tau(e+ pi0)_min over the top mass's range, the M_t
+      below which Hyper-K can see e+ pi0, alpha_s folded in; nubar K+ at ~80 x e+ pi0 as the channel test.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
