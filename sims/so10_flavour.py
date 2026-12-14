@@ -262,6 +262,9 @@ COMPARISONS: Dict[str, Dict[str, Any]] = {
     "tau_p_e_pi0_HK": {"value": ("7.8e34", "0", "0"),
                        "source": "Hyper-Kamiokande Design Report (arXiv:1805.04163), Table 1: p -> e+ pi0, 90% CL "
                                  "sensitivity for one tank, 10 years (1.9 Mton yr); 3 sigma discovery 6.3e34"},
+    "tau_p_e_pi0_HK_3sigma": {"value": ("6.3e34", "0", "0"),
+                              "source": "Hyper-Kamiokande Design Report (arXiv:1805.04163), Table 1: p -> e+ pi0, 3 sigma "
+                                        "discovery reach for one tank, 10 years (1.9 Mton yr)"},
     "tau_p_K_nu_HK": {"value": ("3.2e34", "0", "0"),
                       "source": "same, Table 1: p -> nubar K+, 90% CL sensitivity; 3 sigma discovery 2.0e34"},
     "tau_p_pi_nu": {"value": ("3.9e32", "0", "0"),
@@ -403,6 +406,9 @@ NUMERICS: Dict[str, Any] = {
     "inverse_step_div": 8,            # inverse sim, I3: first compass step = box / this
     "inverse_min_step_div": 4096,     # inverse sim, I3: last compass step = box / this
     "inverse_cancellations": 3,       # inverse sim, I3: smallest heavy mass^2 >= 10^-n of the box, n = 1 .. this
+    "inverse_mt_step": "0.5",         # inverse sim, I6: the top-mass grid's step, in units of sigma(M_t)
+    "inverse_mt_below": 6,            # inverse sim, I6: grid steps below the central M_t
+    "inverse_mt_above": 2,            # inverse sim, I6: grid steps above the central M_t
     "ratio_stability_tol": "0.05",    # inverse sim, I4: the channel ratios may vary this much over the heavy spectrum (a check)
     "resistance_scan_points": 25,     # resistance sim, R3: points in ln mu from M_t to M_P for the look-elsewhere curve
     "resistance_quartic_grid": 21,    # resistance sim, R2: grid points per inert quartic (lambda_3, lambda_4) over T9's box

@@ -71,6 +71,9 @@ STAGES: Dict[str, Dict[str, Any]] = {
                                      "box and the cancellation floor stated with each result"},
     "inverse_channels": {"part": "I4", "level": "conditional",
                          "assumes": "dimension six only; symmetric Yukawas (10 + 126); mixings at one for e+ pi0"},
+    "inverse_topmass": {"part": "I6", "level": "conditional",
+                        "assumes": "I3's potential, box and cancellation floor; the vacuum ceiling at each M_t; the other "
+                                   "inputs' effects at leading order (linear in ln tau and ln mu0)"},
     "inverse_neutrinos": {"part": "I5", "level": "numerical",
                           "assumes": "the 10 + 126 sum rule at M_I; type I + II fits from seeded starts"},
     "self_checks": {"part": "-", "level": "validation", "assumes": "tests the calculation, not the physics"},
@@ -122,7 +125,16 @@ def inverse_window(crit: Dict[str, Any], bau: Dict[str, Any], gauge: Dict[str, A
     lg = bau["leptogenesis"]
     m1_full, m1_nat = min(r_["M1_min"] for r_ in lg["rows"]), lg["M1_min_natural"][0]
     per_mi = m_r_ceiling(sol) / sol["M_I"]                         # M_1 <= per_mi * M_I
-    return {"M_I": sol["M_I"], "lambda_SM_at_MI": vac["rows"][CHAIN]["lambda_SM_at_MI"], "mu0": vac["mu0"],
+    s_t, step = sig("M_t"), num("inverse_mt_step")
+    grid = []                                                        # I6: the ceiling over the top mass's range
+    for j_ in range(-int(num("inverse_mt_below")), int(num("inverse_mt_above")) + 1):
+        k_ = j_ * step
+        mt_ = inp("M_t") + k_ * s_t
+        grid.append({"k": k_, "M_t": mt_, "mu0": vac["mu0"] if j_ == 0 else instability_scale(crit, mh, {"M_t": mt_})})
+    s_mh, s_as = _comparison("m_h")[1], sig("alpha_s_MZ")
+    mu0_mh = [instability_scale(crit, mh + k_ * s_mh) for k_ in (-1, 1)]
+    mu0_as = [instability_scale(crit, mh, {"alpha_s_MZ": inp("alpha_s_MZ") + k_ * s_as}) for k_ in (-1, 1)]
+    return {"mt_grid": grid, "mu0_m_h": mu0_mh, "mu0_alpha_s": mu0_as, "M_I": sol["M_I"], "lambda_SM_at_MI": vac["rows"][CHAIN]["lambda_SM_at_MI"], "mu0": vac["mu0"],
             "mu0_band": vac["mu0_band_Mt"], "lambda_at_mu0": lambda_at_scale(crit, mh, vac["mu0"]),
             "M1_min": m1_full, "M1_min_natural": m1_nat, "M1_per_M_I": per_mi,
             "floor": m1_full / per_mi, "floor_natural": m1_nat / per_mi,
@@ -192,36 +204,52 @@ def inverse_potential(gauge: Dict[str, Any], window: Dict[str, Any], pdk: Dict[s
     rows = []
     windows = (("data", window["floor"], window["ceiling"]), ("M_t-1s", window["floor"], max(window["ceiling_band"])),
                ("none", 0.0, math.inf))
+
+    def extreme(sense: str, seeds: List[Dict[str, Any]], eps: float, lo: float, hi: float) -> Dict[str, Any]:
+        sgn = 1 if sense == "min" else -1
+        best = None
+
+        def f_(vec: List[float]) -> float:
+            p3 = point(vec, eps, lo, hi)
+            return math.inf if p3 is None else sgn * math.log(p3["tau_p"])
+        for sd in seeds:
+            v_, fv = _minimize(f_, pack(sd["params"]), steps0, min_step)
+            if best is None or fv < best[1]:
+                best = (v_, fv)
+        p3 = point(best[0], eps, lo, hi)
+        return {"tau_p": p3["tau_p"], "M_I": p3["M_I"], "m2_min": p3["m2_min"], "triplet_light": p3["triplet_light"],
+                "params": unpack(best[0]), "feasible_again": point(best[0], eps, lo, hi) is not None}
+
+    def feasible(eps: float, lo: float, hi: float) -> List[Dict[str, Any]]:
+        return sorted((p_ for p_ in pts if p_["m2_min"] >= eps and lo <= p_["M_I"] <= hi), key=lambda p_: p_["tau_p"])
     for n_ in range(1, int(num("inverse_cancellations")) + 1):
         eps = 10.0 ** -n_ * lam_max
         for wname, lo, hi in windows:
-            feas = sorted((p_ for p_ in pts if p_["m2_min"] >= eps and lo <= p_["M_I"] <= hi), key=lambda p_: p_["tau_p"])
+            feas = feasible(eps, lo, hi)
             row: Dict[str, Any] = {"n": n_, "eps": eps, "window": wname, "feasible": len(feas)}
             if feas:
                 row["scan_min"], row["scan_max"] = feas[0]["tau_p"], feas[-1]["tau_p"]
                 for sense, seeds in (("min", feas[:n_seeds]), ("max", feas[-n_seeds:])):
-                    sgn = 1 if sense == "min" else -1
-                    best = None
-
-                    def f_(vec: List[float]) -> float:
-                        p3 = point(vec, eps, lo, hi)
-                        return math.inf if p3 is None else sgn * math.log(p3["tau_p"])
-                    for sd in seeds:
-                        v_, fv = _minimize(f_, pack(sd["params"]), steps0, min_step)
-                        if best is None or fv < best[1]:
-                            best = (v_, fv)
-                    p3 = point(best[0], eps, lo, hi)
-                    row[sense] = {"tau_p": p3["tau_p"], "M_I": p3["M_I"], "m2_min": p3["m2_min"],
-                                  "triplet_light": p3["triplet_light"], "params": unpack(best[0]),
-                                  "feasible_again": point(best[0], eps, lo, hi) is not None}
+                    row[sense] = extreme(sense, seeds, eps, lo, hi)
             rows.append(row)
+    mt_rows = []                                                     # I6: the floor at each top mass's ceiling
+    for g_ in window["mt_grid"]:
+        for n_ in range(1, int(num("inverse_cancellations")) + 1):
+            eps = 10.0 ** -n_ * lam_max
+            feas = feasible(eps, window["floor"], g_["mu0"])
+            row = {"n": n_, "eps": eps, "k": g_["k"], "M_t": g_["M_t"], "mu0": g_["mu0"], "feasible": len(feas)}
+            if feas:
+                row["scan_min"] = feas[0]["tau_p"]
+                row["min"] = extreme("min", feas[:n_seeds], eps, window["floor"], g_["mu0"])
+            mt_rows.append(row)
     in_window = [p_ for p_ in pts if window["floor"] <= p_["M_I"] <= window["ceiling"]]
 
     def quant(sample: List[Dict[str, Any]]) -> Tuple[float, float, float]:
         v_ = sorted(p_["tau_p"] for p_ in sample)
         return (v_[len(v_) // 6], v_[len(v_) // 2], v_[(5 * len(v_)) // 6]) if v_ else (math.nan,) * 3
     return {"responses": heavy["rows"], "kappa": kappa, "nonlinearity": nonlin, "tried": scan["tried"],
-            "viable": len(pts), "light15": scan["with_10"]["light15"], "rows": rows, "in_window": len(in_window),
+            "viable": len(pts), "light15": scan["with_10"]["light15"], "rows": rows, "mt_rows": mt_rows,
+            "in_window": len(in_window),
             "quantiles_all": quant(pts), "quantiles_window": quant(in_window),
             "frac_window_proton_ok": (sum(1 for p_ in in_window if p_["tau_p"] > pdk["limit_e_pi0"]) / len(in_window)
                                       if in_window else math.nan),
@@ -252,6 +280,68 @@ def inverse_channels(gauge: Dict[str, Any], pdk: Dict[str, Any], pot: Dict[str, 
             "lowest": {c_: at["ratio"][c_] * lo_ for c_ in at["ratio"]}}
 
 
+def _crossing(grid: List[Tuple[float, float]], target: float) -> float:
+    """The k where ln tau_min(k) crosses ln target (linear in k between grid points); -inf/+inf if outside the grid."""
+    lt = math.log(target)
+    for (k0, t0), (k1, t1) in zip(grid, grid[1:]):
+        if (math.log(t0) - lt) * (math.log(t1) - lt) <= 0 and t0 != t1:
+            return k0 + (k1 - k0) * (lt - math.log(t0)) / (math.log(t1) - math.log(t0))
+    return -math.inf if math.log(grid[0][1]) > lt else math.inf
+
+
+def inverse_topmass(gauge: Dict[str, Any], window: Dict[str, Any], pot: Dict[str, Any], chn: Dict[str, Any],
+                    pdk: Dict[str, Any]) -> Dict[str, Any]:
+    """I6. The floor on tau(e+ pi0) as a function of the top mass: I3's search at the vacuum ceiling of each M_t on a
+    grid, made monotone (a lower M_t raises the ceiling, so its feasible set holds every higher M_t's); the M_t where the
+    floor meets Super-K's limit and Hyper-K's reach; alpha_s, the other gauge inputs, m_h and the lattice matrix
+    elements propagated at leading order (each moves ln tau of every point and the ceiling against M_I)."""
+    x0 = _float_inputs()
+    ch, base, a_l = gauge["chain"], gauge["sol"], pdk["A_L"]
+    targets = {"Super-K": pdk["limit_e_pi0"], "Hyper-K 3 sigma": _comparison("tau_p_e_pi0_HK_3sigma")[0],
+               "Hyper-K 90 % CL": _comparison("tau_p_e_pi0_HK")[0]}
+    s_t = sig("M_t")
+    # one input's leading-order shift of ln tau_min: d ln tau - kappa (d ln mu0 - d ln M_I)
+    jac = gauge["per_input"]
+    lat = {n_: (math.log(proton_lifetime(_float_inputs({n_: inp(n_) + sig(n_)}), base["M_GUT"], base["alpha_GUT"], None,
+                                         a_l, ch, base))
+                - math.log(proton_lifetime(_float_inputs({n_: inp(n_) - sig(n_)}), base["M_GUT"], base["alpha_GUT"], None,
+                                           a_l, ch, base))) / 2 for n_ in ("W_pi0_RL", "W_pi0_LL")}
+    d_mu0 = {"alpha_s_MZ": (math.log(window["mu0_alpha_s"][1]) - math.log(window["mu0_alpha_s"][0])) / 2,
+             "m_h": (math.log(window["mu0_m_h"][1]) - math.log(window["mu0_m_h"][0])) / 2}
+    out_rows = []
+    for n_ in range(1, int(num("inverse_cancellations")) + 1):
+        raw = sorted(((r_["k"], r_["min"]["tau_p"], r_["mu0"]) for r_ in pot["mt_rows"] if r_["n"] == n_ and "min" in r_))
+        if len(raw) < 2:
+            continue
+        env, run_min, repaired = [], math.inf, 0
+        for k_, t_, mu_ in reversed(raw):                            # from the highest M_t down: the running minimum
+            if t_ > run_min:
+                repaired += 1
+            run_min = min(run_min, t_)
+            env.append((k_, run_min, mu_))
+        env.reverse()
+        kap = -((math.log(env[-1][1]) - math.log(env[0][1])) / (math.log(env[-1][2]) - math.log(env[0][2])))
+        shifts = {nm: jac["ln tau_p"][nm] + kap * jac["ln M_I"][nm] - kap * d_mu0.get(nm, 0.0) for nm in GAUGE_INPUTS}
+        shifts["m_h"] = -kap * d_mu0["m_h"]
+        shifts.update(lat)
+        sigma_ln = math.sqrt(sum(v_ ** 2 for v_ in shifts.values()))
+        slope = (math.log(env[-1][1]) - math.log(env[0][1])) / (env[-1][0] - env[0][0])   # d ln tau_min / d k
+        grid = [(k_, t_) for k_, t_, _ in env]
+        cross = {}
+        for lab, tv in targets.items():
+            k_c = _crossing(grid, tv)
+            band = [_crossing(grid, tv * math.exp(sgn * sigma_ln)) for sgn in (1, -1)]
+            cross[lab] = {"tau": tv, "k": k_c, "M_t": inp("M_t") + k_c * s_t if math.isfinite(k_c) else k_c,
+                          "k_band": band}
+        out_rows.append({"n": n_, "eps": 10.0 ** -n_ * pot["lambda_max"], "grid": env, "repaired": repaired,
+                         "kappa": kap, "slope_per_sigma": slope, "shifts": shifts, "sigma_ln": sigma_ln, "cross": cross})
+    deep = out_rows[-1] if out_rows else None
+    k_lowest = chn["at_solution"]["ratio"]["nu_K"] * min(t_ for _, t_, _ in deep["grid"]) if deep else math.nan
+    return {"rows": out_rows, "targets": targets, "M_t": inp("M_t"), "sigma_M_t": s_t,
+            "nu_K_ratio": chn["at_solution"]["ratio"]["nu_K"], "nu_K_lowest": k_lowest,
+            "nu_K_reach": _comparison("tau_p_K_nu_HK")[0], "grid_k": [g_["k"] for g_ in window["mt_grid"]]}
+
+
 def inverse_neutrinos(flav: Dict[str, Any], gauge: Dict[str, Any]) -> Dict[str, Any]:
     """I5. Part Y at the solution's M_I: the sum rule (charged leptons) and the type I + II fits (neutrinos)."""
     sol = gauge["sol"]
@@ -275,6 +365,21 @@ def predictions(res: Dict[str, Any]) -> List[Dict[str, str]]:
                         "fixed_by": "alpha_i(M_Z), m_h, M_t, eta_B through the window in M_I (I1-I3)",
                         "depends_on": "how far a heavy mass may be tuned below its natural value; |couplings| <= "
                                       f"{pot['lambda_max']:.0f}; alpha_s moves ln tau by +/- {g['sigma']['ln tau_p']:.2f}"})
+    top = res["inverse_topmass"]
+    if top["rows"]:
+        deep = top["rows"][-1]
+        parts = []
+        for lab, c_ in deep["cross"].items():
+            if math.isfinite(c_["k"]):
+                b0, b1 = sorted(c_["k_band"])
+                err = (f" (other inputs: {top['M_t'] + b0 * top['sigma_M_t']:.2f}-{top['M_t'] + b1 * top['sigma_M_t']:.2f})"
+                       if math.isfinite(b0) and math.isfinite(b1) else "")
+                parts.append(f"{lab} at M_t = {c_['M_t']:.2f} GeV{err}")
+        out.append({"quantity": "the top mass where the e+ pi0 floor meets each experiment",
+                    "value": "; ".join(parts) + f" (M_t now {top['M_t']:.2f} +/- {top['sigma_M_t']:.2f})",
+                    "fixed_by": "the vacuum ceiling at each M_t through I3's potential (I6)",
+                    "depends_on": f"heavy masses^2 >= {deep['eps']:.0e} of the box; |couplings| <= {pot['lambda_max']:.0f};"
+                                  " the other inputs at leading order"})
     for c_, lab in (("nu_K", "tau(p -> nubar K+)/tau(e+ pi0)"), ("nu_pi", "tau(p -> nubar pi+)/tau(e+ pi0)")):
         sp_ = chn["ratio_spread"][c_]
         out.append({"quantity": lab, "value": f"{chn['at_solution']['ratio'][c_]:.3g} +/- {chn['ratio_sigma'][c_]:.2g}"
@@ -354,6 +459,22 @@ def self_checks_inverse(res: Dict[str, Any], steps: int) -> List[Tuple[str, bool
     add("I3: every reported extreme satisfies its constraints when re-evaluated, no feasible scan point lies beyond it, and"
         " the data's window only removes points", ext_ok and brk_ok and nest_ok,
         f"{sum(1 for r_ in pot['rows'] if 'min' in r_)} constrained searches")
+    top = res["inverse_topmass"]
+    same = []
+    for wname, k_ in (("data", 0.0), ("M_t-1s", -1.0)):
+        for r_ in pot["rows"]:
+            if r_["window"] == wname and "min" in r_:
+                g_ = [m_ for m_ in pot["mt_rows"] if m_["k"] == k_ and m_["n"] == r_["n"] and "min" in m_]
+                same.append(abs(g_[0]["min"]["tau_p"] / r_["min"]["tau_p"] - 1) if g_ else math.inf)
+    feas_ok = all(m_["min"]["feasible_again"] and m_["min"]["tau_p"] <= m_["scan_min"] for m_ in pot["mt_rows"] if "min" in m_)
+    add("I6: the top-mass grid's rows at the central M_t and at M_t - 1 sigma are I3's own minima, and every grid minimum"
+        " satisfies its constraints when re-evaluated", bool(same) and max(same) < tol and feas_ok,
+        f"{len(same)} rows, max rel dev {max(same) if same else math.nan:.1e}")
+    mu_ = [g_["mu0"] for g_ in w_["mt_grid"]]
+    mono_mu = all(a_ > b_ for a_, b_ in zip(mu_, mu_[1:]))
+    signs_ok = w_["mu0_m_h"][1] > w_["mu0_m_h"][0] and w_["mu0_alpha_s"][1] > w_["mu0_alpha_s"][0]
+    add("I6: the vacuum's ceiling falls as M_t rises and rises with m_h and alpha_s (each override reaches the running)",
+        mono_mu and signs_ok, f"mu0 {mu_[0]:.1e} -> {mu_[-1]:.1e} over the grid")
     chn = res["inverse_channels"]
     var = max((sp_[1] - sp_[0]) / chn["at_solution"]["ratio"][c_] for c_, sp_ in chn["ratio_spread"].items())
     add("I4: the channel ratios do not depend on the GUT-scale thresholds (every heavy multiplet's two-loop solve)",
@@ -383,10 +504,11 @@ def run(prec: int | None = None) -> Dict[str, Any]:
     window = _stage("inverse_window", lambda: inverse_window(crit, bau, gauge))
     pot = _stage("inverse_potential", lambda: inverse_potential(gauge, window, pdk))
     chn = _stage("inverse_channels", lambda: inverse_channels(gauge, pdk, pot))
+    top = _stage("inverse_topmass", lambda: inverse_topmass(gauge, window, pot, chn, pdk))
     nu = _stage("inverse_neutrinos", lambda: inverse_neutrinos(flav, gauge))
     res = {"cosmology": cosmo, "flavour": flav, "planck": planck, "criticality": crit, "neutrinos": nus,
            "proton_decay": pdk, "baryon_asymmetry": bau, "inverse_gauge": gauge, "inverse_window": window,
-           "inverse_potential": pot, "inverse_channels": chn, "inverse_neutrinos": nu,
+           "inverse_potential": pot, "inverse_channels": chn, "inverse_neutrinos": nu, "inverse_topmass": top,
            "changed_inputs": dict(_TRACE.get("set", {})), "precision": prec}
     res["predictions"] = predictions(res)
     _TRACE["stage"] = "self_checks"
@@ -505,6 +627,37 @@ def report(res: Dict[str, Any]) -> str:
     if t12.get("delta_deg_range"):
         w(f"  The fits leave the Dirac CP phase between {t12['delta_deg_range'][0]:.0f} and {t12['delta_deg_range'][1]:.0f} deg:"
           " more unknowns than data, so a range.")
+    w("")
+    top = res["inverse_topmass"]
+    w("I6. THE TOP MASS -> THE PROTON FLOOR (I3 at the vacuum ceiling of each M_t)")
+    w("-" * 78)
+    w(_wrap("A lower top mass keeps lambda_SM positive higher up, so it raises the vacuum's ceiling on M_I and lowers the "
+            "floor on tau(e+ pi0). I3's search, repeated at the ceiling of each M_t on a grid (a lower M_t's feasible set "
+            "holds every higher one's, so the floors are made monotone), gives the floor as a function of M_t; where it "
+            "meets an experiment's reach is the top mass below which that experiment can see PS+15's proton decay.", 2))
+    for r_ in top["rows"]:
+        w(f"  heavy masses^2 >= {r_['eps']:.0e} of the box: d ln tau_min / d ln mu0 = -{r_['kappa']:.2f}; "
+          f"{r_['slope_per_sigma']:.2f} in ln tau per sigma(M_t); monotone repairs {r_['repaired']}")
+        w("      M_t (GeV)   " + "  ".join(f"{top['M_t'] + k_ * top['sigma_M_t']:7.2f}" for k_, _, _ in r_["grid"]))
+        w("      mu0 (GeV)   " + "  ".join(f"{mu_:7.1e}" for _, _, mu_ in r_["grid"]))
+        w("      tau_min (yr)" + "  ".join(f"{t_:7.1e}" for _, t_, _ in r_["grid"]))
+        sh = r_["shifts"]
+        w(f"      other inputs, 1 sigma each, in ln tau_min: alpha_s {sh['alpha_s_MZ']:+.2f}, alpha_em {sh['alpha_em_inv_MZ']:+.2f},"
+          f" sin2 {sh['s2_hat_Z']:+.2f}, m_h {sh['m_h']:+.2f}, lattice {sh['W_pi0_RL']:+.2f} / {sh['W_pi0_LL']:+.2f};"
+          f" together {r_['sigma_ln']:.2f}")
+        for lab, c_ in r_["cross"].items():
+            if math.isfinite(c_["k"]):
+                b0, b1 = sorted(c_["k_band"])
+                band = (f"{top['M_t'] + b0 * top['sigma_M_t']:.2f}-{top['M_t'] + b1 * top['sigma_M_t']:.2f}"
+                        if math.isfinite(b0) and math.isfinite(b1) else "beyond the grid")
+                w(f"      floor = {lab} ({c_['tau']:.1e} yr) at M_t = {c_['M_t']:.2f} GeV ({c_['k']:+.2f} sigma; "
+                  f"the other inputs: {band})")
+            else:
+                w(f"      floor = {lab} ({c_['tau']:.1e} yr): not on the grid ("
+                  + ("the floor is above it everywhere" if c_["k"] < 0 else "the floor is below it everywhere") + ")")
+    w(f"  nubar K+: tau = {top['nu_K_ratio']:.1f} x tau(e+ pi0) (I4), so >= {top['nu_K_lowest']:.1e} yr at the grid's lowest"
+      f" M_t, against Hyper-K's reach {top['nu_K_reach']:.1e}: a nubar K+ signal there, or one before e+ pi0, is not PS+15's"
+      " dimension-six decay.")
     w("")
     w("PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED")
     w("-" * 78)

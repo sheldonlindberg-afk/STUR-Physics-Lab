@@ -1,7 +1,7 @@
 ==============================================================================
 STUR Physics Lab, resistance v1 (the Higgs vacuum on the edge at every threshold; routines from sims/so10_flavour.py): nothing tuned, nothing fitted
 ==============================================================================
-Inputs: 74 measured or defined constants (INPUTS). Comparisons: 37 measured results, never used in a calculation.
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 38 measured results, never used in a calculation.
 The principle R: at the scale where a hypothesis's particle content changes,
   the Higgs vacuum sits exactly on the edge of stability,
   lambda_low(threshold) = 0. It is the boundary of the vacuum condition (Part
