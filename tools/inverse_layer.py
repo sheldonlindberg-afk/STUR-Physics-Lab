@@ -401,7 +401,9 @@ def inverse_ceiling(crit: Dict[str, Any], window: Dict[str, Any], top: Dict[str,
             by_def = {}
             for dname, ratio in defs.items():                # the true ceiling is ratio x the MS-bar one
                 k_d = _k_at_ln_mu(lgrid, star - math.log(ratio))
-                by_def[dname] = {"k": k_d, "M_t": top["M_t"] + k_d * s_t if math.isfinite(k_d) else k_d}
+                edge = lgrid[-1][0] if k_d > 0 else lgrid[0][0]      # off the grid: a bound at its edge
+                by_def[dname] = {"k": k_d, "bound": not math.isfinite(k_d),
+                                 "M_t": top["M_t"] + (k_d if math.isfinite(k_d) else edge) * s_t}
             k_th = [_k_at_ln_mu(lgrid, star - sgn * s_th) for sgn in (1, -1)]
             s_k_th = abs(k_th[0] - k_th[1]) / 2 if all(math.isfinite(x_) for x_ in k_th) else math.inf
             b0, b1 = c_["k_band"]
@@ -410,8 +412,6 @@ def inverse_ceiling(crit: Dict[str, Any], window: Dict[str, Any], top: Dict[str,
             tot = math.sqrt(s_meas ** 2 + s_cross ** 2)
             chance = {}
             for dname, v_ in by_def.items():
-                if not math.isfinite(v_["k"]):
-                    continue
                 chance[dname] = {sch: _phi((v_["M_t"] - (top["M_t"] + sh_)) / tot)
                                  for sch, sh_ in (("pole = MC", 0.0), ("MSR(1.3 GeV) = MC", msr))}
             cr[lab] = {"M_t": c_["M_t"], "by_def": by_def, "sigma_theory_GeV": s_k_th * s_t,
@@ -799,14 +799,15 @@ def report(res: Dict[str, Any]) -> str:
         w(f"  heavy masses^2 >= {r_['eps']:.0e} of the box:")
         for lab, c_ in r_["cross"].items():
             d_ = c_["by_def"]
-            alt = ", ".join(f"{dn.split(',')[-1].strip()} {v_['M_t']:.2f}" if math.isfinite(v_["k"]) else
-                            f"{dn.split(',')[-1].strip()} off the grid" for dn, v_ in list(d_.items())[1:])
+            alt = ", ".join(f"{dn.split(',')[-1].strip()} " + ("" if not v_["bound"] else "> " if v_["k"] > 0 else "< ")
+                            + f"{v_['M_t']:.2f}" for dn, v_ in list(d_.items())[1:])
             w(f"    {lab:<16s} M_t = {c_['M_t']:.2f} GeV (+/- {c_['sigma_theory_GeV']:.2f} RGEs, +/- {c_['sigma_inputs_GeV']:.2f}"
               f" other inputs; {alt}); {c_['gap_sigma']:+.2f} sigma from today's M_t with every error")
             ch_ = c_["chance"]
             for dn, v_ in ch_.items():
+                rel = "" if not d_[dn]["bound"] else ">= " if d_[dn]["k"] > 0 else "<= "
                 w(f"      chance the pole mass lies below it, {dn.split(',')[-1].strip()}: "
-                  + ", ".join(f"{100 * p_:.0f} % ({sch})" for sch, p_ in v_.items()))
+                  + ", ".join(f"{rel}{100 * p_:.0f} % ({sch})" for sch, p_ in v_.items()))
     w(_wrap("Below Super-K's crossing PS+15 already conflicts with Super-K (at this cancellation floor); below Hyper-K's,"
             " Hyper-K sees e+ pi0 in ten years. The chances take Gaussian errors and today's M_t; the scale's definition"
             " is not an error with a known distribution and is shown apart.", 2))
