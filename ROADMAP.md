@@ -233,7 +233,13 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
        and Delta(27) on the three 16s, every residual subgroup with and without residual CP, 1064 classes (615 viable,
        222 relating the charged-fermion observables), each fitted at PS+15's M_I: none of the 222 reaches the charged data
        (closest 19.4 sigma); 30 classes survive with the neutrinos (NO, type I+II), all with dof 0 (no prediction).
-       Open: several light doublets.
+       Modular A4 and S4 (theory/ps15_modular_symmetry.py, results/theory/ps15_modular_symmetry.txt; Yukawas are
+       non-holomorphic modular forms of tau, weights -4 to 10, with and without gCP): 896 classes (862 viable, 360
+       relating the charged-fermion observables). In the registered search none of the 360 reaches the charged data
+       (closest 38.6 sigma) and the 80 survivors with the neutrinos all have dof 0, but self-check (h) fails: the
+       search does not recover synthetic data made at the best points of the three closest relating classes (refits
+       chi^2 3.8e3, 1.0e3, 3.5e2 instead of < 1). The exclusion is therefore not established: inconclusive.
+       Open: several light doublets; a modular search that passes (h).
 2. [x] Part T14 (in so10_flavour): the two-step left-right chain SO(10) -> 3221 -> 3211 -> SM. M_R stays near 1e9 GeV
        for any M_BL, v_R <= M_R/g_R ~ 2e9 GeV: fails the neutrinos (37x short at the perturbative floor). Open: chains
        with SU(2)_R broken far higher, a 16_H for B - L, a 120 in the Yukawas.
@@ -283,6 +289,9 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
 - [x] A non-abelian family symmetry (A4, S4, Delta(27); 10 + 126): every class that relates the 13 charged-fermion
       observables is excluded (closest 19.4 sigma); the 30 survivors relate nothing (dof 0). The flavour sector of
       PS+15 with 10 + 126 is not made predictive by a family symmetry from these groups.
+- [ ] A modular family symmetry (A4 = Gamma_3, S4 = Gamma_4; 10 + 126): run, inconclusive. No relating class reached
+      the data (closest 38.6 sigma), but the search fails its own recovery check (h) on exactly those classes, so the
+      exclusion is not established. Next: a search that recovers synthetic data at the closest classes' best points.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
@@ -878,7 +887,7 @@ Every "Open" note above was sorted into one of four kinds. Items closed by an ex
 
 **B. Large extensions, each a new hypothesis rather than a missing piece.** A 120 or a 16_H in the Yukawa or B - L
 sector; several light doublets; non-abelian family symmetries beyond A4, S4, Delta(27) with 10 + 126 (those are done:
-no predictive class survives); two-step chains with SU(2)_R
+no predictive class survives; modular A4 and S4 were run but are inconclusive, their search failing its recovery check); two-step chains with SU(2)_R
 broken higher; two-loop GUT thresholds and the one-loop potential; leptogenesis with flavour effects and scatterings;
 the full potential's boundedness on every direction (A8); the two-loop Yukawa terms of PS+15's whole GUT-scalar
 potential (its quartics turn strong at the gravity scale at one and two loops and with the lambda^3 terms, so they

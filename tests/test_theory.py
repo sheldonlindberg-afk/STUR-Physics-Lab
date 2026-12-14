@@ -695,3 +695,20 @@ def test_family_symmetry_scan_result_and_roadmap():
     assert "closest predictive class: 19.4 sigma" in text
     road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
     assert "closest 19.4 sigma" in road
+
+
+def test_modular_symmetry_scan_result_and_roadmap():
+    """The modular A4/S4 scan (theory/ps15_modular_symmetry.py, about eight hours in chunks): recorded as run, with its
+    failed recovery check (h) in the output, and the roadmap calls it inconclusive rather than an exclusion."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_modular_symmetry.txt"))
+    m = re.search(r"(\d+)/(\d+) checks pass", text)
+    assert m and (m.group(1), m.group(2)) == ("8", "9")
+    fails = re.findall(r"\[FAIL\] \((\w)\)", text)
+    assert fails == ["h"]
+    assert "all: 896 classes, 862 viable (360 relate the charged-fermion observables)" in text
+    assert "of the 360 that relate them, 0 survive" in text
+    assert "38.6 sigma (r_c 12" in text
+    assert "M3: 80 classes survive with the neutrinos; 0 of them with dof >= 1" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "closest 38.6 sigma" in road
+    assert "The exclusion is therefore not established: inconclusive." in road
