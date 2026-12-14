@@ -74,6 +74,9 @@ STAGES: Dict[str, Dict[str, Any]] = {
     "inverse_topmass": {"part": "I6", "level": "conditional",
                         "assumes": "I3's potential, box and cancellation floor; the vacuum ceiling at each M_t; the other "
                                    "inputs' effects at leading order (linear in ln tau and ln mu0)"},
+    "inverse_ceiling": {"part": "I7", "level": "conditional",
+                        "assumes": "I6's floors; the theory errors shift the ceiling by one factor over the grid; "
+                                   "Gaussian errors for the chances (the definitions of the scale are shown apart)"},
     "inverse_neutrinos": {"part": "I5", "level": "numerical",
                           "assumes": "the 10 + 126 sum rule at M_I; type I + II fits from seeded starts"},
     "self_checks": {"part": "-", "level": "validation", "assumes": "tests the calculation, not the physics"},
@@ -344,6 +347,87 @@ def inverse_topmass(gauge: Dict[str, Any], window: Dict[str, Any], pot: Dict[str
             "nu_K_reach": _comparison("tau_p_K_nu_HK")[0], "grid_k": [g_["k"] for g_ in window["mt_grid"]]}
 
 
+def _k_at_ln_mu(grid: List[Tuple[float, float]], ln_mu: float) -> float:
+    """The k where ln mu0(k) = ln_mu (mu0 falls with k; linear in k between grid points); -inf/+inf outside the grid."""
+    for (k0, m0), (k1, m1) in zip(grid, grid[1:]):
+        if (m0 - ln_mu) * (m1 - ln_mu) <= 0 and m0 != m1:
+            return k0 + (k1 - k0) * (ln_mu - m0) / (m1 - m0)
+    return -math.inf if ln_mu > grid[0][1] else math.inf
+
+
+def _phi(x: float) -> float:
+    return (1 + math.erf(x / math.sqrt(2))) / 2
+
+
+def inverse_ceiling(crit: Dict[str, Any], window: Dict[str, Any], top: Dict[str, Any]) -> Dict[str, Any]:
+    """I7. How well the vacuum's ceiling is known, and so how sharp I6's test is: the RGEs' theory errors on lambda and
+    y_t at M_t (Buttazzo et al.), which instability scale the condition means, and what the measured top mass is
+    (Hoang). Each moves I6's crossings; together with the inputs' errors they give the chance that Super-K's limit
+    already conflicts with PS+15 and that Hyper-K sees e+ pi0."""
+    mh = _comparison("m_h")[0]
+    bz = crit["buttazzo"]
+    mu_c = window["mu0"]
+    th = {}
+    for key, d_ in (("lambda", bz["lambda_th"]), ("y_t", bz["yt_th"])):
+        mus = []
+        for sgn in (1, -1):
+            c2 = dict(crit)
+            c2["smdr"] = dict(crit["smdr"])
+            c2["smdr"][key] += sgn * d_
+            mus.append(instability_scale(c2, mh))
+        th[key] = {"shift": d_, "mu0": mus, "d_ln_mu0": (math.log(mus[0]) - math.log(mus[1])) / 2}
+    s_th = math.sqrt(sum(v_["d_ln_mu0"] ** 2 for v_ in th.values()))
+    dfn = LITERATURE["instability_scale_definitions"]["value"]
+    l_v, i_v = lit_num(dfn["lambda_over_V"]), lit_num(dfn["I_over_V"])
+    defs = {"lambda = 0 (MS-bar; I2-I6)": 1.0, "the barrier, Lambda_V": 1 / l_v, "lambda_eff = 0, Lambda_I": i_v / l_v}
+    tmi = LITERATURE["top_mass_interpretation"]["value"]
+    s_int, s_ren, msr = (lit_num(tmi[k_]) for k_ in ("interpretation_GeV", "renormalon_GeV", "msr_shift_GeV"))
+    s_t = top["sigma_M_t"]
+    s_meas = math.sqrt(s_t ** 2 + s_int ** 2 + s_ren ** 2)
+    lgrid = [(g_["k"], math.log(g_["mu0"])) for g_ in window["mt_grid"]]
+
+    def ln_mu_at(k_: float) -> float:
+        for (k0, m0), (k1, m1) in zip(lgrid, lgrid[1:]):
+            if k0 <= k_ <= k1:
+                return m0 + (m1 - m0) * (k_ - k0) / (k1 - k0)
+        return math.nan
+    rows = []
+    for r_ in top["rows"]:
+        cr = {}
+        for lab, c_ in r_["cross"].items():
+            if not math.isfinite(c_["k"]):
+                continue
+            star = ln_mu_at(c_["k"])                         # the ceiling at which the floor meets the target
+            by_def = {}
+            for dname, ratio in defs.items():                # the true ceiling is ratio x the MS-bar one
+                k_d = _k_at_ln_mu(lgrid, star - math.log(ratio))
+                by_def[dname] = {"k": k_d, "M_t": top["M_t"] + k_d * s_t if math.isfinite(k_d) else k_d}
+            k_th = [_k_at_ln_mu(lgrid, star - sgn * s_th) for sgn in (1, -1)]
+            s_k_th = abs(k_th[0] - k_th[1]) / 2 if all(math.isfinite(x_) for x_ in k_th) else math.inf
+            b0, b1 = c_["k_band"]
+            s_k_in = abs(b1 - b0) / 2 if math.isfinite(b0) and math.isfinite(b1) else math.inf
+            s_cross = math.sqrt(s_k_th ** 2 + s_k_in ** 2) * s_t
+            tot = math.sqrt(s_meas ** 2 + s_cross ** 2)
+            chance = {}
+            for dname, v_ in by_def.items():
+                if not math.isfinite(v_["k"]):
+                    continue
+                chance[dname] = {sch: _phi((v_["M_t"] - (top["M_t"] + sh_)) / tot)
+                                 for sch, sh_ in (("pole = MC", 0.0), ("MSR(1.3 GeV) = MC", msr))}
+            cr[lab] = {"M_t": c_["M_t"], "by_def": by_def, "sigma_theory_GeV": s_k_th * s_t,
+                       "sigma_inputs_GeV": s_k_in * s_t, "sigma_total_GeV": tot, "chance": chance,
+                       "gap_sigma": (c_["M_t"] - top["M_t"]) / tot}
+        rows.append({"n": r_["n"], "eps": r_["eps"], "cross": cr})
+    at_ = dfn["at"]
+    mu_ref = instability_scale(crit, lit_num(at_["M_h"]), {"M_t": lit_num(at_["M_t"]), "alpha_s_MZ": lit_num(at_["alpha_s_MZ"])})
+    ref_dev = math.log10(mu_ref) - (lit_num(dfn["log10_Lambda_V_GeV"]) + math.log10(l_v))
+    fn_ = tmi["footnote_12_GeV"]
+    return {"ref_mu0": mu_ref, "ref_dev_log10": ref_dev, "msr_in_footnote": abs(msr - lit_num(fn_[0])) <= lit_num(fn_[1]),
+            "theory": th, "sigma_ln_mu0_theory": s_th, "definitions": defs, "interpretation_GeV": s_int,
+            "renormalon_GeV": s_ren, "msr_shift_GeV": msr, "sigma_M_t_exp": s_t, "sigma_M_t_pole": s_meas,
+            "rows": rows, "M_t": top["M_t"], "mu0": mu_c}
+
+
 def inverse_neutrinos(flav: Dict[str, Any], gauge: Dict[str, Any]) -> Dict[str, Any]:
     """I5. Part Y at the solution's M_I: the sum rule (charged leptons) and the type I + II fits (neutrinos)."""
     sol = gauge["sol"]
@@ -382,6 +466,18 @@ def predictions(res: Dict[str, Any]) -> List[Dict[str, str]]:
                     "fixed_by": "the vacuum ceiling at each M_t through I3's potential (I6)",
                     "depends_on": f"heavy masses^2 >= {deep['eps']:.0e} of the box; |couplings| <= {pot['lambda_max']:.0f};"
                                   " the other inputs at leading order"})
+    ce = res["inverse_ceiling"]
+    if ce["rows"]:
+        dc = ce["rows"][-1]["cross"]
+        base_ = "lambda = 0 (MS-bar; I2-I6)"
+        parts = [f"{lab} {100 * c_['chance'][base_]['pole = MC']:.0f} % ({100 * c_['chance'][base_]['MSR(1.3 GeV) = MC']:.0f} %"
+                 " with the MSR reading)" for lab, c_ in dc.items() if base_ in c_["chance"]]
+        out.append({"quantity": "chance that the top's pole mass lies below each crossing (Super-K: PS+15 already in"
+                                " conflict; Hyper-K: e+ pi0 seen in ten years)",
+                    "value": "; ".join(parts),
+                    "fixed_by": "I6's crossings with the RGEs', the inputs' and the top mass's interpretation errors (I7)",
+                    "depends_on": f"Gaussian errors; heavy masses^2 >= {ce['rows'][-1]['eps']:.0e} of the box; the MS-bar"
+                                  " lambda = 0 reading of the vacuum condition (the other readings move each crossing)"})
     for c_, lab in (("nu_K", "tau(p -> nubar K+)/tau(e+ pi0)"), ("nu_pi", "tau(p -> nubar pi+)/tau(e+ pi0)")):
         sp_ = chn["ratio_spread"][c_]
         out.append({"quantity": lab, "value": f"{chn['at_solution']['ratio'][c_]:.3g} +/- {chn['ratio_sigma'][c_]:.2g}"
@@ -477,6 +573,20 @@ def self_checks_inverse(res: Dict[str, Any], steps: int) -> List[Tuple[str, bool
     signs_ok = w_["mu0_m_h"][1] > w_["mu0_m_h"][0] and w_["mu0_alpha_s"][1] > w_["mu0_alpha_s"][0]
     add("I6: the vacuum's ceiling falls as M_t rises and rises with m_h and alpha_s (each override reaches the running)",
         mono_mu and signs_ok, f"mu0 {mu_[0]:.1e} -> {mu_[-1]:.1e} over the grid")
+    ce = res["inverse_ceiling"]
+    same_c = [abs(c_["by_def"]["lambda = 0 (MS-bar; I2-I6)"]["k"] - top_r["cross"][lab]["k"])
+              for r_, top_r in zip(ce["rows"], top["rows"]) for lab, c_ in r_["cross"].items()]
+    th_ = ce["theory"]
+    signs_c = th_["lambda"]["d_ln_mu0"] > 0 > th_["y_t"]["d_ln_mu0"]
+    order_c = all(c_["chance"][d_]["MSR(1.3 GeV) = MC"] <= c_["chance"][d_]["pole = MC"] + tol
+                  for r_ in ce["rows"] for c_ in r_["cross"].values() for d_ in c_["chance"])
+    add("I7: with the MS-bar reading the crossings are I6's own; a larger lambda at M_t raises the ceiling and a larger"
+        " y_t lowers it; a higher pole mass (the MSR reading) never makes a crossing more likely",
+        bool(same_c) and max(same_c) < tol and signs_c and order_c,
+        f"{len(same_c)} crossings, max |dk| {max(same_c) if same_c else math.nan:.1e}")
+    add("I7: Buttazzo et al.'s scale ratio: at their inputs this script's lambda = 0 scale is 2 x their eq. 67's Lambda_V,"
+        " and Hoang's MSR shift is his footnote 12's", abs(ce["ref_dev_log10"]) < num("inverse_lambda_v_tol")
+        and ce["msr_in_footnote"], f"{ce['ref_dev_log10']:+.2f} in log10")
     chn = res["inverse_channels"]
     var = max((sp_[1] - sp_[0]) / chn["at_solution"]["ratio"][c_] for c_, sp_ in chn["ratio_spread"].items())
     add("I4: the channel ratios do not depend on the GUT-scale thresholds (every heavy multiplet's two-loop solve)",
@@ -507,11 +617,12 @@ def run(prec: int | None = None) -> Dict[str, Any]:
     pot = _stage("inverse_potential", lambda: inverse_potential(gauge, window, pdk))
     chn = _stage("inverse_channels", lambda: inverse_channels(gauge, pdk, pot))
     top = _stage("inverse_topmass", lambda: inverse_topmass(gauge, window, pot, chn, pdk))
+    ceil = _stage("inverse_ceiling", lambda: inverse_ceiling(crit, window, top))
     nu = _stage("inverse_neutrinos", lambda: inverse_neutrinos(flav, gauge))
     res = {"cosmology": cosmo, "flavour": flav, "planck": planck, "criticality": crit, "neutrinos": nus,
            "proton_decay": pdk, "baryon_asymmetry": bau, "inverse_gauge": gauge, "inverse_window": window,
            "inverse_potential": pot, "inverse_channels": chn, "inverse_neutrinos": nu, "inverse_topmass": top,
-           "changed_inputs": dict(_TRACE.get("set", {})), "precision": prec}
+           "inverse_ceiling": ceil, "changed_inputs": dict(_TRACE.get("set", {})), "precision": prec}
     res["predictions"] = predictions(res)
     _TRACE["stage"] = "self_checks"
     _TRACE["inputs"].setdefault("self_checks", set())
@@ -666,6 +777,39 @@ def report(res: Dict[str, Any]) -> str:
             f" M_t: >= {top['nu_K_lowest']:.1e} yr). Hyper-K reaches e+ pi0 {top['targets']['Hyper-K 90 % CL'] / top['nu_K_reach']:.1f}"
             f" times further than nubar K+ while PS+15 puts nubar K+ {top['nu_K_ratio']:.0f} times further out: e+ pi0 must come"
             " first, and a nubar K+ signal without it is not PS+15's dimension-six decay.", 2))
+    w("")
+    ce = res["inverse_ceiling"]
+    w("I7. HOW WELL THE CEILING IS KNOWN -> HOW SHARP I6'S TEST IS")
+    w("-" * 78)
+    w(_wrap("I6's crossings sit a fraction of a GeV below the measured top mass; three things not yet known move them: the "
+            "RGEs' own errors, which scale the vacuum condition means, and what the measured M_t is.", 2))
+    w("  The RGEs (Buttazzo et al.'s theory errors at M_t): " + ", ".join(
+        f"{k_} +/- {v_['shift']:.4f} moves ln mu0 by {v_['d_ln_mu0']:+.2f}" for k_, v_ in ce["theory"].items())
+      + f"; together +/- {ce['sigma_ln_mu0_theory']:.2f}.")
+    w(_wrap("Which scale: the vacuum condition (I2) asks lambda_SM > 0 in MS-bar up to M_I; Buttazzo et al. put the "
+            f"gauge-independent barrier Lambda_V {1 / ce['definitions']['the barrier, Lambda_V']:.0f} times lower and the "
+            f"Landau-gauge zero of lambda_eff {ce['definitions']['lambda_eff = 0, Lambda_I']:.1f} times higher. At their inputs"
+            f" this script's lambda = 0 scale is {ce['ref_mu0']:.2e} GeV, {ce['ref_dev_log10']:+.2f} in log10 from"
+            " 2 x their eq. 67.", 2))
+    w(_wrap(f"What M_t is: the measured {ce['M_t']:.2f} +/- {ce['sigma_M_t_exp']:.2f} GeV is the event generators' mass;"
+            f" taken as the pole mass (as I2-I6 do), Hoang adds {ce['interpretation_GeV']:.2f} GeV for the interpretation and"
+            f" {ce['renormalon_GeV']:.2f} for the pole mass's ambiguity: +/- {ce['sigma_M_t_pole']:.2f} GeV together. Taken as"
+            f" MSR(1.3 GeV) instead, the pole mass is {ce['msr_shift_GeV']:.2f} GeV higher.", 2))
+    for r_ in ce["rows"]:
+        w(f"  heavy masses^2 >= {r_['eps']:.0e} of the box:")
+        for lab, c_ in r_["cross"].items():
+            d_ = c_["by_def"]
+            alt = ", ".join(f"{dn.split(',')[-1].strip()} {v_['M_t']:.2f}" if math.isfinite(v_["k"]) else
+                            f"{dn.split(',')[-1].strip()} off the grid" for dn, v_ in list(d_.items())[1:])
+            w(f"    {lab:<16s} M_t = {c_['M_t']:.2f} GeV (+/- {c_['sigma_theory_GeV']:.2f} RGEs, +/- {c_['sigma_inputs_GeV']:.2f}"
+              f" other inputs; {alt}); {c_['gap_sigma']:+.2f} sigma from today's M_t with every error")
+            ch_ = c_["chance"]
+            for dn, v_ in ch_.items():
+                w(f"      chance the pole mass lies below it, {dn.split(',')[-1].strip()}: "
+                  + ", ".join(f"{100 * p_:.0f} % ({sch})" for sch, p_ in v_.items()))
+    w(_wrap("Below Super-K's crossing PS+15 already conflicts with Super-K (at this cancellation floor); below Hyper-K's,"
+            " Hyper-K sees e+ pi0 in ten years. The chances take Gaussian errors and today's M_t; the scale's definition"
+            " is not an error with a known distribution and is shown apart.", 2))
     w("")
     w("PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED")
     w("-" * 78)

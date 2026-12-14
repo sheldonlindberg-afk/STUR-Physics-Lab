@@ -310,6 +310,12 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       top mass settled near 172.6 GeV with no e+ pi0 at Hyper-K is consistent; M_t below ~172.3 GeV is excluded by
       Super-K within PS+15 unless a heavy mass is tuned further than 1e-3; any nubar K+ signal before e+ pi0
       falsifies the dimension-six picture. The M_t grid is coarse (0.5 sigma, linear in between).
+- [ ] How sharp I6's test is (inverse sim, stage I7): the crossings sit 0.15-0.3 GeV below the central M_t, inside
+      what is not yet known about the ceiling. Propagate (a) the RGEs' own theory errors on lambda and y_t at M_t
+      (Buttazzo et al.); (b) which instability scale the vacuum condition means (lambda = 0 in MS-bar, the barrier's
+      Lambda_V, lambda_eff = 0: Buttazzo et al.'s ratios); (c) what the measured M_t is (Hoang: m_MC vs the pole mass,
+      0.5 GeV plus the pole mass's 0.25 GeV renormalon ambiguity, or m_MC = m_MSR(1.3 GeV), 0.35 GeV higher). State
+      the chance that Super-K already conflicts and that Hyper-K sees e+ pi0, not only the crossings.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
