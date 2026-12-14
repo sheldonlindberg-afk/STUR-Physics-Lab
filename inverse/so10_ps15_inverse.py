@@ -4536,7 +4536,9 @@ def inverse_topmass(gauge: Dict[str, Any], window: Dict[str, Any], pot: Dict[str
                          "kappa": kap, "slope_per_sigma": slope, "shifts": shifts, "sigma_ln": sigma_ln, "cross": cross})
     deep = out_rows[-1] if out_rows else None
     k_lowest = chn["at_solution"]["ratio"]["nu_K"] * min(t_ for _, t_, _ in deep["grid"]) if deep else math.nan
-    return {"rows": out_rows, "targets": targets, "M_t": inp("M_t"), "sigma_M_t": s_t,
+    k_k = (_crossing([(k_, t_) for k_, t_, _ in deep["grid"]],
+                     _comparison("tau_p_K_nu_HK")[0] / chn["at_solution"]["ratio"]["nu_K"]) if deep else math.nan)
+    return {"nu_K_cross_k": k_k, "nu_K_cross_M_t": inp("M_t") + k_k * s_t if math.isfinite(k_k) else k_k, "rows": out_rows, "targets": targets, "M_t": inp("M_t"), "sigma_M_t": s_t,
             "nu_K_ratio": chn["at_solution"]["ratio"]["nu_K"], "nu_K_lowest": k_lowest,
             "nu_K_reach": _comparison("tau_p_K_nu_HK")[0], "grid_k": [g_["k"] for g_ in window["mt_grid"]]}
 
@@ -4854,9 +4856,15 @@ def report(res: Dict[str, Any]) -> str:
             else:
                 w(f"      floor = {lab} ({c_['tau']:.1e} yr): not on the grid ("
                   + ("the floor is above it everywhere" if c_["k"] < 0 else "the floor is below it everywhere") + ")")
-    w(f"  nubar K+: tau = {top['nu_K_ratio']:.1f} x tau(e+ pi0) (I4), so >= {top['nu_K_lowest']:.1e} yr at the grid's lowest"
-      f" M_t, against Hyper-K's reach {top['nu_K_reach']:.1e}: a nubar K+ signal there, or one before e+ pi0, is not PS+15's"
-      " dimension-six decay.")
+    kc = top["nu_K_cross_k"]
+    where = (f"its floor reaches Hyper-K's nubar K+ reach ({top['nu_K_reach']:.1e} yr) only at M_t = {top['nu_K_cross_M_t']:.2f}"
+             f" GeV ({kc:+.2f} sigma)" if math.isfinite(kc) else
+             f"its floor stays above Hyper-K's nubar K+ reach ({top['nu_K_reach']:.1e} yr) over the whole grid" if kc < 0 else
+             f"its floor is below Hyper-K's nubar K+ reach ({top['nu_K_reach']:.1e} yr) over the whole grid")
+    w(_wrap(f"nubar K+: tau = {top['nu_K_ratio']:.1f} x tau(e+ pi0) whatever the potential (I4), so {where} (grid's lowest"
+            f" M_t: >= {top['nu_K_lowest']:.1e} yr). Hyper-K reaches e+ pi0 {top['targets']['Hyper-K 90 % CL'] / top['nu_K_reach']:.1f}"
+            f" times further than nubar K+ while PS+15 puts nubar K+ {top['nu_K_ratio']:.0f} times further out: e+ pi0 must come"
+            " first, and a nubar K+ signal without it is not PS+15's dimension-six decay.", 2))
     w("")
     w("PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED")
     w("-" * 78)
