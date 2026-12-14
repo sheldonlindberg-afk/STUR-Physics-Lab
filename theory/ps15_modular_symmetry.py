@@ -17,7 +17,10 @@ were not recovered (best-fit points with large, cancelling couplings, where 400 
 1e-3 perturbation; the scalar LM stalls at the same chi^2). No search setting was changed after those runs.
 POST-REGISTRATION FIX (disclosed). The first registered run stopped in its first batch: at the tau a data seed's
 W-and-tau fit reached, one class's coupling matrices were linearly dependent and the seed's final projection had no
-unique solution. Such a seed is now replaced by an ordinary random start (data_seed); nothing else changed.
+unique solution. Such a seed is now replaced by an ordinary random start (data_seed). The second stalled: LAPACK's
+complex SVD (OpenBLAS) never returns on a mass matrix that has overflowed to inf, which the scalar code scored as an
+infinite cost (OverflowError); such a matrix now gets NaN masses, the same infinite cost, without the SVD. A class
+whose fit raises now stops the run. Nothing else changed.
 
 THE FRAMEWORK. PS+15 is not supersymmetric, so the couplings are not required to be holomorphic: they are
 polyharmonic Maass forms of level N (Qu and Ding, arXiv:2406.02527, "non-holomorphic modular flavor symmetry"),
@@ -253,7 +256,14 @@ def _svd_asc(m):
     """Singular values (ascending) and the matching left singular vectors (columns): the masses and the
     eigenvectors of M M^dagger, accurate for hierarchical masses (eigenvalues of M M^dagger in closed form, as the
     scalar code does, lose the lightest mass to rounding: up to a few per cent for m_u at large m_t)."""
-    u_, s_, _ = np.linalg.svd(m)
+    ok = np.isfinite(m).all(axis=(1, 2))  # LAPACK's zgesdd (OpenBLAS) never returns on an overflowed matrix
+    if not ok.all():
+        s_ = np.full((len(m), 3), np.nan)
+        u_ = np.full((len(m), 3, 3), np.nan + 0j)
+        if ok.any():
+            u_[ok], s_[ok], _ = np.linalg.svd(m[ok])
+    else:
+        u_, s_, _ = np.linalg.svd(m)
     return s_[:, ::-1], u_[:, :, ::-1]
 
 
@@ -278,14 +288,16 @@ def resid_charged_np(U, cls, dat, mats=None):
 
 
 def _smax_np(m):
-    return np.linalg.svd(m, compute_uv=False)[:, 0]
+    return _svd_asc(m)[0][:, -1]
 
 
 def resid_full_np(U, cls, dat, kind, order):
     mats = matrices_np(U, cls)
     r = resid_charged_np(U, cls, dat, mats)
-    det = np.linalg.det(mats["126"])
-    ok = det != 0
+    ok = np.isfinite(mats["126"]).all(axis=(1, 2))
+    det = np.zeros(len(U), complex)
+    det[ok] = np.linalg.det(mats["126"][ok])
+    ok &= np.isfinite(det) & (det != 0)
     inv = np.full_like(mats["126"], np.nan)
     if ok.any():
         inv[ok] = np.linalg.inv(mats["126"][ok])
