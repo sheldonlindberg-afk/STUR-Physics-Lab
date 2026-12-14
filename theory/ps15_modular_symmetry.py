@@ -20,7 +20,8 @@ W-and-tau fit reached, one class's coupling matrices were linearly dependent and
 unique solution. Such a seed is now replaced by an ordinary random start (data_seed). The second stalled: LAPACK's
 complex SVD (OpenBLAS) never returns on a mass matrix that has overflowed to inf, which the scalar code scored as an
 infinite cost (OverflowError); such a matrix now gets NaN masses, the same infinite cost, without the SVD. A class
-whose fit raises now stops the run. Nothing else changed.
+whose fit raises now stops the run. After all 862 fits, the report stopped on a membership test that compared class
+records (which now hold numpy arrays) with ==; it counts survivors from the verdicts instead. Nothing else changed.
 
 THE FRAMEWORK. PS+15 is not supersymmetric, so the couplings are not required to be holomorphic: they are
 polyharmonic Maass forms of level N (Qu and Ding, arXiv:2406.02527, "non-holomorphic modular flavor symmetry"),
@@ -1003,7 +1004,7 @@ def main():
                 surv.append(c_)
     pred_c = [c_ for c_ in via if c_["rank"]["rank_c"] < 13]
     print(f"  M2: {len(surv_c)} of {len(via)} viable classes reach the charged-fermion data within 3 sigma; of the "
-          f"{len(pred_c)} that relate them, {sum(c_ in surv_c for c_ in pred_c)} survive")
+          f"{len(pred_c)} that relate them, {sum(c_['fit']['verdict_c']['survives'] for c_ in pred_c)} survive")
     for c_ in sorted(pred_c, key=lambda c_: c_["fit"]["verdict_c"]["n_sigma"])[:5]:
         t_ = c_["fit"]["tau_c"]
         print(f"      {c_['fit']['verdict_c']['n_sigma']:6.1f} sigma (r_c {c_['rank']['rank_c']}, tau = {_tau_str(t_)}): "
