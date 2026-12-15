@@ -327,6 +327,13 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       I7's RGE error and far below the top mass's interpretation; the chances 33-36 % (Super-K) and 41-50 % (Hyper-K).
       The box is not the prediction's weak point; the cancellation floor and the top mass are. 4/4 self-checks
       (box 1 is the committed inverse output).
+- [ ] The dark-matter doublet under the proton floor (theory/ps15_doublet_ceiling.py). I2-I7 put the vacuum's
+      ceiling where the SM's lambda turns negative (6.2e10 GeV), but PS+15's light theory is the SM plus the inert
+      doublet (T15i), which always lifts lambda_1: theory/ps15_mi_boundary.py finds the earliest edge at 8.4e10 GeV and
+      no edge below M_P for 599 of 693 doublet points. Map the ceiling, the floor (I6's floor against the ceiling)
+      and I6/I7's crossings and chances over the doublet's quartics, on LZ's slice lambda_L = 0 in particular, with
+      T15g's unknown one-loop threshold at M_I (+/- 1/16 pi^2 in lambda_1) as a band. If most of the doublet's
+      allowed quartics remove the ceiling, the proton floor is a conditional prediction and the README must say so.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
