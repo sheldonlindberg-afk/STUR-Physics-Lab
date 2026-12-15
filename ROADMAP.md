@@ -337,6 +337,14 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       (+/- 1/16 pi^2 in lambda_1 at M_I) changes these counts as much as the doublet does. So the proton floor is a
       conditional prediction: it needs the doublet's portal coupling small (and the threshold small), which the dark
       matter's own data do not yet decide. I2-I7's numbers are the SM-only cap and stand as that case. 4/4 checks.
+- [ ] The one-loop matching at M_I (theory/ps15_mi_matching.py). T15g's vacuum condition is tree-level, with an
+      unknown threshold of +/- 1/16 pi^2 in lambda_1(M_I), and theory/ps15_doublet_ceiling.py shows that band moves
+      the proton floor's counts as much as the dark-matter doublet does. Compute it: the light sector above M_I
+      (the bidoublet, the 126's Delta_R, SU(4) x SU(2)_L x SU(2)_R; theory/ps15_quartics_theory.py's fields), its
+      one-loop effective potential (Landau gauge, MS-bar, mu = M_I = M_WR) along the tree valley, matched to the
+      SM's: the threshold is the heavy states' h^4 coefficient. Over the quartics that hold the Pati-Salam vacuum as a
+      local minimum, bounded at M_I (and to M_GUT), at the vacuum's edge; then the doublet's counts with it.
+      Left out and stated: the (15,2,2) (no quartic model yet) and nu_R's Majorana coupling (f = 0, as there).
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
