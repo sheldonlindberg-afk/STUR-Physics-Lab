@@ -1301,9 +1301,11 @@ these counts as much as the doublet does. The numbers above are the SM-only case
 ([theory/ps15_mi_matching.py](theory/ps15_mi_matching.py)) puts the heavy states' threshold Δ above zero at every
 sampled quartic point, so the vacuum condition only tightens: λ₁(M_I) > Δ. Where the logs across the heavy spectrum
 are small, Δ = 10⁻⁴–2 × 10⁻³, inside the ±1/16π² band, and Hyper-K's median chance on LZ's slice falls from 47 % to
-32–41 %. At typical points (C/B ≈ 2, heavy masses spread apart) one loop gives Δ ≈ 0.05, which would close the window
-for almost every doublet point; there the tree-level elimination is itself unreliable and a resummed matching is
-needed. So the floor also asks the 126's couplings to keep its heavy spectrum compact.
+32–41 %. At typical points (|C/B| ≈ 2) one loop gives Δ ≈ 0.05, which would close the window for almost every doublet
+point. That Δ is the heavy vectors' (C/B)²-enhanced shift of the 126's own quartic B, which there is as large as B
+itself (the heavy masses are not spread apart: a check of 14 points puts every heavy scalar at 0.1–1.1 M_WR), so the
+tree-level condition λ_tree(M_I) > 0 is not a reliable reading of the vacuum there. So the floor also asks for a weak
+portal next to the 126's own quartic (small C/B).
 
 18 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 

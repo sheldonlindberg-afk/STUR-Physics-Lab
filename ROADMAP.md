@@ -346,13 +346,16 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       local minimum, bounded at M_I (and to M_GUT), at the vacuum's edge; then the doublet's counts with it.
       Left out and stated: the (15,2,2) (no quartic model yet) and nu_R's Majorana coupling (f = 0, as there).
       Result: Delta > 0 at every one of 2394 kept points (w = 0.1, 0.3, 1), so the condition only tightens. Its
-      size is set by the logs: where they are small ('scale' < 1/16 pi^2, 217 points) Delta = 1e-4 to 2e-3, inside
+      size: where its scale dependence is small ('scale' < 1/16 pi^2, 217 points) Delta = 1e-4 to 2e-3, inside
       T15g's band, and the doublet's counts and Hyper-K's chance on LZ's slice move little (median 47 % -> 32-41 %).
-      Most points sit at C/B ~ 2 with the heavy masses spread apart, and there one loop gives Delta ~ 0.05 (w = 0.1's
+      Most points sit at |C/B| ~ 2, and there one loop gives Delta ~ 0.05 (w = 0.1's
       median), which would close the window at nearly every doublet point (652 of 693) and put the SM-only cap at
       1e5 GeV; there the tree elimination itself is unreliable (|Delta| < (C^2/B)/2 at only 8 of 796 points at
-      w = 0.1), and a resummed (two-step) matching would be needed to say more. So the floor holds where the 126's
-      couplings keep their spectrum compact. 6/6 checks, including an RG test of every log.
+      w = 0.1). The heavy masses are not spread apart (a check of 14 points: every heavy scalar at 0.1-1.1 M_WR);
+      Delta is the heavy vectors' (C/B)^2-enhanced shift of the 126's own quartic B, about as large as B there, so
+      a two-step matching would not help: the next step is the one-loop potential across M_I as the vacuum condition.
+      So the floor holds where the portal is weak next to the 126's own quartic (small C/B). 6/6 checks, including
+      an RG test of every log.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
