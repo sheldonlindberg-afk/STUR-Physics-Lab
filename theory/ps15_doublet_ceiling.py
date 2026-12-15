@@ -236,12 +236,14 @@ def main() -> int:
         w(f"    {'':<6s} HK M_t   " + "".join(f"{x_:>10s}" for x_ in crs))
     w("")
     for lab, _ in SHIFTS:
-        rows = [per[q][lab] for q in per if q[2] == -q[1] and "Hyper-K 90 % CL" in per[q][lab]]
+        rows = [per[q][lab] for q in per if q[2] == -q[1] and "Hyper-K 90 % CL" in per[q][lab]
+                and per[q][lab]["caps"][ci] >= inv["lepto_floor"]]
         if rows:
             chs = sorted(r_["Hyper-K 90 % CL"]["chance"] for r_ in rows)
             chs_s = sorted(r_["Super-K"]["chance"] for r_ in rows)
-            w(f"  LZ slice, threshold {lab:<10s}: {len(rows)} points with a cap at every M_t; chance Hyper-K sees e+ pi0"
-              f" {100 * chs[0]:.0f}-{100 * chs[-1]:.0f} %, that Super-K already conflicts {100 * chs_s[0]:.0f}-{100 * chs_s[-1]:.0f} %")
+            w(f"  LZ slice, threshold {lab:<10s}: {len(rows)} points with a window and a cap at every M_t; chance Hyper-K"
+              f" sees e+ pi0 {100 * chs[0]:.0f}-{100 * chs[-1]:.0f} % (median {100 * chs[len(chs) // 2]:.0f} %), that"
+              f" Super-K already conflicts {100 * chs_s[0]:.0f}-{100 * chs_s[-1]:.0f} % (median {100 * chs_s[len(chs_s) // 2]:.0f} %)")
         else:
             w(f"  LZ slice, threshold {lab:<10s}: no point has a cap at every M_t")
     w("")
