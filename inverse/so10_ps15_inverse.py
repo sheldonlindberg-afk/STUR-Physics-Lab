@@ -4278,7 +4278,8 @@ STAGES: Dict[str, Dict[str, Any]] = {
                       "assumes": "SO(10) -> Pati-Salam -> SM, the (15,2,2) at M_I, the inert doublet at its freeze-out "
                                  "mass; two-loop running with MS-bar vector constants"},
     "inverse_window": {"part": "I2", "level": "conditional",
-                       "assumes": "the vacuum condition lambda_SM(M_I) > 0 (Part T15g); M_1 <= 2 sqrt(4 pi) M_I/g_R"},
+                       "assumes": "the vacuum condition lambda_SM(M_I) > 0 (Part T15g), the SM alone below M_I (no inert "
+                                  "doublet in the cap) and no threshold at M_I; M_1 <= 2 sqrt(4 pi) M_I/g_R"},
     "inverse_potential": {"part": "I3", "level": "conditional",
                           "assumes": "T9-T11's potential with the (15,2,2) light; leading-log thresholds; the coupling "
                                      "box and the cancellation floor stated with each result"},
@@ -4663,7 +4664,8 @@ def predictions(res: Dict[str, Any]) -> List[Dict[str, str]]:
                                  + ", ".join(f"{r_['eps']:.0e}" for r_ in data) + " of the box",
                         "fixed_by": "alpha_i(M_Z), m_h, M_t, eta_B through the window in M_I (I1-I3)",
                         "depends_on": "how far a heavy mass may be tuned below its natural value; |couplings| <= "
-                                      f"{pot['lambda_max']:.0f}; alpha_s moves ln tau by +/- {g['sigma']['ln tau_p']:.2f}"})
+                                      f"{pot['lambda_max']:.0f}; alpha_s moves ln tau by +/- {g['sigma']['ln tau_p']:.2f}; I2's SM-only"
+                                      " cap (a small doublet portal, a compact heavy spectrum at M_I)"})
     top = res["inverse_topmass"]
     if top["rows"]:
         deep = top["rows"][-1]
@@ -4678,7 +4680,7 @@ def predictions(res: Dict[str, Any]) -> List[Dict[str, str]]:
                     "value": "; ".join(parts) + f" (M_t now {top['M_t']:.2f} +/- {top['sigma_M_t']:.2f})",
                     "fixed_by": "the vacuum ceiling at each M_t through I3's potential (I6)",
                     "depends_on": f"heavy masses^2 >= {deep['eps']:.0e} of the box; |couplings| <= {pot['lambda_max']:.0f};"
-                                  " the other inputs at leading order"})
+                                  " the other inputs at leading order; I2's SM-only cap"})
     ce = res["inverse_ceiling"]
     if ce["rows"]:
         dc = ce["rows"][-1]["cross"]
@@ -4705,7 +4707,8 @@ def predictions(res: Dict[str, Any]) -> List[Dict[str, str]]:
                     "depends_on": f"{t12['unknowns']} unknowns for {t12['data_points']} data: a range, not a value"})
     out.append({"quantity": "M_I", "value": f"{w_['floor']:.1e}-{w_['ceiling']:.1e} GeV (solution {g['sol']['M_I']:.2e})",
                 "fixed_by": "eta_B (floor) and m_h, M_t (ceiling)",
-                "depends_on": "leptogenesis at efficiency <= 1; the tree-level vacuum condition"})
+                "depends_on": "leptogenesis at efficiency <= 1; the tree-level vacuum condition with the SM alone below"
+                              " M_I (the inert doublet and the threshold at M_I condition the ceiling: see I2)"})
     return out
 
 
@@ -4885,6 +4888,10 @@ def report(res: Dict[str, Any]) -> str:
       f" ({win['floor_natural']:.1e}).")
     w(f"  Window: {win['floor']:.1e} <= M_I <= {win['ceiling']:.2e} GeV; the threshold-free solution sits"
       f" {math.log(win['ceiling'] / sol['M_I']):.2f} in ln M_I below the ceiling.")
+    w(_wrap("The SM-only cap. Two conditions stand on it: the light theory's inert doublet lifts lambda_1 unless its portal "
+            "couplings are small (theory/ps15_doublet_ceiling.py), and the one-loop threshold at M_I, positive wherever "
+            "computed, lowers the cap; it is small only where the 126's heavy spectrum is compact "
+            "(theory/ps15_mi_matching.py).", 2))
     w("")
     w("I3. THE WINDOW PULLED BACK THROUGH THE POTENTIAL -> THE PROTON LIFETIME")
     w("-" * 78)
@@ -4960,7 +4967,8 @@ def report(res: Dict[str, Any]) -> str:
     w(_wrap("A lower top mass keeps lambda_SM positive higher up, so it raises the vacuum's ceiling on M_I and lowers the "
             "floor on tau(e+ pi0). I3's search, repeated at the ceiling of each M_t on a grid (a lower M_t's feasible set "
             "holds every higher one's, so the floors are made monotone), gives the floor as a function of M_t; where it "
-            "meets an experiment's reach is the top mass below which that experiment can see PS+15's proton decay.", 2))
+            "meets an experiment's reach is the top mass below which that experiment can see PS+15's proton decay. The "
+            "floor is conditional, as the ceiling is (I2): a small doublet portal and a compact heavy spectrum.", 2))
     for r_ in top["rows"]:
         w(f"  heavy masses^2 >= {r_['eps']:.0e} of the box: d ln tau_min / d ln mu0 = -{r_['kappa']:.2f}; "
           f"{r_['slope_per_sigma']:.2f} in ln tau per sigma(M_t); monotone repairs {r_['repaired']}")
