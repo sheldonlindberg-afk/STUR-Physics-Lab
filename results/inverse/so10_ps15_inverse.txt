@@ -25,6 +25,12 @@ I2. THE HIGGS, THE TOP AND THE BARYON ASYMMETRY -> A WINDOW FOR M_I
   Ceiling: lambda_SM turns negative at mu_0 = 6.20e+10 GeV (M_t +- 1 sigma: 2.3e+10-2.0e+11); the vacuum needs M_I < mu_0.
   Floor: leptogenesis needs M_1 >= 6.5e+08 GeV (efficiency 1; 1.5e+10 for strong washout) and the chain allows M_1 <= 14.8 M_I, so M_I >= 4.4e+07 GeV (1.0e+09).
   Window: 4.4e+07 <= M_I <= 6.20e+10 GeV; the threshold-free solution sits 0.09 in ln M_I below the ceiling.
+  The SM-only cap. Two conditions stand on it: the light theory's inert
+    doublet lifts lambda_1 unless its portal couplings are small
+    (theory/ps15_doublet_ceiling.py), and the one-loop threshold at M_I,
+    positive wherever computed, lowers the cap; it is small only where the
+    portal is weak next to the 126's own quartic (small C/B), so that gauge
+    loops do not dominate it (theory/ps15_mi_matching.py).
 
 I3. THE WINDOW PULLED BACK THROUGH THE POTENTIAL -> THE PROTON LIFETIME
 ------------------------------------------------------------------------------
@@ -86,7 +92,9 @@ I6. THE TOP MASS -> THE PROTON FLOOR (I3 at the vacuum ceiling of each M_t)
     repeated at the ceiling of each M_t on a grid (a lower M_t's feasible set
     holds every higher one's, so the floors are made monotone), gives the
     floor as a function of M_t; where it meets an experiment's reach is the
-    top mass below which that experiment can see PS+15's proton decay.
+    top mass below which that experiment can see PS+15's proton decay. The
+    floor is conditional, as the ceiling is (I2): a small doublet portal and
+    small C/B at M_I.
   heavy masses^2 >= 1e-01 of the box: d ln tau_min / d ln mu0 = -1.42; 1.88 in ln tau per sigma(M_t); monotone repairs 0
       M_t (GeV)    171.70   171.84   171.99   172.13   172.28   172.42   172.57   172.72   172.86
       mu0 (GeV)   4.6e+12  1.8e+12  8.0e+11  3.8e+11  2.0e+11  1.1e+11  6.2e+10  3.7e+10  2.3e+10
@@ -183,14 +191,15 @@ PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED
   tau(p -> e+ pi0), M_t central: >= 2.3e+35, >= 1.8e+35, >= 1.8e+35 yr for heavy masses^2 >= 1e-01, 1e-02, 1e-03 of the box
       fixed by: alpha_i(M_Z), m_h, M_t, eta_B through the window in M_I (I1-I3); still depends on:
         how far a heavy mass may be tuned below its natural value; |couplings| <= 1; alpha_s moves
-        ln tau by +/- 0.42
+        ln tau by +/- 0.42; I2's SM-only cap (a small doublet portal, small C/B at M_I)
   tau(p -> e+ pi0), M_t - 1 sigma: >= 3.4e+34, >= 2.7e+34, >= 2.7e+34 yr for heavy masses^2 >= 1e-01, 1e-02, 1e-03 of the box
       fixed by: alpha_i(M_Z), m_h, M_t, eta_B through the window in M_I (I1-I3); still depends on:
         how far a heavy mass may be tuned below its natural value; |couplings| <= 1; alpha_s moves
-        ln tau by +/- 0.42
+        ln tau by +/- 0.42; I2's SM-only cap (a small doublet portal, small C/B at M_I)
   the top mass where the e+ pi0 floor meets each experiment: Super-K at M_t = 172.27 GeV (other inputs: 172.04-172.54); Hyper-K 3 sigma at M_t = 172.39 GeV (other inputs: 172.17-172.68); Hyper-K 90 % CL at M_t = 172.42 GeV (other inputs: 172.19-172.70) (M_t now 172.57 +/- 0.29)
       fixed by: the vacuum ceiling at each M_t through I3's potential (I6); still depends on: heavy
-        masses^2 >= 1e-03 of the box; |couplings| <= 1; the other inputs at leading order
+        masses^2 >= 1e-03 of the box; |couplings| <= 1; the other inputs at leading order; I2's
+        SM-only cap
   chance that the top's pole mass lies below each crossing (Super-K: PS+15 already in conflict; Hyper-K: e+ pi0 seen in ten years): Super-K 33 % (17 % with the MSR reading); Hyper-K 3 sigma 40 % (22 % with the MSR reading); Hyper-K 90 % CL 41 % (23 % with the MSR reading)
       fixed by: I6's crossings with the RGEs', the inputs' and the top mass's interpretation errors
         (I7); still depends on: Gaussian errors; heavy masses^2 >= 1e-03 of the box; the MS-bar
@@ -206,7 +215,8 @@ PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED
         depends on: 17 unknowns for 13 data: a range, not a value
   M_I: 4.4e+07-6.2e+10 GeV (solution 5.66e+10)
       fixed by: eta_B (floor) and m_h, M_t (ceiling); still depends on: leptogenesis at efficiency
-        <= 1; the tree-level vacuum condition
+        <= 1; the tree-level vacuum condition with the SM alone below M_I (the inert doublet and
+        the threshold at M_I condition the ceiling: see I2)
 
 SELF-CHECKS
 ------------------------------------------------------------------------------
@@ -251,4 +261,4 @@ SELF-CHECKS
 ==============================================================================
   18/18 checks pass
 ==============================================================================
-Elapsed: 1054.7 s
+Elapsed: 1038.7 s
