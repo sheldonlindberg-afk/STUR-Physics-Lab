@@ -309,13 +309,17 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       e+ pi0 must come first: the nubar K+ floor reaches Hyper-K only at M_t = 171.81 (-2.6 sigma). Dated test: a
       top mass settled near 172.6 GeV with no e+ pi0 at Hyper-K is consistent; M_t below ~172.3 GeV is excluded by
       Super-K within PS+15 unless a heavy mass is tuned further than 1e-3; any nubar K+ signal before e+ pi0
-      falsifies the dimension-six picture. The M_t grid is coarse (0.5 sigma, linear in between).
-- [ ] How sharp I6's test is (inverse sim, stage I7): the crossings sit 0.15-0.3 GeV below the central M_t, inside
-      what is not yet known about the ceiling. Propagate (a) the RGEs' own theory errors on lambda and y_t at M_t
-      (Buttazzo et al.); (b) which instability scale the vacuum condition means (lambda = 0 in MS-bar, the barrier's
-      Lambda_V, lambda_eff = 0: Buttazzo et al.'s ratios); (c) what the measured M_t is (Hoang: m_MC vs the pole mass,
-      0.5 GeV plus the pole mass's 0.25 GeV renormalon ambiguity, or m_MC = m_MSR(1.3 GeV), 0.35 GeV higher). State
-      the chance that Super-K already conflicts and that Hyper-K sees e+ pi0, not only the crossings.
+      falsifies the dimension-six picture. The M_t grid is coarse (0.5 sigma, linear in between). (I7: with the
+      top mass's interpretation and the RGEs' errors these crossings are 0.2-0.4 sigma statements, see below.)
+- [x] How sharp I6's test is (inverse sim, stage I7, December 2026). (a) Buttazzo et al.'s theory errors on lambda
+      and y_t move ln mu0 by +/- 0.44: +/- 0.1 GeV on each crossing. (b) The scale: the barrier Lambda_V moves the
+      crossings ~0.15 GeV down, lambda_eff = 0 (Landau gauge) ~0.5 GeV up (Super-K's to 172.76; Hyper-K's beyond the
+      grid's 172.86). (c) The top mass: Hoang's 0.5 + 0.25 GeV make the pole mass 172.57 +/- 0.63, and the MSR reading
+      puts it 0.35 GeV higher. With every error the crossings sit only 0.2-0.4 sigma below today's M_t: the chance the
+      pole mass is below Super-K's crossing is 33 % (17 % MSR), below Hyper-K's 90 % reach 41 % (23 %). So I6's "Super-K
+      already needs M_t >~ 172.3" is a 0.4 sigma statement, not a bound, and whether Hyper-K sees e+ pi0 is close to
+      even. What sharpens it: the top mass's interpretation (a threshold scan at a future e+e- collider measures a
+      short-distance mass to well under 0.1 GeV) and alpha_s, more than Hyper-K's exposure.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -

@@ -118,6 +118,66 @@ I6. THE TOP MASS -> THE PROTON FLOOR (I3 at the vacuum ceiling of each M_t)
     further out: e+ pi0 must come first, and a nubar K+ signal without it is
     not PS+15's dimension-six decay.
 
+I7. HOW WELL THE CEILING IS KNOWN -> HOW SHARP I6'S TEST IS
+------------------------------------------------------------------------------
+  I6's crossings sit a fraction of a GeV below the measured top mass; three
+    things not yet known move them: the RGEs' own errors, which scale the
+    vacuum condition means, and what the measured M_t is.
+  The RGEs (Buttazzo et al.'s theory errors at M_t): lambda +/- 0.0003 moves ln mu0 by +0.30, y_t +/- 0.0005 moves ln mu0 by -0.32; together +/- 0.44.
+  Which scale: the vacuum condition (I2) asks lambda_SM > 0 in MS-bar up to
+    M_I; Buttazzo et al. put the gauge-independent barrier Lambda_V 2 times
+    lower and the Landau-gauge zero of lambda_eff 6.5 times higher. At their
+    inputs this script's lambda = 0 scale is 7.86e+09 GeV, +0.09 in log10
+    from 2 x their eq. 67.
+  What M_t is: the measured 172.57 +/- 0.29 GeV is the event generators'
+    mass; taken as the pole mass (as I2-I6 do), Hoang adds 0.50 GeV for the
+    interpretation and 0.25 for the pole mass's ambiguity: +/- 0.63 GeV
+    together. Taken as MSR(1.3 GeV) instead, the pole mass is 0.35 GeV
+    higher.
+  heavy masses^2 >= 1e-01 of the box:
+    Super-K          M_t = 172.24 GeV (+/- 0.10 RGEs, +/- 0.19 other inputs; Lambda_V 172.09, Lambda_I 172.72); -0.50 sigma from today's M_t with every error
+      chance the pole mass lies below it, lambda = 0 (MS-bar; I2-I6): 31 % (pole = MC), 15 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_V: 24 % (pole = MC), 11 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_I: 59 % (pole = MC), 38 % (MSR(1.3 GeV) = MC)
+    Hyper-K 3 sigma  M_t = 172.37 GeV (+/- 0.11 RGEs, +/- 0.21 other inputs; Lambda_V 172.21, Lambda_I > 172.86); -0.30 sigma from today's M_t with every error
+      chance the pole mass lies below it, lambda = 0 (MS-bar; I2-I6): 38 % (pole = MC), 20 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_V: 29 % (pole = MC), 14 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_I: >= 67 % (pole = MC), >= 46 % (MSR(1.3 GeV) = MC)
+    Hyper-K 90 % CL  M_t = 172.39 GeV (+/- 0.11 RGEs, +/- 0.22 other inputs; Lambda_V 172.23, Lambda_I > 172.86); -0.26 sigma from today's M_t with every error
+      chance the pole mass lies below it, lambda = 0 (MS-bar; I2-I6): 40 % (pole = MC), 22 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_V: 31 % (pole = MC), 15 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_I: >= 67 % (pole = MC), >= 46 % (MSR(1.3 GeV) = MC)
+  heavy masses^2 >= 1e-02 of the box:
+    Super-K          M_t = 172.26 GeV (+/- 0.10 RGEs, +/- 0.26 other inputs; Lambda_V 172.11, Lambda_I 172.75); -0.45 sigma from today's M_t with every error
+      chance the pole mass lies below it, lambda = 0 (MS-bar; I2-I6): 33 % (pole = MC), 17 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_V: 25 % (pole = MC), 12 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_I: 61 % (pole = MC), 40 % (MSR(1.3 GeV) = MC)
+    Hyper-K 3 sigma  M_t = 172.39 GeV (+/- 0.11 RGEs, +/- 0.27 other inputs; Lambda_V 172.23, Lambda_I > 172.86); -0.26 sigma from today's M_t with every error
+      chance the pole mass lies below it, lambda = 0 (MS-bar; I2-I6): 40 % (pole = MC), 22 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_V: 31 % (pole = MC), 16 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_I: >= 66 % (pole = MC), >= 47 % (MSR(1.3 GeV) = MC)
+    Hyper-K 90 % CL  M_t = 172.42 GeV (+/- 0.11 RGEs, +/- 0.27 other inputs; Lambda_V 172.26, Lambda_I > 172.86); -0.22 sigma from today's M_t with every error
+      chance the pole mass lies below it, lambda = 0 (MS-bar; I2-I6): 41 % (pole = MC), 24 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_V: 33 % (pole = MC), 17 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_I: >= 66 % (pole = MC), >= 47 % (MSR(1.3 GeV) = MC)
+  heavy masses^2 >= 1e-03 of the box:
+    Super-K          M_t = 172.27 GeV (+/- 0.10 RGEs, +/- 0.25 other inputs; Lambda_V 172.12, Lambda_I 172.76); -0.44 sigma from today's M_t with every error
+      chance the pole mass lies below it, lambda = 0 (MS-bar; I2-I6): 33 % (pole = MC), 17 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_V: 25 % (pole = MC), 12 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_I: 61 % (pole = MC), 41 % (MSR(1.3 GeV) = MC)
+    Hyper-K 3 sigma  M_t = 172.39 GeV (+/- 0.11 RGEs, +/- 0.25 other inputs; Lambda_V 172.23, Lambda_I > 172.86); -0.26 sigma from today's M_t with every error
+      chance the pole mass lies below it, lambda = 0 (MS-bar; I2-I6): 40 % (pole = MC), 22 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_V: 31 % (pole = MC), 16 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_I: >= 66 % (pole = MC), >= 47 % (MSR(1.3 GeV) = MC)
+    Hyper-K 90 % CL  M_t = 172.42 GeV (+/- 0.11 RGEs, +/- 0.26 other inputs; Lambda_V 172.26, Lambda_I > 172.86); -0.22 sigma from today's M_t with every error
+      chance the pole mass lies below it, lambda = 0 (MS-bar; I2-I6): 41 % (pole = MC), 23 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_V: 32 % (pole = MC), 17 % (MSR(1.3 GeV) = MC)
+      chance the pole mass lies below it, Lambda_I: >= 66 % (pole = MC), >= 47 % (MSR(1.3 GeV) = MC)
+  Below Super-K's crossing PS+15 already conflicts with Super-K (at this
+    cancellation floor); below Hyper-K's, Hyper-K sees e+ pi0 in ten years.
+    The chances take Gaussian errors and today's M_t; the scale's definition
+    is not an error with a known distribution and is shown apart.
+
 PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED
 ------------------------------------------------------------------------------
   tau(p -> e+ pi0), M_t central: >= 2.3e+35, >= 1.8e+35, >= 1.8e+35 yr for heavy masses^2 >= 1e-01, 1e-02, 1e-03 of the box
@@ -131,6 +191,10 @@ PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED
   the top mass where the e+ pi0 floor meets each experiment: Super-K at M_t = 172.27 GeV (other inputs: 172.04-172.54); Hyper-K 3 sigma at M_t = 172.39 GeV (other inputs: 172.17-172.68); Hyper-K 90 % CL at M_t = 172.42 GeV (other inputs: 172.19-172.70) (M_t now 172.57 +/- 0.29)
       fixed by: the vacuum ceiling at each M_t through I3's potential (I6); still depends on: heavy
         masses^2 >= 1e-03 of the box; |couplings| <= 1; the other inputs at leading order
+  chance that the top's pole mass lies below each crossing (Super-K: PS+15 already in conflict; Hyper-K: e+ pi0 seen in ten years): Super-K 33 % (17 % with the MSR reading); Hyper-K 3 sigma 40 % (22 % with the MSR reading); Hyper-K 90 % CL 41 % (23 % with the MSR reading)
+      fixed by: I6's crossings with the RGEs', the inputs' and the top mass's interpretation errors
+        (I7); still depends on: Gaussian errors; heavy masses^2 >= 1e-03 of the box; the MS-bar
+        lambda = 0 reading of the vacuum condition (the other readings move each crossing)
   tau(p -> nubar K+)/tau(e+ pi0): 79.7 +/- 19 (over the heavy spectrum 79.3-80)
       fixed by: the CKM matrix and the lattice matrix elements (I4); still depends on: nothing of
         the potential or the fits (symmetric Yukawas); e+ pi0 takes the mixings at one
@@ -175,11 +239,16 @@ SELF-CHECKS
     0.0e+00)
   [PASS] I6: the vacuum's ceiling falls as M_t rises and rises with m_h and alpha_s (each override
     reaches the running) (mu0 4.6e+12 -> 2.3e+10 over the grid)
+  [PASS] I7: with the MS-bar reading the crossings are I6's own; a larger lambda at M_t raises the
+    ceiling and a larger y_t lowers it; a higher pole mass (the MSR reading) never makes a crossing
+    more likely (9 crossings, max |dk| 1.3e-15)
+  [PASS] I7: Buttazzo et al.'s scale ratio: at their inputs this script's lambda = 0 scale is 2 x
+    their eq. 67's Lambda_V, and Hoang's MSR shift is his footnote 12's (+0.09 in log10)
   [PASS] I4: the channel ratios do not depend on the GUT-scale thresholds (every heavy multiplet's
     two-loop solve) (max relative spread 8.8e-03)
   [PASS] PMNS matrix: angles and delta recovered exactly from the matrix built from them (max rel
     dev 4.4e-16)
 ==============================================================================
-  16/16 checks pass
+  18/18 checks pass
 ==============================================================================
-Elapsed: 937.3 s
+Elapsed: 1054.7 s

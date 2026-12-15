@@ -1262,7 +1262,7 @@ excluded is not repeated: it is computed here and in the main script. Expected o
 PS+15 run backwards. The data are constraints and the unknowns are solved for; what the data leave free is mapped onto
 what is still to be measured. Built like the unified sim, by
 [`tools/build_inverse.py`](tools/build_inverse.py) from [`tools/inverse_layer.py`](tools/inverse_layer.py) and the
-sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.py)). Six stages:
+sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.py)). Seven stages:
 * *I1.* α_i(M_Z) → M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, 1/α_GUT = 33.47 (exactly determined); the inputs'
   errors give ±0.42 in ln τ_p, almost all from α_s.
 * *I2.* m_h and M_t → λ_SM(M_I) and the vacuum's ceiling M_I < μ₀ = 6.2 × 10¹⁰ GeV (2.3 × 10¹⁰–2.0 × 10¹¹ over
@@ -1280,8 +1280,14 @@ sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.p
   Super-K already needs M_t ≳ 172.3 GeV, and Hyper-K sees e⁺π⁰ only if M_t ≲ 172.4 GeV (α_s, m_h and the lattice at
   leading order: ±0.25 GeV on each crossing). ν̄K⁺ at 80 × e⁺π⁰ reaches Hyper-K only at M_t = 171.8 GeV, so e⁺π⁰ must
   come first; a ν̄K⁺ signal without it is not PS+15's dimension-six decay.
+* *I7.* How sharp that is. The RGEs' theory errors (±0.1 GeV on each crossing), which instability scale the vacuum
+  condition means (the barrier Λ_V: ~0.15 GeV lower; λ_eff = 0: ~0.5 GeV higher) and what the measured M_t is (Hoang:
+  +0.5 and +0.25 GeV of interpretation and pole-mass ambiguity, or 0.35 GeV higher read as an MSR mass). With every
+  error the crossings sit 0.2–0.4σ below today's M_t: **a 33% chance that the top's pole mass is below Super-K's
+  crossing and 41% that Hyper-K sees e⁺π⁰** (17% and 23% with the MSR reading). I6's crossings are a test, not yet a
+  bound: what sharpens it is the top mass's interpretation and α_s.
 
-16 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
+18 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 
 **[resistance/resistance_principle.py](resistance/resistance_principle.py): the resistance sim, one principle put to
 every hypothesis.** The earlier codebase's intuition, that nature is pushed until something resists and the measured
