@@ -725,3 +725,15 @@ def test_coupling_box_result_and_roadmap():
     assert "Super-K at M_t = 172.27 GeV" in inv and "Hyper-K 90 % CL at M_t = 172.42 GeV" in inv
     road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
     assert "The box is not the prediction's weak point" in road
+
+
+def test_doublet_ceiling_result_and_roadmap():
+    """The proton floor with the dark-matter doublet (theory/ps15_doublet_ceiling.py, about fifteen minutes): recorded as
+    run, and the roadmap and README call the floor conditional."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_doublet_ceiling.txt"))
+    assert "4/4 checks pass" in text and "[FAIL]" not in text
+    assert "all points                        threshold 0           693: 66 / 25 / 93 / 372 / 137" in text
+    assert "LZ's slice lambda_4 = -lambda_3   threshold 0            63: 16 / 6 / 11 / 19 / 11" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "So the proton floor is a conditional prediction" in road
+    assert "The floor is conditional on the dark-matter doublet." in _read(os.path.join(ROOT, "README.md"))

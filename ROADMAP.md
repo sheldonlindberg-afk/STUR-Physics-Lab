@@ -327,13 +327,16 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       I7's RGE error and far below the top mass's interpretation; the chances 33-36 % (Super-K) and 41-50 % (Hyper-K).
       The box is not the prediction's weak point; the cancellation floor and the top mass are. 4/4 self-checks
       (box 1 is the committed inverse output).
-- [ ] The dark-matter doublet under the proton floor (theory/ps15_doublet_ceiling.py). I2-I7 put the vacuum's
-      ceiling where the SM's lambda turns negative (6.2e10 GeV), but PS+15's light theory is the SM plus the inert
-      doublet (T15i), which always lifts lambda_1: theory/ps15_mi_boundary.py finds the earliest edge at 8.4e10 GeV and
-      no edge below M_P for 599 of 693 doublet points. Map the ceiling, the floor (I6's floor against the ceiling)
-      and I6/I7's crossings and chances over the doublet's quartics, on LZ's slice lambda_L = 0 in particular, with
-      T15g's unknown one-loop threshold at M_I (+/- 1/16 pi^2 in lambda_1) as a band. If most of the doublet's
-      allowed quartics remove the ceiling, the proton floor is a conditional prediction and the README must say so.
+- [x] The dark-matter doublet under the proton floor (theory/ps15_doublet_ceiling.py, December 2026). I2-I7 capped
+      M_I with the SM's lambda alone; PS+15's light theory also holds the inert doublet, which lifts lambda_1. Over
+      the doublet's 693 points at the central M_t: a floor at or beyond Super-K's limit at 91, below it at 93, no
+      cap below M_P (no floor) at 372, no window at all at 137. On LZ's slice (lambda_4 = -lambda_3) the floor exists
+      only for small portal couplings, -0.05 <= lambda_3 <= 0.10: at lambda_3 = 0 the cap is 8.4-9.5e10 GeV (not the
+      SM's 6.2e10), the floor 1.0-1.2e35 yr and Hyper-K's crossing 172.51-172.53 GeV (median chance 47 % that Hyper-K
+      sees e+ pi0 over the slice's points with a floor); from lambda_3 = 0.15 there is none. T15g's one-loop threshold
+      (+/- 1/16 pi^2 in lambda_1 at M_I) changes these counts as much as the doublet does. So the proton floor is a
+      conditional prediction: it needs the doublet's portal coupling small (and the threshold small), which the dark
+      matter's own data do not yet decide. I2-I7's numbers are the SM-only cap and stand as that case. 4/4 checks.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -

@@ -1289,6 +1289,14 @@ sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.p
   widening it from |λ| ≤ 1 to 4π ([theory/ps15_coupling_box.py](theory/ps15_coupling_box.py)) moves the crossings
   by 0.02–0.08 GeV and the Hyper-K chance from 41% to at most 50%.
 
+**The floor is conditional on the dark-matter doublet.** I2–I7 cap M_I where the SM's λ turns negative; PS+15's
+light theory also holds the inert doublet, which lifts λ₁
+([theory/ps15_doublet_ceiling.py](theory/ps15_doublet_ceiling.py)). On the slice LZ allows (λ₄ = −λ₃) a floor exists
+only for small portal couplings, −0.05 ≤ λ₃ ≤ 0.10: at λ₃ = 0 the cap is 8.4–9.5 × 10¹⁰ GeV, the floor 1.0–1.2 × 10³⁵
+years and Hyper-K's crossing 172.5 GeV; from λ₃ ≈ 0.15 there is no cap and no floor. Over all 693 doublet points
+only 91 give a floor at or beyond Super-K's limit, and the unknown one-loop threshold at M_I (±1/16π² in λ₁) moves
+these counts as much as the doublet does. The numbers above are the SM-only case.
+
 18 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 
 **[resistance/resistance_principle.py](resistance/resistance_principle.py): the resistance sim, one principle put to

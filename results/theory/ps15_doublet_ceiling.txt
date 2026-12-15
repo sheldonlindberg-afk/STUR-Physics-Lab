@@ -1,0 +1,52 @@
+==================================================================================================
+PS+15's proton floor with the dark-matter doublet in the light theory (theory/ps15_doublet_ceiling.py)
+==================================================================================================
+  The inverse sim (heavy masses^2 >= 1e-03 of the box): the floor against the cap, I6's table:
+      cap mu_0 (GeV)  4.6e+12  1.8e+12  8.0e+11  3.8e+11  2.0e+11  1.1e+11  6.2e+10  3.7e+10  2.3e+10
+      floor (yr)      1.1e+32  6.4e+32  2.7e+33  7.4e+33  2.7e+34  8.1e+34  1.8e+35  5.4e+35  9.1e+35
+  SM alone at the central M_t (172.57 GeV): cap 6.22e+10 GeV (inverse sim 6.20e+10); crossings Super-K 172.27, Hyper-K 90 % 172.42 GeV.
+
+  At the central M_t, the floor over the doublet's points (counts): beyond Hyper-K's reach / within it / below Super-K's limit / no cap below M_P (no floor) / cap below leptogenesis's floor on M_I (no window)
+    all points                        threshold 0           693: 66 / 25 / 93 / 372 / 137
+    all points                        threshold +1/16pi^2   693: 27 / 4 / 82 / 459 / 121
+    all points                        threshold -1/16pi^2   693: 175 / 9 / 58 / 298 / 153
+    LZ's slice lambda_4 = -lambda_3   threshold 0            63: 16 / 6 / 11 / 19 / 11
+    LZ's slice lambda_4 = -lambda_3   threshold +1/16pi^2    63: 3 / 1 / 19 / 30 / 10
+    LZ's slice lambda_4 = -lambda_3   threshold -1/16pi^2    63: 32 / 3 / 3 / 12 / 13
+
+  LZ's slice (lambda_4 = -lambda_3, lambda_L = 0), threshold 0: the cap (GeV) and the floor (yr) at the central M_t;
+  then the M_t where the floor meets Hyper-K's 90 % reach ('-' : no cap, no floor)
+    lambda_2 \ lambda_3      -0.30     -0.25     -0.20     -0.15     -0.10     -0.05      0.00      0.05      0.10      0.15      0.20      0.25      0.30
+    0.01   cap             n/a       n/a       n/a       n/a       n/a   4.7e+09   8.4e+10   1.2e+11   3.4e+11   3.7e+12         -         -         -
+           floor           n/a       n/a       n/a       n/a       n/a  >9.1e+35   1.2e+35   6.5e+34   9.4e+33   1.7e+32         -         -         -
+           HK M_t          n/a       n/a       n/a       n/a       n/a    171.99    172.51    172.61    172.81         -         -         -         -
+    0.02   cap             n/a       n/a       n/a       n/a   6.0e+02   1.1e+10   8.4e+10   1.2e+11   3.4e+11   4.2e+12         -         -         -
+           floor           n/a       n/a       n/a       n/a  >9.1e+35  >9.1e+35   1.2e+35   6.5e+34   9.4e+33   1.4e+32         -         -         -
+           HK M_t          n/a       n/a       n/a       n/a     <grid    172.11    172.51    172.61    172.83         -         -         -         -
+    0.05   cap             n/a       n/a       n/a   6.3e+02   1.6e+06   3.1e+10   8.4e+10   1.2e+11   3.8e+11   5.4e+12         -         -         -
+           floor           n/a       n/a       n/a  >9.1e+35  >9.1e+35   6.6e+35   1.2e+35   6.5e+34   7.4e+33  <1.1e+32         -         -         -
+           HK M_t          n/a       n/a       n/a     <grid     <grid    172.28    172.51    172.61         -         -         -         -         -
+    0.10   cap             n/a       n/a   8.6e+02   1.5e+05   1.9e+08   5.1e+10   9.5e+10   1.4e+11   4.3e+11   1.0e+13         -         -         -
+           floor           n/a       n/a  >9.1e+35  >9.1e+35  >9.1e+35   2.8e+35   9.8e+34   5.1e+34   6.3e+33  <1.1e+32         -         -         -
+           HK M_t          n/a       n/a     <grid     <grid     <grid    172.40    172.53    172.63         -         -         -         -         -
+    0.15   cap             n/a   7.1e+02   2.9e+04   5.1e+06   1.6e+09   6.5e+10   9.5e+10   1.4e+11   4.9e+11   3.1e+13         -         -         -
+           floor           n/a  >9.1e+35  >9.1e+35  >9.1e+35  >9.1e+35   1.7e+35   9.8e+34   5.1e+34   5.3e+33  <1.1e+32         -         -         -
+           HK M_t          n/a     <grid     <grid     <grid     <grid    172.42    172.53    172.63         -         -         -         -         -
+    0.20   cap         7.7e+02   6.8e+03   4.0e+05   5.5e+07   5.4e+09   7.4e+10   9.5e+10   1.4e+11   6.3e+11         -         -         -         -
+           floor      >9.1e+35  >9.1e+35  >9.1e+35  >9.1e+35  >9.1e+35   1.4e+35   9.8e+34   5.1e+34   3.7e+33         -         -         -         -
+           HK M_t        <grid     <grid     <grid     <grid    171.84    172.46    172.53    172.64         -         -         -         -         -
+
+  LZ slice, threshold 0         : 24 points with a window and a cap at every M_t; chance Hyper-K sees e+ pi0 0-65 % (median 47 %), that Super-K already conflicts 0-57 % (median 39 %)
+  LZ slice, threshold +1/16pi^2 : 3 points with a window and a cap at every M_t; chance Hyper-K sees e+ pi0 0-23 % (median 12 %), that Super-K already conflicts 0-19 % (median 0 %)
+  LZ slice, threshold -1/16pi^2 : 32 points with a window and a cap at every M_t; chance Hyper-K sees e+ pi0 0-34 % (median 0 %), that Super-K already conflicts 0-28 % (median 0 %)
+
+SELF-CHECKS
+--------------------------------------------------------------------------------------------------
+  [PASS] (a) without the doublet the cap is the inverse sim's mu_0 at the central M_t (to 10 %) (6.217e+10 vs 6.200e+10)
+  [PASS] (b) I6's table, interpolated, returns its own floors at its own caps
+  [PASS] (c) a doublet with no portal couplings raises the cap above the SM's (6 points)
+  [PASS] (d) theory/ps15_mi_boundary.py's earliest edge (to 10 %) (8.36e+10 vs 8.40e+10 at (0.01, 0.0, 0.0))
+==================================================================================================
+  4/4 checks pass
+==================================================================================================
+Elapsed: 873 s
