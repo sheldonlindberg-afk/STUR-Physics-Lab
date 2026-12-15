@@ -320,6 +320,11 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       already needs M_t >~ 172.3" is a 0.4 sigma statement, not a bound, and whether Hyper-K sees e+ pi0 is close to
       even. What sharpens it: the top mass's interpretation (a threshold scan at a future e+e- collider measures a
       short-distance mass to well under 0.1 GeV) and alpha_s, more than Hyper-K's exposure.
+- [ ] The proton floor's coupling box (theory/ps15_coupling_box.py): I3-I7 take every quartic and cubic of the
+      potential in |lambda|, |eta/v| <= 1, a convention, not a bound. Rerun the floor, I6's crossings and I7's chances
+      with the box at 1, 2, sqrt(4 pi) and 4 pi (the last at the edge of perturbation theory) and state the box as a
+      dial beside the cancellation floor. If the floor moves by more than I7's errors, the box is the prediction's
+      largest assumption.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
