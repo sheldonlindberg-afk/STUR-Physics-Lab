@@ -1,0 +1,48 @@
+==============================================================================
+PS+15's proton floor against the potential's coupling box (theory/ps15_coupling_box.py)
+==============================================================================
+The inverse sim's stages I3, I6 and I7 with |lambda|, |eta/v| <= box; the cancellation floor relative to the box.
+
+  box          points  viable  in window   tau(e+ pi0) floor, central M_t (m2 >= 1e-1, 1e-2, 1e-3 of the box)
+  1            300000     384       128   >= 2.3e+35, >= 1.8e+35, >= 1.8e+35
+  2            300000     384       183   >= 2.1e+35, >= 2.3e+35, >= 2.3e+35
+  sqrt(4 pi)   300000     384       235   >= 1.9e+35, >= 1.7e+35, >= 1.7e+35
+  4 pi         300000     384       310   >= 1.3e+35, >= 1.3e+35, >= 1.3e+35
+
+  box          floor at M_t - 1 sigma                  floor without the data's window
+  1            >= 3.4e+34, >= 2.7e+34, >= 2.7e+34      >= 6.8e+32, >= 5.8e+28, >= 7.5e+24
+  2            >= 2.8e+34, >= 2.6e+34, >= 1.7e+34      >= 2.3e+33, >= 2.0e+29, >= 2.5e+25
+  sqrt(4 pi)   >= 2.3e+34, >= 2.3e+34, >= 2.3e+34      >= 6.3e+33, >= 5.4e+29, >= 6.9e+25
+  4 pi         >= 5.8e+34, >= 1.6e+34, >= 1.6e+34      >= 5.8e+34, >= 5.0e+30, >= 6.4e+26
+
+  The floor along the top mass (I6; heavy masses^2 >= 1e-3 of the box), tau_min in years:
+      M_t (GeV)    171.70   171.84   171.99   172.13   172.28   172.42   172.57   172.72   172.86
+      1           1.1e+32  6.4e+32  2.7e+33  7.4e+33  2.7e+34  8.1e+34  1.8e+35  5.4e+35  9.1e+35
+      2           8.6e+31  5.0e+32  2.3e+33  8.2e+33  1.7e+34  6.7e+34  2.3e+35  4.0e+35  1.2e+36
+      sqrt(4 pi)  8.1e+31  3.9e+32  1.9e+33  7.0e+33  2.3e+34  4.0e+34  1.7e+35  3.5e+35  8.9e+35
+      4 pi        5.3e+31  2.9e+32  1.3e+33  4.8e+33  1.6e+34  5.0e+34  1.3e+35  2.9e+35  5.2e+35
+
+  box          crossings (I6): M_t where the floor meets ...          chance the pole mass is below (I7, pole = MC)
+  1            Super-K 172.27; Hyper-K 3 sigma 172.39; Hyper-K 90 % CL 172.42
+               Super-K 33 %, Hyper-K 3 sigma 40 %, Hyper-K 90 % CL 41 %
+  2            Super-K 172.32; Hyper-K 3 sigma 172.42; Hyper-K 90 % CL 172.44
+               Super-K 36 %, Hyper-K 3 sigma 41 %, Hyper-K 90 % CL 43 %
+  sqrt(4 pi)   Super-K 172.29; Hyper-K 3 sigma 172.47; Hyper-K 90 % CL 172.49
+               Super-K 34 %, Hyper-K 3 sigma 44 %, Hyper-K 90 % CL 46 %
+  4 pi         Super-K 172.33; Hyper-K 3 sigma 172.46; Hyper-K 90 % CL 172.50
+               Super-K 36 %, Hyper-K 3 sigma 44 %, Hyper-K 90 % CL 50 %
+
+  box 2 against box 1: ln tau_min moves by -0.46 to +0.24 over the grid (-0.20 to +0.11 sigma(M_t) of I6's slope)
+  box sqrt(4 pi) against box 1: ln tau_min moves by -0.71 to -0.02 over the grid (-0.32 to -0.01 sigma(M_t) of I6's slope)
+  box 4 pi against box 1: ln tau_min moves by -0.81 to -0.37 over the grid (-0.36 to -0.17 sigma(M_t) of I6's slope)
+
+SELF-CHECKS
+------------------------------------------------------------------------------
+  [PASS] (a) box 1 reproduces the committed inverse output: floors at the central M_t and the crossings (>= 2.3e+35, >= 1.8e+35, >= 1.8e+35 | Super-K at M_t = 172.27 GeV; Hyper-K 3 sigma at M_t = 172.39 GeV; Hyper-K 90 % CL at M_t = 172.42 GeV)
+  [PASS] (b) at every box every reported extreme re-evaluates as feasible and none lies beyond a feasible scan point
+  [PASS] (c) the (15,2,2)'s light condition holds at every scan point, every box (max residual 0e+00)
+  [PASS] (d) I7's MS-bar crossings are I6's own, every box (max |dk| 1.5e-15)
+==============================================================================
+  4/4 checks pass
+==============================================================================
+Elapsed: 255 s (per box: 254, 253, 255, 254)

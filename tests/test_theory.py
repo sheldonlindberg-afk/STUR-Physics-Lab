@@ -712,3 +712,16 @@ def test_modular_symmetry_scan_result_and_roadmap():
     road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
     assert "closest 38.6 sigma" in road
     assert "The exclusion is therefore not established: inconclusive." in road
+
+
+def test_coupling_box_result_and_roadmap():
+    """The proton floor against the potential's coupling box (theory/ps15_coupling_box.py, about five minutes on four
+    cores): recorded as run, box 1 equal to the inverse sim's output, and the roadmap's reading of it."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_coupling_box.txt"))
+    assert "4/4 checks pass" in text and "[FAIL]" not in text
+    assert "1            Super-K 172.27; Hyper-K 3 sigma 172.39; Hyper-K 90 % CL 172.42" in text
+    assert "4 pi         Super-K 172.33; Hyper-K 3 sigma 172.46; Hyper-K 90 % CL 172.50" in text
+    inv = _read(os.path.join(ROOT, "results", "inverse", "so10_ps15_inverse.txt"))
+    assert "Super-K at M_t = 172.27 GeV" in inv and "Hyper-K 90 % CL at M_t = 172.42 GeV" in inv
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "The box is not the prediction's weak point" in road

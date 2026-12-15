@@ -1285,7 +1285,9 @@ sim's routines, copied unchanged ([`tests/test_inverse.py`](tests/test_inverse.p
   +0.5 and +0.25 GeV of interpretation and pole-mass ambiguity, or 0.35 GeV higher read as an MSR mass). With every
   error the crossings sit 0.2–0.4σ below today's M_t: **a 33% chance that the top's pole mass is below Super-K's
   crossing and 41% that Hyper-K sees e⁺π⁰** (17% and 23% with the MSR reading). I6's crossings are a test, not yet a
-  bound: what sharpens it is the top mass's interpretation and α_s.
+  bound: what sharpens it is the top mass's interpretation and α_s. The potential's coupling box is not a weak point:
+  widening it from |λ| ≤ 1 to 4π ([theory/ps15_coupling_box.py](theory/ps15_coupling_box.py)) moves the crossings
+  by 0.02–0.08 GeV and the Hyper-K chance from 41% to at most 50%.
 
 18 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 

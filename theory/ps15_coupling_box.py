@@ -18,7 +18,7 @@ the central M_t and its crossings, as printed. (b) At every box, every extreme t
 constraints when re-evaluated and none lies beyond a feasible scan point; (c) the (15,2,2)'s light condition holds at
 every scan point; (d) I7's MS-bar crossings are I6's own.
 
-    python theory/ps15_coupling_box.py            (about 25 minutes on four cores)
+    python theory/ps15_coupling_box.py            (about five minutes on four cores)
 """
 import concurrent.futures as cf
 import importlib.util
