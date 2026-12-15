@@ -1297,6 +1297,14 @@ years and Hyper-K's crossing 172.5 GeV; from λ₃ ≈ 0.15 there is no cap and 
 only 91 give a floor at or beyond Super-K's limit, and the unknown one-loop threshold at M_I (±1/16π² in λ₁) moves
 these counts as much as the doublet does. The numbers above are the SM-only case.
 
+**The threshold at M_I, computed.** The one-loop matching
+([theory/ps15_mi_matching.py](theory/ps15_mi_matching.py)) puts the heavy states' threshold Δ above zero at every
+sampled quartic point, so the vacuum condition only tightens: λ₁(M_I) > Δ. Where the logs across the heavy spectrum
+are small, Δ = 10⁻⁴–2 × 10⁻³, inside the ±1/16π² band, and Hyper-K's median chance on LZ's slice falls from 47 % to
+32–41 %. At typical points (C/B ≈ 2, heavy masses spread apart) one loop gives Δ ≈ 0.05, which would close the window
+for almost every doublet point; there the tree-level elimination is itself unreliable and a resummed matching is
+needed. So the floor also asks the 126's couplings to keep its heavy spectrum compact.
+
 18 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 
 **[resistance/resistance_principle.py](resistance/resistance_principle.py): the resistance sim, one principle put to

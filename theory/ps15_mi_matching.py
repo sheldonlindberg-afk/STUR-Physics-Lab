@@ -55,7 +55,7 @@ loops shift the heavy field's own quartic B by about g^4/(16 pi^2)); and the hea
 one-loop matching at the single mu = M_I leaves logs unsummed. Two subsets are reported beside all points: |Delta| <
 (C^2/B)/2, and 'scale' = |d Delta/d ln mu| x ln(heaviest/lightest heavy mass) < 1/(16 pi^2).
 
-    python theory/ps15_mi_matching.py        (about an hour on four cores; MM_DRAWS sets the draws per width)
+    python theory/ps15_mi_matching.py        (about sixteen minutes on four cores; MM_DRAWS sets the draws per width)
 """
 import concurrent.futures as cf
 import math

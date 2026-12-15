@@ -337,7 +337,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       (+/- 1/16 pi^2 in lambda_1 at M_I) changes these counts as much as the doublet does. So the proton floor is a
       conditional prediction: it needs the doublet's portal coupling small (and the threshold small), which the dark
       matter's own data do not yet decide. I2-I7's numbers are the SM-only cap and stand as that case. 4/4 checks.
-- [ ] The one-loop matching at M_I (theory/ps15_mi_matching.py). T15g's vacuum condition is tree-level, with an
+- [x] The one-loop matching at M_I (theory/ps15_mi_matching.py). T15g's vacuum condition is tree-level, with an
       unknown threshold of +/- 1/16 pi^2 in lambda_1(M_I), and theory/ps15_doublet_ceiling.py shows that band moves
       the proton floor's counts as much as the dark-matter doublet does. Compute it: the light sector above M_I
       (the bidoublet, the 126's Delta_R, SU(4) x SU(2)_L x SU(2)_R; theory/ps15_quartics_theory.py's fields), its
@@ -345,6 +345,14 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       SM's: the threshold is the heavy states' h^4 coefficient. Over the quartics that hold the Pati-Salam vacuum as a
       local minimum, bounded at M_I (and to M_GUT), at the vacuum's edge; then the doublet's counts with it.
       Left out and stated: the (15,2,2) (no quartic model yet) and nu_R's Majorana coupling (f = 0, as there).
+      Result: Delta > 0 at every one of 2394 kept points (w = 0.1, 0.3, 1), so the condition only tightens. Its
+      size is set by the logs: where they are small ('scale' < 1/16 pi^2, 217 points) Delta = 1e-4 to 2e-3, inside
+      T15g's band, and the doublet's counts and Hyper-K's chance on LZ's slice move little (median 47 % -> 32-41 %).
+      Most points sit at C/B ~ 2 with the heavy masses spread apart, and there one loop gives Delta ~ 0.05 (w = 0.1's
+      median), which would close the window at nearly every doublet point (652 of 693) and put the SM-only cap at
+      1e5 GeV; there the tree elimination itself is unreliable (|Delta| < (C^2/B)/2 at only 8 of 796 points at
+      w = 0.1), and a resummed (two-step) matching would be needed to say more. So the floor holds where the 126's
+      couplings keep their spectrum compact. 6/6 checks, including an RG test of every log.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -

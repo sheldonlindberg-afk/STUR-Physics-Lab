@@ -1,0 +1,64 @@
+==============================================================================================================
+PS+15's one-loop matching at M_I: the threshold Delta in the light Higgs quartic (theory/ps15_mi_matching.py)
+==============================================================================================================
+  M_I = 5.659e+10 GeV = M_WR = mu (units of 1); g_4, g_2L, g_2R = 0.6326, 0.5671, 0.4791 (PS+15's two-loop solution); the neutral vev s0 = 2.9519
+  Delta = lambda_SM(M_I) - (4A - C^2/B), the heavy states' one-loop part; the vacuum needs lambda_SM(M_I) > Delta (T15g's band: |Delta| <= 1/(16 pi^2) = 0.0063)
+  Kept: B > 0, a local minimum with 13 zero modes, positive on the sample directions; lam_Phi at the edge C^2/B.
+  'scale' = |d Delta / d ln mu| x ln(heaviest / lightest heavy mass): how far Delta moves as mu goes across the
+  heavy spectrum, the logs one-loop matching at a single mu leaves unsummed (the RG check (f) fixes the slope).
+
+  w = 0.1: 60000 draws, 796 kept (1.3 %)
+    all kept                                  796: Delta 1/6, 1/2, 5/6 quantiles +4.08e-03 +4.78e-02 +5.25e-01; > 0 100 %; > 1/(16 pi^2)  80 %; C^2/B median 2.69e-02
+    bounded and perturbative to M_GUT         725: Delta 1/6, 1/2, 5/6 quantiles +6.40e-03 +5.02e-02 +4.23e-01; > 0 100 %; > 1/(16 pi^2)  83 %; C^2/B median 2.77e-02
+    |Delta| < C^2/B / 2 (loop below tree)       8: Delta 1/6, 1/2, 5/6 quantiles +2.20e-03 +6.48e-03 +9.28e-03; > 0 100 %; > 1/(16 pi^2)  50 %; C^2/B median 1.43e-02
+    scale < 1/(16 pi^2) (logs small)           79: Delta 1/6, 1/2, 5/6 quantiles +1.46e-04 +5.21e-04 +1.48e-03; > 0 100 %; > 1/(16 pi^2)   0 %; C^2/B median 3.30e-04
+    scale over all kept: quantiles 1.13e-02 1.06e-01 1.17e+00; |C/B| median 2.19
+  w = 0.3: 60000 draws, 776 kept (1.3 %)
+    all kept                                  776: Delta 1/6, 1/2, 5/6 quantiles +5.71e-03 +5.00e-02 +7.24e-01; > 0 100 %; > 1/(16 pi^2)  82 %; C^2/B median 8.90e-02
+    bounded and perturbative to M_GUT         141: Delta 1/6, 1/2, 5/6 quantiles +1.34e-02 +1.00e-01 +5.39e-01; > 0 100 %; > 1/(16 pi^2)  89 %; C^2/B median 8.69e-02
+    |Delta| < C^2/B / 2 (loop below tree)     249: Delta 1/6, 1/2, 5/6 quantiles +2.01e-03 +1.50e-02 +4.27e-02; > 0 100 %; > 1/(16 pi^2)  72 %; C^2/B median 5.37e-02
+    scale < 1/(16 pi^2) (logs small)           92: Delta 1/6, 1/2, 5/6 quantiles +1.23e-04 +5.69e-04 +1.43e-03; > 0 100 %; > 1/(16 pi^2)   0 %; C^2/B median 9.02e-04
+    scale over all kept: quantiles 1.30e-02 1.06e-01 1.56e+00; |C/B| median 2.05
+  w = 1.0: 60000 draws, 822 kept (1.4 %)
+    all kept                                  822: Delta 1/6, 1/2, 5/6 quantiles +1.63e-02 +2.47e-01 +4.56e+00; > 0 100 %; > 1/(16 pi^2)  90 %; C^2/B median 3.04e-01
+    bounded and perturbative to M_GUT           0
+    |Delta| < C^2/B / 2 (loop below tree)     254: Delta 1/6, 1/2, 5/6 quantiles +4.94e-03 +3.18e-02 +1.19e-01; > 0 100 %; > 1/(16 pi^2)  79 %; C^2/B median 1.42e-01
+    scale < 1/(16 pi^2) (logs small)           46: Delta 1/6, 1/2, 5/6 quantiles +1.64e-04 +8.38e-04 +2.13e-03; > 0 100 %; > 1/(16 pi^2)   0 %; C^2/B median 1.76e-03
+    scale over all kept: quantiles 2.84e-02 3.70e-01 6.96e+00; |C/B| median 2.22
+
+  No portal (C = 0, lam_Phi = 0, the first w = 0.1 point's Delta quartics): Delta = +1.001e-04, the heavy vectors' and Delta's own part with no h-dependence in s
+
+THE DARK-MATTER DOUBLET'S CAPS WITH THE THRESHOLD
+--------------------------------------------------------------------------------------------------------------
+  theory/ps15_doublet_ceiling.py's points (lambda_2, lambda_3, lambda_4 with M_Phi), I6's floor table (heavy masses^2 >= 1e-03 of the box), lambda_1 held above Delta at M_I. Counts at the central M_t (172.57 GeV):
+  beyond Hyper-K's reach / within it / below Super-K's limit / no cap below M_P / no window (cap below leptogenesis's 4.4e+07 GeV)
+    all points  shift 0 (tree)                           (+0.0000)  693: 66 / 25 / 93 / 372 / 137
+    all points  shift -Delta median, scale < 1/16pi^2    (-0.0006)  693: 86 / 14 / 91 / 363 / 139
+    all points  shift -Delta 5/6, scale < 1/16pi^2       (-0.0016)  693: 106 / 21 / 73 / 353 / 140
+    all points  shift -Delta 1/6, w = 0.1 all            (-0.0041)  693: 143 / 19 / 58 / 323 / 150
+    all points  shift -Delta median, w = 0.1 all         (-0.0478)  693: 1 / 0 / 12 / 28 / 652
+    LZ's slice  shift 0 (tree)                           (+0.0000)   63: 16 / 6 / 11 / 19 / 11
+    LZ's slice  shift -Delta median, scale < 1/16pi^2    (-0.0006)   63: 21 / 2 / 10 / 18 / 12
+    LZ's slice  shift -Delta 5/6, scale < 1/16pi^2       (-0.0016)   63: 25 / 2 / 6 / 18 / 12
+    LZ's slice  shift -Delta 1/6, w = 0.1 all            (-0.0041)   63: 30 / 2 / 4 / 14 / 13
+    LZ's slice  shift -Delta median, w = 0.1 all         (-0.0478)   63: 0 / 0 / 0 / 0 / 63
+  LZ's slice, the chance Hyper-K sees e+ pi0 (points with a window and a cap at every M_t):
+    shift 0 (tree)                          : 24 points, 0-65 % (median 47 %)
+    shift -Delta median, scale < 1/16pi^2   : 25 points, 0-60 % (median 41 %)
+    shift -Delta 5/6, scale < 1/16pi^2      : 26 points, 0-52 % (median 32 %)
+    shift -Delta 1/6, w = 0.1 all           : 29 points, 0-47 % (median 18 %)
+    shift -Delta median, w = 0.1 all        : no point
+  SM alone (no doublet), the cap at the central M_t: 0 (tree) 6.22e+10 GeV, -Delta median, scale < 1/16pi^2 4.40e+10 GeV, -Delta 5/6, scale < 1/16pi^2 2.40e+10 GeV, -Delta 1/6, w = 0.1 all 6.92e+09 GeV, -Delta median, w = 0.1 all 1.37e+05 GeV
+
+SELF-CHECKS
+--------------------------------------------------------------------------------------------------------------
+  [PASS] (a) the light vectors: M_W, M_Z from g_L, g' (h = 0.01), 12 massless and 9 heavy at h = 0 (max deviation 5.7e-06; 12 massless, 9 heavy)
+  [PASS] (b) 13 zero modes at every kept point; along the valley at the edge (h = 0.01) the Higgs stays massless with the 12 Goldstones (13-13 over 20 points)
+  [PASS] (c) the toy: the Cauchy heavy-state coefficient equals the 60-digit brute force (-5.3993467336e-03 vs -5.3993467353e-03)
+  [PASS] (d) Delta moves by < 1e-6 x max(1, |Delta|) (the band is 6e-3) when the points double and the radius halves or doubles (max change 1.2e-07 over 20 points)
+  [PASS] (e) the portal invariant equals theory/ps_quartics.py's (7.1e-14)
+  [PASS] (f) RG: d Delta / d ln mu (numerical) = (beta_SM - beta_tree)/(16 pi^2) from theory/ps_quartics.py's betas (max relative deviation 9.2e-06 over 6 points)
+==============================================================================================================
+  6/6 checks pass
+==============================================================================================================
+Elapsed: 962 s

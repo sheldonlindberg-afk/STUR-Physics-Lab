@@ -737,3 +737,17 @@ def test_doublet_ceiling_result_and_roadmap():
     road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
     assert "So the proton floor is a conditional prediction" in road
     assert "The floor is conditional on the dark-matter doublet." in _read(os.path.join(ROOT, "README.md"))
+
+
+def test_mi_matching_result_and_roadmap():
+    """The one-loop matching at M_I (theory/ps15_mi_matching.py, about sixteen minutes): recorded as run, with the roadmap
+    and README carrying the result."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_mi_matching.txt"))
+    assert "6/6 checks pass" in text and "[FAIL]" not in text
+    assert "w = 0.1: 60000 draws, 796 kept (1.3 %)" in text
+    assert "all points  shift -Delta median, w = 0.1 all         (-0.0478)  693: 1 / 0 / 12 / 28 / 652" in text
+    assert text.count("> 0 100 %") == 11              # every non-empty subset (w = 1 has none to M_GUT)
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] The one-loop matching at M_I (theory/ps15_mi_matching.py)." in road
+    assert "Delta > 0 at every one of 2394 kept points" in road
+    assert "**The threshold at M_I, computed.**" in _read(os.path.join(ROOT, "README.md"))
