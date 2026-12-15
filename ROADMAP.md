@@ -356,6 +356,13 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       a two-step matching would not help: the next step is the one-loop potential across M_I as the vacuum condition.
       So the floor holds where the portal is weak next to the 126's own quartic (small C/B). 6/6 checks, including
       an RG test of every log.
+- [ ] The vacuum at one loop across M_I (theory/ps15_vacuum_potential.py). The tree-level condition 4A - C^2/B > 0
+      is not a statement about the one-loop potential where the gauge loops shift B by about B. Ask the potential:
+      on the plane of the light Higgs and the 126's neutral field, the one-loop potential (mass terms retuned at one
+      loop: M_WR = M_I, the light Higgs massless; the light SM's W, Z, top off, the MS-bar lambda = 0 reading) from
+      h = 0.2 to 2 s0, and above that the running large-field quartic to M_GUT. For each quartic point, the
+      lambda_SM(M_I) below which the Pati-Salam vacuum stops being the deepest point (L_crit), against the linear
+      Delta and the resummed one; then the doublet's counts with lambda_1 held above max(L_crit, 0).
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
