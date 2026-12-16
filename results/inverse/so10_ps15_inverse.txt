@@ -85,6 +85,11 @@ I5. THE FERMION MASSES -> THE YUKAWAS (Part Y at the solution's M_I)
     type I        best chi^2    142.0 for 13 data, 15 unknowns; fits within 3 sigma: 0
     types I + II  best chi^2      0.0 for 13 data, 17 unknowns; fits within 3 sigma: 62
   The fits leave the Dirac CP phase between 114 and 347 deg: more unknowns than data, so a range.
+  The fits need M_R,3 = 12-72 M_I, so f_3(M_I) >= 2.79 (M_R = 2 f v_R). Above
+    M_I f runs as 16 pi^2 df/dt = 17 f^3 - gauge (theory/ps15_majorana.py):
+    it stays perturbative to M_GUT only for f_3(M_I) <= 0.738, M_R,3 <= 3.08
+    M_I, 3.8 times below the fits. So the neutrino fits hold only with
+    SO(10)'s Y126 non-perturbative between M_I and M_GUT.
 
 I6. THE TOP MASS -> THE PROTON FLOOR (I3 at the vacuum ceiling of each M_t)
 ------------------------------------------------------------------------------
@@ -213,7 +218,8 @@ PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED
         the potential or the fits (symmetric Yukawas); e+ pi0 takes the mixings at one
   Dirac CP phase delta (PMNS): 114-347 deg over 62 fits
       fixed by: the lepton masses and the PMNS angles through the 10 + 126 Yukawas (I5); still
-        depends on: 17 unknowns for 13 data: a range, not a value
+        depends on: 17 unknowns for 13 data: a range, not a value; M_R,3 above the Majorana
+        coupling's perturbative ceiling (I5): Y126 non-perturbative below M_GUT
   M_I: 4.4e+07-6.2e+10 GeV (solution 5.66e+10)
       fixed by: eta_B (floor) and m_h, M_t (ceiling); still depends on: leptogenesis at efficiency
         <= 1; the tree-level vacuum condition with the SM alone below M_I (the inert doublet and
@@ -221,6 +227,8 @@ PREDICTIONS: WHAT THE DATA LEAVE TO BE MEASURED
 
 SELF-CHECKS
 ------------------------------------------------------------------------------
+  [PASS] I5: the Majorana coupling's ceiling is converged (RK4 steps doubled: < 1e-6) (f_max
+    0.738325, 4.7e-14)
   [PASS] QCD beta coefficients from Casimirs: b0(nf=5) = 23/3, b1(nf=5) = 116/3 (b0 = 23/3, b1 =
     116/3)
   [PASS] SM gauge b_i from field content = (41/10, -19/6, -7) (b = ('41/10', '-19/6', '-7'))
@@ -260,6 +268,6 @@ SELF-CHECKS
   [PASS] PMNS matrix: angles and delta recovered exactly from the matrix built from them (max rel
     dev 4.4e-16)
 ==============================================================================
-  18/18 checks pass
+  19/19 checks pass
 ==============================================================================
-Elapsed: 1274.3 s
+Elapsed: 1438.9 s

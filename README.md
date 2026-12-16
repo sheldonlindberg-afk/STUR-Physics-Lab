@@ -1338,7 +1338,7 @@ linear threshold reads +0.02 to +17: once more the tree-level reading points the
 self-quartics are not modelled. One check (the linear limit) misses its 1 % at a point where the signal is at the
 retuning's noise (an absolute 5 × 10⁻⁵).
 
-18 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
+19 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 
 **[resistance/resistance_principle.py](resistance/resistance_principle.py): the resistance sim, one principle put to
 every hypothesis.** The earlier codebase's intuition, that nature is pushed until something resists and the measured
