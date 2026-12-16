@@ -385,8 +385,8 @@ def main() -> int:
     # ---------------- self-checks
     r2_0 = Region2F(md, qf, fr, 0.0)
     r2_vp = VP.Region2(md)
-    firsts = [p_ for p_ in runs[0]["points"][:3]]
-    e_dev = 0.0
+    firsts = [p_ for r_ in runs for p_ in r_["points"]][:3]           # the first kept points, whatever the width
+    e_dev = 0.0 if firsts else math.inf
     for p_ in firsts:
         pt, _ = VP.point_at(md, p_["lam"], 0.0, False)
         flow0 = Region2F(md, qf, fr, 0.0).min_quartic(pt.lam, pt.s0, f_end=True)[0]
@@ -394,7 +394,7 @@ def main() -> int:
         md.f = 0.0
         e_dev = max(e_dev, abs(veff_f(md, pt, 0.7, pt.s0) - _VEFF0(md, pt, 0.7, pt.s0)))
         e_dev = max(e_dev, abs(VP.critical(md, r2_0, p_["lam"])["L_crit"] - p_["per_f"][0.0]["L_crit"]))
-    f_dev = 0.0
+    f_dev = math.inf
     if firsts:
         pt, _ = VP.point_at(md, firsts[0]["lam"], 0.0, False)
         r2h = Region2F(md, dict(qf, y2d=0.0, a=np.zeros(7)), fr, fs[1])
