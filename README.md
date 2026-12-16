@@ -1142,7 +1142,9 @@ Pati–Salam with a light (15,2,2).**
   5 × 10⁹–2 × 10¹⁰ GeV). **It fails no condition: the first complete hypothesis here that does.** It predicts nothing
   new, and two rows stay open. The neutrinos: with M_R = Y₁₂₆ v_R, a perturbative Y₁₂₆ needs v_R at least 2.3 times
   the chain's own M_I/g_R (against 3600 times for the left-right chain) when the (15,2,2) sits at M_I. Perturbative at M_I is not enough: the coupling runs
-  into a Landau pole below 2 M_I (theory/ps15_majorana.py, "The Majorana coupling above M_I" below).
+  into a Landau pole below 2 M_I (theory/ps15_majorana.py, "The Majorana coupling above M_I" below). Part U now asks
+  for it: keeping f perturbative up to M_GUT needs v_R 3.8 times the chain's, which no (15,2,2) mass of Part T15b
+  reaches with |λ| ≤ 1, so the neutrino row is open (6 traded, 1 open, 3 passed).
 * *Part T15b, the (15,2,2) mass scanned.* With M_15 = r M_I from M_I to M_GUT (two-loop running with a step at
   M_15; at r = 1 it returns the T15 chain and above M_GUT minimal Pati–Salam, a self-check), raising r lifts M_I and
   so v_R, but weakens the doublet mixing: the light Higgs's 126 share is δ²/(δ² + M_15⁴) with δ = λv_R² from one
@@ -1260,8 +1262,7 @@ excluded is not repeated: it is computed here and in the main script. Expected o
 [results/unified/so10_ps15.txt](results/unified/so10_ps15.txt). Its scorecard (and the final sim's) asks Y₁₂₆ to stay
 perturbative up to M_GUT (theory/ps15_majorana.py): the fits need f₃(M_I) ≥ 2.79 against a ceiling of 0.74, so v_R
 3.8 times the chain's, and no (15,2,2) mass of Part T15b reaches that with |λ| ≤ 1. The neutrino row is therefore
-open, not traded (6 traded, 1 open, 3 passed); it still fails nothing. The main sim's Part U is not rerun and still
-trades it.
+open, not traded (6 traded, 1 open, 3 passed); it still fails nothing. The main sim's Part U gives the same row.
 
 **[inverse/so10_ps15_inverse.py](inverse/so10_ps15_inverse.py): the inverse sim, from the data to the predictions.**
 PS+15 run backwards. The data are constraints and the unknowns are solved for; what the data leave free is mapped onto

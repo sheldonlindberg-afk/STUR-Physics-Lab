@@ -6295,8 +6295,8 @@ STAGES: Dict[str, Dict[str, Any]] = {
     "scorecard": {"part": "U", "level": "conditional",
                   "assumes": "each condition judged by the stage that computes it; a condition an unknown absorbs is a "
                              "trade, one the theory does not impose is open; the neutrino row asks Y126 to stay "
-                             "perturbative up to M_GUT (theory/ps15_majorana.py), which sims/so10_flavour.py's Part U, "
-                             "not rerun, does not yet"},
+                             "perturbative up to M_GUT (theory/ps15_majorana.py), as sims/so10_flavour.py's Part U "
+                             "does"},
     "global_chi2": {"part": "M2", "level": "conditional",
                     "assumes": "the scorecard's labels as terms of one chi^2; proton limit with T7's band as +-1 sigma in "
                                "ln tau; M_W and sin^2 theta_eff at the measured m_h, no oblique corrections"},

@@ -1,7 +1,7 @@
 ==============================================================================
 STUR Physics Lab, production v2.2 / sim so10_flavour (SO(10) in place of 3-3-1; the two-step left-right chain; Pati-Salam with a light (15,2,2)): nothing tuned, nothing fitted
 ==============================================================================
-Inputs: 74 measured or defined constants (INPUTS). Comparisons: 38 measured results, never used in a calculation.
+Inputs: 74 measured or defined constants (INPUTS). Comparisons: 39 measured results, never used in a calculation.
 
 PART A. COSMOLOGY (flat Lambda-CDM, Friedmann equation)
 ------------------------------------------------------------------------------
@@ -1554,12 +1554,13 @@ PART T15. PATI-SALAM WITH THE 126's (15,2,2) NEAR M_I: CAN THE DOUBLETS MIX?
     5.7e+10 GeV: every row of the PS+15 chain below is read there). With the
     looser |lambda| <= 4 pi (perturbativity alone): r = 1-56, M_I =
     5.7e+10-1.4e+11 GeV.
-  Scorecard (Part U): gauge unification trade; b-tau unification trade; Higgs mass pass; neutrino masses trade; proton decay pass; baryon asymmetry trade; strong CP trade; vacuum stability pass; dark matter trade; fermion masses trade.
+  Scorecard (Part U): gauge unification trade; b-tau unification trade; Higgs mass pass; neutrino masses open; proton decay pass; baryon asymmetry trade; strong CP trade; vacuum stability pass; dark matter trade; fermion masses trade.
   RESULT: the (15,2,2) near M_I lets Pati-Salam's doublets mix, and with it
     the chain fails nothing the scorecard tests: the first complete
     hypothesis here that does. Its real tests: Higgs mass, proton decay,
-    vacuum stability; every other row is a trade, and the 126 share f and the
-    inert doublet's splitting are unknowns its potential would have to fix.
+    vacuum stability; every other row is a trade or open (neutrino masses),
+    and the 126 share f and the inert doublet's splitting are unknowns its
+    potential would have to fix.
 
 PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
 ------------------------------------------------------------------------------
@@ -1687,10 +1688,12 @@ PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
       - lambda_HS^2/4 lambda_S, Part T15g), so m_h >= 125.15 +/- 0.96 GeV (123.2 with a one-loop
       threshold); measured 125.2: +0.05 sigma; equivalently M_t <= 172.59 GeV at the measured m_h;
       over the potential's GUT spectrum (Part T15h) the bound is 125.61 +/- 1.30 GeV: -0.31 sigma
-    neutrino masses trade : type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type
-      I (+ II) fits (17 unknowns, 13 data) reach the data, and with M_R = Y126 v_R they fit the
-      chain's own v_R = 1e+11 GeV for a light-Higgs 126 share f <= 3.4e-05 (the best fit); the
-      potential that would fix f is not computed
+    neutrino masses open : type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type
+      I (+ II) fits reach the data, but they need f_3(M_I) >= 2.79 (M_R = 2 f v_R) and f stays
+      perturbative to M_GUT only below 0.74 (16 pi^2 df/dt = 17 f^3 - gauge,
+      theory/ps15_majorana.py): Y126 non-perturbative between M_I and M_GUT, or v_R >= 4e+11 GeV,
+      3.8 times the chain's, which only thresholds (up to x23) could supply; no (15,2,2) mass of
+      Part T15b's scan reaches it with |lambda| <= 1
     proton decay pass (0.3 sigma): p -> e+ pi0 over the potential's GUT spectrum (Part T15h):
       median 6.8e+34 years (1e+33-2e+36) against 2.4e+34; 62 % of viable potentials pass
     baryon asymmetry trade : M_1 <= 2 sqrt(4 pi) M_I/g_R = 8e+11 GeV covers the natural range (M_1
@@ -1730,7 +1733,7 @@ PART U. THE SCORECARD: EVERY COMPLETE HYPOTHESIS AGAINST EVERY CONDITION
     asymmetry.
   SO(10) via LR+D: fails proton decay; trades 5, open 4, passes 0. Thresholds
     (Part T7) can flip: proton decay, vacuum stability.
-  SO(10) via PS+15: fails nothing; trades 7, open 0, passes 3. Thresholds
+  SO(10) via PS+15: fails nothing; trades 6, open 1, passes 3. Thresholds
     (Part T7) can flip: proton decay, vacuum stability.
   RESULT: surviving every condition tested so far: SO(10) via PS+15. It
     predicts nothing yet: its scales are solved from the couplings, and its
@@ -1816,11 +1819,13 @@ PART Z. THE LEDGER: EVERY FREE NUMBER AND WHAT THE ALGORITHM DOES WITH IT
           texture predicts (Part F)
     charged-lepton masses              3             traded
         the 10 + 126 sum rule at M_I reaches them with 8 unknowns (Part T15)
-    neutrino masses and mixing         7-9           traded
-        type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type I (+ II) fits (17
-          unknowns, 13 data) reach the data, and with M_R = Y126 v_R they fit the chain's own v_R =
-          1e+11 GeV for a light-Higgs 126 share f <= 3.4e-05 (the best fit); the potential that
-          would fix f is not computed
+    neutrino masses and mixing         7-9           open
+        type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type I (+ II) fits reach
+          the data, but they need f_3(M_I) >= 2.79 (M_R = 2 f v_R) and f stays perturbative to
+          M_GUT only below 0.74 (16 pi^2 df/dt = 17 f^3 - gauge, theory/ps15_majorana.py): Y126
+          non-perturbative between M_I and M_GUT, or v_R >= 4e+11 GeV, 3.8 times the chain's, which
+          only thresholds (up to x23) could supply; no (15,2,2) mass of Part T15b's scan reaches it
+          with |lambda| <= 1
     strong CP angle                    1             traded
         |theta-bar| < 8.8e-11 (Part O); an axion from a PQ singlet (sigma 10 10: f_a = 0.33 v_sigma
           >= 1e8 GeV, a new unknown); PQ quality needs PQ breaking absent below dimension 9 (Part
@@ -1840,7 +1845,7 @@ PART Z. THE LEDGER: EVERY FREE NUMBER AND WHAT THE ALGORITHM DOES WITH IT
         Omega_Lambda follows from flatness; rho_Lambda is not calculated
     Newton's constant                  1             input
         M_P is calculated from it (Part H1)
-  Totals: bounded 2, calculated 2, input 4, open 1, traded 6
+  Totals: bounded 2, calculated 2, input 4, open 2, traded 5
   RESULT: the algorithm closes: one pass, every stage run in dependency
     order, and every free number assigned a status. Every assumption of the
     surviving hypothesis is consistent with every condition tested. What it
@@ -2059,9 +2064,9 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
       assumes: the SM's two-loop M_W in its published parametrization, at
         Part L's Higgs mass
   scorecard (U, conditional)
-      inputs: G_F, M_W, M_Z, M_t, alpha_em, alpha_em_inv_MZ, alpha_s_MZ, c,
-        e_charge, m_b, m_c, m_d, m_e, m_mu_MeV, m_s, m_tau_MeV, m_u,
-        mu_light, s2_hat_Z
+      inputs: G, G_F, M_W, M_Z, M_t, T_CMB, alpha_em, alpha_em_inv_MZ,
+        alpha_s_MZ, au, c, e_charge, h, k_B, m_b, m_c, m_d, m_e, m_mu_MeV,
+        m_s, m_tau_MeV, m_u, mu_light, s2_hat_Z
       takes: higgs_mssm, criticality, uv_joint_test, neutrinos, proton_decay,
         baryon_asymmetry, so10, so10_yukawa, so10_ps15_scan, dark_matter
       assumes: the SM, minimal SUSY SU(5) and four SO(10) chains (two loops),
@@ -2108,7 +2113,7 @@ THE MODEL AS ONE ALGORITHM: WHERE EVERY NUMBER COMES FROM (traced while it ran)
         gauge_so10, quantum_gravity, yukawa_relations, higgs_mssm,
         criticality, uv_joint_test, mass_formulas, strong_cp, neutrinos,
         proton_decay, baryon_asymmetry, so10, so10_yukawa, dark_matter,
-        closed_cosmology, dark_sector
+        scorecard, closed_cosmology, dark_sector
       assumes: tests the calculation, not the physics
   Numbers calculated once and handed on:
     M_S, M_GUT = 2536.5, 1.1459e+16 GeV, from
@@ -2264,6 +2269,7 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] Split SUSY (T17): the SM with the wino, gluino, Higgsinos, sfermions and the second Higgs doublet gives the MSSM's one-loop b (the bino is a singlet), so the two-threshold running reduces to the MSSM's when every mass is equal  (b = ['33/5', '1', '-3'])
   [PASS] Split SUSY (T17, 6t17b): with the gaugino Yukawas off the split one-loop betas are the SM's lambda and y_t, and with no light state the split running is the SM's  (beta difference 1.8e-15, lambda difference 0.0e+00)
   [PASS] 3-3-1 completions (T16): the field count gives b_C = -5 and b_L = -13/2; a complete 27 (fermions and scalars) has b_L - b_C = 0; the C = L requirement is the same at every M_331 to 1%; the SU(6) solutions have M_GUT above M_331  (b_C -5, b_L -13/2, need 5.58)
+  [PASS] The Majorana coupling's ceiling at PS+15's working point is converged (RK4 steps doubled, relative to check_rel_tol)  (f_max 0.738325, 4.7e-14)
   [PASS] SM beta_lambda coefficients: -12 y_t^4, 12 lambda^2, (9/4) g^4, (3/4) g'^4  (-12.0000, 12.0000, 2.2500, 0.7500)
   [PASS] Higgs-mass running converged (step count doubled)  (rel change 2.3e-15)
   [PASS] Largest Higgs mass over the X_t scan sits at X_t^2 = 6 M_S^2 (the bound used)  (peak at X_t/M_S = 2.309)
@@ -2332,7 +2338,7 @@ SELF-CHECKS (correctness of the calculation, not agreement with data)
   [PASS] T15g: on random two-field potentials the two-vev stationary point is a minimum exactly when lambda_H - lambda_HS^2/(4 lambda_S) > 0, which is the valley's h^4 coefficient; the m_h bound (lambda_SM(M_I) = 0 by bisection) equals Part U's m_h(lambda(M_I) = 0)  (200/200 agree, valley 1e-14, bound 3e-07)
   [PASS] T15h: the (15,2,2) light condition holds at every kept point, and the leading-log responses the scan uses are linear (a full two-loop solve at the opposite sign)  (residual 0e+00, nonlinearity 0.06)
   [PASS] T15i: Hambye et al.'s eq. 32 averaged over H0, A0, H+, H- is their eq. 25, and the sim's CFS sigma v is twice it (the normalization the quartic term takes); eq. 34 averaged equals the SU(2) contraction of lambda_3 |H|^2 |eta|^2 + lambda_4 |H^dag eta|^2 / 8; 4 |<T->|^2 gives CFS's n^2 - 1 for n = 3, 5, 7 and 4 for the doublet  (gauge 2e-16, quartic 2e-16)
-  [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (35 stages, 112 edges)
-  93/93 checks pass
+  [PASS] Model graph: every stage registered, acyclic, and run in dependency order  (35 stages, 113 edges)
+  94/94 checks pass
 ==============================================================================
-Elapsed: 5677.3 s
+Elapsed: 4805.4 s

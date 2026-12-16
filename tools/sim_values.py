@@ -56,7 +56,7 @@ RULES = {
         "ps15.MI": _TWO_LOOP.replace("(" + _N + ") GeV, M_GUT = (" + _N + ")", "(" + _N + ") GeV, M_GUT = " + _N) + r"\)\. Proton: p -> e\+ pi0 in",
         "ps15.MGUT": _TWO_LOOP.replace("M_I = (" + _N + ") GeV, M_GUT = (" + _N + ")", "M_I = " + _N + " GeV, M_GUT = (" + _N + ")") + r"\)\. Proton: p -> e\+ pi0 in",
         "ps15.tau": rf"Proton: p -> e\+ pi0 in ({_N}) years against",
-        "ps15.fits": r"(\d+) type I \(\+ II\) fits \(17",
+        "ps15.fits": r"(\d+) type I \(\+ II\) fits reach the data, but they need f_3",
         "c331.need": r"M_331 = 3e\+03 GeV: db_L = ([0-9.]+)",
         "c331.menu": r"each once\) gives ([0-9.]+): no closure",
         "c331.n": r"At two loops: .*?first holds for n = ([0-9]+):",
