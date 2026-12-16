@@ -42,7 +42,7 @@ two loops; and theory/ps15_vacuum_potential.py's own omissions.
 
 SELF-CHECKS. (a) Every chosen invariant and both portals are invariant under SU(4) x SU(2)_L x SU(2)_R (infinitesimal,
 < 1e-10); the rank of the pairing pool is 8; (b) the Sigma block's real form equals jax's Hessian of the invariants;
-(c) linear limit: with the loops scaled by k -> 0 (k = min(1e-3, 3e-5/|Delta_Sigma|) and 2k: Sigma's loop is often
+(c) linear limit: with the loops scaled by k -> 0 (k = min(1e-3, 1e-3/|Delta_Sigma|) and 2k: Sigma's loop is often
 far larger than B, so k must shrink with it), the shift of L at lambda_tree = 0 over k equals the Cauchy Delta_Sigma
 to 1 %; (d) with Sigma's couplings zero (its constant mass adds a constant to V), L and min P at lambda_tree = 0 are
 unchanged within the retuning's noise (< 1e-4: its 1e-12 residual over h^4 at the small h); (e) region II's projection fits the seven invariants (residual < 1e-10) and is
@@ -437,7 +437,7 @@ def main() -> int:
             if store == "lin":
                 pt, _ = VP.point_at(md, p_["lam"], 0.0)
                 d_s = cauchy_delta_sigma(pt)
-                k1 = min(1e-3, 3e-5 / max(abs(d_s), 1e-12))            # linear: the loop's shift small next to B
+                k1 = min(1e-3, 1e-3 / max(abs(d_s), 1e-12))            # k Delta ~ 1e-3: above the noise, still linear
                 r_ = []
                 for kk in (k1, 2 * k1):
                     md.k = kk
@@ -484,7 +484,7 @@ def main() -> int:
         ("(a) the invariants and portals are SU(4) x SU(2)_L x SU(2)_R invariant; the pool's rank is 8",
          inv_dev < 1e-8 and sm.rank == 8, f"max relative derivative {inv_dev:.1e}, rank {sm.rank}"),
         ("(b) Sigma's real-form blocks reproduce the invariants' values", h_dev < 1e-10, f"{h_dev:.1e}"),
-        ("(c) linear limit: Sigma's shift of L at lambda_tree = 0, over k -> 0 (k = min(1e-3, 3e-5/|Delta_Sigma|) and"
+        ("(c) linear limit: Sigma's shift of L at lambda_tree = 0, over k -> 0 (k = min(1e-3, 1e-3/|Delta_Sigma|) and"
          " twice that), equals the Cauchy Delta_Sigma to 1 %",
          bool(lin) and max(lin) < 0.01, f"max relative difference {max(lin):.1e}" if lin else "none"),
         ("(d) Sigma with zero couplings (a constant in V) leaves L and min P at lambda_tree = 0 unchanged within the"
