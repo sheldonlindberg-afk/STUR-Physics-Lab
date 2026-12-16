@@ -1304,8 +1304,15 @@ are small, Δ = 10⁻⁴–2 × 10⁻³, inside the ±1/16π² band, and Hyper-K
 32–41 %. At typical points (|C/B| ≈ 2) one loop gives Δ ≈ 0.05, which would close the window for almost every doublet
 point. That Δ is the heavy vectors' (C/B)²-enhanced shift of the 126's own quartic B, which there is as large as B
 itself (the heavy masses are not spread apart: a check of 14 points puts every heavy scalar at 0.1–1.1 M_WR), so the
-tree-level condition λ_tree(M_I) > 0 is not a reliable reading of the vacuum there. So the floor also asks for a weak
-portal next to the 126's own quartic (small C/B).
+tree-level condition λ_tree(M_I) > 0 is not a reliable reading of the vacuum there.
+
+**The vacuum at one loop.** Asked directly, the one-loop potential across M_I
+([theory/ps15_vacuum_potential.py](theory/ps15_vacuum_potential.py): the plane of the light Higgs and the 126's neutral
+field, mass terms retuned at one loop, then the running quartics to M_GUT) keeps the Pati-Salam vacuum the deepest
+point down to λ_SM(M_I) = L_crit, with L_crit's median about 0 at every coupling width and |L_crit| < 1/16π² at 60–93 %
+of the quartic points. The large Δ was the tree-level condition's, not the potential's. At L_crit's median the
+doublet's counts are the tree ones (Hyper-K's median chance on LZ's slice 47 %; 28 % at its 5/6 quantile). So the
+floor is conditional on the doublet's portal alone, with the threshold inside T15g's band.
 
 18 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 

@@ -354,15 +354,25 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       w = 0.1). The heavy masses are not spread apart (a check of 14 points: every heavy scalar at 0.1-1.1 M_WR);
       Delta is the heavy vectors' (C/B)^2-enhanced shift of the 126's own quartic B, about as large as B there, so
       a two-step matching would not help: the next step is the one-loop potential across M_I as the vacuum condition.
-      So the floor holds where the portal is weak next to the 126's own quartic (small C/B). 6/6 checks, including
+      So the floor holds where the portal is weak next to the 126's own quartic (small C/B), in the tree-level
+      reading (withdrawn by the one-loop potential, next entry). 6/6 checks, including
       an RG test of every log.
-- [ ] The vacuum at one loop across M_I (theory/ps15_vacuum_potential.py). The tree-level condition 4A - C^2/B > 0
+- [x] The vacuum at one loop across M_I (theory/ps15_vacuum_potential.py). The tree-level condition 4A - C^2/B > 0
       is not a statement about the one-loop potential where the gauge loops shift B by about B. Ask the potential:
       on the plane of the light Higgs and the 126's neutral field, the one-loop potential (mass terms retuned at one
       loop: M_WR = M_I, the light Higgs massless; the light SM's W, Z, top off, the MS-bar lambda = 0 reading) from
       h = 0.2 to 2 s0, and above that the running large-field quartic to M_GUT. For each quartic point, the
       lambda_SM(M_I) below which the Pati-Salam vacuum stops being the deepest point (L_crit), against the linear
       Delta and the resummed one; then the doublet's counts with lambda_1 held above max(L_crit, 0).
+      Result: the potential needs lambda_SM(M_I) > L_crit with L_crit's median about 0 at every width (-1e-5,
+      +9e-5, -1.2e-3 at w = 0.1, 0.3, 1) and |L_crit| < 1/16 pi^2 at 93 %, 73 %, 60 % of 1192 points, where the
+      linear Delta's median was 0.04-0.22 (the resummed one, the gauge loops' shift of B kept, a third to a half of
+      it). The threshold that the tree-level condition put on lambda_SM is not the potential's: the Pati-Salam
+      vacuum stays the deepest point down to lambda_SM(M_I) ~ 0, the SM side's own condition. The doublet's counts at
+      L_crit's median are the tree ones (Hyper-K's median chance on LZ's slice 47 %); at its 5/6 quantile (+0.0022)
+      28 %. So the small-C/B condition above is withdrawn: the floor is conditional on the doublet's portal alone,
+      with the threshold inside T15g's band. 5/5 checks. Not included: the (15,2,2), directions off the (h, s)
+      plane, two loops, the gauge dependence of comparing V at different h.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -

@@ -52,7 +52,7 @@ linear: the gauge loops, g^4/(16 pi^2), and at w = 1 the scalar loops are compar
 (d) L_crit is stable when the h grid and the s grid are doubled and the small-h point halved; (e) region II's flow is
 converged: its minimum quartic moves < 1e-5 when the step count doubles.
 
-    python theory/ps15_vacuum_potential.py
+    python theory/ps15_vacuum_potential.py        (about fifty-five minutes on four cores; VP_DRAWS sets the draws per width)
 """
 import concurrent.futures as cf
 import math

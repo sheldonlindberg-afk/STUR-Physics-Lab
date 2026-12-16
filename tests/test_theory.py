@@ -751,3 +751,16 @@ def test_mi_matching_result_and_roadmap():
     assert "- [x] The one-loop matching at M_I (theory/ps15_mi_matching.py)." in road
     assert "Delta > 0 at every one of 2394 kept points" in road
     assert "**The threshold at M_I, computed.**" in _read(os.path.join(ROOT, "README.md"))
+
+
+def test_vacuum_potential_result_and_roadmap():
+    """The vacuum at one loop across M_I (theory/ps15_vacuum_potential.py, about fifty-five minutes): recorded as run,
+    with the roadmap and README carrying the result."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_vacuum_potential.txt"))
+    assert "5/5 checks pass" in text and "[FAIL]" not in text
+    assert "w = 0.1: 30000 draws, 409 kept; 409 with a finite L_crit" in text
+    assert "all points  shift -max(L_crit, 0) median, all        (-0.0000)  693: 66 / 25 / 93 / 372 / 137" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] The vacuum at one loop across M_I (theory/ps15_vacuum_potential.py)." in road
+    assert "So the small-C/B condition above is withdrawn" in road
+    assert "**The vacuum at one loop.**" in _read(os.path.join(ROOT, "README.md"))
