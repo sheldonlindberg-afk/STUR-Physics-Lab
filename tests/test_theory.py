@@ -764,3 +764,18 @@ def test_vacuum_potential_result_and_roadmap():
     assert "- [x] The vacuum at one loop across M_I (theory/ps15_vacuum_potential.py)." in road
     assert "So the small-C/B condition above is withdrawn" in road
     assert "**The vacuum at one loop.**" in _read(os.path.join(ROOT, "README.md"))
+
+
+def test_majorana_result_and_roadmap():
+    """The Majorana coupling in PS+15 (theory/ps15_majorana.py, about an hour): recorded as run, with the roadmap and
+    README carrying the result."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_majorana.txt"))
+    assert "6/6 checks pass" in text and "[FAIL]" not in text
+    assert "8.0000 f^3 over the lepton components" in text and "17.0000 f^3 over all of psi^c" in text
+    assert "f_3,max(M_I), f <= sqrt(4 pi) up to M_GUT = 1.51e+16 GeV: 0.7504" in text
+    assert "so f_3(M_I) >= 2.87; 3.8 times the ceiling" in text
+    assert "region II fails for every lambda_tree 170" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] The right-handed neutrinos' Majorana coupling in PS+15 (theory/ps15_majorana.py)." in road
+    assert "3.8 times the ceiling" in road
+    assert "**The Majorana coupling above M_I.**" in _read(os.path.join(ROOT, "README.md"))

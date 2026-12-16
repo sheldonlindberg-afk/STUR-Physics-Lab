@@ -1,0 +1,69 @@
+==============================================================================================================
+PS+15 with the Majorana coupling f: its running above M_I and the vacuum with it (theory/ps15_majorana.py)
+==============================================================================================================
+A. f'S RUNNING ABOVE M_I
+--------------------------------------------------------------------------------------------------------------
+  The general formula: 16 pi^2 df/dt = 8.0000 f^3 over the lepton components (the repo's left-right 6 + 2), 17.0000 f^3 over all of psi^c = (4bar,1,2)
+  (Pati-Salam: 15 f f^dag f + 2 Tr(f f^dag) f; colour adds the leptoquark and diquark components of Delta to psi^c's wave function); gauge: -(6 C2(4) g4^2 + 6 C2(2) g_R^2) f = -(11.250 g4^2 + 4.500 g_R^2) f.
+  Couplings at M_I = 5.660e+10 GeV (one loop from the unified point): g4, g2L, g2R = 0.6602, 0.5793, 0.4978; two-loop chain's: 0.6326, 0.5671, 0.4791.
+  f_3,max(M_I), f <= sqrt(4 pi) up to M_GUT = 1.51e+16 GeV: 0.7504 (two-loop chain's couplings at M_I: 0.7383; bound 4 pi: 0.7565).
+  So M_R,3 = 2 f_3 v_R <= 3.13 M_I (v_R = M_I/g_R, g_R = 0.4791): 1.77e+11 GeV at this M_I.
+  The fits (results/unified/so10_ps15.txt, types I + II, 62 fits): M_R,3/M_I 12 to 72, so f_3(M_I) >= 2.87; 3.8 times the ceiling.
+    f_3(M_I) = 2.875: f passes sqrt(4 pi) at 1.221 M_I and diverges near 1.78 M_I.
+    f_3(M_I) = 3.545: f passes sqrt(4 pi) at 1.003 M_I and diverges near 1.46 M_I.
+  With M_R,3 fixed in GeV, the fits would need M_I (so v_R) >= 3.8 times the chain's, 2.2e+11 GeV.
+  The other Yukawas (Dirac, the (15,2,2)'s Y126) were left out; each only raises f's beta, so the ceiling is an upper bound.
+
+B. THE VACUUM WITH f <= f_3,max
+--------------------------------------------------------------------------------------------------------------
+  The quartics' beta gains y2_Delta d_i lambda_i f^2 + a_i f^4: y2_Delta = 2.0000, a = (-0.000, -0.000, -0.000, +0.000, +0.000, -16.000, +0.000) (fit residual 7.8e-15); N_3's loop -2 f(2 f^2 s^2, 3/2)/(64 pi^2) in V.
+  f_3 = 0, 0.3752, 0.7504 (0, f_max/2, f_max), on the same points:
+  w = 0.1: 12000 draws, 175 kept
+    f = 0       L_crit 1/6, 1/2, 5/6 -3.51e-04 -1.80e-05 +1.25e-03; |.| < 1/(16 pi^2)  94 %; region II binds 19; region II fails for every lambda_tree 0
+    f = 0.3752  L_crit 1/6, 1/2, 5/6 -3.54e-04 -2.03e-05 +1.17e-03; |.| < 1/(16 pi^2)  94 %; region II binds 19; region II fails for every lambda_tree 0
+      shift from f = 0: 1/6, 1/2, 5/6 -7.66e-05 +2.32e-07 +4.44e-06
+    f = 0.7504  L_crit 1/6, 1/2, 5/6 -6.99e+00 -9.00e-04 +4.62e-01; |.| < 1/(16 pi^2)  20 %; region II binds 2; region II fails for every lambda_tree 170
+      shift from f = 0: 1/6, 1/2, 5/6 -8.71e-02 +5.39e-01 +7.41e-01
+  w = 0.3: 12000 draws, 158 kept
+    f = 0       L_crit 1/6, 1/2, 5/6 -3.23e-03 +1.70e-06 +4.16e-03; |.| < 1/(16 pi^2)  75 %; region II binds 4; region II fails for every lambda_tree 0
+    f = 0.3752  L_crit 1/6, 1/2, 5/6 -3.33e-03 -6.26e-06 +4.03e-03; |.| < 1/(16 pi^2)  75 %; region II binds 4; region II fails for every lambda_tree 0
+      shift from f = 0: 1/6, 1/2, 5/6 -2.45e-04 +2.54e-07 +2.07e-05
+    f = 0.7504  L_crit 1/6, 1/2, 5/6 -8.24e-05 +7.44e-04 +1.43e-01; |.| < 1/(16 pi^2)  58 %; region II binds 26; region II fails for every lambda_tree 33
+      shift from f = 0: 1/6, 1/2, 5/6 -1.80e-04 +6.15e-04 +1.73e-01
+  w = 1.0: 12000 draws, 172 kept
+    f = 0       L_crit 1/6, 1/2, 5/6 -1.28e-01 -2.98e-03 +3.58e-04; |.| < 1/(16 pi^2)  55 %; region II binds 4; region II fails for every lambda_tree 0
+    f = 0.3752  L_crit 1/6, 1/2, 5/6 -1.28e-01 -2.90e-03 +3.59e-04; |.| < 1/(16 pi^2)  55 %; region II binds 4; region II fails for every lambda_tree 0
+      shift from f = 0: 1/6, 1/2, 5/6 -8.77e-05 +8.30e-06 +1.54e-04
+    f = 0.7504  L_crit 1/6, 1/2, 5/6 -1.17e-01 -2.02e-03 +7.54e-04; |.| < 1/(16 pi^2)  56 %; region II binds 4; region II fails for every lambda_tree 0
+      shift from f = 0: 1/6, 1/2, 5/6 +3.42e-06 +1.00e-03 +8.68e-03
+
+THE DARK-MATTER DOUBLET'S CAPS WITH L_crit AT f_max
+--------------------------------------------------------------------------------------------------------------
+  theory/ps15_doublet_ceiling.py's points (lambda_2, lambda_3, lambda_4 with M_Phi), I6's floor table (heavy masses^2 >= 1e-03 of the box), lambda_1 held above Delta at M_I. Counts at the central M_t (172.57 GeV):
+  beyond Hyper-K's reach / within it / below Super-K's limit / no cap below M_P / no window (cap below leptogenesis's 4.4e+07 GeV)
+    all points  shift 0 (tree)                           (+0.0000)  693: 66 / 25 / 93 / 372 / 137
+    all points  shift -max(L_crit(f_max), 0) 1/6, all    (-0.0000)  693: 66 / 25 / 93 / 372 / 137
+    all points  shift -max(L_crit(f_max), 0) median, all (-0.0000)  693: 66 / 25 / 93 / 372 / 137
+    all points  shift -max(L_crit(f_max), 0) 5/6, all    (-0.0091)  693: 214 / 3 / 36 / 273 / 167
+    LZ's slice  shift 0 (tree)                           (+0.0000)   63: 16 / 6 / 11 / 19 / 11
+    LZ's slice  shift -max(L_crit(f_max), 0) 1/6, all    (-0.0000)   63: 16 / 6 / 11 / 19 / 11
+    LZ's slice  shift -max(L_crit(f_max), 0) median, all (-0.0000)   63: 16 / 6 / 11 / 19 / 11
+    LZ's slice  shift -max(L_crit(f_max), 0) 5/6, all    (-0.0091)   63: 36 / 0 / 3 / 9 / 15
+  LZ's slice, the chance Hyper-K sees e+ pi0 (points with a window and a cap at every M_t):
+    shift 0 (tree)                          : 24 points, 0-65 % (median 47 %)
+    shift -max(L_crit(f_max), 0) 1/6, all   : 24 points, 0-65 % (median 47 %)
+    shift -max(L_crit(f_max), 0) median, all: 24 points, 0-65 % (median 47 %)
+    shift -max(L_crit(f_max), 0) 5/6, all   : 33 points, 0-29 % (median 0 %)
+
+SELF-CHECKS
+--------------------------------------------------------------------------------------------------------------
+  [PASS] (a) the general formula: 8 f^3 over the leptons (the repo's 6 + 2); beta(Y^a) = c Y^a for every a over psi^c (8.000000000000, deviations 8.9e-16, 7.1e-15)
+  [PASS] (b) Casimirs from the generators: C2(4) = 15/8, C2(2) = 3/4 (1.875000000000, 0.750000000000)
+  [PASS] (c) the f terms of the quartic beta from theory/quartic_engine.py equal y2 d_i lambda_i + a_i (residuals 7.8e-15, 2.8e-15; difference 5.1e-13)
+  [PASS] (d) f_3,max converged (RK4 steps doubled) (4.7e-14)
+  [PASS] (e) f = 0 is theory/ps15_vacuum_potential.py exactly (flow, potential, L_crit) (max difference 0.0e+00)
+  [PASS] (f) region II's f at M_GUT equals A's integration (4.4e-16)
+==============================================================================================================
+  6/6 checks pass
+==============================================================================================================
+Elapsed: 3896 s

@@ -373,7 +373,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       28 %. So the small-C/B condition above is withdrawn: the floor is conditional on the doublet's portal alone,
       with the threshold inside T15g's band. 5/5 checks. Not included: the (15,2,2), directions off the (h, s)
       plane, two loops, the gauge dependence of comparing V at different h.
-- [ ] The right-handed neutrinos' Majorana coupling in PS+15 (theory/ps15_majorana.py). Every vacuum calculation at
+- [x] The right-handed neutrinos' Majorana coupling in PS+15 (theory/ps15_majorana.py). Every vacuum calculation at
       M_I set f = 0 (-L = f psi^c Delta psi^c, M_N = 2 f v_R), while T15's neutrino fits need M_R,3 = 12-72 M_I, so
       f_3(M_I) ~ 3, and the repo asked only that f be perturbative at M_I. (A) f's one-loop RGE above M_I, derived
       from the general formula over psi^c = (4bar,1,2) (check: its lepton part is the repo's left-right 6 + 2), run
@@ -382,6 +382,16 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       f_max: theory/ps15_vacuum_potential.py's L_crit with N_3's loop in the potential and f's wave-function and box
       terms in region II's running quartics; the shift from f = 0 and the points where the box turns the 126's own
       quartic negative; then the doublet's counts.
+      Result: Pati-Salam's RGE is 16 pi^2 df/dt = 17 f^3 - (45/4 g4^2 + 9/2 g_R^2) f (left-right's 8 f^3 recovered). The
+      ceiling is f_3(M_I) <= 0.75 (0.74 with the two-loop chain's couplings), so M_R,3 <= 3.1 M_I, while every one of
+      the 62 type I + II fits needs M_R,3 >= 12 M_I: 3.8 times the ceiling; at the fits' f_3 = 2.9 f is
+      non-perturbative from 1.2 M_I and has a Landau pole near 1.8 M_I. The fits would need M_I >= 2.2e11 GeV. So
+      PS+15's neutrino row stands only with a non-perturbative Y126 between M_I and M_GUT: a new condition, not yet in
+      the verdicts. The vacuum: at f_max/2 L_crit moves by ~1e-7 (median); at f_max the box (-16 f^4 on one Delta
+      quartic) turns the 126's potential negative before M_GUT at 170/175 points at w = 0.1, 33/158 at w = 0.3, 0/172 at
+      w = 1; on the rest L_crit's median stays ~1e-3 and the doublet's counts at its median are the tree ones. 6/6
+      checks. The output's feed header still says 'lambda_1 held above Delta' (theory/ps15_mi_matching.py's label);
+      the shifts are -max(L_crit(f_max), 0) over the points with a finite L_crit.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -

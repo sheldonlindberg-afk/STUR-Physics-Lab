@@ -1141,7 +1141,8 @@ Pati–Salam with a light (15,2,2).**
   reaches the charged-lepton masses, and the type I + II search finds 54 neutrino fits (M_R,3 = 35–162 M_I, M₁ =
   5 × 10⁹–2 × 10¹⁰ GeV). **It fails no condition: the first complete hypothesis here that does.** It predicts nothing
   new, and two rows stay open. The neutrinos: with M_R = Y₁₂₆ v_R, a perturbative Y₁₂₆ needs v_R at least 2.3 times
-  the chain's own M_I/g_R (against 3600 times for the left-right chain) when the (15,2,2) sits at M_I.
+  the chain's own M_I/g_R (against 3600 times for the left-right chain) when the (15,2,2) sits at M_I. Perturbative at M_I is not enough: the coupling runs
+  into a Landau pole below 2 M_I (theory/ps15_majorana.py, "The Majorana coupling above M_I" below).
 * *Part T15b, the (15,2,2) mass scanned.* With M_15 = r M_I from M_I to M_GUT (two-loop running with a step at
   M_15; at r = 1 it returns the T15 chain and above M_GUT minimal Pati–Salam, a self-check), raising r lifts M_I and
   so v_R, but weakens the doublet mixing: the light Higgs's 126 share is δ²/(δ² + M_15⁴) with δ = λv_R² from one
@@ -1313,6 +1314,19 @@ point down to λ_SM(M_I) = L_crit, with L_crit's median about 0 at every couplin
 of the quartic points. The large Δ was the tree-level condition's, not the potential's. At L_crit's median the
 doublet's counts are the tree ones (Hyper-K's median chance on LZ's slice 47 %; 28 % at its 5/6 quantile). So the
 floor is conditional on the doublet's portal alone, with the threshold inside T15g's band.
+
+**The Majorana coupling above M_I.** The neutrino fits' M_R = 2f v_R was asked to be perturbative only at M_I
+([theory/ps15_majorana.py](theory/ps15_majorana.py)). Above M_I, in Pati–Salam, colour joins the leptons in ψᶜ =
+(4̄,1,2), and f's one-loop RGE, derived from the general formula, is 16π² df/dt = 17f³ − (45/4 g₄² + 9/2 g_R²)f (its
+lepton part is the left-right chain's 8f³, a check). On the PS+15 chain f₃(M_I) ≤ 0.75 keeps f ≤ √(4π) up to M_GUT
+(0.74 with the two-loop chain's couplings, 0.76 with the bound 4π), so M_R,3 ≤ 3.1 M_I. **Every one of the 62
+type I + II fits needs M_R,3 ≥ 12 M_I (f₃ ≥ 2.9), 3.8 times that ceiling**: f then leaves perturbation theory at
+1.2 M_I and has a Landau pole near 1.8 M_I, far below M_GUT. The Dirac and (15,2,2) Yukawas, left out, only lower the
+ceiling. With M_R,3 fixed in GeV the fits would need M_I ≥ 2.2 × 10¹¹ GeV, above what the chain gives. So PS+15's
+neutrino row holds only if SO(10)'s Y₁₂₆ is allowed to be non-perturbative between M_I and M_GUT. Even f at its
+ceiling costs the vacuum: its box, −16f⁴ on one of the 126's five quartics, turns the 126's potential negative before
+M_GUT at 170 of 175 small-coupling points (w = 0.1; 33 of 158 at w = 0.3, none at w = 1). At half the ceiling f moves
+L_crit by ~10⁻⁷ (median).
 
 18 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 
