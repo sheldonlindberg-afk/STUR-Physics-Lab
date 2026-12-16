@@ -392,7 +392,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       w = 1; on the rest L_crit's median stays ~1e-3 and the doublet's counts at its median are the tree ones. 6/6
       checks. The output's feed header still says 'lambda_1 held above Delta' (theory/ps15_mi_matching.py's label);
       the shifts are -max(L_crit(f_max), 0) over the points with a finite L_crit.
-- [ ] The light (15,2,2) at M_I (theory/ps15_sigma.py). PS+15 keeps the 126's Sigma = (15,2,2) at M_15 = r M_I
+- [x] The light (15,2,2) at M_I (theory/ps15_sigma.py). PS+15 keeps the 126's Sigma = (15,2,2) at M_15 = r M_I
       (r <= 1.38), and no vacuum calculation had a quartic model of it. Build one: its Hermitian couplings to Delta
       (every pairing of the index slots, ranked: group theory says 8, T15d took 6) and to the bidoublet (2 portals),
       normalised at the vev; its 120 states in theory/ps15_vacuum_potential.py's one-loop potential, and from M_15 up
@@ -400,6 +400,17 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       couplings per point: L_crit at r = 1 and 1.38 against L_crit without Sigma, the Cauchy threshold Delta_Sigma,
       the points where Sigma condenses on the plane; then the doublet's counts. Left out: Sigma's self-quartics and
       its couplings' running, the holomorphic quartics, the 10-126 mixing, f.
+      Result: Sigma has 8 Hermitian couplings to Delta (T15d took 6). At the vacuum its mass^2 is negative for most
+      draws (59/86, 51/60, 74/80 at w = 0.1, 0.3, 1; T15d: 81 %). Of the rest, Sigma condenses on the plane at r = 1
+      at 15/27, 7/9, 3/6 points, every one with a negative Higgs portal: none of the 10 draws with K_h >= 0 does. So
+      the vacuum needs Sigma's Higgs portal >= 0 (a sign condition). Where Sigma stays massive (12, 2, 3 points at
+      r = 1) it moves L_crit down, i.e. relaxes the condition: median shift -5e-4, -2.4e-4, -1.9e-2 (r = 1.38
+      alike); L_crit inside T15g's band at 83 % and 100 % at w = 0.1, 0.3. The linear threshold Delta_Sigma is
+      positive and large (median 0.016, 1.3, 17), the tree reading misleading again as for Delta. The doublet's
+      counts at L_crit's median are the tree ones; at its 5/6 quantile (+0.0016) Hyper-K's median chance on LZ's
+      slice is 33 %. Few points; Sigma's self-quartics are not modelled. 5/6 checks: (c) agrees to 0.02-0.1 % at
+      three points and misses its 1 % at the fourth (2.5 %), where Delta_Sigma = 0.002 and the extrapolated signal,
+      2e-6 in L, is at the retuning's noise: an absolute 5e-5. Left as run, not re-toleranced.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -

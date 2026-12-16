@@ -1328,6 +1328,16 @@ ceiling costs the vacuum: its box, −16f⁴ on one of the 126's five quartics, 
 M_GUT at 170 of 175 small-coupling points (w = 0.1; 33 of 158 at w = 0.3, none at w = 1). At half the ceiling f moves
 L_crit by ~10⁻⁷ (median).
 
+**The light (15,2,2).** ([theory/ps15_sigma.py](theory/ps15_sigma.py).) Its quartic model: 8 Hermitian couplings to
+Δ (the rank of every index pairing; T15d took 6) and 2 portals to the Higgs bidoublet, its 120 states in the one-loop
+potential and, from M_15 up, its sum-of-squares term in the running quartics. With its couplings drawn like the
+others', its mass² at the vacuum is negative for most draws (as T15d found), and on the plane it condenses wherever
+its Higgs portal is negative, never where the portal is non-negative (0 of 10): the vacuum needs that sign. Where it
+stays massive it relaxes the condition (L_crit's median shift −5 × 10⁻⁴ at w = 0.1, −2 × 10⁻² at w = 1), while its
+linear threshold reads +0.02 to +17: once more the tree-level reading points the wrong way. Few points; its
+self-quartics are not modelled. One check (the linear limit) misses its 1 % at a point where the signal is at the
+retuning's noise (an absolute 5 × 10⁻⁵).
+
 18 self-checks. Expected output: [results/inverse/so10_ps15_inverse.txt](results/inverse/so10_ps15_inverse.txt).
 
 **[resistance/resistance_principle.py](resistance/resistance_principle.py): the resistance sim, one principle put to

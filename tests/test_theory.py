@@ -779,3 +779,17 @@ def test_majorana_result_and_roadmap():
     assert "- [x] The right-handed neutrinos' Majorana coupling in PS+15 (theory/ps15_majorana.py)." in road
     assert "3.8 times the ceiling" in road
     assert "**The Majorana coupling above M_I.**" in _read(os.path.join(ROOT, "README.md"))
+
+
+def test_sigma_result_and_roadmap():
+    """The light (15,2,2) at M_I (theory/ps15_sigma.py, about thirty-five minutes): recorded as run (5/6, check (c)'s
+    miss explained in the roadmap), with the roadmap and README carrying the result."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_sigma.txt"))
+    assert "5/6 checks pass" in text and text.count("[FAIL]") == 1 and "[FAIL] (c) linear limit" in text
+    assert "rank 8 (T15d took 6)" in text
+    assert text.count("(0 of the") == 6
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] The light (15,2,2) at M_I (theory/ps15_sigma.py)." in road
+    assert "Left as run, not re-toleranced." in road
+    assert "**The light (15,2,2).**" in _read(os.path.join(ROOT, "README.md"))
+
