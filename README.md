@@ -47,7 +47,7 @@ python3 final/stur_final.py                    # the final sim: the result first
 ```
 
 Built by `tools/build_final.py` from the main SO(10) sim's routines; expected output
-[results/final/stur_final.txt](results/final/stur_final.txt), 57 self-checks, about 50 minutes on four cores.
+[results/final/stur_final.txt](results/final/stur_final.txt), 58 self-checks, about 50 minutes on four cores.
 The website's home page shows this result; every other sim and result is on its
 [site map](https://sheldonlindberg-afk.github.io/STUR-Physics-Lab/map.html).
 
@@ -1253,11 +1253,15 @@ algorithm streamlined to SO(10) via Pati–Salam with the (15,2,2) near M_I, the
 `sims/so10_flavour.py`, and [`tests/test_unified.py`](tests/test_unified.py) fails if the file is not that build's
 output; only the stages that weighed several hypotheses (the SO(10) chain, the Yukawa tests, the dark matter, the
 scorecard, the ledger, the self-checks, the report) are rewritten for this one, in
-[`tools/unified_layer.py`](tools/unified_layer.py). About 6,900 lines instead of 13,500, nine report sections, 41
+[`tools/unified_layer.py`](tools/unified_layer.py). About 6,900 lines instead of 13,500, nine report sections, 42
 self-checks, and the same numbers as the sim (M_I = 5.66 × 10¹⁰ GeV, M_GUT = 1.51 × 10¹⁶ GeV, τ_p = 5.1 × 10³⁵ years,
 62 neutrino fits leaving δ_CP between 114° and 347°, the Higgs bound m_h ≥ 125.15 GeV (125.60 over the potential's GUT spectrum), joint χ² 1.0 for 4 degrees of freedom). Why every other route is
 excluded is not repeated: it is computed here and in the main script. Expected output:
-[results/unified/so10_ps15.txt](results/unified/so10_ps15.txt).
+[results/unified/so10_ps15.txt](results/unified/so10_ps15.txt). Its scorecard (and the final sim's) asks Y₁₂₆ to stay
+perturbative up to M_GUT (theory/ps15_majorana.py): the fits need f₃(M_I) ≥ 2.79 against a ceiling of 0.74, so v_R
+3.8 times the chain's, and no (15,2,2) mass of Part T15b reaches that with |λ| ≤ 1. The neutrino row is therefore
+open, not traded (6 traded, 1 open, 3 passed); it still fails nothing. The main sim's Part U is not rerun and still
+trades it.
 
 **[inverse/so10_ps15_inverse.py](inverse/so10_ps15_inverse.py): the inverse sim, from the data to the predictions.**
 PS+15 run backwards. The data are constraints and the unknowns are solved for; what the data leave free is mapped onto

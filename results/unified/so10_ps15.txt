@@ -36,6 +36,7 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
     types I + II  best chi^2      0.0 for 13 data, 17 unknowns; fits within 3 sigma: 62; M_R,3/M_I 12-72, M_1 6.2e+09-2.5e+10 GeV
     the fits leave the Dirac CP phase delta between 114 and 347 deg
   SO(10)'s v_R (M_R = Y126 v_R): the chain's own v_R = M_I/g_R = 1.2e+11 GeV; a perturbative Y126,3 needs v_R >= 9.3e+10 GeV (0.79 times the chain's).
+  Perturbative to M_GUT, not at M_I only: Y126 = 2 f, 16 pi^2 df/dt = 17 f^3 - gauge (theory/ps15_majorana.py) keeps f_3(M_I) <= 0.738, M_R,3 <= 3.08 M_I; the fits need f_3 >= 2.79, so v_R >= 4.5e+11 GeV (3.8 times the chain's).
 
 5. THE (15,2,2) AND THE POTENTIAL (Parts T15b-d)
 ------------------------------------------------------------------------------
@@ -164,10 +165,12 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
     lambda_HS^2/4 lambda_S, Part T15g), so m_h >= 125.15 +/- 0.96 GeV (123.2 with a one-loop
     threshold); measured 125.2: +0.05 sigma; equivalently M_t <= 172.59 GeV at the measured m_h;
     over the potential's GUT spectrum (Part T15h) the bound is 125.61 +/- 1.30 GeV: -0.31 sigma
-  neutrino masses trade : type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type I
-    (+ II) fits (17 unknowns, 13 data) reach the data, and with M_R = Y126 v_R they fit the chain's
-    own v_R = 1e+11 GeV for a light-Higgs 126 share f <= 3.4e-05 (the best fit); the potential that
-    would fix f is not computed
+  neutrino masses open : type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type I
+    (+ II) fits reach the data, but they need f_3(M_I) >= 2.79 (M_R = 2 f v_R) and f stays
+    perturbative to M_GUT only below 0.74 (16 pi^2 df/dt = 17 f^3 - gauge,
+    theory/ps15_majorana.py): Y126 non-perturbative between M_I and M_GUT, or v_R >= 4e+11 GeV, 3.8
+    times the chain's, which only thresholds (up to x23) could supply; no (15,2,2) mass of Part
+    T15b's scan reaches it with |lambda| <= 1
   proton decay pass (0.3 sigma): p -> e+ pi0 over the potential's GUT spectrum (Part T15h): median
     6.8e+34 years (1e+33-2e+36) against 2.4e+34; 62 % of viable potentials pass
   baryon asymmetry trade : M_1 <= 2 sqrt(4 pi) M_I/g_R = 8e+11 GeV covers the natural range (M_1 >=
@@ -191,8 +194,8 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
     T15g-h), a margin of -0.3 sigma; proton decay, tau = 6.8e+34 yr (median
     over the potential, Part T15h) against 2.4e+34 (90 % CL); ln tau within
     +-3.5, a margin of 0.3 sigma.
-  RESULT: the hypothesis fails no condition; 7 conditions are traded for
-    unknowns, 0 open, 3 passed (Higgs mass, proton decay, vacuum stability).
+  RESULT: the hypothesis fails no condition; 6 conditions are traded for
+    unknowns, 1 open, 3 passed (Higgs mass, proton decay, vacuum stability).
     The Higgs and top masses now meet a bound the theory imposes; the rest is
     consistency, not yet prediction.
 
@@ -221,11 +224,13 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
         three Higgs fields are excluded (sims/so10_flavour.py, Parts D-F)
   charged-lepton masses              3             traded
       the 10 + 126 sum rule at M_I reaches them with 8 unknowns (Part T15)
-  neutrino masses and mixing         7-9           traded
-      type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type I (+ II) fits (17
-        unknowns, 13 data) reach the data, and with M_R = Y126 v_R they fit the chain's own v_R =
-        1e+11 GeV for a light-Higgs 126 share f <= 3.4e-05 (the best fit); the potential that would
-        fix f is not computed
+  neutrino masses and mixing         7-9           open
+      type II from the sum rule at M_I misses by 18 sigma (Part T15); 62 type I (+ II) fits reach
+        the data, but they need f_3(M_I) >= 2.79 (M_R = 2 f v_R) and f stays perturbative to M_GUT
+        only below 0.74 (16 pi^2 df/dt = 17 f^3 - gauge, theory/ps15_majorana.py): Y126
+        non-perturbative between M_I and M_GUT, or v_R >= 4e+11 GeV, 3.8 times the chain's, which
+        only thresholds (up to x23) could supply; no (15,2,2) mass of Part T15b's scan reaches it
+        with |lambda| <= 1
   strong CP angle                    1             traded
       |theta-bar| < 8.8e-11 (Part O); an axion from a PQ singlet (sigma 10 10: f_a = 0.33 v_sigma
         >= 1e8 GeV, a new unknown); PQ quality needs PQ breaking absent below dimension 9 (Part
@@ -244,10 +249,12 @@ The one hypothesis that fails no condition (sims/so10_flavour.py, Part U):
       Omega_Lambda follows from flatness; rho_Lambda is not calculated
   Newton's constant                  1             input
       M_P is calculated from it (Part H1)
-  Totals: bounded 2, calculated 2, input 4, open 1, traded 6
+  Totals: bounded 2, calculated 2, input 4, open 2, traded 5
 
 SELF-CHECKS
 ------------------------------------------------------------------------------
+  [PASS] The Majorana coupling's ceiling is converged (RK4 steps doubled, relative to
+    check_rel_tol) (f_max 0.738325, 4.7e-14)
   [PASS] QCD beta coefficients from Casimirs: b0(nf=5) = 23/3, b1(nf=5) = 116/3 (b0 = 23/3, b1 =
     116/3)
   [PASS] Quark-mass anomalous dimension: g0 = 4, g1(nf=5) = 202/3 - 100/9 (g0 = 4, g1 = 506/9)
@@ -333,6 +340,6 @@ SELF-CHECKS
   [PASS] Model graph: every stage registered, acyclic, and run in dependency order (19 stages, 57
     edges)
 ==============================================================================
-  41/41 checks pass
+  42/42 checks pass
 ==============================================================================
-Elapsed: 2349.4 s
+Elapsed: 3315.1 s
