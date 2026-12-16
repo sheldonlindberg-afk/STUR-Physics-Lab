@@ -4665,7 +4665,7 @@ def predictions(res: Dict[str, Any]) -> List[Dict[str, str]]:
                         "fixed_by": "alpha_i(M_Z), m_h, M_t, eta_B through the window in M_I (I1-I3)",
                         "depends_on": "how far a heavy mass may be tuned below its natural value; |couplings| <= "
                                       f"{pot['lambda_max']:.0f}; alpha_s moves ln tau by +/- {g['sigma']['ln tau_p']:.2f}; I2's SM-only"
-                                      " cap (a small doublet portal, small C/B at M_I)"})
+                                      " cap (a small doublet portal)"})
     top = res["inverse_topmass"]
     if top["rows"]:
         deep = top["rows"][-1]
@@ -4888,10 +4888,11 @@ def report(res: Dict[str, Any]) -> str:
       f" ({win['floor_natural']:.1e}).")
     w(f"  Window: {win['floor']:.1e} <= M_I <= {win['ceiling']:.2e} GeV; the threshold-free solution sits"
       f" {math.log(win['ceiling'] / sol['M_I']):.2f} in ln M_I below the ceiling.")
-    w(_wrap("The SM-only cap. Two conditions stand on it: the light theory's inert doublet lifts lambda_1 unless its portal "
+    w(_wrap("The SM-only cap. Two things condition it: the light theory's inert doublet lifts lambda_1 unless its portal "
             "couplings are small (theory/ps15_doublet_ceiling.py), and the one-loop threshold at M_I, positive wherever "
-            "computed, lowers the cap; it is small only where the portal is weak next to the 126's own quartic "
-            "(small C/B), so that gauge loops do not dominate it (theory/ps15_mi_matching.py).", 2))
+            "computed, would lower the cap in the tree-level reading (theory/ps15_mi_matching.py), but the one-loop "
+            "potential itself needs only lambda_SM(M_I) > L_crit, about 0 and inside T15g's +/- 1/(16 pi^2) at most "
+            "quartic points (theory/ps15_vacuum_potential.py).", 2))
     w("")
     w("I3. THE WINDOW PULLED BACK THROUGH THE POTENTIAL -> THE PROTON LIFETIME")
     w("-" * 78)
@@ -4968,7 +4969,7 @@ def report(res: Dict[str, Any]) -> str:
             "floor on tau(e+ pi0). I3's search, repeated at the ceiling of each M_t on a grid (a lower M_t's feasible set "
             "holds every higher one's, so the floors are made monotone), gives the floor as a function of M_t; where it "
             "meets an experiment's reach is the top mass below which that experiment can see PS+15's proton decay. The "
-            "floor is conditional, as the ceiling is (I2): a small doublet portal and small C/B at M_I.", 2))
+            "floor is conditional, as the ceiling is (I2): a small doublet portal (the threshold at M_I within T15g's band).", 2))
     for r_ in top["rows"]:
         w(f"  heavy masses^2 >= {r_['eps']:.0e} of the box: d ln tau_min / d ln mu0 = -{r_['kappa']:.2f}; "
           f"{r_['slope_per_sigma']:.2f} in ln tau per sigma(M_t); monotone repairs {r_['repaired']}")
