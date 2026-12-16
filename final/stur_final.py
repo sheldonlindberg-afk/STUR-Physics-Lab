@@ -3526,6 +3526,54 @@ def m_r_ceiling(sol: Dict[str, Any]) -> float:
     return 2 * math.sqrt(4 * math.pi) * sol["M_I"] / g_r
 
 
+# Pati-Salam's RGE for the Majorana coupling f (theory/ps15_majorana.py derives it)
+MAJORANA_K = 17.0
+
+
+MAJORANA_C4 = 45 / 4
+
+
+MAJORANA_C2 = 9 / 2
+
+
+def majorana_ceiling(sol: Dict[str, Any], chain: str = "PS+15", n: int = 4000) -> Dict[str, Any]:
+    """The largest f_3(M_I) that stays <= sqrt(4 pi) up to M_GUT: 16 pi^2 df/dt = 17 f^3 - (45/4 g4^2 + 9/2 g_R^2) f
+    (theory/ps15_majorana.py derives it), the chain's couplings at M_I run up at one loop with its b's; then
+    M_R,3 <= 2 f_max v_R = 2 f_max M_I / g_R. Pati-Salam's coefficients, so for the chains with SU(4) above M_I;
+    Part U's PS+15 neutrino row and the inverse sim's I5 use it."""
+    inv0 = [float(a_) for a_ in sol["inv_alpha_MI"]]
+    b1 = [float(b_) for b_ in so10_chains()[chain]["b1"]]
+    t0, t1 = math.log(sol["M_I"]), math.log(sol["M_GUT"])
+    k16 = 16 * math.pi ** 2
+
+    def rhs(t: float, f: float) -> float:
+        g4s, grs = (4 * math.pi / (inv0[i_] - b1[i_] / (2 * math.pi) * (t - t0)) for i_ in (0, 2))
+        return f * (MAJORANA_K * f * f - MAJORANA_C4 * g4s - MAJORANA_C2 * grs) / k16
+
+    def stays(f0: float, steps: int) -> bool:
+        h_, t, f = (t1 - t0) / steps, t0, f0
+        for _ in range(steps):
+            k1 = rhs(t, f)
+            k2 = rhs(t + h_ / 2, f + h_ / 2 * k1)
+            k3 = rhs(t + h_ / 2, f + h_ / 2 * k2)
+            k4 = rhs(t + h_, f + h_ * k3)
+            f += h_ / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+            t += h_
+            if not math.isfinite(f) or f > PERTURBATIVE_LIMIT:
+                return False
+        return True
+
+    def bisect(steps: int) -> float:
+        lo, hi = 0.0, PERTURBATIVE_LIMIT
+        for _ in range(50):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if stays(mid, steps) else (lo, mid)
+        return lo
+    f_max = bisect(n)
+    g_r = math.sqrt(4 * math.pi / inv0[2])
+    return {"f_max": f_max, "f_max_2n": bisect(2 * n), "M_R_max_over_M_I": 2 * f_max / g_r, "g_R": g_r}
+
+
 def chain_thresholds(chain: Dict[str, Any], x: Dict[str, float], base: Dict[str, Any], a_l: float,
                      tau_limit: float, mu0: float, m1_nat: float) -> Dict[str, Any]:
     """Every corner of the threshold box |delta_k| <= threshold_band (in 1/alpha, one per matching
@@ -6511,46 +6559,6 @@ def dark_matter_ps15(scp: Dict[str, Any], s10: Dict[str, Any], planck: Dict[str,
                                "Omega_h2_dm": ax_f * om_c + om_c}}}
 
 
-MAJORANA_K, MAJORANA_C4, MAJORANA_C2 = 17.0, 45 / 4, 9 / 2      # theory/ps15_majorana.py: Pati-Salam's f RGE
-
-
-def majorana_ceiling(sol: Dict[str, Any], n: int = 4000) -> Dict[str, Any]:
-    """The largest f_3(M_I) that stays <= sqrt(4 pi) up to M_GUT: 16 pi^2 df/dt = 17 f^3 - (45/4 g4^2 + 9/2 g_R^2) f
-    (theory/ps15_majorana.py derives it), the chain's couplings at M_I run up at one loop with its b's; then
-    M_R,3 <= 2 f_max v_R = 2 f_max M_I / g_R. The same routine as the inverse sim's I5."""
-    inv0 = [float(a_) for a_ in sol["inv_alpha_MI"]]
-    b1 = [float(b_) for b_ in so10_chains()[CHAIN]["b1"]]
-    t0, t1 = math.log(sol["M_I"]), math.log(sol["M_GUT"])
-    k16 = 16 * math.pi ** 2
-
-    def rhs(t: float, f: float) -> float:
-        g4s, grs = (4 * math.pi / (inv0[i_] - b1[i_] / (2 * math.pi) * (t - t0)) for i_ in (0, 2))
-        return f * (MAJORANA_K * f * f - MAJORANA_C4 * g4s - MAJORANA_C2 * grs) / k16
-
-    def stays(f0: float, steps: int) -> bool:
-        h_, t, f = (t1 - t0) / steps, t0, f0
-        for _ in range(steps):
-            k1 = rhs(t, f)
-            k2 = rhs(t + h_ / 2, f + h_ / 2 * k1)
-            k3 = rhs(t + h_ / 2, f + h_ / 2 * k2)
-            k4 = rhs(t + h_, f + h_ * k3)
-            f += h_ / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
-            t += h_
-            if not math.isfinite(f) or f > PERTURBATIVE_LIMIT:
-                return False
-        return True
-
-    def bisect(steps: int) -> float:
-        lo, hi = 0.0, PERTURBATIVE_LIMIT
-        for _ in range(50):
-            mid = (lo + hi) / 2
-            lo, hi = (mid, hi) if stays(mid, steps) else (lo, mid)
-        return lo
-    f_max = bisect(n)
-    g_r = math.sqrt(4 * math.pi / inv0[2])
-    return {"f_max": f_max, "f_max_2n": bisect(2 * n), "M_R_max_over_M_I": 2 * f_max / g_r, "g_R": g_r}
-
-
 def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any], s10: Dict[str, Any],
                    dm: Dict[str, Any], s10y: Dict[str, Any], t15b: Dict[str, Any]) -> Dict[str, Any]:
     """Part U's row for this hypothesis, each entry built as so10_flavour's scorecard builds it for PS+15."""
@@ -6580,7 +6588,7 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
     lift_max = s10["thresholds"][CHAIN]["M_I"][1] / s10["chains"][CHAIN]["loop2"]["M_I"]
     win = t15b.get("window")
     # the Majorana coupling's running above M_I: perturbative to M_GUT, not at M_I only (theory/ps15_majorana.py)
-    mj = majorana_ceiling(two)
+    mj = majorana_ceiling(two, CHAIN)
     run_floor = vr_["floor"] * PERTURBATIVE_LIMIT / mj["f_max"]
     run_ratio = run_floor / vr_["v_R_chain"]
     f_need = PERTURBATIVE_LIMIT * vr_["floor_ratio"]

@@ -437,48 +437,8 @@ def inverse_neutrinos(flav: Dict[str, Any], gauge: Dict[str, Any]) -> Dict[str, 
     y_ = yukawas_at_scale(flav, sol["M_I"])
     out = so10_sum_rule(flav, sol["M_I"], sol["M_I"], y_["masses"], y_["V"], math.sqrt(4 * math.pi / sol["inv_alpha_MI"][2]))
     out["v_R"] = own_chain_v_r(out, flav)
-    out["majorana"] = majorana_ceiling(sol)
+    out["majorana"] = majorana_ceiling(sol, CHAIN)
     return out
-
-
-MAJORANA_K, MAJORANA_C4, MAJORANA_C2 = 17.0, 45 / 4, 9 / 2      # theory/ps15_majorana.py: Pati-Salam's f RGE
-
-
-def majorana_ceiling(sol: Dict[str, Any], n: int = 4000) -> Dict[str, Any]:
-    """The largest f_3(M_I) that stays <= sqrt(4 pi) up to M_GUT: 16 pi^2 df/dt = 17 f^3 - (45/4 g4^2 + 9/2 g_R^2) f
-    (theory/ps15_majorana.py derives it), the solution's couplings at M_I run up at one loop with the chain's b's;
-    then M_R,3 <= 2 f_max v_R = 2 f_max M_I / g_R."""
-    inv0 = [float(a_) for a_ in sol["inv_alpha_MI"]]
-    b1 = [float(b_) for b_ in so10_chains()[CHAIN]["b1"]]
-    t0, t1 = math.log(sol["M_I"]), math.log(sol["M_GUT"])
-    k16 = 16 * math.pi ** 2
-
-    def rhs(t: float, f: float) -> float:
-        g4s, grs = (4 * math.pi / (inv0[i_] - b1[i_] / (2 * math.pi) * (t - t0)) for i_ in (0, 2))
-        return f * (MAJORANA_K * f * f - MAJORANA_C4 * g4s - MAJORANA_C2 * grs) / k16
-
-    def stays(f0: float, steps: int) -> bool:
-        h_, t, f = (t1 - t0) / steps, t0, f0
-        for _ in range(steps):
-            k1 = rhs(t, f)
-            k2 = rhs(t + h_ / 2, f + h_ / 2 * k1)
-            k3 = rhs(t + h_ / 2, f + h_ / 2 * k2)
-            k4 = rhs(t + h_, f + h_ * k3)
-            f += h_ / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
-            t += h_
-            if not math.isfinite(f) or f > PERTURBATIVE_LIMIT:
-                return False
-        return True
-
-    def bisect(steps: int) -> float:
-        lo, hi = 0.0, PERTURBATIVE_LIMIT
-        for _ in range(50):
-            mid = (lo + hi) / 2
-            lo, hi = (mid, hi) if stays(mid, steps) else (lo, mid)
-        return lo
-    f_max = bisect(n)
-    g_r = math.sqrt(4 * math.pi / inv0[2])
-    return {"f_max": f_max, "f_max_2n": bisect(2 * n), "M_R_max_over_M_I": 2 * f_max / g_r, "g_R": g_r}
 
 
 def predictions(res: Dict[str, Any]) -> List[Dict[str, str]]:

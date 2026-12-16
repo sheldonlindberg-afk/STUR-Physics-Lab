@@ -6494,6 +6494,50 @@ def m_r_ceiling(sol: Dict[str, Any]) -> float:
     return 2 * math.sqrt(4 * math.pi) * sol["M_I"] / g_r
 
 
+# Pati-Salam's RGE for the Majorana coupling f (theory/ps15_majorana.py derives it)
+MAJORANA_K = 17.0
+MAJORANA_C4 = 45 / 4
+MAJORANA_C2 = 9 / 2
+
+
+def majorana_ceiling(sol: Dict[str, Any], chain: str = "PS+15", n: int = 4000) -> Dict[str, Any]:
+    """The largest f_3(M_I) that stays <= sqrt(4 pi) up to M_GUT: 16 pi^2 df/dt = 17 f^3 - (45/4 g4^2 + 9/2 g_R^2) f
+    (theory/ps15_majorana.py derives it), the chain's couplings at M_I run up at one loop with its b's; then
+    M_R,3 <= 2 f_max v_R = 2 f_max M_I / g_R. Pati-Salam's coefficients, so for the chains with SU(4) above M_I;
+    Part U's PS+15 neutrino row and the inverse sim's I5 use it."""
+    inv0 = [float(a_) for a_ in sol["inv_alpha_MI"]]
+    b1 = [float(b_) for b_ in so10_chains()[chain]["b1"]]
+    t0, t1 = math.log(sol["M_I"]), math.log(sol["M_GUT"])
+    k16 = 16 * math.pi ** 2
+
+    def rhs(t: float, f: float) -> float:
+        g4s, grs = (4 * math.pi / (inv0[i_] - b1[i_] / (2 * math.pi) * (t - t0)) for i_ in (0, 2))
+        return f * (MAJORANA_K * f * f - MAJORANA_C4 * g4s - MAJORANA_C2 * grs) / k16
+
+    def stays(f0: float, steps: int) -> bool:
+        h_, t, f = (t1 - t0) / steps, t0, f0
+        for _ in range(steps):
+            k1 = rhs(t, f)
+            k2 = rhs(t + h_ / 2, f + h_ / 2 * k1)
+            k3 = rhs(t + h_ / 2, f + h_ / 2 * k2)
+            k4 = rhs(t + h_, f + h_ * k3)
+            f += h_ / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+            t += h_
+            if not math.isfinite(f) or f > PERTURBATIVE_LIMIT:
+                return False
+        return True
+
+    def bisect(steps: int) -> float:
+        lo, hi = 0.0, PERTURBATIVE_LIMIT
+        for _ in range(50):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if stays(mid, steps) else (lo, mid)
+        return lo
+    f_max = bisect(n)
+    g_r = math.sqrt(4 * math.pi / inv0[2])
+    return {"f_max": f_max, "f_max_2n": bisect(2 * n), "M_R_max_over_M_I": 2 * f_max / g_r, "g_R": g_r}
+
+
 def chain_thresholds(chain: Dict[str, Any], x: Dict[str, float], base: Dict[str, Any], a_l: float,
                      tau_limit: float, mu0: float, m1_nat: float) -> Dict[str, Any]:
     """Every corner of the threshold box |delta_k| <= threshold_band (in 1/alpha, one per matching
@@ -10986,8 +11030,9 @@ def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any]
         return entry("open", frac + ", and no initial angle gives all of it: another candidate is needed")
     yps, ylr = s10y["PS"], s10y["LR"]
 
-    def own_fit_neutrino_entry(nm: str) -> Dict[str, Any]:
-        """A chain with its own sum-rule fits at its M_I (T15): the fits, then SO(10)'s v_R against the chain's."""
+    def own_fit_neutrino_entry(nm: str, two: Dict[str, Any]) -> Dict[str, Any]:
+        """A chain with its own sum-rule fits at its M_I (T15): the fits, then SO(10)'s v_R against the chain's; for
+        PS+15 the Majorana coupling must also stay perturbative up to M_GUT, not at M_I only (theory/ps15_majorana.py)."""
         sr = s10y[nm]
         t2, t1, t12 = sr["type2"], sr["type1"], sr["type12"]
         if t2["reaches"]:
@@ -11000,6 +11045,24 @@ def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any]
         vr_ = sr["v_R"]
         lift_max = s10["thresholds"][nm]["M_I"][1] / s10["chains"][nm]["loop2"]["M_I"]
         n_ = sum(t_["fits_found"] for t_ in fit_)
+        if nm == "PS+15":
+            mj = majorana_ceiling(two, nm)
+            run_floor = vr_["floor"] * PERTURBATIVE_LIMIT / mj["f_max"]
+            run_ratio = run_floor / vr_["v_R_chain"]
+            f_need = PERTURBATIVE_LIMIT * vr_["floor_ratio"]
+            run_rows = [r_ for r_ in (t15b or {}).get("rows", []) if r_["v_R"] >= run_floor and r_["neutrino_ok"]]
+            if run_ratio > lift_max:
+                return entry("fail", lead + f"; the fits need f_3(M_I) >= {f_need:.2f} (M_R = 2 f v_R), and f stays"
+                                            f" perturbative to M_GUT only below {mj['f_max']:.2f} (theory/ps15_majorana.py):"
+                                            f" v_R >= {run_floor:.0e} GeV, {run_ratio:.0f} times the chain's, beyond its"
+                                            f" thresholds (x{lift_max:.0f})")
+            if run_ratio > 1 and not run_rows:
+                return entry("open", lead + f"; {n_} type I (+ II) fits reach the data, but they need f_3(M_I) >= {f_need:.2f}"
+                                            f" (M_R = 2 f v_R) and f stays perturbative to M_GUT only below {mj['f_max']:.2f}"
+                                            " (16 pi^2 df/dt = 17 f^3 - gauge, theory/ps15_majorana.py): Y126 non-perturbative"
+                                            f" between M_I and M_GUT, or v_R >= {run_floor:.0e} GeV, {run_ratio:.1f} times the"
+                                            f" chain's, which only thresholds (up to x{lift_max:.0f}) could supply; no (15,2,2)"
+                                            " mass of Part T15b's scan reaches it with |lambda| <= 1")
         if vr_["floor_ratio"] > lift_max:
             return entry("fail", lead + f"; {n_} type I (+ II) fits, but with M_R = Y126 v_R even a perturbative Y126,3"
                                         f" needs v_R >= {vr_['floor']:.0e} GeV, {vr_['floor_ratio']:.0f} times the chain's,"
@@ -11023,9 +11086,9 @@ def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any]
                                      f" they fit the chain's own v_R = {vr_['v_R_chain']:.0e} GeV for {f_txt}; the"
                                      " potential that would fix f is not computed")
 
-    def neutrino_entry(nm: str, y_needed: float) -> Dict[str, Any]:
+    def neutrino_entry(nm: str, y_needed: float, two: Dict[str, Any]) -> Dict[str, Any]:
         if nm in s10y and nm not in ("PS", "LR"):
-            return own_fit_neutrino_entry(nm)
+            return own_fit_neutrino_entry(nm, two)
         t2, t1, t12 = ylr["type2"], ylr["type1"], ylr["type12"]
         if nm.startswith("LR") and not t2["reaches"]:
             lead = (f"type II from the 10 + 126 sum rule misses the PMNS data by {t2['n_sigma_worst']:.0f} sigma"
@@ -11124,7 +11187,7 @@ def scorecard(joint: Dict[str, Any], higgs: Dict[str, Any], crit: Dict[str, Any]
             "H": entry("open", f"lambda(M_I) = 0 would give m_h = {two['m_h_lambda_MI_zero']:.2f} GeV ({pull_h:+.1f} sigma),"
                                " but the theory does not impose it: the heavy scalar shifts lambda at M_I by an unknown"
                                " amount (Part T6)", abs(pull_h)),
-            "N": neutrino_entry(nm, y_needed),
+            "N": neutrino_entry(nm, y_needed, two),
             "P": entry("pass" if two["tau_p_allowed"] else "fail",
                        f"p -> e+ pi0 in {two['tau_p_years']:.0e} years against {pdk['limit_e_pi0']:.1e}"),
             "A": leptogenesis_entry(two, nm),
@@ -11748,6 +11811,12 @@ def run(scales: Sequence[float] | None = None, prec: int | None = None, certify:
     _TRACE["stage"] = "self_checks"                 # everything below validates the stages above
     _TRACE["inputs"].setdefault("self_checks", set())
     checks = self_checks(flav, cosmo, scales, steps, grid, survey, yuk)
+    wk15 = score["working_points"].get("PS+15")
+    if wk15:
+        mj = majorana_ceiling(wk15, "PS+15")
+        checks.append(("The Majorana coupling's ceiling at PS+15's working point is converged (RK4 steps doubled,"
+                       " relative to check_rel_tol)", abs(mj["f_max"] - mj["f_max_2n"]) <= num("check_rel_tol") * mj["f_max"],
+                       f"f_max {mj['f_max']:.6f}, {abs(mj['f_max'] - mj['f_max_2n']):.1e}"))
     # Part K checks
     k16 = 16 * math.pi ** 2
     hr = sm_higgs_rhs()
