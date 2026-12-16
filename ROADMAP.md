@@ -392,6 +392,14 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       w = 1; on the rest L_crit's median stays ~1e-3 and the doublet's counts at its median are the tree ones. 6/6
       checks. The output's feed header still says 'lambda_1 held above Delta' (theory/ps15_mi_matching.py's label);
       the shifts are -max(L_crit(f_max), 0) over the points with a finite L_crit.
+- [ ] The light (15,2,2) at M_I (theory/ps15_sigma.py). PS+15 keeps the 126's Sigma = (15,2,2) at M_15 = r M_I
+      (r <= 1.38), and no vacuum calculation had a quartic model of it. Build one: its Hermitian couplings to Delta
+      (every pairing of the index slots, ranked: group theory says 8, T15d took 6) and to the bidoublet (2 portals),
+      normalised at the vev; its 120 states in theory/ps15_vacuum_potential.py's one-loop potential, and from M_15 up
+      its sum-of-squares term in the running quartics. Over the same quartic sampling with one draw of Sigma's ten
+      couplings per point: L_crit at r = 1 and 1.38 against L_crit without Sigma, the Cauchy threshold Delta_Sigma,
+      the points where Sigma condenses on the plane; then the doublet's counts. Left out: Sigma's self-quartics and
+      its couplings' running, the holomorphic quartics, the 10-126 mixing, f.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -

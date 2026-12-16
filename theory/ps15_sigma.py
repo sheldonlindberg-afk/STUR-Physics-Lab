@@ -13,8 +13,8 @@ generators, so S is traceless; SU(2)_L on alpha, SU(2)_R on adot as on Delta's i
   with Delta: every pairing of the index slots of S* S Delta* Delta (SU(4): S's upper with lower indices, Delta's
     symmetric pair; SU(2)_R: delta pairings span), real parts, ranked: the count is found, not assumed (the group
     theory says 8: Sigma^dag Sigma and Delta^dag Delta share (1,1), (1,3), (15,1) x 2, (15,3) x 2, (84,1), (84,3) of
-    SU(4) x SU(2)_R; T15d took 1 + 5); the first is the universal |S|^2 |Delta|^2; each is normalised to unit RMS on
-    random fields;
+    SU(4) x SU(2)_R; T15d took 1 + 5); the first is the universal |S|^2 |Delta|^2; each other one is normalised so
+    that its Sigma mass^2 matrix at the vev (Delta = e_N, unit) has RMS eigenvalue 1;
   with Phi: |S|^2 phi^2/2 and sum_A |Tr(M^dag S_A)|^2, M = Phi's bidoublet; on the light-Higgs direction
     M = (h/sqrt2) eps (the neutral bidoublet in the convention where SU(2)_R acts on Sigma and Delta alike);
     the holomorphic S S Phi Phi and S S Delta* Delta* (they split each complex state in two) and the 10-126 mixing
@@ -94,8 +94,16 @@ def sigma_basis():
     return np.array(out, complex)
 
 
+_DBASIS = None
+
+
 def delta_np(x):
-    return np.asarray(P.delta_tensor(np.asarray(x, float)))
+    """Delta's tensor from its 60 reals (theory/ps_quartics.py's delta_tensor, as a precomputed linear map)."""
+    global _DBASIS
+    if _DBASIS is None:
+        _DBASIS = np.array([np.asarray(F.tensor_from_z(np.eye(30)[n].astype(complex))) for n in range(30)])
+    x = np.asarray(x, float)
+    return np.einsum("n,nabij->abij", (x[:30] + 1j * x[30:]) / math.sqrt(2), _DBASIS)
 
 
 def pairing_specs():
@@ -139,14 +147,15 @@ class Model:
         rng = np.random.default_rng(seed)
         samples = [(rng.normal(size=120), rng.normal(size=60)) for _ in range(n_samples)]
         st = lambda x: np.einsum("m,mabij->abij", (x[:60] + 1j * x[60:]) / math.sqrt(2), self.basis)
-        vals = np.array([[np.einsum(sp, st(a).conj(), st(a), delta_np(b).conj(), delta_np(b), optimize=True)
-                          for sp in specs] for a, b in samples])
+        fields = [(st(a), delta_np(b)) for a, b in samples]
+        vals = np.array([[np.einsum(sp, S_.conj(), S_, D_.conj(), D_, optimize=True) for sp in specs]
+                         for S_, D_ in fields])
         self.imag_max = float(np.abs(vals.imag).max())
         re = vals.real
         sv = np.linalg.svd(re, compute_uv=False)
         self.rank = int(np.sum(sv > 1e-9 * sv[0]))
         univ = "abhc,abhc,defg,defg->"                                      # |S|^2 |D|^2 (one of the pool)
-        u_col = np.array([np.sum(np.abs(st(a)) ** 2) * np.sum(np.abs(delta_np(b)) ** 2) for a, b in samples])
+        u_col = np.array([np.sum(np.abs(S_) ** 2) * np.sum(np.abs(D_) ** 2) for S_, D_ in fields])
         chosen, cols = [univ], [u_col]
         for j, sp in enumerate(specs):                                          # greedy by rank
             trial = np.stack(cols + [re[:, j]], 1)
@@ -156,10 +165,13 @@ class Model:
             if len(chosen) == self.rank:
                 break
         self.specs = chosen
-        self.norm = [1 / math.sqrt(np.mean(c * c)) for c in cols]
         n = F.BASIS.index(((3, 3), (0, 0)))
         e_n = np.zeros(60)
         e_n[n] = 1.0
+        self.norm = [1.0] * self.rank                                          # the universal one: |S|^2 |D|^2
+        rms = [math.sqrt(np.mean(np.linalg.eigvalsh(self.block(k, delta_np(e_n))) ** 2)) for k in range(self.rank)]
+        self.rms_at_vev = rms
+        self.norm = [1.0] + [1 / r_ for r_ in rms[1:]]                         # the others: RMS mass^2 1 at the vev
         self.H = np.array([self.block(k, delta_np(e_n)) for k in range(self.rank)])     # (8, 120, 120) at s = 1
         Mv = EPS / math.sqrt(2)                                                           # h = 1
         Q1 = 0.5 * np.eye(60)                                                             # |S|^2 phi^2/2 at phi = e_H
@@ -401,7 +413,7 @@ def main() -> int:
     w("")
     # self-checks
     pj = Projector(sm)
-    firsts = runs[0]["points"][:4]
+    firsts = [p_ for r_ in runs for p_ in r_["points"]][:4]          # the first tested points, whatever the width
     inv_dev = invariance_check(sm)
     h_dev = hessian_check(sm)
     lin, zero, conv, pos, pres = [], [], [], [], []
@@ -464,7 +476,8 @@ def main() -> int:
         ("(d) Sigma with zero couplings leaves L_crit as theory/ps15_vacuum_potential.py's", bool(zero) and max(zero) < 1e-9,
          f"max {max(zero):.1e}" if zero else "none"),
         ("(e) region II's projection fits the seven invariants and is >= 0 on random directions",
-         max(pres) < 1e-10 and min(pos) >= -1e-10, f"residual {max(pres):.1e}, min {min(pos):.1e}"),
+         bool(pres) and max(pres) < 1e-10 and min(pos) >= -1e-10,
+         f"residual {max(pres):.1e}, min {min(pos):.1e}" if pres else "none"),
         ("(f) L_crit with Sigma moves < 1e-3 with the grids doubled", bool(conv) and max(conv) < 1e-3,
          f"max {max(conv):.1e}" if conv else "no finite point"),
     ]
