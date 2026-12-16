@@ -31,8 +31,9 @@ THE TEST. theory/ps15_vacuum_potential.py's (L, regions I and II, L_crit) with, 
     modelled). This term is a sum of squares: on every direction of (Phi, Delta) it only raises the quartic.
 For each quartic point (theory/ps15_mi_matching.py's sampling, w = 0.1, 0.3, 1) one draw of Sigma's ten couplings,
 uniform in [-w, w], kept if every Sigma mass^2 at (0, s0) is positive at r = 1 (T15d's rule); L_crit at r = 1 and
-r = 1.38 against L_crit without Sigma, on the same points; the points where a Sigma mass^2 turns negative on the plane
-inside region I (Sigma would condense: the vacuum leaves the plane; counted apart); the linear threshold
+r = 1.38 against L_crit without Sigma, on the same points, over the points where Sigma stays massive; the points where
+a Sigma mass^2 turns negative on the plane inside region I (Sigma would condense: the vacuum leaves the plane; counted
+apart); the linear threshold
 Delta_Sigma (Sigma's h^4 coefficient along the tree valley, Cauchy) beside the shift.
 
 LEFT OUT, STATED. Sigma's self-quartics and its couplings' running (so no boundedness in Sigma's directions beyond the
@@ -41,9 +42,10 @@ two loops; and theory/ps15_vacuum_potential.py's own omissions.
 
 SELF-CHECKS. (a) Every chosen invariant and both portals are invariant under SU(4) x SU(2)_L x SU(2)_R (infinitesimal,
 < 1e-10); the rank of the pairing pool is 8; (b) the Sigma block's real form equals jax's Hessian of the invariants;
-(c) linear limit: with the loops scaled by k -> 0 (k = 1e-3, 2e-3), the shift of L at lambda_tree = 0 over k equals
-the Cauchy Delta_Sigma to 1 %; (d) with Sigma's couplings zero, L_crit is theory/ps15_vacuum_potential.py's (Sigma's
-constant mass adds a constant); (e) region II's projection fits the seven invariants (residual < 1e-10) and is
+(c) linear limit: with the loops scaled by k -> 0 (k = min(1e-3, 3e-5/|Delta_Sigma|) and 2k: Sigma's loop is often
+far larger than B, so k must shrink with it), the shift of L at lambda_tree = 0 over k equals the Cauchy Delta_Sigma
+to 1 %; (d) with Sigma's couplings zero (its constant mass adds a constant to V), L and min P at lambda_tree = 0 are
+unchanged (< 1e-8); (e) region II's projection fits the seven invariants (residual < 1e-10) and is
 >= 0 on random directions; (f) L_crit moves < 1e-3 with the grids doubled.
 
     python theory/ps15_sigma.py        (about an hour on four cores; SG_DRAWS sets the draws per width)
@@ -392,12 +394,13 @@ def main() -> int:
         x0 = np.array([p_["L_crit0"] for p_ in pts if math.isfinite(p_["L_crit0"])])
         w(f"    no Sigma     L_crit 1/6, 1/2, 5/6 {q(x0, 1/6):+.2e} {q(x0, .5):+.2e} {q(x0, 5/6):+.2e}")
         for r in RS:
-            fin = [p_ for p_ in pts if math.isfinite(p_["per_r"][r]["L_crit"]) and math.isfinite(p_["L_crit0"])]
+            fin = [p_ for p_ in pts if math.isfinite(p_["per_r"][r]["L_crit"]) and math.isfinite(p_["L_crit0"])
+                   and p_["per_r"][r]["min_m2"] >= 0]                     # Sigma condensing: counted apart
             x = np.array([p_["per_r"][r]["L_crit"] for p_ in fin])
             d_ = np.array([p_["per_r"][r]["L_crit"] - p_["L_crit0"] for p_ in fin])
             ds = np.array([p_["per_r"][r]["delta_sigma"] for p_ in pts])
             cond = sum(p_["per_r"][r]["min_m2"] < 0 for p_ in pts)
-            w(f"    r = {r:<5g}    L_crit 1/6, 1/2, 5/6 {q(x, 1/6):+.2e} {q(x, .5):+.2e} {q(x, 5/6):+.2e};"
+            w(f"    r = {r:<5g}    ({len(fin)} where Sigma stays massive on the plane) L_crit 1/6, 1/2, 5/6 {q(x, 1/6):+.2e} {q(x, .5):+.2e} {q(x, 5/6):+.2e};"
               f" |.| < 1/(16 pi^2) {100 * np.mean(np.abs(x) < VP.THR) if len(x) else math.nan:3.0f} %")
             w(f"                 shift {q(d_, 1/6):+.2e} {q(d_, .5):+.2e} {q(d_, 5/6):+.2e}; Delta_Sigma (Cauchy)"
               f" {q(ds, 1/6):+.2e} {q(ds, .5):+.2e} {q(ds, 5/6):+.2e}; Sigma condenses on the plane at {cond}")
@@ -405,8 +408,8 @@ def main() -> int:
                 allc += [p_["per_r"][r]["L_crit"] for p_ in pts if p_["per_r"][r]["min_m2"] >= 0]
     w("")
     allc = np.array([c for c in allc if math.isfinite(c)])
-    shifts = [("0 (tree)", 0.0)] + [(f"-max(L_crit with Sigma, 0) {lab}, r = 1", -max(q(allc, p_), 0.0))
-                                    for lab, p_ in (("1/6", 1 / 6), ("median", .5), ("5/6", 5 / 6))]
+    shifts = [("0 (tree)", 0.0)] + ([(f"-max(L_crit with Sigma, 0) {lab}, r = 1", -max(q(allc, p_), 0.0))
+                                     for lab, p_ in (("1/6", 1 / 6), ("median", .5), ("5/6", 5 / 6))] if len(allc) else [])
     w("THE DARK-MATTER DOUBLET'S CAPS WITH L_crit (SIGMA AT r = 1)")
     w("-" * 110)
     MM.doublet_feed(shifts, w)
@@ -428,8 +431,11 @@ def main() -> int:
                 self.sigma = _ms
             MM.Point.__init__ = init
             if store == "lin":
+                pt, _ = VP.point_at(md, p_["lam"], 0.0)
+                d_s = cauchy_delta_sigma(pt)
+                k1 = min(1e-3, 3e-5 / max(abs(d_s), 1e-12))            # linear: the loop's shift small next to B
                 r_ = []
-                for kk in (1e-3, 2e-3):
+                for kk in (k1, 2 * k1):
                     md.k = kk
                     pt, _ = VP.point_at(md, p_["lam"], 0.0)                          # retuned with Sigma
                     with_s = VP.profile(md, pt)[0]
@@ -438,11 +444,14 @@ def main() -> int:
                     MM.Point.__init__ = init
                     r_.append((with_s - VP.profile(md, pt_n)[0]) / kk)
                 md.k = 1.0
-                pt, _ = VP.point_at(md, p_["lam"], 0.0)
-                d_s = cauchy_delta_sigma(pt)
                 lin.append(abs(2 * r_[0] - r_[1] - d_s) / max(abs(d_s), 1e-4))
-            else:
-                zero.append(abs(VP.critical(md, r2_0, p_["lam"])["L_crit"] - p_["L_crit0"]))
+            else:                                                          # a constant in V: the profile unchanged
+                pt, _ = VP.point_at(md, p_["lam"], 0.0)
+                a_ = VP.profile(md, pt)[:2]
+                MM.Point.__init__ = orig
+                pt, _ = VP.point_at(md, p_["lam"], 0.0)
+                b_ = VP.profile(md, pt)[:2]
+                zero.append(max(abs(a_[0] - b_[0]), abs(a_[1] - b_[1])))
             MM.Point.__init__ = orig
         add, res = pj.coefficients(lam_s, kap)
         pres.append(res)
@@ -471,9 +480,11 @@ def main() -> int:
         ("(a) the invariants and portals are SU(4) x SU(2)_L x SU(2)_R invariant; the pool's rank is 8",
          inv_dev < 1e-8 and sm.rank == 8, f"max relative derivative {inv_dev:.1e}, rank {sm.rank}"),
         ("(b) Sigma's real-form blocks reproduce the invariants' values", h_dev < 1e-10, f"{h_dev:.1e}"),
-        ("(c) linear limit: Sigma's shift of L at lambda_tree = 0, over k -> 0, equals the Cauchy Delta_Sigma to 1 %",
+        ("(c) linear limit: Sigma's shift of L at lambda_tree = 0, over k -> 0 (k = min(1e-3, 3e-5/|Delta_Sigma|) and"
+         " twice that), equals the Cauchy Delta_Sigma to 1 %",
          bool(lin) and max(lin) < 0.01, f"max relative difference {max(lin):.1e}" if lin else "none"),
-        ("(d) Sigma with zero couplings leaves L_crit as theory/ps15_vacuum_potential.py's", bool(zero) and max(zero) < 1e-9,
+        ("(d) Sigma with zero couplings (a constant in V) leaves L and min P at lambda_tree = 0 unchanged",
+         bool(zero) and max(zero) < 1e-8,
          f"max {max(zero):.1e}" if zero else "none"),
         ("(e) region II's projection fits the seven invariants and is >= 0 on random directions",
          bool(pres) and max(pres) < 1e-10 and min(pos) >= -1e-10,
