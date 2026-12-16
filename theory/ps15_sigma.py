@@ -45,7 +45,7 @@ SELF-CHECKS. (a) Every chosen invariant and both portals are invariant under SU(
 (c) linear limit: with the loops scaled by k -> 0 (k = min(1e-3, 3e-5/|Delta_Sigma|) and 2k: Sigma's loop is often
 far larger than B, so k must shrink with it), the shift of L at lambda_tree = 0 over k equals the Cauchy Delta_Sigma
 to 1 %; (d) with Sigma's couplings zero (its constant mass adds a constant to V), L and min P at lambda_tree = 0 are
-unchanged (< 1e-8); (e) region II's projection fits the seven invariants (residual < 1e-10) and is
+unchanged within the retuning's noise (< 1e-4: its 1e-12 residual over h^4 at the small h); (e) region II's projection fits the seven invariants (residual < 1e-10) and is
 >= 0 on random directions; (f) L_crit moves < 1e-3 with the grids doubled.
 
     python theory/ps15_sigma.py        (about an hour on four cores; SG_DRAWS sets the draws per width)
@@ -288,6 +288,7 @@ def run_chunk(args):
         add, res = pj.coefficients(lam_s, kap)
         c0 = VP.critical(md, r2_0, pt.lam)
         rec = {"lam": pt.lam.tolist(), "lam_s": lam_s.tolist(), "kap": kap.tolist(), "L_crit0": c0["L_crit"],
+               "portal_pos": bool(kap[0] >= 0 and kap[0] / 2 + kap[1] >= 0),           # K_h >= 0
                "region0": c0["region"], "proj_res": res, "per_r": {}}
         for r in RS:
             r2 = Region2S(md, add, r2_0.t0 + math.log(r))
@@ -400,10 +401,13 @@ def main() -> int:
             d_ = np.array([p_["per_r"][r]["L_crit"] - p_["L_crit0"] for p_ in fin])
             ds = np.array([p_["per_r"][r]["delta_sigma"] for p_ in pts])
             cond = sum(p_["per_r"][r]["min_m2"] < 0 for p_ in pts)
+            pp = [p_ for p_ in pts if p_["portal_pos"]]
+            cond_pp = sum(p_["per_r"][r]["min_m2"] < 0 for p_ in pp)
             w(f"    r = {r:<5g}    ({len(fin)} where Sigma stays massive on the plane) L_crit 1/6, 1/2, 5/6 {q(x, 1/6):+.2e} {q(x, .5):+.2e} {q(x, 5/6):+.2e};"
               f" |.| < 1/(16 pi^2) {100 * np.mean(np.abs(x) < VP.THR) if len(x) else math.nan:3.0f} %")
             w(f"                 shift {q(d_, 1/6):+.2e} {q(d_, .5):+.2e} {q(d_, 5/6):+.2e}; Delta_Sigma (Cauchy)"
-              f" {q(ds, 1/6):+.2e} {q(ds, .5):+.2e} {q(ds, 5/6):+.2e}; Sigma condenses on the plane at {cond}")
+              f" {q(ds, 1/6):+.2e} {q(ds, .5):+.2e} {q(ds, 5/6):+.2e}; Sigma condenses on the plane at {cond}"
+              f" ({cond_pp} of the {len(pp)} with the Higgs portal K_h >= 0)")
             if r == RS[0]:
                 allc += [p_["per_r"][r]["L_crit"] for p_ in pts if p_["per_r"][r]["min_m2"] >= 0]
     w("")
@@ -483,8 +487,8 @@ def main() -> int:
         ("(c) linear limit: Sigma's shift of L at lambda_tree = 0, over k -> 0 (k = min(1e-3, 3e-5/|Delta_Sigma|) and"
          " twice that), equals the Cauchy Delta_Sigma to 1 %",
          bool(lin) and max(lin) < 0.01, f"max relative difference {max(lin):.1e}" if lin else "none"),
-        ("(d) Sigma with zero couplings (a constant in V) leaves L and min P at lambda_tree = 0 unchanged",
-         bool(zero) and max(zero) < 1e-8,
+        ("(d) Sigma with zero couplings (a constant in V) leaves L and min P at lambda_tree = 0 unchanged within the"
+         " retuning's noise (< 1e-4)", bool(zero) and max(zero) < 1e-4,
          f"max {max(zero):.1e}" if zero else "none"),
         ("(e) region II's projection fits the seven invariants and is >= 0 on random directions",
          bool(pres) and max(pres) < 1e-10 and min(pos) >= -1e-10,
