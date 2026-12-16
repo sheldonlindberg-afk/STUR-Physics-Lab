@@ -79,7 +79,9 @@ STAGES: Dict[str, Dict[str, Any]] = {
                         "assumes": "I6's floors; the theory errors shift the ceiling by one factor over the grid; "
                                    "Gaussian errors for the chances (the definitions of the scale are shown apart)"},
     "inverse_neutrinos": {"part": "I5", "level": "numerical",
-                          "assumes": "the 10 + 126 sum rule at M_I; type I + II fits from seeded starts"},
+                          "assumes": "the 10 + 126 sum rule at M_I; type I + II fits from seeded starts; M_R = 2 f v_R "
+                                     "with f perturbative at M_I only (its running to M_GUT is shown apart: the fits "
+                                     "need f above its ceiling, theory/ps15_majorana.py)"},
     "self_checks": {"part": "-", "level": "validation", "assumes": "tests the calculation, not the physics"},
 }
 CROSS_EDGES: Dict[Tuple[str, str], str] = {}
@@ -435,7 +437,48 @@ def inverse_neutrinos(flav: Dict[str, Any], gauge: Dict[str, Any]) -> Dict[str, 
     y_ = yukawas_at_scale(flav, sol["M_I"])
     out = so10_sum_rule(flav, sol["M_I"], sol["M_I"], y_["masses"], y_["V"], math.sqrt(4 * math.pi / sol["inv_alpha_MI"][2]))
     out["v_R"] = own_chain_v_r(out, flav)
+    out["majorana"] = majorana_ceiling(sol)
     return out
+
+
+MAJORANA_K, MAJORANA_C4, MAJORANA_C2 = 17.0, 45 / 4, 9 / 2      # theory/ps15_majorana.py: Pati-Salam's f RGE
+
+
+def majorana_ceiling(sol: Dict[str, Any], n: int = 4000) -> Dict[str, Any]:
+    """The largest f_3(M_I) that stays <= sqrt(4 pi) up to M_GUT: 16 pi^2 df/dt = 17 f^3 - (45/4 g4^2 + 9/2 g_R^2) f
+    (theory/ps15_majorana.py derives it), the solution's couplings at M_I run up at one loop with the chain's b's;
+    then M_R,3 <= 2 f_max v_R = 2 f_max M_I / g_R."""
+    inv0 = [float(a_) for a_ in sol["inv_alpha_MI"]]
+    b1 = [float(b_) for b_ in so10_chains()[CHAIN]["b1"]]
+    t0, t1 = math.log(sol["M_I"]), math.log(sol["M_GUT"])
+    k16 = 16 * math.pi ** 2
+
+    def rhs(t: float, f: float) -> float:
+        g4s, grs = (4 * math.pi / (inv0[i_] - b1[i_] / (2 * math.pi) * (t - t0)) for i_ in (0, 2))
+        return f * (MAJORANA_K * f * f - MAJORANA_C4 * g4s - MAJORANA_C2 * grs) / k16
+
+    def stays(f0: float, steps: int) -> bool:
+        h_, t, f = (t1 - t0) / steps, t0, f0
+        for _ in range(steps):
+            k1 = rhs(t, f)
+            k2 = rhs(t + h_ / 2, f + h_ / 2 * k1)
+            k3 = rhs(t + h_ / 2, f + h_ / 2 * k2)
+            k4 = rhs(t + h_, f + h_ * k3)
+            f += h_ / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+            t += h_
+            if not math.isfinite(f) or f > PERTURBATIVE_LIMIT:
+                return False
+        return True
+
+    def bisect(steps: int) -> float:
+        lo, hi = 0.0, PERTURBATIVE_LIMIT
+        for _ in range(50):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if stays(mid, steps) else (lo, mid)
+        return lo
+    f_max = bisect(n)
+    g_r = math.sqrt(4 * math.pi / inv0[2])
+    return {"f_max": f_max, "f_max_2n": bisect(2 * n), "M_R_max_over_M_I": 2 * f_max / g_r, "g_R": g_r}
 
 
 def predictions(res: Dict[str, Any]) -> List[Dict[str, str]]:
@@ -491,7 +534,9 @@ def predictions(res: Dict[str, Any]) -> List[Dict[str, str]]:
         out.append({"quantity": "Dirac CP phase delta (PMNS)",
                     "value": f"{t12['delta_deg_range'][0]:.0f}-{t12['delta_deg_range'][1]:.0f} deg over {t12['fits_found']} fits",
                     "fixed_by": "the lepton masses and the PMNS angles through the 10 + 126 Yukawas (I5)",
-                    "depends_on": f"{t12['unknowns']} unknowns for {t12['data_points']} data: a range, not a value"})
+                    "depends_on": f"{t12['unknowns']} unknowns for {t12['data_points']} data: a range, not a value; "
+                                  "M_R,3 above the Majorana coupling's perturbative ceiling (I5): Y126 non-perturbative "
+                                  "below M_GUT"})
     out.append({"quantity": "M_I", "value": f"{w_['floor']:.1e}-{w_['ceiling']:.1e} GeV (solution {g['sol']['M_I']:.2e})",
                 "fixed_by": "eta_B (floor) and m_h, M_t (ceiling)",
                 "depends_on": "leptogenesis at efficiency <= 1; the tree-level vacuum condition with the SM alone below"
@@ -510,6 +555,9 @@ def self_checks_inverse(res: Dict[str, Any], steps: int) -> List[Tuple[str, bool
     def add(name: str, ok: bool, detail: str = "") -> None:
         checks.append((name, bool(ok), detail))
     flav, crit = res["flavour"], res["criticality"]
+    mj = res["inverse_neutrinos"]["majorana"]
+    add("I5: the Majorana coupling's ceiling is converged (RK4 steps doubled: < 1e-6)", abs(mj["f_max"] - mj["f_max_2n"]) < 1e-6,
+        f"f_max {mj['f_max']:.6f}, {abs(mj['f_max'] - mj['f_max_2n']):.1e}")
     b0, b1 = qcd_beta(5)
     add("QCD beta coefficients from Casimirs: b0(nf=5) = 23/3, b1(nf=5) = 116/3", b0 == Fr(23, 3) and b1 == Fr(116, 3),
         f"b0 = {b0}, b1 = {b1}")
@@ -748,6 +796,14 @@ def report(res: Dict[str, Any]) -> str:
     if t12.get("delta_deg_range"):
         w(f"  The fits leave the Dirac CP phase between {t12['delta_deg_range'][0]:.0f} and {t12['delta_deg_range'][1]:.0f} deg:"
           " more unknowns than data, so a range.")
+    mj = nu["majorana"]
+    if t12.get("M_R_over_M_I_range"):
+        lo_ = t12["M_R_over_M_I_range"][0]
+        w(_wrap(f"The fits need M_R,3 = {lo_:.0f}-{t12['M_R_over_M_I_range'][1]:.0f} M_I, so f_3(M_I) >= "
+                f"{lo_ * mj['g_R'] / 2:.2f} (M_R = 2 f v_R). Above M_I f runs as 16 pi^2 df/dt = 17 f^3 - gauge "
+                f"(theory/ps15_majorana.py): it stays perturbative to M_GUT only for f_3(M_I) <= {mj['f_max']:.3f}, "
+                f"M_R,3 <= {mj['M_R_max_over_M_I']:.2f} M_I, {lo_ / mj['M_R_max_over_M_I']:.1f} times below the fits. "
+                "So the neutrino fits hold only with SO(10)'s Y126 non-perturbative between M_I and M_GUT.", 2))
     w("")
     top = res["inverse_topmass"]
     w("I6. THE TOP MASS -> THE PROTON FLOOR (I3 at the vacuum ceiling of each M_t)")
