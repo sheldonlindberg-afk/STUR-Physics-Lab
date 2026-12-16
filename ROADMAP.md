@@ -373,6 +373,15 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       28 %. So the small-C/B condition above is withdrawn: the floor is conditional on the doublet's portal alone,
       with the threshold inside T15g's band. 5/5 checks. Not included: the (15,2,2), directions off the (h, s)
       plane, two loops, the gauge dependence of comparing V at different h.
+- [ ] The right-handed neutrinos' Majorana coupling in PS+15 (theory/ps15_majorana.py). Every vacuum calculation at
+      M_I set f = 0 (-L = f psi^c Delta psi^c, M_N = 2 f v_R), while T15's neutrino fits need M_R,3 = 12-72 M_I, so
+      f_3(M_I) ~ 3, and the repo asked only that f be perturbative at M_I. (A) f's one-loop RGE above M_I, derived
+      from the general formula over psi^c = (4bar,1,2) (check: its lepton part is the repo's left-right 6 + 2), run
+      on the PS+15 chain: the largest f_3(M_I) that stays <= sqrt(4 pi) to M_GUT, the M_R,3 = 2 f v_R it allows,
+      against the fits'. Other Yukawas left out (each lowers the ceiling: an upper bound). (B) with f_3 = 0, f_max/2,
+      f_max: theory/ps15_vacuum_potential.py's L_crit with N_3's loop in the potential and f's wave-function and box
+      terms in region II's running quartics; the shift from f = 0 and the points where the box turns the 126's own
+      quartic negative; then the doublet's counts.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
