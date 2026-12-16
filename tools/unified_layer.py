@@ -88,7 +88,9 @@ STAGES: Dict[str, Dict[str, Any]] = {
                "assumes": "the SM's two-loop M_W and sin^2 theta_eff (published parametrizations); heavy states decouple"},
     "scorecard": {"part": "U", "level": "conditional",
                   "assumes": "each condition judged by the stage that computes it; a condition an unknown absorbs is a "
-                             "trade, one the theory does not impose is open"},
+                             "trade, one the theory does not impose is open; the neutrino row asks Y126 to stay "
+                             "perturbative up to M_GUT (theory/ps15_majorana.py), which sims/so10_flavour.py's Part U, "
+                             "not rerun, does not yet"},
     "global_chi2": {"part": "M2", "level": "conditional",
                     "assumes": "the scorecard's labels as terms of one chi^2; proton limit with T7's band as +-1 sigma in "
                                "ln tau; M_W and sin^2 theta_eff at the measured m_h, no oblique corrections"},
@@ -189,6 +191,46 @@ def dark_matter_ps15(scp: Dict[str, Any], s10: Dict[str, Any], planck: Dict[str,
                                "Omega_h2_dm": ax_f * om_c + om_c}}}
 
 
+MAJORANA_K, MAJORANA_C4, MAJORANA_C2 = 17.0, 45 / 4, 9 / 2      # theory/ps15_majorana.py: Pati-Salam's f RGE
+
+
+def majorana_ceiling(sol: Dict[str, Any], n: int = 4000) -> Dict[str, Any]:
+    """The largest f_3(M_I) that stays <= sqrt(4 pi) up to M_GUT: 16 pi^2 df/dt = 17 f^3 - (45/4 g4^2 + 9/2 g_R^2) f
+    (theory/ps15_majorana.py derives it), the chain's couplings at M_I run up at one loop with its b's; then
+    M_R,3 <= 2 f_max v_R = 2 f_max M_I / g_R. The same routine as the inverse sim's I5."""
+    inv0 = [float(a_) for a_ in sol["inv_alpha_MI"]]
+    b1 = [float(b_) for b_ in so10_chains()[CHAIN]["b1"]]
+    t0, t1 = math.log(sol["M_I"]), math.log(sol["M_GUT"])
+    k16 = 16 * math.pi ** 2
+
+    def rhs(t: float, f: float) -> float:
+        g4s, grs = (4 * math.pi / (inv0[i_] - b1[i_] / (2 * math.pi) * (t - t0)) for i_ in (0, 2))
+        return f * (MAJORANA_K * f * f - MAJORANA_C4 * g4s - MAJORANA_C2 * grs) / k16
+
+    def stays(f0: float, steps: int) -> bool:
+        h_, t, f = (t1 - t0) / steps, t0, f0
+        for _ in range(steps):
+            k1 = rhs(t, f)
+            k2 = rhs(t + h_ / 2, f + h_ / 2 * k1)
+            k3 = rhs(t + h_ / 2, f + h_ / 2 * k2)
+            k4 = rhs(t + h_, f + h_ * k3)
+            f += h_ / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+            t += h_
+            if not math.isfinite(f) or f > PERTURBATIVE_LIMIT:
+                return False
+        return True
+
+    def bisect(steps: int) -> float:
+        lo, hi = 0.0, PERTURBATIVE_LIMIT
+        for _ in range(50):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if stays(mid, steps) else (lo, mid)
+        return lo
+    f_max = bisect(n)
+    g_r = math.sqrt(4 * math.pi / inv0[2])
+    return {"f_max": f_max, "f_max_2n": bisect(2 * n), "M_R_max_over_M_I": 2 * f_max / g_r, "g_R": g_r}
+
+
 def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any], s10: Dict[str, Any],
                    dm: Dict[str, Any], s10y: Dict[str, Any], t15b: Dict[str, Any]) -> Dict[str, Any]:
     """Part U's row for this hypothesis, each entry built as so10_flavour's scorecard builds it for PS+15."""
@@ -217,10 +259,28 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
     vr_ = sr["v_R"]
     lift_max = s10["thresholds"][CHAIN]["M_I"][1] / s10["chains"][CHAIN]["loop2"]["M_I"]
     win = t15b.get("window")
+    # the Majorana coupling's running above M_I: perturbative to M_GUT, not at M_I only (theory/ps15_majorana.py)
+    mj = majorana_ceiling(two)
+    run_floor = vr_["floor"] * PERTURBATIVE_LIMIT / mj["f_max"]
+    run_ratio = run_floor / vr_["v_R_chain"]
+    f_need = PERTURBATIVE_LIMIT * vr_["floor_ratio"]
+    run_rows = [r_ for r_ in t15b.get("rows", []) if r_["v_R"] >= run_floor and r_["neutrino_ok"]]
     if t2["reaches"]:
         n_row = entry("trade", "type II from the 10 + 126 sum rule at M_I reaches the PMNS data (Part T15)")
     elif not fit_:
         n_row = entry("open", lead + f"; types I and I + II not reached (best chi^2 {t1['chi2_min']:.0f}, {t12['chi2_min']:.0f})")
+    elif run_ratio > lift_max:
+        n_row = entry("fail", lead + f"; the fits need f_3(M_I) >= {f_need:.2f} (M_R = 2 f v_R), and f stays perturbative"
+                                     f" to M_GUT only below {mj['f_max']:.2f} (theory/ps15_majorana.py): v_R >="
+                                     f" {run_floor:.0e} GeV, {run_ratio:.0f} times the chain's, beyond its thresholds"
+                                     f" (x{lift_max:.0f})")
+    elif run_ratio > 1 and not run_rows:
+        n_row = entry("open", lead + f"; {sum(t_['fits_found'] for t_ in fit_)} type I (+ II) fits reach the data, but they"
+                                     f" need f_3(M_I) >= {f_need:.2f} (M_R = 2 f v_R) and f stays perturbative to M_GUT only"
+                                     f" below {mj['f_max']:.2f} (16 pi^2 df/dt = 17 f^3 - gauge, theory/ps15_majorana.py):"
+                                     f" Y126 non-perturbative between M_I and M_GUT, or v_R >= {run_floor:.0e} GeV,"
+                                     f" {run_ratio:.1f} times the chain's, which only thresholds (up to x{lift_max:.0f})"
+                                     " could supply; no (15,2,2) mass of Part T15b's scan reaches it with |lambda| <= 1")
     elif vr_["floor_ratio"] > lift_max:
         n_row = entry("fail", lead + f"; a perturbative Y126,3 needs v_R >= {vr_['floor']:.0e} GeV, {vr_['floor_ratio']:.0f}"
                                      f" times the chain's, beyond its thresholds (x{lift_max:.0f})")
@@ -295,7 +355,8 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
                   "P": "proton decay", "A": "baryon asymmetry", "T": "strong CP", "V": "vacuum stability",
                   "D": "dark matter", "F": "fermion masses"}
     verdict = {s_: [c for c, e in row.items() if e["status"] == s_] for s_ in ("fail", "trade", "pass", "open")}
-    return {"rows": {HYPOTHESIS: row}, "conditions": conditions, "verdict": verdict,
+    return {"majorana": dict(mj, run_floor=run_floor, run_ratio=run_ratio, f_need=f_need),
+            "rows": {HYPOTHESIS: row}, "conditions": conditions, "verdict": verdict,
             "survivors": [HYPOTHESIS] if not verdict["fail"] else [], "closest_chains": [CHAIN],
             "working_points": working, "chain_higgs": {CHAIN: {"m_h": two["m_h_lambda_MI_zero"], "sigma": sig_h,
                                                                "pull": pull_h, "M_I": m_i}}}
@@ -354,6 +415,10 @@ def self_checks_ps15(res: Dict[str, Any], steps: int) -> List[Tuple[str, bool, s
     def add(name: str, ok: bool, detail: str = "") -> None:
         checks.append((name, bool(ok), detail))
     flav, cosmo, crit, s10 = res["flavour"], res["cosmology"], res["criticality"], res["so10"]
+    mj = res["scorecard"]["majorana"]
+    add("The Majorana coupling's ceiling is converged (RK4 steps doubled, relative to check_rel_tol)",
+        abs(mj["f_max"] - mj["f_max_2n"]) <= tol * mj["f_max"],
+        f"f_max {mj['f_max']:.6f}, {abs(mj['f_max'] - mj['f_max_2n']):.1e}")
     b0, b1 = qcd_beta(5)
     add("QCD beta coefficients from Casimirs: b0(nf=5) = 23/3, b1(nf=5) = 116/3", b0 == Fr(23, 3) and b1 == Fr(116, 3),
         f"b0 = {b0}, b1 = {b1}")
@@ -661,6 +726,10 @@ def report(res: Dict[str, Any]) -> str:
     v_ = o15["v_R"]
     w(f"  SO(10)'s v_R (M_R = Y126 v_R): the chain's own v_R = M_I/g_R = {v_['v_R_chain']:.1e} GeV; a perturbative Y126,3 needs"
       f" v_R >= {v_['floor']:.1e} GeV ({v_['floor_ratio']:.2f} times the chain's).")
+    mj_ = res["scorecard"]["majorana"]
+    w(f"  Perturbative to M_GUT, not at M_I only: Y126 = 2 f, 16 pi^2 df/dt = 17 f^3 - gauge (theory/ps15_majorana.py) keeps"
+      f" f_3(M_I) <= {mj_['f_max']:.3f}, M_R,3 <= {mj_['M_R_max_over_M_I']:.2f} M_I; the fits need f_3 >= {mj_['f_need']:.2f},"
+      f" so v_R >= {mj_['run_floor']:.1e} GeV ({mj_['run_ratio']:.1f} times the chain's).")
     w("")
     w("5. THE (15,2,2) AND THE POTENTIAL (Parts T15b-d)")
     w("-" * 78)

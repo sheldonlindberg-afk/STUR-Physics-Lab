@@ -556,7 +556,8 @@ def self_checks_inverse(res: Dict[str, Any], steps: int) -> List[Tuple[str, bool
         checks.append((name, bool(ok), detail))
     flav, crit = res["flavour"], res["criticality"]
     mj = res["inverse_neutrinos"]["majorana"]
-    add("I5: the Majorana coupling's ceiling is converged (RK4 steps doubled: < 1e-6)", abs(mj["f_max"] - mj["f_max_2n"]) < 1e-6,
+    add("I5: the Majorana coupling's ceiling is converged (RK4 steps doubled, relative to check_rel_tol)",
+        abs(mj["f_max"] - mj["f_max_2n"]) <= tol * mj["f_max"],
         f"f_max {mj['f_max']:.6f}, {abs(mj['f_max'] - mj['f_max_2n']):.1e}")
     b0, b1 = qcd_beta(5)
     add("QCD beta coefficients from Casimirs: b0(nf=5) = 23/3, b1(nf=5) = 116/3", b0 == Fr(23, 3) and b1 == Fr(116, 3),
