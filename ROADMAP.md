@@ -456,6 +456,12 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       1.5, 2, 2.5, 3 (one more marked insertion keeps each fit's three M_R); per point and fit the ceiling with f_i(M_I)
       = (M_i/M_3) f_3, all three run together (vectorised RK4, bisection). Reading as above; checks include the
       k = 1, 2, 3 runs reproducing the first script's and rho = 0 giving the sim's ceiling.
+- [ ] PS+15's RGEs against PyR@TE 3 (theory/ps15_pyrate_check.py). An independent program (its own group theory)
+      computes, from model files written from the sim's field lists, the one- and two-loop gauge coefficients of every
+      chain (PS, PS+D, LR, LR+D, PS+15, PS+15's SM stage with the inert doublet) and the one-loop beta of the Majorana
+      coupling in PS+15 and LR. Checks: b1 and b2 exactly chain_b's; f's gauge terms -45/4 g4^2 - 9/2 g_R^2; the ratio of
+      its f f^dag f and Tr(f f^dag) f terms 15/2 (PS+15) and 3 (LR, the anchor fixing the normalization). One smoke run at
+      one loop on PS+15 before registration, disclosed in the script.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
