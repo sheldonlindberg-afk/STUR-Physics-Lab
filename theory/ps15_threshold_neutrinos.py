@@ -316,7 +316,7 @@ def report(cache):
         if adm:
             w(f"    where a fit is admitted: lowest M_I {min(p_['M_I'] for p_, _ in adm):.2e} GeV; tau_p there up to"
               f" {max(p_['tau_p'] for p_, _ in adm):.1e} yr; lambda_SM(M_I) at most {max(p_['lambda_SM'] for p_, _ in adm):+.4f}")
-        verdicts[name[:4].strip()] = {
+        verdicts[name.split()[0]] = {
             "all_strict": cnt(lambda j_: j_["nu"] and j_["proton"] and j_["vac"]),
             "all_band": cnt(lambda j_: j_["nu"] and j_["proton"] and j_["vac_band"]),
             "nu_proton": cnt(lambda j_: j_["nu"] and j_["proton"]), "nu": cnt(lambda j_: j_["nu"]),

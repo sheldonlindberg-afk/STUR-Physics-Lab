@@ -795,6 +795,20 @@ def test_capped_neutrinos_result_and_roadmap():
     assert "**The neutrino fits under the ceiling.**" in _read(os.path.join(ROOT, "README.md"))
 
 
+def test_threshold_neutrinos_result_and_roadmap():
+    """PS+15's GUT-scale thresholds and the neutrino row (theory/ps15_threshold_neutrinos.py, about two hours): recorded
+    as run (5/6, check (b)'s miss explained in the roadmap), with the roadmap and README carrying the result."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_threshold_neutrinos.txt"))
+    assert "5/6 checks pass" in text and text.count("[FAIL]") == 1 and "[FAIL] (b) full two-loop M_I" in text
+    assert re.search(r"neutrinos, proton and vacuum \(band\) +42 of 381", text)
+    assert re.search(r"neutrinos, proton and vacuum \(strict\) +0 of 381", text)
+    assert "RESULT: no T15h potential keeps the neutrinos, the proton and the strict vacuum at once" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] PS+15's GUT-scale thresholds and the neutrino row (theory/ps15_threshold_neutrinos.py)." in road
+    assert "Left as run, not re-toleranced. Two fixes after registration" in road
+    assert "**The thresholds and the neutrinos.**" in _read(os.path.join(ROOT, "README.md"))
+
+
 def test_sigma_result_and_roadmap():
     """The light (15,2,2) at M_I (theory/ps15_sigma.py, about thirty-five minutes): recorded as run (5/6, check (c)'s
     miss explained in the roadmap), with the roadmap and README carrying the result."""

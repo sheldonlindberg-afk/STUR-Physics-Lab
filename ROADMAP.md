@@ -427,7 +427,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       admitted only at r >= 316 (metastable), where T15b's mixing needs lambda = 522, rising with r. So the neutrino
       row stays open, now on firmer ground: within T15's chain no fit has a perturbative f with the doublet mixing
       at |lambda| <= 1, stable vacuum or not.
-- [ ] PS+15's GUT-scale thresholds and the neutrino row (theory/ps15_threshold_neutrinos.py). The capped search left
+- [x] PS+15's GUT-scale thresholds and the neutrino row (theory/ps15_threshold_neutrinos.py). The capped search left
       the thresholds out, and Part U says only they (Part T7, up to x23) could supply the factor 3.8 in v_R; but the
       same thresholds move the proton and the vacuum. Take them one potential at a time: T7's 9 corners and T15h's
       viable potentials (its draws replayed; each potential's heavy logs give the shift of PS's two matching
@@ -437,7 +437,19 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       at r = 1. Reading: a T15h potential with neutrinos, proton and strict vacuum (lambda_SM(M_I) > 0) puts the row
       back to traded; with the one-loop band (> -1/16 pi^2) only, traded at the vacuum's theory error; none: open,
       with the thresholds counted. Left out: r > 1 with thresholds, fits between grid points, f_1, f_2 and other
-      Yukawas in f's running, thresholds at M_I beyond the band, two-loop f, inverted ordering.
+      Yukawas in f's running, thresholds at M_I beyond the band, two-loop f, inverted ordering. Result (5/6 checks;
+      points 16 min, four grid runs about 1.5 h each, run together): fits exist once M_I is lifted: none at M_I,0
+      and 2 M_I,0, 3 at 4 M_I,0 and 60 at 8 M_I,0 (M_R,3 from 5.1e11 GeV). Of T15h's 381 solved potentials (3 of
+      384 draws give no consistent chain) 175 admit a fit with the mixing test, 242 keep the proton, 125 the strict
+      vacuum, 371 the vacuum with the band; neutrinos and proton together 42, all at M_I = 1.6-2.9e11 GeV with
+      tau_p = 2.5-5.5e34 yr (just above Super-K) and lambda_SM(M_I) = -0.0023 to -0.0015: inside the one-loop band
+      (-0.0063) but none with the strict vacuum. T7's corners: neutrinos and proton never together. So the
+      thresholds that lift M_I far enough for perturbative neutrino fits put M_I above mu_0: the neutrino row
+      stays open, traded only at the vacuum's one-loop theory error, and on those potentials the proton sits
+      within Hyper-K's reach. Check (b) fails: the full two-loop M_I differs from T15h's linear model by a median
+      0.066 in ln (worst 0.89) against the registered 0.06; the run uses the full solve, so this measures the
+      sim's linear model, not this result. Left as run, not re-toleranced. Two fixes after registration,
+      disclosed: (a)'s quantiles over every viable draw (as the sim) and the report's verdict key for T7.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -

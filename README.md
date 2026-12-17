@@ -1144,7 +1144,7 @@ Pati–Salam with a light (15,2,2).**
   the chain's own M_I/g_R (against 3600 times for the left-right chain) when the (15,2,2) sits at M_I. Perturbative at M_I is not enough: the coupling runs
   into a Landau pole below 2 M_I (theory/ps15_majorana.py, "The Majorana coupling above M_I" below). Part U now asks
   for it: keeping f perturbative up to M_GUT needs v_R 3.8 times the chain's, which no (15,2,2) mass of Part T15b
-  reaches with |λ| ≤ 1, so the neutrino row is open (6 traded, 1 open, 3 passed). A search with M_R,3 capped at the ceiling finds no fit that helps (theory/ps15_capped_neutrinos.py).
+  reaches with |λ| ≤ 1, so the neutrino row is open (6 traded, 1 open, 3 passed). A search with M_R,3 capped at the ceiling finds no fit that helps (theory/ps15_capped_neutrinos.py). With the GUT-scale thresholds, 42 of 381 potentials get the neutrinos and the proton, but only with λ_SM(M_I) slightly negative, inside the vacuum's one-loop band (theory/ps15_threshold_neutrinos.py).
 * *Part T15b, the (15,2,2) mass scanned.* With M_15 = r M_I from M_I to M_GUT (two-loop running with a step at
   M_15; at r = 1 it returns the T15 chain and above M_GUT minimal Pati–Salam, a self-check), raising r lifts M_I and
   so v_R, but weakens the doublet mixing: the light Higgs's 126 share is δ²/(δ² + M_15⁴) with δ = λv_R² from one
@@ -1340,6 +1340,16 @@ fits down to a floor near 11.5 M_I (33 under 21 M_I, 12 under 15 M_I) but **only
 (15,2,2) mass allows with the proton safe (10.8 M_I, at r = 316), and none under the stable vacuum's 3.1 M_I**. That one
 fit is admitted only at metastable rows, where the doublet mixing needs λ ≥ 522. So the neutrino row stays open: in this
 chain the fits and a perturbative Majorana coupling do not meet.
+
+**The thresholds and the neutrinos.** ([theory/ps15_threshold_neutrinos.py](theory/ps15_threshold_neutrinos.py).)
+Part U says only the GUT-scale thresholds could supply the missing factor in v_R, so they were taken one potential at a
+time (T15h's spectrum, each solved at two loops; and T7's box corners), each with its own Majorana ceiling, proton
+lifetime and λ_SM(M_I), and the capped fit search rerun on a grid in M_I. Fits under the ceiling appear once M_I is about
+four times the chain's. **42 of 381 potentials keep the neutrinos (with the doublet mixing at |λ| ≈ 0.005) and the
+proton together, all at M_I = 1.6–2.9 × 10¹¹ GeV, but there λ_SM(M_I) = −0.0023 to −0.0015: above μ₀, so none keeps
+the strict vacuum**, though all sit inside its one-loop band (−1/16π²). So the neutrino row stays open, traded only at
+the vacuum's theory error; on those potentials τ(p → e⁺π⁰) = 2.5–5.5 × 10³⁴ years, just above Super-K and within
+Hyper-K's reach.
 
 **The light (15,2,2).** ([theory/ps15_sigma.py](theory/ps15_sigma.py).) Its quartic model: 8 Hermitian couplings to
 Δ (the rank of every index pairing; T15d took 6) and 2 portals to the Higgs bidoublet, its 120 states in the one-loop
