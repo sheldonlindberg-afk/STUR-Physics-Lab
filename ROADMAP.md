@@ -427,6 +427,17 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       admitted only at r >= 316 (metastable), where T15b's mixing needs lambda = 522, rising with r. So the neutrino
       row stays open, now on firmer ground: within T15's chain no fit has a perturbative f with the doublet mixing
       at |lambda| <= 1, stable vacuum or not.
+- [ ] PS+15's GUT-scale thresholds and the neutrino row (theory/ps15_threshold_neutrinos.py). The capped search left
+      the thresholds out, and Part U says only they (Part T7, up to x23) could supply the factor 3.8 in v_R; but the
+      same thresholds move the proton and the vacuum. Take them one potential at a time: T7's 9 corners and T15h's
+      viable potentials (its draws replayed; each potential's heavy logs give the shift of PS's two matching
+      conditions, solved at two loops), each with its own M_I, g_R, tau_p, Majorana ceiling C = 2 f_max v_R and
+      lambda_SM(M_I). Fits on a grid 2^k M_I,0 up to the largest proton-allowed M_I (the capped search, cap kappa_max
+      M_I,k); each point takes the next grid run up, admits fits under its own C, and puts them to T15b's mixing test
+      at r = 1. Reading: a T15h potential with neutrinos, proton and strict vacuum (lambda_SM(M_I) > 0) puts the row
+      back to traded; with the one-loop band (> -1/16 pi^2) only, traded at the vacuum's theory error; none: open,
+      with the thresholds counted. Left out: r > 1 with thresholds, fits between grid points, f_1, f_2 and other
+      Yukawas in f's running, thresholds at M_I beyond the band, two-loop f, inverted ordering.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
