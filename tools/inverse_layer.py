@@ -81,7 +81,8 @@ STAGES: Dict[str, Dict[str, Any]] = {
     "inverse_neutrinos": {"part": "I5", "level": "numerical",
                           "assumes": "the 10 + 126 sum rule at M_I; type I + II fits from seeded starts; M_R = 2 f v_R "
                                      "with f perturbative at M_I only (its running to M_GUT is shown apart: the fits "
-                                     "need f above its ceiling, theory/ps15_majorana.py)"},
+                                     "need f above its ceiling, theory/ps15_majorana.py; the GUT thresholds' lift is "
+                                     "the main sim's Part T15h)"},
     "self_checks": {"part": "-", "level": "validation", "assumes": "tests the calculation, not the physics"},
 }
 CROSS_EDGES: Dict[Tuple[str, str], str] = {}
@@ -764,7 +765,10 @@ def report(res: Dict[str, Any]) -> str:
                 f"{lo_ * mj['g_R'] / 2:.2f} (M_R = 2 f v_R). Above M_I f runs as 16 pi^2 df/dt = 17 f^3 - gauge "
                 f"(theory/ps15_majorana.py): it stays perturbative to M_GUT only for f_3(M_I) <= {mj['f_max']:.3f}, "
                 f"M_R,3 <= {mj['M_R_max_over_M_I']:.2f} M_I, {lo_ / mj['M_R_max_over_M_I']:.1f} times below the fits. "
-                "So the neutrino fits hold only with SO(10)'s Y126 non-perturbative between M_I and M_GUT.", 2))
+                "So at this M_I the fits hold only with SO(10)'s Y126 non-perturbative between M_I and M_GUT. The GUT "
+                "thresholds can lift M_I: over the potential's spectrum some potentials then admit a fit under their own "
+                "ceiling and keep the proton, but only with lambda_SM(M_I) slightly negative, inside the vacuum's one-loop "
+                "band (sims/so10_flavour.py, Parts T15h and U; theory/ps15_threshold_neutrinos.py).", 2))
     w("")
     top = res["inverse_topmass"]
     w("I6. THE TOP MASS -> THE PROTON FLOOR (I3 at the vacuum ceiling of each M_t)")

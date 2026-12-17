@@ -102,8 +102,8 @@ STAGES: Dict[str, Dict[str, Any]] = {
     "scorecard": {"part": "U", "level": "conditional",
                   "assumes": "each condition judged by the stage that computes it; a condition an unknown absorbs is a "
                              "trade, one the theory does not impose is open; the neutrino row asks Y126 to stay "
-                             "perturbative up to M_GUT (theory/ps15_majorana.py), as sims/so10_flavour.py's Part U "
-                             "does"},
+                             "perturbative up to M_GUT (theory/ps15_majorana.py), with M_I lifted potential by "
+                             "potential by the GUT thresholds (Part T15h), as sims/so10_flavour.py's Part U does"},
     "global_chi2": {"part": "M2", "level": "conditional",
                     "assumes": "the scorecard's labels as terms of one chi^2; proton limit with T7's band as +-1 sigma in "
                                "ln tau; M_W and sin^2 theta_eff at the measured m_h, no oblique corrections"},
@@ -256,6 +256,9 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
     run_ratio = run_floor / vr_["v_R_chain"]
     f_need = PERTURBATIVE_LIMIT * vr_["floor_ratio"]
     run_rows = [r_ for r_ in t15b.get("rows", []) if r_["v_R"] >= run_floor and r_["neutrino_ok"]]
+    # the potential's GUT thresholds lift M_I, potential by potential (Part T15h; so10_flavour's threshold_neutrino_entry)
+    via = threshold_neutrino_entry(lead, sum(t_["fits_found"] for t_ in fit_), f_need, mj["f_max"],
+                                   (t15b.get("t15h") or {}).get("neutrinos"), entry)
     if t2["reaches"]:
         n_row = entry("trade", "type II from the 10 + 126 sum rule at M_I reaches the PMNS data (Part T15)")
     elif not fit_:
@@ -265,6 +268,8 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
                                      f" to M_GUT only below {mj['f_max']:.2f} (theory/ps15_majorana.py): v_R >="
                                      f" {run_floor:.0e} GeV, {run_ratio:.0f} times the chain's, beyond its thresholds"
                                      f" (x{lift_max:.0f})")
+    elif run_ratio > 1 and not run_rows and via:
+        n_row = via
     elif run_ratio > 1 and not run_rows:
         n_row = entry("open", lead + f"; {sum(t_['fits_found'] for t_ in fit_)} type I (+ II) fits reach the data, but they"
                                      f" need f_3(M_I) >= {f_need:.2f} (M_R = 2 f v_R) and f stays perturbative to M_GUT only"
@@ -342,6 +347,7 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
         row["H"], row["V"] = vacuum_condition_entries(t15b["t15g"], entry)
     if t15b.get("t15h") and t15b["t15h"].get("viable"):
         row["P"] = proton_potential_entry(t15b["t15h"], entry)
+    threshold_neutrino_notes(row)
     conditions = {"U": "gauge unification", "B": "b-tau unification", "H": "Higgs mass", "N": "neutrino masses",
                   "P": "proton decay", "A": "baryon asymmetry", "T": "strong CP", "V": "vacuum stability",
                   "D": "dark matter", "F": "fermion masses"}
