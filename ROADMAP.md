@@ -411,6 +411,17 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       slice is 33 %. Few points; Sigma's self-quartics are not modelled. 5/6 checks: (c) agrees to 0.02-0.1 % at
       three points and misses its 1 % at the fourth (2.5 %), where Delta_Sigma = 0.002 and the extrapolated signal,
       2e-6 in L, is at the retuning's noise: an absolute 5e-5. Left as run, not re-toleranced.
+- [ ] PS+15's neutrino fits with M_R,3 under the Majorana ceiling (theory/ps15_capped_neutrinos.py). Part U's
+      neutrino row is open because T15's 62 fits put M_R,3 at 12-72 M_I while f perturbative to M_GUT allows
+      2 f_max v_R; but that search never knew the ceiling. Run the sim's own so10_sum_rule again (same starts, seeds,
+      polish; source patched at run time with two marked insertions only) with a one-sided residual
+      ln(M_R,3/C)/0.05 and a hard filter M_R,3 <= C, for five caps: none (must reproduce T15's line), the baseline
+      fits' median (recovery), the middle, C_phys = the loosest 2 f_max(r) v_R(r) over T15b's rows with the proton
+      allowed (10.8 M_I at r = 316) and C_vac = the same over stable rows (3.08 M_I, r = 1). Then T15b's mixing test
+      with each row's ceiling, row by row, with its vacuum. Reading: a pass on a stable row puts the row back to
+      traded; a pass only on metastable rows buys the neutrinos with the vacuum; no fit (with recovery passing) keeps
+      it open on firmer ground. Left out: fits at the r = 1 chain's M_I (as T15b), f_1, f_2 and other Yukawas in f's
+      running (the cap is an upper bound), Part T7's thresholds, two-loop f, inverted ordering.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
