@@ -2957,7 +2957,7 @@ MAJORANA_C4 = 45 / 4
 MAJORANA_C2 = 9 / 2
 
 
-def majorana_ceiling(sol: Dict[str, Any], chain: str = "PS+15", n: int = 4000) -> Dict[str, Any]:
+def majorana_ceiling(sol: Dict[str, Any], chain: str = "PS+15", n: int = 4000, check: bool = True) -> Dict[str, Any]:
     """The largest f_3(M_I) that stays <= sqrt(4 pi) up to M_GUT: 16 pi^2 df/dt = 17 f^3 - (45/4 g4^2 + 9/2 g_R^2) f
     (theory/ps15_majorana.py derives it), the chain's couplings at M_I run up at one loop with its b's; then
     M_R,3 <= 2 f_max v_R = 2 f_max M_I / g_R. Pati-Salam's coefficients, so for the chains with SU(4) above M_I;
@@ -2992,7 +2992,7 @@ def majorana_ceiling(sol: Dict[str, Any], chain: str = "PS+15", n: int = 4000) -
         return lo
     f_max = bisect(n)
     g_r = math.sqrt(4 * math.pi / inv0[2])
-    return {"f_max": f_max, "f_max_2n": bisect(2 * n), "M_R_max_over_M_I": 2 * f_max / g_r, "g_R": g_r}
+    return {"f_max": f_max, "f_max_2n": bisect(2 * n) if check else None, "M_R_max_over_M_I": 2 * f_max / g_r, "g_R": g_r}
 
 
 PS_GUT_HEAVY = (("210: (15,1,1)", (15, 1, 1), "real"), ("210: (15,3,1)", (15, 3, 1), "real"),
@@ -3301,6 +3301,12 @@ def potential_context(heavy: Dict[str, Any], alpha_gut: float, rng: "_UniformStr
             "split10": (a10.get((0, 0), 0) - a10.get((6, 6), 0)) / a_max}     # m^2(6,1,1) - m^2(1,2,2), per kappa v^2
 
 
+def _ps_residual_per_log(b: Sequence[Any]) -> List[float]:
+    """PS's two matching residuals (inv4 - inv2L, inv2R - inv2L) per unit ln(M_h/M_GUT) of a multiplet with one-loop b."""
+    d_ = [float(v_) / (2 * math.pi) for v_ in b]
+    return [d_[0] - d_[1], d_[2] - d_[1]]
+
+
 def potential_point(ctx: Dict[str, Any], lam: Dict[str, float], eta: float, k126: Dict[str, float], k10: float,
                     mix10: float, tau0: float, m_i0: float) -> Tuple[Dict[str, Any] | None, ...]:
     """One point of the potential: (the 210 alone, + the 126, + the 10), each None where a mass^2 is negative or the
@@ -3339,7 +3345,12 @@ def potential_point(ctx: Dict[str, Any], lam: Dict[str, float], eta: float, k126
     # replace the 126's (6,1,1) term (one complex 6 at m126) by the two eigenstates
     dtau3 = dtau2 - old6["dlntau"] * ell2["(6,1,1)"] + r6["dlntau"] * sum(ell6)
     dmi3 = dmi2 - old6["dlnMI"] * ell2["(6,1,1)"] + r6["dlnMI"] * sum(ell6)
-    p3 = {"tau_p": tau0 * math.exp(dtau3), "M_I": m_i0 * math.exp(dmi3),
+    # the same spectrum as a shift of PS's two matching conditions (T15h solves the chain with it at two loops)
+    per_log = {nm_: _ps_residual_per_log(resp[nm_]["b"]) for nm_ in resp}
+    terms = [(names[r_], ell2[r_]) for r_ in names] + [(names126[r_], ell2[r_]) for r_ in names126 if r_ != "(6,1,1)"]
+    terms += [("10: (6,1,1)", e_) for e_ in ell6]
+    shift = [sum(per_log[nm_][i_] * l_ for nm_, l_ in terms) for i_ in (0, 1)]
+    p3 = {"tau_p": tau0 * math.exp(dtau3), "M_I": m_i0 * math.exp(dmi3), "shift": shift,
           "triplet_light": math.sqrt(2 * eig[0] / g2), "dlnMG": sum(
               resp[nm_]["dlnMG"] * ell2[r_] for r_, nm_ in list(names.items()) + list(names126.items())
               if r_ != "(6,1,1)") + resp["10: (6,1,1)"]["dlnMG"] * sum(ell6),
@@ -3408,7 +3419,7 @@ def potential_210_scan(heavy: Dict[str, Any], alpha_gut: float, tau0: float, m_i
               "triplet_light_quantiles": quantiles("triplet_light", pts_10)}
     if light15:
         with10["frac_proton_and_vacuum"] = frac(lambda p_: p_["tau_p"] > tau_limit and p_["M_I"] < mu0, pts_10)
-        with10["points"] = [{"tau_p": p_["tau_p"], "M_I": p_["M_I"],
+        with10["points"] = [{"tau_p": p_["tau_p"], "M_I": p_["M_I"], "shift": p_["shift"],
                              **({"params": p_["params"], "m2_min": p_["m2_min"]} if keep_params else {})} for p_ in pts_10]
         with10["light15"] = {"fixed": k_fix, "outside_box": out_box, "residual": resid15,
                              "M_GUT_shift_quantiles": quantiles("dlnMG", pts_10)}
@@ -4342,7 +4353,8 @@ STAGES: Dict[str, Dict[str, Any]] = {
     "inverse_neutrinos": {"part": "I5", "level": "numerical",
                           "assumes": "the 10 + 126 sum rule at M_I; type I + II fits from seeded starts; M_R = 2 f v_R "
                                      "with f perturbative at M_I only (its running to M_GUT is shown apart: the fits "
-                                     "need f above its ceiling, theory/ps15_majorana.py)"},
+                                     "need f above its ceiling, theory/ps15_majorana.py; the GUT thresholds' lift is "
+                                     "the main sim's Part T15h)"},
     "self_checks": {"part": "-", "level": "validation", "assumes": "tests the calculation, not the physics"},
 }
 CROSS_EDGES: Dict[Tuple[str, str], str] = {}
@@ -5025,7 +5037,10 @@ def report(res: Dict[str, Any]) -> str:
                 f"{lo_ * mj['g_R'] / 2:.2f} (M_R = 2 f v_R). Above M_I f runs as 16 pi^2 df/dt = 17 f^3 - gauge "
                 f"(theory/ps15_majorana.py): it stays perturbative to M_GUT only for f_3(M_I) <= {mj['f_max']:.3f}, "
                 f"M_R,3 <= {mj['M_R_max_over_M_I']:.2f} M_I, {lo_ / mj['M_R_max_over_M_I']:.1f} times below the fits. "
-                "So the neutrino fits hold only with SO(10)'s Y126 non-perturbative between M_I and M_GUT.", 2))
+                "So at this M_I the fits hold only with SO(10)'s Y126 non-perturbative between M_I and M_GUT. The GUT "
+                "thresholds can lift M_I: over the potential's spectrum some potentials then admit a fit under their own "
+                "ceiling and keep the proton, but only with lambda_SM(M_I) slightly negative, inside the vacuum's one-loop "
+                "band (sims/so10_flavour.py, Parts T15h and U; theory/ps15_threshold_neutrinos.py).", 2))
     w("")
     top = res["inverse_topmass"]
     w("I6. THE TOP MASS -> THE PROTON FLOOR (I3 at the vacuum ceiling of each M_t)")

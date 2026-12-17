@@ -12535,7 +12535,7 @@ def report_t15h(h15: Dict[str, Any]) -> List[str]:
            f"      M_I: {mq[0]:.1e}, {mq[1]:.1e}, {mq[2]:.1e} GeV (threshold-free {h15['base_M_I']:.1e}); the vacuum (M_I < mu_0)"
            f" holds in {100 * h15['frac_vacuum_ok']:.0f} %, the vacuum and the proton together in"
            f" {100 * h15['frac_proton_and_vacuum']:.0f} %",
-           *(_wrap(ps15_threshold_neutrino_line(h15["neutrinos"]), 6) if h15.get("neutrinos") else []),
+           *([_wrap(ps15_threshold_neutrino_line(h15["neutrinos"]), 6)] if h15.get("neutrinos") else []),
            _wrap("The antineutrino channels (Part Q1b): tau(nubar K+)/tau(e+ pi0) = "
                  f"{h15['channels']['ratio']['nu_K']:.0f}, tau(nubar pi+)/tau(e+ pi0) = {h15['channels']['ratio']['nu_pi']:.2f}"
                  " (the scale, alpha_GUT, the thresholds and, with symmetric Yukawas, every unknown mixing cancel), so at the"

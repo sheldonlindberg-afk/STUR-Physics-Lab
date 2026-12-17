@@ -3392,7 +3392,7 @@ MAJORANA_C4 = 45 / 4
 MAJORANA_C2 = 9 / 2
 
 
-def majorana_ceiling(sol: Dict[str, Any], chain: str = "PS+15", n: int = 4000) -> Dict[str, Any]:
+def majorana_ceiling(sol: Dict[str, Any], chain: str = "PS+15", n: int = 4000, check: bool = True) -> Dict[str, Any]:
     """The largest f_3(M_I) that stays <= sqrt(4 pi) up to M_GUT: 16 pi^2 df/dt = 17 f^3 - (45/4 g4^2 + 9/2 g_R^2) f
     (theory/ps15_majorana.py derives it), the chain's couplings at M_I run up at one loop with its b's; then
     M_R,3 <= 2 f_max v_R = 2 f_max M_I / g_R. Pati-Salam's coefficients, so for the chains with SU(4) above M_I;
@@ -3427,7 +3427,7 @@ def majorana_ceiling(sol: Dict[str, Any], chain: str = "PS+15", n: int = 4000) -
         return lo
     f_max = bisect(n)
     g_r = math.sqrt(4 * math.pi / inv0[2])
-    return {"f_max": f_max, "f_max_2n": bisect(2 * n), "M_R_max_over_M_I": 2 * f_max / g_r, "g_R": g_r}
+    return {"f_max": f_max, "f_max_2n": bisect(2 * n) if check else None, "M_R_max_over_M_I": 2 * f_max / g_r, "g_R": g_r}
 
 
 def chain_thresholds(chain: Dict[str, Any], x: Dict[str, float], base: Dict[str, Any], a_l: float,
@@ -3791,6 +3791,12 @@ def potential_context(heavy: Dict[str, Any], alpha_gut: float, rng: "_UniformStr
             "split10": (a10.get((0, 0), 0) - a10.get((6, 6), 0)) / a_max}     # m^2(6,1,1) - m^2(1,2,2), per kappa v^2
 
 
+def _ps_residual_per_log(b: Sequence[Any]) -> List[float]:
+    """PS's two matching residuals (inv4 - inv2L, inv2R - inv2L) per unit ln(M_h/M_GUT) of a multiplet with one-loop b."""
+    d_ = [float(v_) / (2 * math.pi) for v_ in b]
+    return [d_[0] - d_[1], d_[2] - d_[1]]
+
+
 def potential_point(ctx: Dict[str, Any], lam: Dict[str, float], eta: float, k126: Dict[str, float], k10: float,
                     mix10: float, tau0: float, m_i0: float) -> Tuple[Dict[str, Any] | None, ...]:
     """One point of the potential: (the 210 alone, + the 126, + the 10), each None where a mass^2 is negative or the
@@ -3829,7 +3835,12 @@ def potential_point(ctx: Dict[str, Any], lam: Dict[str, float], eta: float, k126
     # replace the 126's (6,1,1) term (one complex 6 at m126) by the two eigenstates
     dtau3 = dtau2 - old6["dlntau"] * ell2["(6,1,1)"] + r6["dlntau"] * sum(ell6)
     dmi3 = dmi2 - old6["dlnMI"] * ell2["(6,1,1)"] + r6["dlnMI"] * sum(ell6)
-    p3 = {"tau_p": tau0 * math.exp(dtau3), "M_I": m_i0 * math.exp(dmi3),
+    # the same spectrum as a shift of PS's two matching conditions (T15h solves the chain with it at two loops)
+    per_log = {nm_: _ps_residual_per_log(resp[nm_]["b"]) for nm_ in resp}
+    terms = [(names[r_], ell2[r_]) for r_ in names] + [(names126[r_], ell2[r_]) for r_ in names126 if r_ != "(6,1,1)"]
+    terms += [("10: (6,1,1)", e_) for e_ in ell6]
+    shift = [sum(per_log[nm_][i_] * l_ for nm_, l_ in terms) for i_ in (0, 1)]
+    p3 = {"tau_p": tau0 * math.exp(dtau3), "M_I": m_i0 * math.exp(dmi3), "shift": shift,
           "triplet_light": math.sqrt(2 * eig[0] / g2), "dlnMG": sum(
               resp[nm_]["dlnMG"] * ell2[r_] for r_, nm_ in list(names.items()) + list(names126.items())
               if r_ != "(6,1,1)") + resp["10: (6,1,1)"]["dlnMG"] * sum(ell6),
@@ -3898,7 +3909,7 @@ def potential_210_scan(heavy: Dict[str, Any], alpha_gut: float, tau0: float, m_i
               "triplet_light_quantiles": quantiles("triplet_light", pts_10)}
     if light15:
         with10["frac_proton_and_vacuum"] = frac(lambda p_: p_["tau_p"] > tau_limit and p_["M_I"] < mu0, pts_10)
-        with10["points"] = [{"tau_p": p_["tau_p"], "M_I": p_["M_I"],
+        with10["points"] = [{"tau_p": p_["tau_p"], "M_I": p_["M_I"], "shift": p_["shift"],
                              **({"params": p_["params"], "m2_min": p_["m2_min"]} if keep_params else {})} for p_ in pts_10]
         with10["light15"] = {"fixed": k_fix, "outside_box": out_box, "residual": resid15,
                              "M_GUT_shift_quantiles": quantiles("dlnMG", pts_10)}
@@ -5117,7 +5128,8 @@ def ps15_inert_quartics(wk: Dict[str, Any], defs: Dict[str, Any], x: Dict[str, f
 # at those M_I (Part T15g). Assumed, as before: the scalar 16's partners and the PQ singlet at or below M_I, the heavy
 # vectors at M_GUT (they define it).
 def ps15_gut_thresholds(s10: Dict[str, Any], defs: Dict[str, Any], x: Dict[str, float], a_l: float,
-                        pdk: Dict[str, Any], m1_nat: float) -> Dict[str, Any] | None:
+                        pdk: Dict[str, Any], m1_nat: float, crit: Dict[str, Any] | None = None,
+                        nu: Dict[str, Any] | None = None) -> Dict[str, Any] | None:
     base = s10["chains"].get("PS+15", {}).get("loop2")
     if not base or "tau_p_years" not in base:
         return None
@@ -5134,15 +5146,63 @@ def ps15_gut_thresholds(s10: Dict[str, Any], defs: Dict[str, Any], x: Dict[str, 
     scan = potential_210_scan(heavy, base["alpha_GUT"], base["tau_p_years"], base["M_I"], pdk["limit_e_pi0"],
                               s10["vacuum"]["mu0"], m1_nat, light15=True, points=int(num("t15h_points")))
     w10 = scan["with_10"]
-    tq = w10["tau_p_quantiles"]
     lim = pdk["limit_e_pi0"]
-    s_ln = math.log(tq[2] / tq[0]) / 2 if w10["viable"] else math.nan
+    mu0 = s10["vacuum"]["mu0"]
+    # each viable potential solved at two loops with its own shift (the scan's leading-log model only selects them;
+    # its M_I is off by a median 7 % in ln, up to x2.4: theory/ps15_threshold_neutrinos.py), with what Part U's rows
+    # need per potential: tau_p, the Majorana ceiling, lambda_SM(M_I) and T15b's neutrino test at r = 1
+    pts10 = w10["points"]
+    mh = _comparison("m_h")[0]
+    band = 1 / (16 * math.pi ** 2)
+
+    def full(i_: int) -> Dict[str, Any] | None:
+        q_ = solve_chain(ch, x, 2, pts10[i_]["shift"])
+        if not q_["consistent"]:
+            return None
+        g_r = math.sqrt(4 * math.pi / q_["inv_alpha_MI"][2])
+        v_r = q_["M_I"] / g_r
+        out_ = {"M_I": q_["M_I"], "tau_p": proton_lifetime(x, q_["M_GUT"], q_["alpha_GUT"], None, a_l, ch, q_),
+                "lambda_SM": lambda_at_scale(crit, mh, q_["M_I"]) if crit else math.nan, "nu": None}
+        if nu:
+            cap = 2 * majorana_ceiling(q_, "PS+15", check=False)["f_max"] * v_r
+            for f_ in nu["pts"]:
+                f_need = (v_r / (4 * nu["k"] * f_["M_R_per_dm"])) ** 2 * (1 + f_["r126"] ** 2)
+                if f_["M_R_over_M_I"] * nu["M_I_fit"] > cap or f_need >= 1:
+                    continue
+                lam_ = math.sqrt(f_need / (1 - f_need)) * g_r ** 2 / nu["c_mix"]     # (M_15/v_R)^2 = g_R^2 at r = 1
+                if out_["nu"] is None or lam_ < out_["nu"]:
+                    out_["nu"] = lam_
+        return out_
+    sol = [r_ for r_ in _parallel_map(full, len(pts10)) if r_]
+
+    def q3(v_: List[float]) -> Tuple[float, float, float]:
+        v_ = sorted(v_)
+        return (v_[len(v_) // 6], v_[len(v_) // 2], v_[(5 * len(v_)) // 6]) if v_ else (math.nan,) * 3
+
+    def frac(cond: Callable[[Dict[str, Any]], bool]) -> float:
+        return sum(1 for r_ in sol if cond(r_)) / len(sol) if sol else math.nan
+    tq = q3([r_["tau_p"] for r_ in sol])
+    s_ln = math.log(tq[2] / tq[0]) / 2 if sol else math.nan
+    nus = None
+    if nu and sol:
+        lam_max = nu["lam_max"]
+        ok = [r_ for r_ in sol if r_["nu"] is not None and r_["nu"] <= lam_max]
+        both = [r_ for r_ in ok if r_["tau_p"] > lim]
+        nus = {"n": len(sol), "neutrinos": len(ok), "with_proton": len(both),
+               "with_band": sum(1 for r_ in both if r_["lambda_SM"] > -band),
+               "with_strict": sum(1 for r_ in both if r_["M_I"] < mu0), "band": band,
+               "M_I": (min(r_["M_I"] for r_ in both), max(r_["M_I"] for r_ in both)) if both else None,
+               "tau_p": (min(r_["tau_p"] for r_ in both), max(r_["tau_p"] for r_ in both)) if both else None,
+               "lambda_SM": (min(r_["lambda_SM"] for r_ in both), max(r_["lambda_SM"] for r_ in both)) if both else None,
+               "mixing": (min(r_["nu"] for r_ in both), max(r_["nu"] for r_ in both)) if both else None}
     return {"responses": heavy["rows"], "nonlinearity": nonlin, "tried": scan["tried"], "viable_210": scan["viable"],
-            "viable": w10["viable"], "light15": w10["light15"], "tau_p_quantiles": tq, "M_I_quantiles": w10["M_I_quantiles"],
-            "triplet_light_quantiles": w10["triplet_light_quantiles"], "frac_proton_ok": w10["frac_proton_ok"],
-            "frac_vacuum_ok": w10["frac_vacuum_ok"], "frac_leptogenesis_ok": w10["frac_leptogenesis_ok"],
-            "frac_proton_and_vacuum": w10["frac_proton_and_vacuum"],
-            "s_ln": s_ln, "margin": math.log(tq[1] / lim) / s_ln if w10["viable"] else math.nan,
+            "viable": len(sol), "drawn": w10["viable"], "light15": w10["light15"], "tau_p_quantiles": tq,
+            "M_I_quantiles": q3([r_["M_I"] for r_ in sol]),
+            "linear": {"tau_p_quantiles": w10["tau_p_quantiles"], "M_I_quantiles": w10["M_I_quantiles"]},
+            "triplet_light_quantiles": w10["triplet_light_quantiles"], "frac_proton_ok": frac(lambda r_: r_["tau_p"] > lim),
+            "frac_vacuum_ok": frac(lambda r_: r_["M_I"] < mu0), "frac_leptogenesis_ok": frac(lambda r_: r_["M_I"] >= m1_nat),
+            "frac_proton_and_vacuum": frac(lambda r_: r_["tau_p"] > lim and r_["M_I"] < mu0), "neutrinos": nus,
+            "s_ln": s_ln, "margin": math.log(tq[1] / lim) / s_ln if sol else math.nan,
             "T7_tau_p": s10["thresholds"].get("PS+15", {}).get("tau_p"), "base_tau_p": base["tau_p_years"],
             "base_M_I": base["M_I"], "limit": lim, "channels": proton_channels(x, base, a_l, ch, pdk)}
 
@@ -5322,7 +5382,8 @@ def so10_ps15_scan(s10: Dict[str, Any], s10y: Dict[str, Any], flav: Dict[str, An
                "inert doublet": (m_eta / wk_["M_I"]) ** 2} if wk_ else None)
     t15d = ps15_t15d(wk_, flav, s10, scp, pdk, defs, x, a_l, lam_max) if wk_ else None
     t15i = ps15_inert_quartics(wk_, defs, x, flav, lam_max, _comparison("m_h")[0])
-    t15h = ps15_gut_thresholds(s10, defs, x, a_l, pdk, m1_nat)
+    t15h = ps15_gut_thresholds(s10, defs, x, a_l, pdk, m1_nat, crit,
+                               {"pts": pts, "M_I_fit": sr["M_I"], "k": k_, "c_mix": c_mix, "lam_max": lam_max})
     t15g = ps15_vacuum_condition(rows, wk_, crit, s10, defs, x, t15h) if crit and rows else None
     return {"rows": rows, "window": window, "window_4pi": window_4pi, "lambda_max": lam_max, "fits": len(pts),
             "t15d": t15d, "t15g": t15g, "t15h": t15h, "t15i": t15i,
@@ -5820,6 +5881,44 @@ def vacuum_condition_entries(g15: Dict[str, Any], entry: Callable[..., Dict[str,
     return h_, v_
 
 
+def threshold_neutrino_entry(lead: str, n_fits: int, f_need: float, f_max: float, nt: Dict[str, Any] | None,
+                             entry: Callable[..., Dict[str, Any]]) -> Dict[str, Any] | None:
+    """PS+15's neutrino row when the chain's own v_R is too low for a perturbative f: the potential's GUT thresholds
+    (Part T15h) lift M_I, potential by potential. A trade when some potential keeps the neutrinos and the proton with the
+    vacuum (strict), or within the vacuum's one-loop band (then at that theory error, and the Higgs and proton rows say
+    what it costs, threshold_neutrino_notes); None when none does (the row stays open)."""
+    if not nt or not nt["with_band"]:
+        return None
+    txt = (lead + f"; {n_fits} type I (+ II) fits need f_3(M_I) >= {f_need:.2f} at the chain's v_R, above f's ceiling"
+           f" {f_max:.2f} (perturbative to M_GUT, theory/ps15_majorana.py); the potential's GUT thresholds lift M_I (Part"
+           f" T15h): {nt['with_proton']} of {nt['n']} viable potentials admit a fit under their own ceiling with the doublet"
+           f" mixing at |lambda| = {nt['mixing'][0]:.3f}-{nt['mixing'][1]:.3f} and keep the proton, at M_I ="
+           f" {nt['M_I'][0]:.1e}-{nt['M_I'][1]:.1e} GeV")
+    if nt["with_strict"]:
+        txt += f", {nt['with_strict']} of them with the strict vacuum"
+    else:
+        txt += (f", all with lambda_SM(M_I) = {nt['lambda_SM'][0]:+.4f} to {nt['lambda_SM'][1]:+.4f}: inside the vacuum's"
+                f" one-loop band (-{nt['band']:.4f}), not the strict condition, so traded at the vacuum's theory error"
+                " (theory/ps15_threshold_neutrinos.py redoes the fits at the lifted M_I)")
+    e_ = entry("trade", txt)
+    e_["via_thresholds"] = nt
+    return e_
+
+
+def threshold_neutrino_notes(row: Dict[str, Dict[str, Any]]) -> None:
+    """When the neutrino row is traded through the GUT thresholds, the Higgs and proton rows (read over every potential)
+    say what that trade costs on the potentials that make it."""
+    nt = row.get("N", {}).get("via_thresholds")
+    if not nt or nt["with_strict"] or "H" not in row or "P" not in row:
+        return
+    row["H"]["detail"] += (f"; the potentials that give the neutrinos (row N) have lambda_SM(M_I) = {nt['lambda_SM'][0]:+.4f}"
+                           f" to {nt['lambda_SM'][1]:+.4f}: there the bound holds only at its one-loop error")
+    hk = float(_comparison("tau_p_e_pi0_HK")[0])
+    row["P"]["detail"] += (f"; on the potentials that give the neutrinos (row N) tau = {nt['tau_p'][0]:.1e}-"
+                           f"{nt['tau_p'][1]:.1e} years, " + ("within" if nt["tau_p"][1] <= hk else "partly beyond")
+                           + f" Hyper-K's reach ({hk:.1e}, 90 % CL)")
+
+
 def proton_potential_entry(h15: Dict[str, Any], entry: Callable[..., Dict[str, Any]]) -> Dict[str, Any]:
     """PS+15's proton row from Part T15h: the lifetime over the potential's GUT spectrum, one-sided against Super-K, with
     the 1/6-5/6 spread of ln tau as one sigma (in place of Part T7's box)."""
@@ -6174,6 +6273,18 @@ def report_t15i(t: Dict[str, Any]) -> List[str]:
     return out
 
 
+def ps15_threshold_neutrino_line(nt: Dict[str, Any]) -> str:
+    """T15h's neutrino reading, for its report and Part U's row: per potential, a T15 fit under that potential's own
+    Majorana ceiling (f perturbative to M_GUT) with T15b's mixing test at r = 1, the proton and the vacuum."""
+    out = (f"The neutrinos per potential (Part U): {nt['neutrinos']} of {nt['n']} admit a T15 fit under their own Majorana"
+           f" ceiling with |lambda| <= {num('potential_lambda_max'):g}; with the proton {nt['with_proton']}")
+    if nt["with_proton"]:
+        out += (f", at M_I = {nt['M_I'][0]:.1e}-{nt['M_I'][1]:.1e} GeV, tau_p = {nt['tau_p'][0]:.1e}-{nt['tau_p'][1]:.1e}"
+                f" years, lambda_SM(M_I) = {nt['lambda_SM'][0]:+.4f} to {nt['lambda_SM'][1]:+.4f}: {nt['with_strict']} with"
+                f" the strict vacuum (M_I < mu_0), {nt['with_band']} within its one-loop band (> -{nt['band']:.4f})")
+    return out + "."
+
+
 def report_t15h(h15: Dict[str, Any]) -> List[str]:
     """Part T15h's lines (shared by the sim's report and the unified sim's)."""
     tq, mq, t7 = h15["tau_p_quantiles"], h15["M_I_quantiles"], h15["T7_tau_p"]
@@ -6182,10 +6293,15 @@ def report_t15h(h15: Dict[str, Any]) -> List[str]:
                  f"{h15['light15']['fixed']} coupling; residual {h15['light15']['residual']:.0e}, none outside the box), each "
                  "heavy multiplet's leading-log response recomputed on the PS+15 chain (linear to "
                  f"{100 * h15['nonlinearity']:.0f} % against a full two-loop solve at the opposite sign).", 4),
-           f"      {h15['tried']} points: {h15['viable_210']} with a viable 210, {h15['viable']} with the 126 and 10 too;"
+           f"      {h15['tried']} points: {h15['viable_210']} with a viable 210, {h15['drawn']} with the 126 and 10 too"
+           + (f" ({h15['drawn'] - h15['viable']} without a consistent chain at two loops)" if h15['drawn'] > h15['viable'] else "")
+           + ";"
            " per multiplet, d ln tau / d ln(M_h/M_GUT): " + ", ".join(
                f"{r_['multiplet'].replace(' + conj.', '')} {r_['dlntau']:+.2f}" for r_ in h15["responses"]
                if "(15,2,2)" not in r_["multiplet"]),
+           _wrap("Each potential's chain solved at two loops with its spectrum's shift (the leading-log model only selects"
+                 f" the potentials; its medians would read tau_p {h15['linear']['tau_p_quantiles'][1]:.1e} years, M_I"
+                 f" {h15['linear']['M_I_quantiles'][1]:.1e} GeV).", 6),
            f"      tau_p (1/6, 1/2, 5/6 of the potentials): {tq[0]:.1e}, {tq[1]:.1e}, {tq[2]:.1e} years (threshold-free"
            f" {h15['base_tau_p']:.1e}); ln tau within +-{h15['s_ln']:.1f}, against T7's box {t7[0]:.0e}-{t7[1]:.0e}"
            f" (+-{math.log(t7[1] / t7[0]) / 2:.1f}); Super-K's {h15['limit']:.1e} is passed by {100 * h15['frac_proton_ok']:.0f} %"
@@ -6193,16 +6309,18 @@ def report_t15h(h15: Dict[str, Any]) -> List[str]:
            f"      M_I: {mq[0]:.1e}, {mq[1]:.1e}, {mq[2]:.1e} GeV (threshold-free {h15['base_M_I']:.1e}); the vacuum (M_I < mu_0)"
            f" holds in {100 * h15['frac_vacuum_ok']:.0f} %, the vacuum and the proton together in"
            f" {100 * h15['frac_proton_and_vacuum']:.0f} %",
+           *([_wrap(ps15_threshold_neutrino_line(h15["neutrinos"]), 6)] if h15.get("neutrinos") else []),
            _wrap("The antineutrino channels (Part Q1b): tau(nubar K+)/tau(e+ pi0) = "
                  f"{h15['channels']['ratio']['nu_K']:.0f}, tau(nubar pi+)/tau(e+ pi0) = {h15['channels']['ratio']['nu_pi']:.2f}"
                  " (the scale, alpha_GUT, the thresholds and, with symmetric Yukawas, every unknown mixing cancel), so at the"
                  f" median {h15['channels']['ratio']['nu_K'] * tq[1]:.0e} and {h15['channels']['ratio']['nu_pi'] * tq[1]:.0e}"
                  f" years against Super-K's {h15['channels']['limit']['nu_K']:.1e} and {h15['channels']['limit']['nu_pi']:.1e}:"
                  " e+ pi0 is the channel that decides.", 6),
-           _wrap("RESULT (T15h): the proton row is read from the spectrum, not from a box: the band in ln tau halves, and "
-                 "the median sits just above Super-K, a test Hyper-K can settle. The same spectrum raises M_I for most "
-                 "potentials, which tightens the Higgs bound (Part T15g): the potentials that keep the vacuum are the ones "
-                 "with a long-lived proton.", 2)]
+           _wrap("RESULT (T15h): the proton row is read from the spectrum, not from a box: the band in ln tau is "
+                 f"{h15['s_ln'] / (math.log(t7[1] / t7[0]) / 2):.2f} of T7's, and the median sits "
+                 + ("just above Super-K, a test Hyper-K can settle" if tq[1] > h15["limit"] else "below Super-K")
+                 + ". The same spectrum raises M_I for most potentials, which tightens the Higgs bound (Part T15g): the "
+                 "potentials that keep the vacuum are the ones with a long-lived proton.", 2)]
     return out
 
 
@@ -6295,8 +6413,8 @@ STAGES: Dict[str, Dict[str, Any]] = {
     "scorecard": {"part": "U", "level": "conditional",
                   "assumes": "each condition judged by the stage that computes it; a condition an unknown absorbs is a "
                              "trade, one the theory does not impose is open; the neutrino row asks Y126 to stay "
-                             "perturbative up to M_GUT (theory/ps15_majorana.py), as sims/so10_flavour.py's Part U "
-                             "does"},
+                             "perturbative up to M_GUT (theory/ps15_majorana.py), with M_I lifted potential by "
+                             "potential by the GUT thresholds (Part T15h), as sims/so10_flavour.py's Part U does"},
     "global_chi2": {"part": "M2", "level": "conditional",
                     "assumes": "the scorecard's labels as terms of one chi^2; proton limit with T7's band as +-1 sigma in "
                                "ln tau; M_W and sin^2 theta_eff at the measured m_h, no oblique corrections"},
@@ -6431,6 +6549,9 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
     run_ratio = run_floor / vr_["v_R_chain"]
     f_need = PERTURBATIVE_LIMIT * vr_["floor_ratio"]
     run_rows = [r_ for r_ in t15b.get("rows", []) if r_["v_R"] >= run_floor and r_["neutrino_ok"]]
+    # the potential's GUT thresholds lift M_I, potential by potential (Part T15h; so10_flavour's threshold_neutrino_entry)
+    via = threshold_neutrino_entry(lead, sum(t_["fits_found"] for t_ in fit_), f_need, mj["f_max"],
+                                   (t15b.get("t15h") or {}).get("neutrinos"), entry)
     if t2["reaches"]:
         n_row = entry("trade", "type II from the 10 + 126 sum rule at M_I reaches the PMNS data (Part T15)")
     elif not fit_:
@@ -6440,6 +6561,8 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
                                      f" to M_GUT only below {mj['f_max']:.2f} (theory/ps15_majorana.py): v_R >="
                                      f" {run_floor:.0e} GeV, {run_ratio:.0f} times the chain's, beyond its thresholds"
                                      f" (x{lift_max:.0f})")
+    elif run_ratio > 1 and not run_rows and via:
+        n_row = via
     elif run_ratio > 1 and not run_rows:
         n_row = entry("open", lead + f"; {sum(t_['fits_found'] for t_ in fit_)} type I (+ II) fits reach the data, but they"
                                      f" need f_3(M_I) >= {f_need:.2f} (M_R = 2 f v_R) and f stays perturbative to M_GUT only"
@@ -6517,6 +6640,7 @@ def scorecard_ps15(crit: Dict[str, Any], pdk: Dict[str, Any], bau: Dict[str, Any
         row["H"], row["V"] = vacuum_condition_entries(t15b["t15g"], entry)
     if t15b.get("t15h") and t15b["t15h"].get("viable"):
         row["P"] = proton_potential_entry(t15b["t15h"], entry)
+    threshold_neutrino_notes(row)
     conditions = {"U": "gauge unification", "B": "b-tau unification", "H": "Higgs mass", "N": "neutrino masses",
                   "P": "proton decay", "A": "baryon asymmetry", "T": "strong CP", "V": "vacuum stability",
                   "D": "dark matter", "F": "fermion masses"}
