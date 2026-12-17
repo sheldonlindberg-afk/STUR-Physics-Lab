@@ -1144,7 +1144,7 @@ Pati–Salam with a light (15,2,2).**
   the chain's own M_I/g_R (against 3600 times for the left-right chain) when the (15,2,2) sits at M_I. Perturbative at M_I is not enough: the coupling runs
   into a Landau pole below 2 M_I (theory/ps15_majorana.py, "The Majorana coupling above M_I" below). Part U now asks
   for it: keeping f perturbative up to M_GUT needs v_R 3.8 times the chain's, which no (15,2,2) mass of Part T15b
-  reaches with |λ| ≤ 1, so the neutrino row is open (6 traded, 1 open, 3 passed).
+  reaches with |λ| ≤ 1, so the neutrino row is open (6 traded, 1 open, 3 passed). A search with M_R,3 capped at the ceiling finds no fit that helps (theory/ps15_capped_neutrinos.py).
 * *Part T15b, the (15,2,2) mass scanned.* With M_15 = r M_I from M_I to M_GUT (two-loop running with a step at
   M_15; at r = 1 it returns the T15 chain and above M_GUT minimal Pati–Salam, a self-check), raising r lifts M_I and
   so v_R, but weakens the doublet mixing: the light Higgs's 126 share is δ²/(δ² + M_15⁴) with δ = λv_R² from one
@@ -1332,6 +1332,14 @@ neutrino row holds only if SO(10)'s Y₁₂₆ is allowed to be non-perturbative
 ceiling costs the vacuum: its box, −16f⁴ on one of the 126's five quartics, turns the 126's potential negative before
 M_GUT at 170 of 175 small-coupling points (w = 0.1; 33 of 158 at w = 0.3, none at w = 1). At half the ceiling f moves
 L_crit by ~10⁻⁷ (median).
+
+**The neutrino fits under the ceiling.** ([theory/ps15_capped_neutrinos.py](theory/ps15_capped_neutrinos.py).) T15's
+search never knew the Majorana ceiling, so it was run again with M_R,3 capped: the sim's own fit routine, patched at run
+time with a one-sided penalty and a filter, nothing else. Without a cap it gives T15's 62 fits; capped, it keeps finding
+fits down to a floor near 11.5 M_I (33 under 21 M_I, 12 under 15 M_I) but **only one under the loosest ceiling any
+(15,2,2) mass allows with the proton safe (10.8 M_I, at r = 316), and none under the stable vacuum's 3.1 M_I**. That one
+fit is admitted only at metastable rows, where the doublet mixing needs λ ≥ 522. So the neutrino row stays open: in this
+chain the fits and a perturbative Majorana coupling do not meet.
 
 **The light (15,2,2).** ([theory/ps15_sigma.py](theory/ps15_sigma.py).) Its quartic model: 8 Hermitian couplings to
 Δ (the rank of every index pairing; T15d took 6) and 2 portals to the Higgs bidoublet, its 120 states in the one-loop

@@ -352,7 +352,7 @@ def report(cache):
     for n_, ok, d_ in checks:
         w(f"  [{'PASS' if ok else 'FAIL'}] {n_}  ({d_})")
     w(f"  {sum(ok for _, ok, _ in checks)}/{len(checks)} checks pass")
-    w(f"  Search time: " + ", ".join(f"{p_} {res[p_]['elapsed']:.0f} s" for p_ in PARTS))
+    w("  Search time: " + ", ".join(f"{p_} {res[p_]['elapsed']:.0f} s" for p_ in PARTS))
     w(f"Elapsed: {time.perf_counter() - t0:.1f} s")
 
 

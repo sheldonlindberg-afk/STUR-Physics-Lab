@@ -781,6 +781,20 @@ def test_majorana_result_and_roadmap():
     assert "**The Majorana coupling above M_I.**" in _read(os.path.join(ROOT, "README.md"))
 
 
+def test_capped_neutrinos_result_and_roadmap():
+    """PS+15's neutrino fits with M_R,3 under the Majorana ceiling (theory/ps15_capped_neutrinos.py, about two hours):
+    recorded as run, with the roadmap and README carrying the result."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_capped_neutrinos.txt"))
+    assert "6/6 checks pass" in text and "[FAIL]" not in text
+    assert "fits 62 (sim 62)" in text
+    assert "C_phys = 6.096e+11 GeV = 10.77 M_I" in text and "C_vac  = 1.744e+11 GeV = 3.08 M_I" in text
+    assert "RESULT: 1 fits under C_phys and 0 under C_vac" in text and "stays open" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] PS+15's neutrino fits with M_R,3 under the Majorana ceiling (theory/ps15_capped_neutrinos.py)." in road
+    assert "the neutrino row stays open, now on firmer ground" in road
+    assert "**The neutrino fits under the ceiling.**" in _read(os.path.join(ROOT, "README.md"))
+
+
 def test_sigma_result_and_roadmap():
     """The light (15,2,2) at M_I (theory/ps15_sigma.py, about thirty-five minutes): recorded as run (5/6, check (c)'s
     miss explained in the roadmap), with the roadmap and README carrying the result."""

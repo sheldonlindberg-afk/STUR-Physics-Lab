@@ -1,0 +1,64 @@
+==============================================================================
+THEORY SIM: PS+15's NEUTRINO FITS WITH M_R,3 UNDER THE MAJORANA CEILING
+==============================================================================
+  The chain (r = 1): M_I = 5.659e+10 GeV. T15b's rows, each with its own ceiling f_max(r) (perturbative to M_GUT):
+      r      M_I (GeV)   v_R (GeV)   tau_p (yr)  proton  vacuum   f_max    2 f_max v_R (GeV)  (/M_I at r = 1)
+      1.0   5.659e+10   1.181e+11   5.1e+35   ok     stab.   0.7383   1.744e+11            3.08
+      1.8   6.646e+10   1.383e+11   3.6e+35   ok     meta.   0.7427   2.055e+11            3.63
+      3.2   7.715e+10   1.602e+11   2.6e+35   ok     meta.   0.7470   2.393e+11            4.23
+      5.6   8.865e+10   1.836e+11   1.9e+35   ok     meta.   0.7512   2.759e+11            4.88
+     10.0   1.010e+11   2.087e+11   1.4e+35   ok     meta.   0.7554   3.153e+11            5.57
+     17.8   1.141e+11   2.353e+11   1.0e+35   ok     meta.   0.7594   3.574e+11            6.32
+     31.6   1.280e+11   2.635e+11   7.8e+34   ok     meta.   0.7635   4.024e+11            7.11
+     56.2   1.428e+11   2.932e+11   5.9e+34   ok     meta.   0.7674   4.501e+11            7.95
+    100.0   1.583e+11   3.245e+11   4.5e+34   ok     meta.   0.7713   5.005e+11            8.84
+    177.8   1.745e+11   3.572e+11   3.5e+34   ok     meta.   0.7752   5.537e+11            9.79
+    316.2   1.915e+11   3.913e+11   2.7e+34   ok     meta.   0.7790   6.096e+11           10.77
+    562.3   2.092e+11   4.268e+11   2.1e+34   fail   meta.   0.7828   6.682e+11           11.81
+   1000.0   2.276e+11   4.637e+11   1.7e+34   fail   meta.   0.7866   7.295e+11           12.89
+   1778.3   2.467e+11   5.019e+11   1.3e+34   fail   meta.   0.7903   7.933e+11           14.02
+   3162.3   2.665e+11   5.414e+11   1.0e+34   fail   meta.   0.7940   8.596e+11           15.19
+   5623.4   2.869e+11   5.820e+11   8.3e+33   fail   meta.   0.7976   9.285e+11           16.41
+  10000.0   3.079e+11   6.239e+11   6.6e+33   fail   meta.   0.8013   9.998e+11           17.67
+  C_phys = 6.096e+11 GeV = 10.77 M_I (the loosest row with the proton allowed);
+  C_vac  = 1.744e+11 GeV = 3.08 M_I (the loosest row with the proton allowed and the vacuum stable).
+
+  The searches (the sim's so10_sum_rule; capped: one-sided residual ln(M_R,3/C)/0.05 and a hard filter):
+  run        cap (GeV)   cap/M_I   type I chi^2   I+II chi^2   I+II fits   M_R,3/M_I        M_1 (GeV)            delta (deg)
+  baseline   none           -            142.0         0.00          62    11.64- 71.85   6.2e+09-2.5e+10   114-347
+  recovery   1.19e+12   21.11          470.7         0.00          33    11.77- 19.08   6.7e+09-2.3e+10   6-346
+  middle     8.53e+11   15.08          638.1         0.00          12    11.46- 14.44   7.8e+09-1.7e+10   122-308
+  physical   6.10e+11   10.77          858.6         0.12           1    10.72- 10.72   1.3e+10-1.3e+10   268-268
+  vacuum     1.74e+11    3.08         1507.4       396.70           0   -
+
+  T15b's test on the physical run's 1 fits, each row with its own ceiling (fits admitted, smallest lambda):
+      1.0   stab.   admitted   0   lambda none admitted or f >= 1   fails
+      1.8   meta.   admitted   0   lambda none admitted or f >= 1   fails
+      3.2   meta.   admitted   0   lambda none admitted or f >= 1   fails
+      5.6   meta.   admitted   0   lambda none admitted or f >= 1   fails
+     10.0   meta.   admitted   0   lambda none admitted or f >= 1   fails
+     17.8   meta.   admitted   0   lambda none admitted or f >= 1   fails
+     31.6   meta.   admitted   0   lambda none admitted or f >= 1   fails
+     56.2   meta.   admitted   0   lambda none admitted or f >= 1   fails
+    100.0   meta.   admitted   0   lambda none admitted or f >= 1   fails
+    177.8   meta.   admitted   0   lambda none admitted or f >= 1   fails
+    316.2   meta.   admitted   1   lambda 522 (f = 3.6e-04)   fails
+    562.3   meta.   admitted   1   lambda 1.81e+03 (f = 4.2e-04)   fails
+   1000.0   meta.   admitted   1   lambda 6.22e+03 (f = 5.0e-04)   fails
+   1778.3   meta.   admitted   1   lambda 2.14e+04 (f = 5.9e-04)   fails
+   3162.3   meta.   admitted   1   lambda 7.31e+04 (f = 6.8e-04)   fails
+   5623.4   meta.   admitted   1   lambda 2.49e+05 (f = 7.9e-04)   fails
+  10000.0   meta.   admitted   1   lambda 8.46e+05 (f = 9.0e-04)   fails
+
+  RESULT: 1 fits under C_phys and 0 under C_vac, but none passes T15b's test at a row whose ceiling admits it (the 126 share, or |lambda| <= 1): Part U's row stays open, on the doublet mixing.
+
+  SELF-CHECKS
+  [PASS] (a) baseline reproduces the sim's PS+15 neutrino line  (fits 62 (sim 62), M_R,3/M_I [11.6356785286176, 71.85458586652769] (sim 12-72))
+  [PASS] (b) the capped routine is the sim's with only the marked insertions  (2 lines replaced, 8 added)
+  [PASS] (c) recovery: fits below the baseline median are found again  (33 fits under 21.1 M_I)
+  [PASS] (d) every counted capped fit is under its cap, with chi^2 under the cut  (0 over)
+  [PASS] (e) T15b's rows rebuilt here match the sim's table (r = 1 and the last row with lambda <= 1)  (r = 1 and 17.8, worst 0.0e+00)
+  [PASS] (f) f_max at r = 1 is the sim's ceiling at the chain  (0.738325 vs 0.738325)
+  6/6 checks pass
+  Search time: baseline 954 s, recovery 1290 s, middle 1517 s, physical 1432 s, vacuum 1436 s
+Elapsed: 30.6 s
