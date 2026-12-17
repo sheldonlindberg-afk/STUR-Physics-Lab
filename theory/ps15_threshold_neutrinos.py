@@ -154,7 +154,7 @@ def run_points(cache):
     rec = {"M_I0": t15["M_I"], "g_R0": math.sqrt(4 * math.pi / t15["inv_alpha_MI"][2]), "base_tau": base["tau_p_years"],
            "limit": S._comparison("tau_p_e_pi0")[0], "lambda_band": 1 / (16 * math.pi ** 2), "zero": zero,
            "f_max_sim": S.majorana_ceiling(t15, "PS+15")["f_max"], "t7": t7, "t15h": t15h, "draws": len(draws),
-           "unsolved": len(draws) - len(t15h)}
+           "unsolved": len(draws) - len(t15h), "M_I_lin_all": [d_["M_I_lin"] for d_ in draws]}
     rec["elapsed"] = time.perf_counter() - t0
     dump(cache, "points", rec)
 
@@ -346,7 +346,7 @@ def report(cache):
     w("  RESULT: " + res + ".")
     # self-checks
     h = pr["t15h"]
-    q_lin = quantiles([p_["M_I_lin"] for p_ in h])
+    q_lin = quantiles(pr["M_I_lin_all"])          # over every viable draw, as the sim (solved or not)
     add("(a) the replayed T15h draws give the sim's viable count and M_I quantiles",
         pr["draws"] == ref["viable"] and all(float(f"{a_:.1e}") == b_ for a_, b_ in zip(q_lin, ref["mi_q"])),
         f"{pr['draws']} (sim {ref['viable']}); {', '.join(f'{v_:.1e}' for v_ in q_lin)} (sim {', '.join(f'{v_:.1e}' for v_ in ref['mi_q'])})")
