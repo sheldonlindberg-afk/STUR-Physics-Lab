@@ -456,6 +456,17 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       1.5, 2, 2.5, 3 (one more marked insertion keeps each fit's three M_R); per point and fit the ceiling with f_i(M_I)
       = (M_i/M_3) f_3, all three run together (vectorised RK4, bisection). Reading as above; checks include the
       k = 1, 2, 3 runs reproducing the first script's and rho = 0 giving the sim's ceiling.
+- [x] T15h solved at two loops per potential, and Part U's neutrino row read from it (sims/so10_flavour.py; the unified,
+      final and inverse builds). The leading-log model now only selects the potentials; each chain is solved at two
+      loops with its spectrum's shift (3 of 384 have no consistent chain): tau_p = 1.9e33, 7.1e34, 1.6e36 yr (was 1.4e33,
+      6.8e34, 1.6e36), 64 % above Super-K, M_I median 1.5e11 GeV, the Higgs bound 125.60 +/- 1.28 GeV. Per potential, T15's
+      fits under its own Majorana ceiling with T15b's mixing test: 156 of 381 admit one, 22 with the proton, all at M_I =
+      2.1-2.9e11 GeV, tau_p = 2.5-4.9e34 yr, lambda_SM(M_I) = -0.0023 to -0.0018 (inside the one-loop band, none strict).
+      Part U: the neutrino row is traded at the vacuum's theory error (7 traded, 0 open, 3 passed), and the Higgs and
+      proton rows note those potentials (tau within Hyper-K's 7.8e34). The theory script, which redoes the fits at the
+      lifted M_I, gives 42; the sim keeps T15's fits, so it is the stricter count. The final sim's F1 budget follows: the
+      T15h band of R is 124.69-126.38 GeV (1.23 at the farther end, was 1.30), so m_h = 125.15 +/- 2.64 GeV (was 2.67),
+      +0.02 sigma. Smoke fix, disclosed: a report line spliced a string as characters.
 - [x] PS+15's RGEs against PyR@TE 3 (theory/ps15_pyrate_check.py). An independent program (its own group theory)
       computes, from model files written from the sim's field lists, the one- and two-loop gauge coefficients of every
       chain (PS, PS+D, LR, LR+D, PS+15, PS+15's SM stage with the inert doublet) and the one-loop beta of the Majorana

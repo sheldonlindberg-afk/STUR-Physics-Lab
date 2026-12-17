@@ -35,7 +35,7 @@ something resists. This lab turns that idea into a precise rule and tests it.
 
 | | |
 |---|---|
-| Higgs mass the rule gives at PS+15's threshold | 125.15 ± 2.67 GeV against the measured 125.20 ± 0.11: +0.02σ (every error the sim computes, the GUT thresholds and the matching at the threshold included) |
+| Higgs mass the rule gives at PS+15's threshold | 125.15 ± 2.64 GeV against the measured 125.20 ± 0.11: +0.02σ (every error the sim computes, the GUT thresholds and the matching at the threshold included) |
 | The same rule at the Planck mass | 128.34 GeV, +3.0σ, like every published Planck-scale condition |
 | With every limit on the dark matter applied, LZ 2024 included | 369 of 1215 points pass, none fails LZ, given a small neutral splitting the theory allows (k126·k10² ≥ 5e-06); Higgs band 112.78–125.04 GeV, +0.06σ |
 | What it predicts, within 1σ of the Higgs mass | dark matter at 573–676 GeV with a charged partner 0.2–5.3 GeV heavier: a weak doublet with small Higgs couplings |
@@ -1144,7 +1144,7 @@ Pati–Salam with a light (15,2,2).**
   the chain's own M_I/g_R (against 3600 times for the left-right chain) when the (15,2,2) sits at M_I. Perturbative at M_I is not enough: the coupling runs
   into a Landau pole below 2 M_I (theory/ps15_majorana.py, "The Majorana coupling above M_I" below). Part U now asks
   for it: keeping f perturbative up to M_GUT needs v_R 3.8 times the chain's, which no (15,2,2) mass of Part T15b
-  reaches with |λ| ≤ 1, so the neutrino row is open (6 traded, 1 open, 3 passed). A search with M_R,3 capped at the ceiling finds no fit that helps (theory/ps15_capped_neutrinos.py). With the GUT-scale thresholds, 42 of 381 potentials get the neutrinos and the proton, but only with λ_SM(M_I) slightly negative, inside the vacuum's one-loop band (theory/ps15_threshold_neutrinos.py).
+  reaches with |λ| ≤ 1, and a search with M_R,3 capped at the ceiling finds no fit that helps (theory/ps15_capped_neutrinos.py). The GUT-scale thresholds lift M_I: over the potential's spectrum (Part T15h), 22 of 381 potentials admit one of T15's fits under their own ceiling and keep the proton, but only with λ_SM(M_I) slightly negative, inside the vacuum's one-loop band (redoing the fits at the lifted M_I gives 42, theory/ps15_threshold_neutrinos.py). So the neutrino row is traded at the vacuum's theory error (7 traded, 0 open, 3 passed).
 * *Part T15b, the (15,2,2) mass scanned.* With M_15 = r M_I from M_I to M_GUT (two-loop running with a step at
   M_15; at r = 1 it returns the T15 chain and above M_GUT minimal Pati–Salam, a self-check), raising r lifts M_I and
   so v_R, but weakens the doublet mixing: the light Higgs's 126 share is δ²/(δ² + M_15⁴) with δ = λv_R² from one
@@ -1209,18 +1209,20 @@ Pati–Salam with a light (15,2,2).**
   GUT-scale thresholds move M_I over 1.7 × 10⁹–1.3 × 10¹² GeV and the bound over 123.0–126.4 GeV, so thresholds
   that raise M_I are now disfavoured. The same condition caps the (15,2,2): M_I < μ₀ needs M_15 ≤ 1.38 M_I (over
   M_t ± 1σ, from no window to 388 M_I), which narrows T15b's window from 1–18 M_I. The vacuum row is the same
-  condition, counted once. Over the potential's own GUT spectrum (Part T15h) the bound rises to **125.61 ± 1.30 GeV,
+  condition, counted once. Over the potential's own GUT spectrum (Part T15h) the bound rises to **125.60 ± 1.28 GeV,
   and the measured mass sits 0.31σ below it**: still inside, no longer above. Still open in the potential: the 126 share
   f and the inert doublet's splitting.
 * *Part T15h, the GUT-scale thresholds from the potential.* T9–T11's couplings (the 210's quartics and cubic, the 126's
   couplings to ⟨210⟩, the 10's splitting), drawn in the same box, with the 126's (15,2,2) tuned light as PS+15 needs
   (this fixes the 126's cubic coupling); each heavy multiplet's leading-log response is recomputed on the PS+15 chain
-  (linear to 6% against a full two-loop solve). The colour triplets are the complex 10's (Part V2) and the
+  (this leading-log model selects the potentials; each one's chain is then solved at two loops with its spectrum's shift, and 3 have no consistent chain). The colour triplets are the complex 10's (Part V2) and the
   126's (6,1,1), mixed by the cubic H S φ: two complex 6's. Of 300,000 points, 9,801 give a viable 210 and 384 a viable 126 and 10
-  too. Over those, **τ_p = 1.4 × 10³³, 6.8 × 10³⁴, 1.6 × 10³⁶ years** (1/6, 1/2, 5/6): ±3.5 in ln τ instead of T7's
-  ±7.3, and 62% of potentials pass Super-K (+0.29σ at the median), a test Hyper-K can settle. The same spectrum
+  too. Over those, **τ_p = 1.9 × 10³³, 7.1 × 10³⁴, 1.6 × 10³⁶ years** (1/6, 1/2, 5/6): ±3.4 in ln τ instead of T7's
+  ±7.3, and 64% of potentials pass Super-K (+0.32σ at the median), a test Hyper-K can settle. The same spectrum
   raises M_I (median 1.5 × 10¹¹ GeV, above μ₀) in most potentials, so the vacuum holds in 33%, and **every potential
-  that keeps the vacuum also passes the proton limit**. The proton's long-distance factor is now two-loop
+  that keeps the vacuum also passes the proton limit**. Part U's neutrino test per potential: 156 admit a T15 fit under
+  their own Majorana ceiling, 22 of them with the proton, at M_I = 2.1–2.9 × 10¹¹ GeV and τ_p = 2.5–4.9 × 10³⁴ years,
+  all with λ_SM(M_I) = −0.0023 to −0.0018 (inside the one-loop band, none with the strict vacuum). The proton's long-distance factor is now two-loop
   (Nihei–Arafune's γ₁, whose printed exponents −173/825 and −430/2001 the sim reproduces from the script's QCD β):
   A_L = 1.250 instead of 1.269.
 * *Part Q1b, SO(10)'s second pair of vector bosons and the antineutrino channels.* Part Q's e⁺π⁰ formula was SU(5)'s:
@@ -1245,8 +1247,8 @@ Pati–Salam with a light (15,2,2).**
   error model (a scale far beyond any threshold) is a hard fail, kept apart; M_W and sin²θ_eff are shared tests, at the
   measured m_h for every hypothesis but the SM to M_P (whose m_h is its own prediction). **The joint χ² and Part U agree on
   every hypothesis: only PS+15 survives, χ² = 1.0 for 4 degrees of freedom (0.1σ).** Its own tests are the Higgs
-  bound over the potential's GUT spectrum (Parts T15g–h, 125.61 ± 1.30 GeV, a margin of −0.3σ) and proton decay over
-  the same spectrum (median 6.8 × 10³⁴ years, ±3.5 in ln τ, a margin of 0.3σ). Minimal SUSY SU(5) would pass statistically with theory errors (2.4σ); its hard fails (dimension-five proton
+  bound over the potential's GUT spectrum (Parts T15g–h, 125.60 ± 1.28 GeV, a margin of −0.3σ) and proton decay over
+  the same spectrum (median 7.1 × 10³⁴ years, ±3.4 in ln τ, a margin of 0.3σ). Minimal SUSY SU(5) would pass statistically with theory errors (2.4σ); its hard fails (dimension-five proton
   decay, the fermion masses) exclude it. The LR chain's χ² equals PS+15's; its hard fail is the v_R gap.
 
 **[unified/so10_ps15.py](unified/so10_ps15.py): the unified sim, the one hypothesis that fails nothing.** The same
@@ -1261,8 +1263,11 @@ self-checks, and the same numbers as the sim (M_I = 5.66 × 10¹⁰ GeV, M_GUT =
 excluded is not repeated: it is computed here and in the main script. Expected output:
 [results/unified/so10_ps15.txt](results/unified/so10_ps15.txt). Its scorecard (and the final sim's) asks Y₁₂₆ to stay
 perturbative up to M_GUT (theory/ps15_majorana.py): the fits need f₃(M_I) ≥ 2.79 against a ceiling of 0.74, so v_R
-3.8 times the chain's, and no (15,2,2) mass of Part T15b reaches that with |λ| ≤ 1. The neutrino row is therefore
-open, not traded (6 traded, 1 open, 3 passed); it still fails nothing. The main sim's Part U gives the same row.
+3.8 times the chain's, and no (15,2,2) mass of Part T15b reaches that with |λ| ≤ 1. The potential's GUT thresholds
+lift M_I (Part T15h): 22 of 381 potentials then admit a fit under their own ceiling and keep the proton, all with
+λ_SM(M_I) inside the vacuum's one-loop band but below zero. The neutrino row is therefore traded at the vacuum's
+theory error (7 traded, 0 open, 3 passed), and on those potentials τ(p → e⁺π⁰) = 2.5–4.9 × 10³⁴ years, within
+Hyper-K's reach; the Higgs and proton rows carry that note. It still fails nothing. The main sim's Part U gives the same row.
 
 **[inverse/so10_ps15_inverse.py](inverse/so10_ps15_inverse.py): the inverse sim, from the data to the predictions.**
 PS+15 run backwards. The data are constraints and the unknowns are solved for; what the data leave free is mapped onto
@@ -1348,8 +1353,8 @@ time (T15h's spectrum, each solved at two loops; and T7's box corners), each wit
 lifetime and λ_SM(M_I), and the capped fit search rerun on a grid in M_I. Fits under the ceiling appear once M_I is about
 four times the chain's. **42 of 381 potentials keep the neutrinos (with the doublet mixing at |λ| ≈ 0.005) and the
 proton together, all at M_I = 1.6–2.9 × 10¹¹ GeV, but there λ_SM(M_I) = −0.0023 to −0.0015: above μ₀, so none keeps
-the strict vacuum**, though all sit inside its one-loop band (−1/16π²). So the neutrino row stays open, traded only at
-the vacuum's theory error; on those potentials τ(p → e⁺π⁰) = 2.5–5.5 × 10³⁴ years, just above Super-K and within
+the strict vacuum**, though all sit inside its one-loop band (−1/16π²). So the neutrino row is traded at the vacuum's
+theory error (Part U now computes this per potential with T15's fits: 22 of 381); on those potentials τ(p → e⁺π⁰) = 2.5–5.5 × 10³⁴ years, just above Super-K and within
 Hyper-K's reach.
 
 **PS+15 in the literature.** ([theory/ps15_literature.py](theory/ps15_literature.py).) PS+15's content above M_I is

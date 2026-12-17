@@ -88,8 +88,13 @@ I5. THE FERMION MASSES -> THE YUKAWAS (Part Y at the solution's M_I)
   The fits need M_R,3 = 12-72 M_I, so f_3(M_I) >= 2.79 (M_R = 2 f v_R). Above
     M_I f runs as 16 pi^2 df/dt = 17 f^3 - gauge (theory/ps15_majorana.py):
     it stays perturbative to M_GUT only for f_3(M_I) <= 0.738, M_R,3 <= 3.08
-    M_I, 3.8 times below the fits. So the neutrino fits hold only with
-    SO(10)'s Y126 non-perturbative between M_I and M_GUT.
+    M_I, 3.8 times below the fits. So at this M_I the fits hold only with
+    SO(10)'s Y126 non-perturbative between M_I and M_GUT. The GUT thresholds
+    can lift M_I: over the potential's spectrum some potentials then admit a
+    fit under their own ceiling and keep the proton, but only with
+    lambda_SM(M_I) slightly negative, inside the vacuum's one-loop band
+    (sims/so10_flavour.py, Parts T15h and U;
+    theory/ps15_threshold_neutrinos.py).
 
 I6. THE TOP MASS -> THE PROTON FLOOR (I3 at the vacuum ceiling of each M_t)
 ------------------------------------------------------------------------------
@@ -270,4 +275,4 @@ SELF-CHECKS
 ==============================================================================
   19/19 checks pass
 ==============================================================================
-Elapsed: 3234.5 s
+Elapsed: 6418.6 s

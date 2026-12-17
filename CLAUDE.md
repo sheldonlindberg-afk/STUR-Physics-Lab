@@ -14,7 +14,7 @@ matter.
 Keep the framing honest. This is grand-unification phenomenology, not a theory of everything: gravity
 enters only as bounds (induced gravity, Planck-scale conditions), and the flavour sector is fitted. What
 gives the work value is its falsifiable claims, chiefly these:
-- m_h from the edge condition (125.15 +/- 2.67 GeV at the threshold, against 125.20 measured);
+- m_h from the edge condition (125.15 +/- 2.64 GeV at the threshold, against 125.20 measured);
 - tau(p -> e+ pi0) of a few 1e34 years on the potentials that also give the neutrinos, within Hyper-K's reach;
 - inert-doublet dark matter at 573-676 GeV with a 0.2-5.3 GeV charged partner.
 
@@ -79,7 +79,7 @@ A full `pytest tests` (and the `STUR_*=1` full runs) takes hours.
 
 ## Where the weakest assumptions are (start an audit here)
 
-- **The edge rule itself** (lambda_SM(M_I) = 0) is a hypothesis, not derived. Its error (+/- 2.67 GeV) is
+- **The edge rule itself** (lambda_SM(M_I) = 0) is a hypothesis, not derived. Its error (+/- 2.64 GeV) is
   dominated by GUT thresholds and the matching at M_I.
 - **The scalar potential's quartics** are scanned in boxes (|lambda| <= 1, or <= 0.1 after running). The
   surviving fraction depends on these priors, and nothing fixes them (ROADMAP, kind D).
@@ -111,7 +111,7 @@ Every so often, start a fresh session whose only job is to find mistakes. Paste 
 > they would change a verdict. Change nothing in the repository until the findings are discussed; then fix
 > each through the house rules (register, run, record, disclose).
 
-Good targets for the first audits: the Higgs error budget (2.67 GeV), the vacuum condition's one-loop band
+Good targets for the first audits: the Higgs error budget (2.64 GeV), the vacuum condition's one-loop band
 that the neutrino trade rests on, the T15h potential sampling (are the boxes the right priors?), and the
 proton lifetime's matrix elements and A_L.
 
@@ -130,7 +130,7 @@ The note below is open and signed; anyone may add to it or argue with it.
 - The most decisive experiment is Hyper-K: the surviving potentials predict tau(p -> e+ pi0) of
   2.5-5.5e34 years.
 - Be suspicious of agreement. The Higgs result at +0.02 sigma is the claim most worth attacking: check
-  which errors are in the 2.67 GeV, and whether any input was chosen after seeing the answer.
+  which errors are in the 2.64 GeV, and whether any input was chosen after seeing the answer.
 - Report a failure as clearly as a success. Several of this project's best results are negative (3-3-1
   does not unify minimally; family symmetries meet a structural wall), and they are recorded as such.
 
