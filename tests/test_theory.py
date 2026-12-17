@@ -821,3 +821,16 @@ def test_sigma_result_and_roadmap():
     assert "Left as run, not re-toleranced." in road
     assert "**The light (15,2,2).**" in _read(os.path.join(ROOT, "README.md"))
 
+
+
+def test_pyrate_check_result_and_roadmap():
+    """PS+15's RGEs against PyR@TE 3 (theory/ps15_pyrate_check.py; needs PyR@TE, so only the recorded output is checked):
+    every registered check passed, and the roadmap and README carry the result."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_pyrate_check.txt"))
+    assert "6/6 checks pass" in text and "FAIL" not in text
+    assert "PS+15 ('SU4', 'SU2', 'SU2'): b1 (-7/3, 2, 26/3) = sim (-7/3, 2, 26/3)" in text
+    assert "one generation 17 f^3 (sim: MAJORANA_K = 17.0)" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] PS+15's RGEs against PyR@TE 3 (theory/ps15_pyrate_check.py)." in road
+    assert "One fix after registration, disclosed" in road
+    assert "theory/ps15_pyrate_check.py" in _read(os.path.join(ROOT, "README.md"))

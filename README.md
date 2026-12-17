@@ -1323,7 +1323,8 @@ floor is conditional on the doublet's portal alone, with the threshold inside T1
 **The Majorana coupling above M_I.** The neutrino fits' M_R = 2f v_R was asked to be perturbative only at M_I
 ([theory/ps15_majorana.py](theory/ps15_majorana.py)). Above M_I, in Pati–Salam, colour joins the leptons in ψᶜ =
 (4̄,1,2), and f's one-loop RGE, derived from the general formula, is 16π² df/dt = 17f³ − (45/4 g₄² + 9/2 g_R²)f (its
-lepton part is the left-right chain's 8f³, a check). On the PS+15 chain f₃(M_I) ≤ 0.75 keeps f ≤ √(4π) up to M_GUT
+lepton part is the left-right chain's 8f³, a check; PyR@TE 3, an independent program, gives the same RGE and every
+gauge coefficient of the sim's chains exactly: [theory/ps15_pyrate_check.py](theory/ps15_pyrate_check.py)). On the PS+15 chain f₃(M_I) ≤ 0.75 keeps f ≤ √(4π) up to M_GUT
 (0.74 with the two-loop chain's couplings, 0.76 with the bound 4π), so M_R,3 ≤ 3.1 M_I. **Every one of the 62
 type I + II fits needs M_R,3 ≥ 12 M_I (f₃ ≥ 2.9), 3.8 times that ceiling**: f then leaves perturbation theory at
 1.2 M_I and has a Landau pole near 1.8 M_I, far below M_GUT. The Dirac and (15,2,2) Yukawas, left out, only lower the

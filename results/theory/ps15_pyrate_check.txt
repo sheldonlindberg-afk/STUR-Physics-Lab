@@ -1,0 +1,34 @@
+PS+15's RGEs against PyR@TE 3 (theory/ps15_pyrate_check.py)
+  PyR@TE 3 commit 04b219c; model files written from sims/so10_flavour.py's field lists
+
+A. Gauge coefficients (b1_i; b2_ij), PyR@TE against chain_b
+  PS ('SU4', 'SU2', 'SU2'): b1 (-23/3, -3, 11/3) = sim (-23/3, -3, 11/3)
+    b2 ['(643/6, 9/2, 153/2)', '(45/2, 8, 3)', '(765/2, 3, 584/3)'] =
+  PS+D ('SU4', 'SU2', 'SU2'): b1 (-14/3, 11/3, 11/3) = sim (-14/3, 11/3, 11/3)
+    b2 ['(1759/6, 153/2, 153/2)', '(765/2, 584/3, 3)', '(765/2, 3, 584/3)'] =
+  LR ('SU3', 'SU2', 'SU2', 'U1'): b1 (-7, -3, -7/3, 11/2) = sim (-7, -3, -7/3, 11/2)
+    b2 ['(-26, 9/2, 9/2, 1/2)', '(12, 8, 3, 3/2)', '(12, 3, 80/3, 27/2)', '(4, 9/2, 81/2, 61/2)'] =
+  LR+D ('SU3', 'SU2', 'SU2', 'U1'): b1 (-7, -7/3, -7/3, 7) = sim (-7, -7/3, -7/3, 7)
+    b2 ['(-26, 9/2, 9/2, 1/2)', '(12, 80/3, 3, 27/2)', '(12, 3, 80/3, 27/2)', '(4, 81/2, 81/2, 115/2)'] =
+  PS+15 ('SU4', 'SU2', 'SU2'): b1 (-7/3, 2, 26/3) = sim (-7/3, 2, 26/3)
+    b2 ['(2435/6, 105/2, 249/2)', '(525/2, 73, 48)', '(1245/2, 48, 779/3)'] =
+  PS+15 SM stage (inert doublet) ('U1', 'SU2', 'SU3'): b1 (21/5, -3, -7) = sim (21/5, -3, -7)
+    b2 ['(104/25, 18/5, 44/5)', '(6/5, 8, 12)', '(11/10, 9/2, -26)'] =
+
+B. The Majorana coupling's one-loop beta: a f f* f + b Tr(f* f) f - gauge
+  PS+15: a = 30, b = 4, a/b = 15/2; gauge: SU(4) -45/4, SU(2)_R -9/2, SU(2)_L 0
+  LR: a = 12, b = 4, a/b = 3; gauge {'G2SU2': Fraction(-9, 2), 'G3U1': Fraction(-9, 4)}
+  In the sim's normalization (trace coefficient 2): PS+15 15 f f^dag f + 2 Tr, one generation 17 f^3 (sim: MAJORANA_K = 17.0); LR 6 + 2
+  PyR@TE's f against the sim's: trace coefficient 4 (PS+15) and 4 (LR), so f_PyR@TE = f_sim sqrt(2/b) where b differs from 2
+
+SELF-CHECKS
+  PASS (a) b1 equals chain_b's for all six field lists
+  PASS (b) b2 equals chain_b's for all six
+  PASS (c) PS+15's f gauge terms -45/4 g4^2, -9/2 g_R^2
+  PASS (d) PS+15's a/b = 15/2
+  PASS (e) LR's a/b = 3 (the sim's 6 + 2)
+  PASS (f) PS+15's b1 = the smoke run's (-7/3, 2, 26/3)
+  6/6 checks pass
+
+RESULT: an independent program reproduces every gauge coefficient the sim's chains use and PS+15's Majorana RGE (its gauge terms and the 15 : 2 of its Yukawa terms).
+Elapsed: 25.2 s

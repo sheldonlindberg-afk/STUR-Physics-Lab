@@ -86,8 +86,8 @@ def qnb(groups, labels, rep, u1_norm, conj=False):
             if r != 0:
                 q = Fr(r) * (-1 if conj else 1)
                 parts.append(f"{lab}: {q.numerator}/{q.denominator}*sqrt({u1_norm.numerator}/{u1_norm.denominator})")
-        elif r != 1:
-            parts.append(f"{lab}: {-r if conj else r}")
+        elif r != 1:                    # SU(2)'s reps are self-conjugate: conjugate only SU(N >= 3)
+            parts.append(f"{lab}: {-r if conj and g != 'SU2' else r}")
     return "{" + ", ".join(parts) + "}"
 
 
@@ -110,7 +110,7 @@ def model_text(name, groups, fields, u1_norm, yukawa=None):
     if yukawa:
         fi, di = yukawa[0], yukawa[1]
         defs, idx, fa, fb, dd = [], [], [], [], []
-        letters = iter("abcdefghijklmnopqrstuvwxyz")
+        letters = iter("abcdeghijkmnopqrsuvwxyz")             # not f (the coupling) or l, t
         for g, lab, r_f, r_d in zip(groups, labels, fields[fi][0], fields[di][0]):
             if g == "U1" or (r_f == 1 and r_d == 1):
                 continue
