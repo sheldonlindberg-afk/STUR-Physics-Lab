@@ -72,7 +72,7 @@ AM_RESULT = {"M_I": (1.3e11, 0.2e11), "M_GUT": (1.9e16, 0.6e16), "inv_alpha_U": 
 
 def am_inputs():
     a1, a2, a3 = AM_IN
-    inv_em = 1 / a2 + float(S.GUT_NORM) / a1          # 1/alpha = 1/alpha_2 + 1/alpha_Y, alpha_Y = (3/5) alpha_1
+    inv_em = 1 / a2 + 1 / (float(S.GUT_NORM) * a1)    # 1/alpha = 1/alpha_2 + 1/alpha_Y, alpha_Y = (3/5) alpha_1
     return {"alpha_em_inv_MZ": inv_em, "s2_hat_Z": (1 / a2) / inv_em, "alpha_s_MZ": a3, "M_Z": 91.1876}
 
 

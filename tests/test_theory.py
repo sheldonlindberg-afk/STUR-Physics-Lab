@@ -834,3 +834,16 @@ def test_pyrate_check_result_and_roadmap():
     assert "- [x] PS+15's RGEs against PyR@TE 3 (theory/ps15_pyrate_check.py)." in road
     assert "One fix after registration, disclosed" in road
     assert "theory/ps15_pyrate_check.py" in _read(os.path.join(ROOT, "README.md"))
+
+
+def test_literature_result_and_roadmap():
+    """PS+15 against the published analyses (theory/ps15_literature.py, seconds): every registered check passed, and the
+    roadmap and README carry the result."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_literature.txt"))
+    assert "5/5 checks pass" in text and "FAIL" not in text
+    assert "M_I = 1.31e+11 GeV (theirs 1.3e+11 +- 2e+10)" in text
+    assert "two loops: M_I = 5.32e+10 GeV (x0.09)" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] PS+15 against the published analyses (theory/ps15_literature.py)." in road
+    assert "One fix after registration, disclosed: 1/alpha_Y = (5/3)/alpha_1" in road
+    assert "**PS+15 in the literature.**" in _read(os.path.join(ROOT, "README.md"))

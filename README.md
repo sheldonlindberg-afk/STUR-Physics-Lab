@@ -1352,6 +1352,15 @@ the strict vacuum**, though all sit inside its one-loop band (−1/16π²). So t
 the vacuum's theory error; on those potentials τ(p → e⁺π⁰) = 2.5–5.5 × 10³⁴ years, just above Super-K and within
 Hyper-K's reach.
 
+**PS+15 in the literature.** ([theory/ps15_literature.py](theory/ps15_literature.py).) PS+15's content above M_I is
+Altarelli and Meloni's (JHEP 08 (2013) 021, arXiv:1305.1001), less a 45's (1,1,3): they put the 126's (15,2,2) at M_I
+for the same reason, the 10-126 doublet mixing the fermion masses need, and find at one loop M_I = 1.3 × 10¹¹ GeV,
+M_GUT = 1.9 × 10¹⁶ GeV. The sim's solver reproduces that (1.31 × 10¹¹, 1.93 × 10¹⁶ GeV, 1/α_U = 36.41) and, with
+Mambrini et al.'s inputs (arXiv:1502.06929), their two-loop Table 4 for PS, PS × D and the two left-right chains to
+0.04 in log10; every published b is chain_b's (and PyR@TE 3's: theory/ps15_pyrate_check.py). From their M_I to PS+15's:
+without the (1,1,3) ×2.5, the inert doublet ×1.8, **two loops ×0.09**, the vector constants ×1.06: 5.66 × 10¹⁰ GeV. A
+one-loop treatment of this chain overstates M_I tenfold, because the (15,2,2)'s two-loop terms are large.
+
 **The light (15,2,2).** ([theory/ps15_sigma.py](theory/ps15_sigma.py).) Its quartic model: 8 Hermitian couplings to
 Δ (the rank of every index pairing; T15d took 6) and 2 portals to the Higgs bidoublet, its 120 states in the one-loop
 potential and, from M_15 up, its sum-of-squares term in the running quartics. With its couplings drawn like the

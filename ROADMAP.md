@@ -468,13 +468,21 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       sim's normalization these are 15 + 2 = 17 (MAJORANA_K) and 6 + 2. Not registered but seen: the LR gauge terms equal
       the sim's lr_majorana_gauge_coeffs (4.5, 2.25). One fix after registration, disclosed: SU(2) representations are
       no longer conjugated in the generated model files (PyR@TE rejected the -2 and -3), and the index letters skip f.
-- [ ] PS+15 against the published analyses (theory/ps15_literature.py). Mambrini, Nagata, Olive, Quevillon and Zheng
+- [x] PS+15 against the published analyses (theory/ps15_literature.py). Mambrini, Nagata, Olive, Quevillon and Zheng
       (arXiv:1502.06929; two-loop unification for SO(10)'s intermediate groups, their PS, PS x D, 3221, 3221 x D = the
       sim's PS, PS+D, LR, LR+D) and Altarelli and Meloni (arXiv:1305.1001; PS with the 126's (10,1,3) and (15,2,2) and a
       45's (1,1,3) at M_I, one loop: M_I = 1.3e11, M_GUT = 1.9e16 GeV). Checks: their b's are chain_b's; the sim's solver
       with their inputs and tree-level matching reproduces MNOQZ's Table 4 (0.02 in log10 at one loop, 0.06 at two) and
       AM's scales within their errors; the path from AM's M_I to PS+15's, one change at a time, ends at the sim's working
       point. One-loop reproductions of PS, PS x D and AM were seen before registration (disclosed in the script).
+      Result (5/5 checks, 2 s): the published b's are chain_b's exactly; with MNOQZ's inputs the sim's solver gives their
+      Table 4 to 0.008 in log10 at one loop and 0.038 at two (PS 11.136/15.922 against 11.17/15.929; their top-Yukawa
+      term is the difference), and with its own inputs and constants PS at 11.167/15.923; AM's model gives M_I = 1.31e11,
+      M_GUT = 1.93e16 GeV, 1/alpha_U = 36.41. PS+15 is AM's model less the (1,1,3), with the inert doublet, at two loops:
+      dropping the (1,1,3) multiplies M_I by 2.5, the sim's inputs by 0.95, the doublet by 1.8, two loops by 0.09 (the
+      (15,2,2)'s large b2) and the vector constants by 1.06, to 5.66e10 GeV. So a one-loop treatment of this chain
+      overstates M_I tenfold. One fix after registration, disclosed: 1/alpha_Y = (5/3)/alpha_1 in converting AM's inputs
+      (written (3/5)/alpha_1, which sent Newton's method astray).
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
