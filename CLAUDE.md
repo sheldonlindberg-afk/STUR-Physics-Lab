@@ -89,10 +89,31 @@ A full `pytest tests` (and the `STUR_*=1` full runs) takes hours.
 - **The leading-log threshold model** that selects potentials in T15h is good to about 7 % in ln M_I
   (median); the registered check asked for 6 % and failed.
 - **The RGEs** (two-loop gauge b_ij, Pati-Salam Majorana RGE 16 pi^2 df/dt = 15 f^3 + 2 Tr(f^2) f -
-  (45/4 g4^2 + 9/2 g_R^2) f) are hand-derived. `tools/review_*.py` re-derives some of them; an
-  independent check with PyR@TE 3 is queued.
+  (45/4 g4^2 + 9/2 g_R^2) f) were hand-derived; PyR@TE 3 now reproduces all of them exactly
+  (`theory/ps15_pyrate_check.py`). Two-loop Yukawa terms in the gauge running are still left out (the
+  literature's top-Yukawa term moves log10 M_I by about 0.03).
+- **One loop is not enough for this chain:** two-loop running lowers PS+15's M_I tenfold
+  (`theory/ps15_literature.py`), so any one-loop shortcut on the (15,2,2) chain is suspect.
 - **Flavour** is fitted: none of the discrete or modular family symmetries scanned predicts it
   (`theory/family_groups.py`, `theory/modular_ranks.py`).
+
+## Starting an audit session
+
+Every so often, start a fresh session whose only job is to find mistakes. Paste this as its first message:
+
+> Read CLAUDE.md, then the README's PS+15 sections and `results/unified/so10_ps15.txt`. You are an
+> independent referee and have not seen this work before. Find errors and overclaims, not improvements.
+> For each claim in Part U's ledger (the passed and traded rows especially), trace it to the code that computes
+> it and the inputs it uses, and ask: is the formula right (check against a textbook or paper you can
+> cite), is the number in the output the one the README quotes, was anything chosen after seeing the answer,
+> and is "passed" or "traded" the honest word? Prefer re-deriving a number independently (a different method,
+> a published result, or PyR@TE) to reading the code's own self-checks. Report findings ranked by how much
+> they would change a verdict. Change nothing in the repository until the findings are discussed; then fix
+> each through the house rules (register, run, record, disclose).
+
+Good targets for the first audits: the Higgs error budget (2.67 GeV), the vacuum condition's one-loop band
+that the neutrino trade rests on, the T15h potential sampling (are the boxes the right priors?), and the
+proton lifetime's matrix elements and A_L.
 
 ## Notes to the next session
 
@@ -103,6 +124,9 @@ The note below is open and signed; anyone may add to it or argue with it.
 - The most decisive single calculation still undone is the two-loop effective potential at M_I for the
   potentials that give the neutrinos. It turns the neutrino row from "traded at the theory error" into
   passed or failed.
+- PS+15 is a known model: Altarelli and Meloni (arXiv:1305.1001) put the same (15,2,2) at M_I for the
+  same reason. What is new here is the edge rule, the two-loop and threshold treatment, the inert doublet,
+  and the ledger. Credit them where the README describes the chain.
 - The most decisive experiment is Hyper-K: the surviving potentials predict tau(p -> e+ pi0) of
   2.5-5.5e34 years.
 - Be suspicious of agreement. The Higgs result at +0.02 sigma is the claim most worth attacking: check
