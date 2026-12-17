@@ -1355,7 +1355,9 @@ four times the chain's. **42 of 381 potentials keep the neutrinos (with the doub
 proton together, all at M_I = 1.6–2.9 × 10¹¹ GeV, but there λ_SM(M_I) = −0.0023 to −0.0015: above μ₀, so none keeps
 the strict vacuum**, though all sit inside its one-loop band (−1/16π²). So the neutrino row is traded at the vacuum's
 theory error (Part U now computes this per potential with T15's fits: 22 of 381); on those potentials τ(p → e⁺π⁰) = 2.5–5.5 × 10³⁴ years, just above Super-K and within
-Hyper-K's reach.
+Hyper-K's reach. A refined run (half steps in M_I near the edge, and the two lighter Majorana couplings in f's
+running, which only lower the ceiling) changes the count from 42 to 41 and none keeps the strict vacuum
+([theory/ps15_threshold_neutrinos_fine.py](theory/ps15_threshold_neutrinos_fine.py)).
 
 **PS+15 in the literature.** ([theory/ps15_literature.py](theory/ps15_literature.py).) PS+15's content above M_I is
 Altarelli and Meloni's (JHEP 08 (2013) 021, arXiv:1305.1001), less a 45's (1,1,3): they put the 126's (15,2,2) at M_I

@@ -809,6 +809,18 @@ def test_threshold_neutrinos_result_and_roadmap():
     assert "**The thresholds and the neutrinos.**" in _read(os.path.join(ROOT, "README.md"))
 
 
+def test_threshold_neutrinos_fine_result_and_roadmap():
+    """The thresholds and the neutrinos, refined (theory/ps15_threshold_neutrinos_fine.py, about three hours): every
+    registered check passed, 41 of 381 with f_1, f_2 and none strict, with the roadmap and README carrying the result."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_threshold_neutrinos_fine.txt"))
+    assert "6/6 checks pass" in text and "FAIL" not in text
+    assert re.search(r"neutrinos, proton, vacuum \(band\) +42 of 381 \( 11.0 %\) +41 of 381", text)
+    assert re.search(r"neutrinos, proton, vacuum \(strict\) +0 of 381 \(  0.0 %\) +0 of 381", text)
+    assert "Part U's reading, traded at the vacuum's theory error, stands." in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] The thresholds and the neutrinos, refined (theory/ps15_threshold_neutrinos_fine.py)." in road
+    assert "theory/ps15_threshold_neutrinos_fine.py" in _read(os.path.join(ROOT, "README.md"))
+
 def test_sigma_result_and_roadmap():
     """The light (15,2,2) at M_I (theory/ps15_sigma.py, about thirty-five minutes): recorded as run (5/6, check (c)'s
     miss explained in the roadmap), with the roadmap and README carrying the result."""

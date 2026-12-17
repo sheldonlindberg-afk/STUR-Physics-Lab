@@ -450,12 +450,18 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       0.066 in ln (worst 0.89) against the registered 0.06; the run uses the full solve, so this measures the
       sim's linear model, not this result. Left as run, not re-toleranced. Two fixes after registration,
       disclosed: (a)'s quantiles over every viable draw (as the sim) and the report's verdict key for T7.
-- [ ] The thresholds and the neutrinos, refined (theory/ps15_threshold_neutrinos_fine.py). Two omissions of the run above
+- [x] The thresholds and the neutrinos, refined (theory/ps15_threshold_neutrinos_fine.py). Two omissions of the run above
       could move its 42: the fit grid steps by 2 in M_I across the edge (2 M_I,0: none; 4 M_I,0: 3 fits), and the
       ceiling took f_1 = f_2 = 0 while PS's RGE has 2 Tr(f f^dag) f. Same points; capped grid at M_I,0 2^k, k = 1,
       1.5, 2, 2.5, 3 (one more marked insertion keeps each fit's three M_R); per point and fit the ceiling with f_i(M_I)
       = (M_i/M_3) f_3, all three run together (vectorised RK4, bisection). Reading as above; checks include the
       k = 1, 2, 3 runs reproducing the first script's and rho = 0 giving the sim's ceiling.
+      Result (6/6 checks; five grid runs about 3 h each, run together, report 8 min): the half steps find no fit at
+      k = 1.5 and 40 at k = 2.5 (M_R,3 from 6.7e11 GeV), and add no potential: without f_1, f_2 the count stays at
+      the first script's 42 of 381 keeping the neutrinos and the proton, and with them it is 41 (f_1, f_2 only lower the ceiling, by check (e)), at M_I = 1.65-2.92e11 GeV, tau_p = 2.5-5.5e34 yr,
+      lambda_SM(M_I) = -0.0023 to -0.0015, mixing |lambda| 0.0045-0.007; none with the strict vacuum. So neither
+      omission moves the reading: the neutrino row stays traded at the vacuum's theory error. No fixes after
+      registration.
 - [x] T15h solved at two loops per potential, and Part U's neutrino row read from it (sims/so10_flavour.py; the unified,
       final and inverse builds). The leading-log model now only selects the potentials; each chain is solved at two
       loops with its spectrum's shift (3 of 384 have no consistent chain): tau_p = 1.9e33, 7.1e34, 1.6e36 yr (was 1.4e33,

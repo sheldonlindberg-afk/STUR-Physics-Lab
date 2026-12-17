@@ -1,0 +1,39 @@
+==============================================================================
+THEORY SIM: PS+15's THRESHOLDS AND THE NEUTRINO ROW, REFINED (HALF-STEP GRID, f_1 AND f_2 IN f's RUNNING)
+==============================================================================
+  Points: the first script's (9 T7 corners, 381 T15h potentials). kappa_max = 3.189.
+  The fit grid (capped search at kappa_max M_I):
+     k    M_I (GeV)    cap (GeV)    type I chi^2   I+II chi^2   fits (I, I+II)   M_R,3 lowest (GeV)   M_2/M_3, M_1/M_3 (max)   search (s)
+   1.0   1.132e+11   3.609e+11         1131.6       100.87      0,    0          -                     -                    10774
+   1.5   1.601e+11   5.104e+11          900.9         4.78      0,    0          -                     -                    10760
+   2.0   2.264e+11   7.218e+11          694.2         0.00      0,    3       5.092e+11          0.368, 0.0184             10758
+   2.5   3.201e+11   1.021e+12          491.0         0.00      0,   40       6.692e+11          0.398, 0.0239             10636
+   3.0   4.527e+11   1.444e+12          327.5         0.00      0,   60       5.853e+11          0.357, 0.0277             10588
+
+  T7: 9 points        without f_1, f_2 (this grid)   with f_1, f_2
+    neutrinos                               3 of 9 ( 33.3 %)        3 of 9 ( 33.3 %)
+    some fit admitted                       3 of 9 ( 33.3 %)        3 of 9 ( 33.3 %)
+    neutrinos and proton                    0 of 9 (  0.0 %)        0 of 9 (  0.0 %)
+    neutrinos, proton, vacuum (band)        0 of 9 (  0.0 %)        0 of 9 (  0.0 %)
+    neutrinos, proton, vacuum (strict)      0 of 9 (  0.0 %)        0 of 9 (  0.0 %)
+
+  T15h: 381 points        without f_1, f_2 (this grid)   with f_1, f_2
+    neutrinos                             175 of 381 ( 45.9 %)      174 of 381 ( 45.7 %)
+    some fit admitted                     181 of 381 ( 47.5 %)      180 of 381 ( 47.2 %)
+    neutrinos and proton                   42 of 381 ( 11.0 %)       41 of 381 ( 10.8 %)
+    neutrinos, proton, vacuum (band)       42 of 381 ( 11.0 %)       41 of 381 ( 10.8 %)
+    neutrinos, proton, vacuum (strict)      0 of 381 (  0.0 %)        0 of 381 (  0.0 %)
+    with f_1, f_2, neutrinos and proton: M_I 1.65e+11-2.92e+11 GeV, tau_p 2.47e+34-5.47e+34 yr, lambda_SM(M_I) -0.0023 to -0.0015, mixing lambda 0.0045-0.007
+
+  RESULT: 41 of 381 T15h potentials keep the neutrinos and the proton within the vacuum's one-loop band (the first script: 42), none with the strict vacuum: Part U's reading, traded at the vacuum's theory error, stands.
+
+  SELF-CHECKS
+  [PASS] (a) rho = 0 gives the sim's majorana_ceiling at the chain  (0.738325 vs 0.738325)
+  [PASS] (b) the routine is the sim's with only the marked insertions  (3 lines replaced, 11 added)
+  [PASS] (c) the runs at k = 1, 2, 3 reproduce the first script's  (k 1: 0, 0 fits (first: 0, 0); k 2: 0, 3 fits (first: 0, 3); k 3: 0, 60 fits (first: 0, 60))
+  [PASS] (d) every counted fit is under its run's cap, chi^2 under the cut  (0 over)
+  [PASS] (e) f_1, f_2 only lower the ceiling  (8856 point-fit pairs, largest rise 0.0e+00)
+  [PASS] (f) the points are the first script's (counts and M_I ranges as it printed them)  (T7 9: 1.7e+09-1.3e+12, T15h 381: 2.0e+08-7.7e+13)
+  6/6 checks pass
+  Times: grid runs 1: 10774 s, 1.5: 10760 s, 2: 10758 s, 2.5: 10636 s, 3: 10588 s
+Elapsed: 501.5 s
