@@ -462,6 +462,13 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       lambda_SM(M_I) = -0.0023 to -0.0015, mixing |lambda| 0.0045-0.007; none with the strict vacuum. So neither
       omission moves the reading: the neutrino row stays traded at the vacuum's theory error. No fixes after
       registration.
+- [ ] PS+15's neutrino fits with their Yukawa matrices (theory/ps15_neutrino_yukawas.py): the data stage of the
+      two-loop vacuum at M_I, deciding nothing on its own. The fine script's grid runs at k = 2, 2.5, 3 rerun with one
+      more marked insertion keeping each fit's unknowns and quark masses, from which M_D = M_u + r (M_d - M_e) and
+      M_R = (M_d - M_e) M_R_per_dm are rebuilt (the sim's formulas). Checks: the routine is the sim's with only the
+      marked insertions; each run reproduces the fine run's fit count and best chi^2; the rebuilt M_R and M_e give
+      the stored M_R and the lepton masses. One smoke run with a reduced search before registration (k = 3: 3 fits,
+      M_R rebuilt to 6e-13, M_D's largest singular value about 1.3 m_t).
 - [x] T15h solved at two loops per potential, and Part U's neutrino row read from it (sims/so10_flavour.py; the unified,
       final and inverse builds). The leading-log model now only selects the potentials; each chain is solved at two
       loops with its spectrum's shift (3 of 384 have no consistent chain): tau_p = 1.9e33, 7.1e34, 1.6e36 yr (was 1.4e33,
