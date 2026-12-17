@@ -450,6 +450,12 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       0.066 in ln (worst 0.89) against the registered 0.06; the run uses the full solve, so this measures the
       sim's linear model, not this result. Left as run, not re-toleranced. Two fixes after registration,
       disclosed: (a)'s quantiles over every viable draw (as the sim) and the report's verdict key for T7.
+- [ ] The thresholds and the neutrinos, refined (theory/ps15_threshold_neutrinos_fine.py). Two omissions of the run above
+      could move its 42: the fit grid steps by 2 in M_I across the edge (2 M_I,0: none; 4 M_I,0: 3 fits), and the
+      ceiling took f_1 = f_2 = 0 while PS's RGE has 2 Tr(f f^dag) f. Same points; capped grid at M_I,0 2^k, k = 1,
+      1.5, 2, 2.5, 3 (one more marked insertion keeps each fit's three M_R); per point and fit the ceiling with f_i(M_I)
+      = (M_i/M_3) f_3, all three run together (vectorised RK4, bisection). Reading as above; checks include the
+      k = 1, 2, 3 runs reproducing the first script's and rho = 0 giving the sim's ceiling.
 - [x] One chi^2 per hypothesis (Part M2): agrees with Part U; PS+15's own tests: the Higgs bound and proton decay
       (over the potential's GUT spectrum since T15h: -0.3 and +0.3 sigma).
 - [x] The PS+15 potential (T15g): the quartics are not fixed, but the vacuum needs lambda_SM(M_I) = lambda_H -
