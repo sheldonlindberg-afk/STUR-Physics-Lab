@@ -506,6 +506,23 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       decides the row while regions I and II at two loops are unreliable. Left as run, not re-toleranced. The next step is
       a repaired method (registered anew): a Q(h) test per point, extended precision for V(h) - V(0), and the neutrino
       sector's light-state treatment.
+- [ ] PS+15's two-loop vacuum re-read with each draw's matching ambiguity (theory/ps15_vacuum_two_loop_ambiguity.py),
+      the first part of the repair. Diagnosis after the failed run (smoke scripts in the session's scratch space, not
+      kept): a full s-minimisation reproduces the one-step smin (so smin is not at fault); Q(h) carries a term e ln h^2
+      that the fitted form leaves out, because the SM side is matched at tree level (its g, g', g3, y_t, and its light
+      quartic) while the full theory's light states are not. The term grows with the critical tree quartic lambda_tree
+      (the one-loop threshold, large where Delta's quartic B is small next to the portal C), so at |lambda_tree| ~ 0.2 the
+      one-loop "L" itself (reading B1, theory/ps15_vacuum_potential.py's) depends at 1e-2 on where it is read, and at two
+      loops ten times more; the run's test draws at w = 0.3 and 1 were such draws. Separately, for some fits the Majorana
+      coupling (M_R up to 4 M_I) makes Delta's radial curvature at (0, s0) negative at one loop: no vacuum at s0 there.
+      A scheme that also retunes B and C (tried) removes the log at w = 0.1 but leaves one-loop thresholds of order the
+      tree couplings in the wider boxes, so it is not used. Method: the run's critical points lt_c (which do not depend on
+      how L is read) are kept; at each, L on eight field values with and without the log, delta = their difference + the
+      residual; the s-curvature per draw and fit; a draw counts as pass or fail only beyond its ambiguity, else undecided.
+      Reading: PASSED if some potential passes every draw, FAILED if every draw fails for every potential (or region S
+      fails), otherwise TRADED; six checks (a)-(f) in the docstring, tolerances set before the run. Smoke run: three
+      draws, two neutrino tasks, one fit's stability (draw at lt_c ~ 0: delta 6e-7 at one loop, 2e-4 at two). The second
+      part of the repair, if this leaves most draws undecided, is the one-loop matching of g, g', g3 and y_t at M_I.
 - [x] T15h solved at two loops per potential, and Part U's neutrino row read from it (sims/so10_flavour.py; the unified,
       final and inverse builds). The leading-log model now only selects the potentials; each chain is solved at two
       loops with its spectrum's shift (3 of 384 have no consistent chain): tau_p = 1.9e33, 7.1e34, 1.6e36 yr (was 1.4e33,
