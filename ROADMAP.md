@@ -472,7 +472,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       Result (3/3): 3, 40 and 60 fits at k = 2, 2.5, 3, as the fine run; M_R rebuilt to 6e-12, M_e within 7e-3 of the
       lepton masses (tolerance 3e-2). M_D's largest singular value is 1.06-1.21 m_t(M_I): the third family's Dirac
       Yukawa is about the top's on every fit, so the right-handed neutrinos' loops at M_I are not small.
-- [ ] PS+15's vacuum at M_I at two loops, with the right-handed neutrinos (theory/ps15_vacuum_two_loop.py, with the
+- [x] PS+15's vacuum at M_I at two loops, with the right-handed neutrinos (theory/ps15_vacuum_two_loop.py, with the
       general two-loop potential theory/martin_v2.py): the calculation CLAUDE.md names as the most decisive one undone.
       The theory at M_I (bidoublet, Delta, 21 vectors, three families with the top's and each fit's Yukawas and Delta's
       Majorana coupling), Martin's two-loop potential in Landau gauge with the light states' infrared terms resummed,
@@ -488,6 +488,24 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       merged light states with zeros, and the |m^2| convention for tachyonic light states (now m^2 + i0, real part,
       which removed a kink in V2 at the tree valley); and in the script, a Newton start, the two-loop s-step and the L
       fit (2a/h^2 + L + c h^2). Check (f)'s tolerance (5e-5) was set from the smoke run's 2.6e-5, before registration.
+      Result (full run, about 4 h on 4 cores, the report 9 min): 5/9 checks pass, and the calculation FAILED its own
+      checks, so its verdict line ("PASSED at two loops") is void and the neutrino row stays traded (no ledger change).
+      Passed: (a) Martin's potential reproduces Degrassi et al. (2.0e-15), (b), (c), (d), (i). Failed: (e) B1 against
+      theory/ps15_vacuum_potential.py's L_crit, max 1.5e-06 against 1e-6 (one loop, close); (f) the two-loop L moves 0.057
+      and 93 (against 5e-5) when the small h halves at the w = 0.3 and w = 1.0 test draws (2.2e-05 at w = 0.1); (g) the
+      additive neutrino model against six full calculations, max 9.7; (h) L_crit (A2) moves 4.2 and 256 with the finer h
+      grid. After the run, a diagnostic (not part of the registered output) printed Q(h) = 4 [V(h) - V(0)]/h^4 at the
+      failing draws: it is of order 0.1-7 and swings with h from 0.1 down to 0.006, where L should be about 1e-3, so the
+      three-point fit has nothing sensible to fit; the residual is not of the form 2a/h^2 + L + c h^2 (a light-scalar
+      term the infrared resummation does not cancel away from the reference draw, and double precision in V(h) - V(0)
+      below h ~ 0.01, are the suspects; not yet shown). The neutrino tasks fail more broadly: 85 of 102 give |L_crit|
+      >= 0.1 in every reading, one loop included (two fits reach 1e6-1e19 at the grid's edge, h = 0.2), and the holdout's
+      w = 1.0 rows give -14 to -20; the "delta_nu" ranges in the output are these failures, and the verdict's minimum over
+      fits picks them up. What stands: region S, the SM's two-loop lambda_eff from 1e6 GeV to 0.2 M_I, is positive for all
+      41 potentials (smallest +0.0034 to +0.0050), and A2 - A1 is positive at every width's quantiles, but neither
+      decides the row while regions I and II at two loops are unreliable. Left as run, not re-toleranced. The next step is
+      a repaired method (registered anew): a Q(h) test per point, extended precision for V(h) - V(0), and the neutrino
+      sector's light-state treatment.
 - [x] T15h solved at two loops per potential, and Part U's neutrino row read from it (sims/so10_flavour.py; the unified,
       final and inverse builds). The leading-log model now only selects the potentials; each chain is solved at two
       loops with its spectrum's shift (3 of 384 have no consistent chain): tau_p = 1.9e33, 7.1e34, 1.6e36 yr (was 1.4e33,

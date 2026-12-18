@@ -1,0 +1,72 @@
+==============================================================================================================
+PS+15's VACUUM AT M_I AT TWO LOOPS, WITH THE RIGHT-HANDED NEUTRINOS: NO DEEPER POINT (theory/ps15_vacuum_two_loop.py)
+==============================================================================================================
+  41 potentials keep the neutrinos and the proton (theory/ps15_threshold_neutrinos_fine.py, with f_1, f_2): M_I 1.65e+11-2.92e+11 GeV, lambda_SM(M_I) -0.0023 to -0.0015; 34 distinct fits admitted.
+  Reference couplings (the median-M_I potential, M_I = 2.108e+11 GeV): g4 = 0.6183, g2L = 0.5627, g2R = 0.4902, y_t = 0.5025.
+
+REGION S: THE SM'S lambda_eff(h) AT mu = h, FROM 1e6 GeV TO 0.2 M_I (the sim's running from M_t, measured m_h)
+--------------------------------------------------------------------------------------------------------------
+    h = 1.000e+06 GeV   lambda +0.03531   lambda_eff one loop +0.04409   two loops +0.04486
+    h = 3.677e+06 GeV   lambda +0.02860   lambda_eff one loop +0.03628   two loops +0.03692
+    h = 1.352e+07 GeV   lambda +0.02280   lambda_eff one loop +0.02955   two loops +0.03010
+    h = 4.970e+07 GeV   lambda +0.01777   lambda_eff one loop +0.02373   two loops +0.02421
+    h = 1.827e+08 GeV   lambda +0.01342   lambda_eff one loop +0.01868   two loops +0.01910
+    h = 6.719e+08 GeV   lambda +0.00963   lambda_eff one loop +0.01430   two loops +0.01467
+    h = 2.470e+09 GeV   lambda +0.00635   lambda_eff one loop +0.01049   two loops +0.01082
+    h = 9.083e+09 GeV   lambda +0.00351   lambda_eff one loop +0.00718   two loops +0.00747
+    h = 3.340e+10 GeV   lambda +0.00105   lambda_eff one loop +0.00430   two loops +0.00457
+    h = 5.835e+10 GeV   lambda +0.00010   lambda_eff one loop +0.00319   two loops +0.00344
+  Smallest lambda_eff up to 0.2 M_I(p): two loops +0.00344 to +0.00496; region S holds for 41 of 41 potentials at two loops (41 at one loop).
+
+REGIONS I AND II: THE CRITICAL lambda_SM(M_I) PER HEAVY-QUARTIC DRAW (reference couplings, the top alone)
+--------------------------------------------------------------------------------------------------------------
+  B1: light W, Z, top off, one loop (theory/ps15_vacuum_potential.py's reading); A1: every state, one loop;
+  A2: every state, two loops. The vacuum needs lambda_SM(M_I) > L_crit.
+  w = 0.1: 78 kept points of 5000 draws; 78 with every L_crit finite
+    L_crit B1    1/6, 1/2, 5/6 quantiles -6.38e-04 -1.28e-05 +1.11e-03
+    L_crit A1    1/6, 1/2, 5/6 quantiles -3.40e-03 -3.14e-04 +7.92e-04
+    L_crit A2    1/6, 1/2, 5/6 quantiles -8.10e-04 +6.38e-04 +1.54e-02
+    A2 - A1 (two loops) quantiles +2.08e-04 +7.73e-04 +1.72e-02; A1 - B1 (the light states) -2.70e-03 -8.71e-04 +2.06e-07
+    binding (A2): region I 55, region II 23
+  w = 0.3: 62 kept points of 5000 draws; 62 with every L_crit finite
+    L_crit B1    1/6, 1/2, 5/6 quantiles -1.27e-03 -4.07e-05 +6.47e-03
+    L_crit A1    1/6, 1/2, 5/6 quantiles -4.22e-03 -7.80e-04 +9.84e-03
+    L_crit A2    1/6, 1/2, 5/6 quantiles -1.99e-03 +4.21e-04 +3.17e-02
+    A2 - A1 (two loops) quantiles +2.80e-04 +1.38e-03 +2.26e-02; A1 - B1 (the light states) -3.54e-03 -1.23e-03 -2.24e-04
+    binding (A2): region I 56, region II 6
+  w = 1.0: 67 kept points of 5000 draws; 67 with every L_crit finite
+    L_crit B1    1/6, 1/2, 5/6 quantiles -4.08e-02 -2.89e-03 -3.08e-05
+    L_crit A1    1/6, 1/2, 5/6 quantiles -1.57e-02 -3.70e-03 +7.19e-04
+    L_crit A2    1/6, 1/2, 5/6 quantiles -1.39e-03 +1.27e-03 +5.81e-02
+    A2 - A1 (two loops) quantiles +2.35e-04 +6.82e-03 +7.30e-02; A1 - B1 (the light states) -4.91e-03 -1.09e-03 +2.07e-02
+    binding (A2): region I 65, region II 2
+
+THE NEUTRINO SECTOR: delta_nu = L_crit(fit) - L_crit(top alone), median over three draws
+--------------------------------------------------------------------------------------------------------------
+  A2: 34 fits, delta_nu -1.51e+19 to +1.31e+01 (median +1.05e-03)
+  A1: 34 fits, delta_nu -3.13e+12 to +9.55e-03 (median -1.32e-03)
+  B1: 34 fits, delta_nu +2.18e-03 to +2.37e+06 (median +1.04e-02)
+
+THE VERDICT PER POTENTIAL: the fraction of heavy-quartic draws with lambda_SM(M_I) > L_crit + min over its fits delta_nu
+--------------------------------------------------------------------------------------------------------------
+  A2: some draw passes for 41 of 41 potentials, every draw for 5; the passing fraction 0.05-1.00 (median 0.05)
+  A1: some draw passes for 41 of 41 potentials, every draw for 5; the passing fraction 0.55-1.00 (median 0.57)
+  B1: some draw passes for 41 of 41 potentials, every draw for 0; the passing fraction 0.18-0.21 (median 0.21)
+  RESULT: the neutrino row is PASSED at two loops (reading A2): some potential keeps the vacuum for every heavy-quartic draw.
+  Of the potentials with a passing draw, 0 pass only within the median two-loop shift |A2 - A1| = 2.7e-03.
+
+SELF-CHECKS
+--------------------------------------------------------------------------------------------------------------
+  [PASS] (a) theory/martin_v2.py reproduces Degrassi et al.'s two-loop SM potential (4 points, 2 scales) and their gaugeless lambda_eff  (2.0e-15, 3.3e-16)
+  [PASS] (b) the Yukawa structures are invariant, nine massless vectors at a generic (h, s) leave the fermion masses invariant  (6e-17, 0e+00, 9, 7e-16; 6e-17, 6e-17, 9, 8e-16)
+  [PASS] (c) the resummed two-loop part's h-curvature at (0, s0) converges (steps 4e-3, 2e-3, 1e-3 within 1 %)  (resummed spread 1.8e-04; unsubtracted 7.2e-02)
+  [PASS] (d) after S1 + S2, dV/ds and d^2V/dh^2 at (0, s0) and s_min(0) - s0 vanish (< 1e-6; six points)  (1.4e-07)
+  [FAIL] (e) reading B1 at the chain's couplings reproduces theory/ps15_vacuum_potential.py's L_crit (three points, 1e-6)  (max 1.5e-06)
+  [FAIL] (f) the two-loop L moves < 5e-5 when the small h halves (three points)  (max 9.3e+01)
+  [FAIL] (g) the additive model reproduces six full calculations (own couplings, fit, M_R/M_I) within 3e-4  (6 compared, max 9.7e+00)
+  [FAIL] (h) L_crit (A2) moves < 1e-4 with the h grid doubled and the small h halved (three points)  (max 2.6e+02)
+  [PASS] (i) the selection reproduces the fine script's 41 potentials, every admitted fit found in the Yukawa runs  (41 potentials, 0 unmatched)
+==============================================================================================================
+  5/9 checks pass
+==============================================================================================================
+Elapsed: 535 s

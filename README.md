@@ -1358,7 +1358,13 @@ theory error (Part U now computes this per potential with T15's fits: 22 of 381)
 Hyper-K's reach. A refined run (half steps in M_I near the edge, and the two lighter Majorana couplings in f's
 running, which only lower the ceiling) changes the count from 42 to 41 and none keeps the strict vacuum
 ([theory/ps15_threshold_neutrinos_fine.py](theory/ps15_threshold_neutrinos_fine.py)). Its fits' Yukawa matrices, rebuilt for the two-loop vacuum at M_I, give the third family a Dirac
-Yukawa of 1.06–1.21 times the top's on every fit ([theory/ps15_neutrino_yukawas.py](theory/ps15_neutrino_yukawas.py)).
+Yukawa of 1.06–1.21 times the top's on every fit ([theory/ps15_neutrino_yukawas.py](theory/ps15_neutrino_yukawas.py)). The two-loop effective potential at M_I built on them
+([theory/ps15_vacuum_two_loop.py](theory/ps15_vacuum_two_loop.py), with Martin's general two-loop potential in
+[theory/martin_v2.py](theory/martin_v2.py), which reproduces Degrassi et al.'s SM potential to 2e-15) failed four of
+its nine registered checks: the matched coupling is unstable at small field values away from the narrowest quartic
+box, and most neutrino-sector points fail even at one loop. Its verdict line is therefore void, and the neutrino row
+stays traded. The SM side holds: the two-loop λ_eff stays positive (≥ +0.0034) from 1e6 GeV to 0.2 M_I on all 41
+potentials. A repaired method will be registered anew.
 
 **PS+15 in the literature.** ([theory/ps15_literature.py](theory/ps15_literature.py).) PS+15's content above M_I is
 Altarelli and Meloni's (JHEP 08 (2013) 021, arXiv:1305.1001), less a 45's (1,1,3): they put the 126's (15,2,2) at M_I

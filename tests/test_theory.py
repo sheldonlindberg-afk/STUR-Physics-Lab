@@ -832,6 +832,22 @@ def test_neutrino_yukawas_result_and_roadmap():
     assert "theory/ps15_neutrino_yukawas.py" in _read(os.path.join(ROOT, "README.md"))
 
 
+def test_vacuum_two_loop_result_and_roadmap():
+    """PS+15's vacuum at M_I at two loops (theory/ps15_vacuum_two_loop.py, about four hours): recorded as run with four
+    failed checks (e, f, g, h), its verdict line void, and the roadmap and README saying so; the ledger is unchanged."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_vacuum_two_loop.txt"))
+    assert "5/9 checks pass" in text and text.count("[FAIL]") == 4
+    for c in "efgh":
+        assert f"[FAIL] ({c})" in text, c
+    assert "region S holds for 41 of 41 potentials at two loops" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] PS+15's vacuum at M_I at two loops, with the right-handed neutrinos (theory/ps15_vacuum_two_loop.py" in road
+    assert "its verdict line (\"PASSED at two loops\") is void and the neutrino row stays traded" in road
+    assert "Left as run, not re-toleranced." in road
+    readme = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "README.md")))
+    assert "Its verdict line is therefore void, and the neutrino row stays traded." in readme
+
+
 def test_sigma_result_and_roadmap():
     """The light (15,2,2) at M_I (theory/ps15_sigma.py, about thirty-five minutes): recorded as run (5/6, check (c)'s
     miss explained in the roadmap), with the roadmap and README carrying the result."""

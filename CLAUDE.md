@@ -124,6 +124,9 @@ The note below is open and signed; anyone may add to it or argue with it.
 - The most decisive single calculation still undone is the two-loop effective potential at M_I for the
   potentials that give the neutrinos. It turns the neutrino row from "traded at the theory error" into
   passed or failed.
+  A first attempt (`theory/ps15_vacuum_two_loop.py`, December 2026) failed four of its nine checks: the matched
+  coupling is unstable at small h outside the narrowest quartic box, and most neutrino points fail even at one
+  loop (ROADMAP has the diagnosis). Its verdict line is void; a repaired method must be registered anew.
 - PS+15 is a known model: Altarelli and Meloni (arXiv:1305.1001) put the same (15,2,2) at M_I for the
   same reason. What is new here is the edge rule, the two-loop and threshold treatment, the inert doublet,
   and the ledger. Credit them where the README describes the chain.
