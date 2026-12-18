@@ -572,6 +572,24 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       15/46/1 at w = 0.3, 1/64/2 at w = 1, so without a neutrino shift the vacuum condition fails on most draws; the
       row now turns on the neutrino sector alone. Next: the fits' critical points re-solved with the matched reading,
       their s-stability (kappa) checked there, and the neutrino sector read only where the vacuum at s0 exists.
+- [ ] PS+15's two-loop vacuum with the neutrino sector solved per draw (theory/ps15_vacuum_nu_direct.py), the step the
+      matched run named. Diagnosis from the matched run's cached tasks (no new computation): every pathological neutrino
+      value (|L| ~ 1e6-1e15) is a fit-draw pair with no Pati-Salam minimum at s0 (kappa1 <= 0 or ~ 0), where V(h) - V(0)
+      jumps and Q diverges as 1/h^4: a failure, not a number to average; the other two test draws (w = 0.3, 1) have
+      L ~ 1-10 even with the top alone, so the additive shift's median over the three test draws was not a model; on the
+      clean w = 0.1 draw the stable fits give L_A2 from -6e-4 to +1.7e-2 with u ~ 1e-4, a spread of 2e-2 across fits.
+      Method: per fit and draw, the full theory with the fit's Yukawas and Majorana coupling (reference couplings),
+      solved directly: A1 and A2 critical points as the run's neutrino tasks were; kappa at both orders and two steps
+      (unstable: the pair fails; signs differing: undecided); the matched reading (each fit's own Z_h, gauge thresholds,
+      y_t). Tasks: the two k = 2.0 fits (30 potentials, the five largest lambda_SM(M_I) among them) on all 207 draws; the
+      32 k = 2.5 fits (11 potentials, lambda_SM(M_I) <= -0.00196) on the first four kept draws of each width (a cost
+      choice). Reading: per potential and draw, pass if some admitted fit has lambda_SM(M_I) - L_A2 > u, fail if every
+      fit fails (or is unstable), else undecided; PASSED if some potential passes every draw of a full draw set, FAILED
+      if every draw fails for every potential, otherwise TRADED; the per-potential fractions reported. Five checks
+      (a)-(e) in the docstring, tolerances set before the run. Smoke run (three pairs): an unstable pair (k = 2.5, fit 8,
+      w = 0.1) screened in 45 s; [2.0, 2] at w = 0.1 stable, L_A2 = -5.95e-4 (u 2.1e-4), the top alone's 5.1e-4; [2.0, 1]
+      at the w = 0.3 test draw L_A2 = 1.88 (u 0.47); the cached critical points reproduced (A1 exactly, A2 to 3e-11).
+      Smoke fix, disclosed: check (a)'s A2 tolerance was set at 1e-8 (drafted as 1e-5) after the smoke's 3e-11.
 - [x] T15h solved at two loops per potential, and Part U's neutrino row read from it (sims/so10_flavour.py; the unified,
       final and inverse builds). The leading-log model now only selects the potentials; each chain is solved at two
       loops with its spectrum's shift (3 of 384 have no consistent chain): tau_p = 1.9e33, 7.1e34, 1.6e36 yr (was 1.4e33,
