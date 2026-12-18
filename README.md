@@ -1357,7 +1357,8 @@ the strict vacuum**, though all sit inside its one-loop band (−1/16π²). So t
 theory error (Part U now computes this per potential with T15's fits: 22 of 381); on those potentials τ(p → e⁺π⁰) = 2.5–5.5 × 10³⁴ years, just above Super-K and within
 Hyper-K's reach. A refined run (half steps in M_I near the edge, and the two lighter Majorana couplings in f's
 running, which only lower the ceiling) changes the count from 42 to 41 and none keeps the strict vacuum
-([theory/ps15_threshold_neutrinos_fine.py](theory/ps15_threshold_neutrinos_fine.py)).
+([theory/ps15_threshold_neutrinos_fine.py](theory/ps15_threshold_neutrinos_fine.py)). Its fits' Yukawa matrices, rebuilt for the two-loop vacuum at M_I, give the third family a Dirac
+Yukawa of 1.06–1.21 times the top's on every fit ([theory/ps15_neutrino_yukawas.py](theory/ps15_neutrino_yukawas.py)).
 
 **PS+15 in the literature.** ([theory/ps15_literature.py](theory/ps15_literature.py).) PS+15's content above M_I is
 Altarelli and Meloni's (JHEP 08 (2013) 021, arXiv:1305.1001), less a 45's (1,1,3): they put the 126's (15,2,2) at M_I

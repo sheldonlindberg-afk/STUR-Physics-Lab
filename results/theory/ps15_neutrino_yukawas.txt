@@ -1,0 +1,14 @@
+==============================================================================================================
+THEORY SIM: PS+15's NEUTRINO FITS WITH THEIR YUKAWA MATRICES (DATA FOR THE TWO-LOOP VACUUM AT M_I)
+==============================================================================================================
+     k    M_I (GeV)    I+II fits   best chi^2   run (s)   largest singular value of M_D / m_t(M_I)
+   2.0   2.2636e+11        3       2.47e-03      3724   1.076-1.134
+   2.5   3.2012e+11       40       1.15e-07      3697   1.057-1.212
+   3.0   4.5272e+11       60       7.18e-08      3668   1.072-1.204
+
+  SELF-CHECKS
+  [PASS] (a) the routine is the sim's with only the marked insertions  (3 lines replaced, 13 added)
+  [PASS] (b) each run reproduces the fine run's fit count and best chi^2  (k 2: 3 fits; k 2.5: 40 fits; k 3: 60 fits)
+  [PASS] (c) the rebuilt M_R's singular values are the stored M_R, and M_e's the lepton masses (the fit's tolerance)  (M_R 6.3e-12, M_e 7.3e-03 against 3.0e-02; 103 fits)
+  3/3 checks pass
+Elapsed: 7.4 s
