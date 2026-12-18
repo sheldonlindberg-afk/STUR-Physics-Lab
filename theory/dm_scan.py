@@ -17,7 +17,8 @@ allows it; an axion does not change the running). 13 x 4 = 52 configurations.
 PER CONFIGURATION (the sim's own routines, nothing refitted):
   mass: freeze-out at f Omega_c h^2 (sims/so10_flavour.py's dm_relic_mass: CFS eqs. 11-13, tree-level s-wave, couplings
       at M_Z), the candidate's multiplet added to the SM stage of PS+15 from that mass to M_I (chain_b, two loops);
-  U, unification: the PS+15 chain solved at two loops (solve_chain) is consistent with M_I < M_GUT;
+  U, unification: the PS+15 chain solved at two loops (solve_chain) is consistent, solved (residual <= 100 unif_tol, the
+      sim's filter in chain_thresholds), with 0 < alpha_GUT < 1 and M_I < M_GUT;
   P, the proton: tau(p -> e+ pi0) (proton_lifetime, the chain's running and A_L) above Super-K's 2.4e34 yr;
   H, the Higgs mass: the edge rule lambda_SM(M_I) = 0 (lambda_at_scale, three-loop SM running from the measured inputs)
       gives m_h; H holds if it is within 2 sigma of 125.20 GeV, sigma = PS+15's error budget (2.64 GeV, mostly GUT
@@ -145,7 +146,9 @@ class Judge:
     def judge(self, m, b):
         ch = self.chain(m, b)
         sol = S.solve_chain(ch, self.x, 2)
-        u = bool(sol["consistent"] and sol["M_I"] < sol["M_GUT"])
+        # the sim's filter for a solved chain (chain_thresholds: residual <= 100 unif_tol), and a positive alpha_GUT
+        u = bool(sol["consistent"] and sol["residual"] <= S.num("unif_tol") * 100 and 0 < sol["alpha_GUT"] < 1
+                 and sol["M_I"] < sol["M_GUT"])
         if not u:
             return {"U": False, "P": False, "H": False, "M_I": sol.get("M_I"), "M_GUT": sol.get("M_GUT")}
         tau = S.proton_lifetime(self.x, sol["M_GUT"], sol["alpha_GUT"], None, self.a_l, ch, sol)
