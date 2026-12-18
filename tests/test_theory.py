@@ -848,6 +848,21 @@ def test_vacuum_two_loop_result_and_roadmap():
     assert "Its verdict line is therefore void, and the neutrino row stays traded." in readme
 
 
+def test_vacuum_two_loop_ambiguity_result_and_roadmap():
+    """The two-loop vacuum re-read with each draw's matching ambiguity (theory/ps15_vacuum_two_loop_ambiguity.py):
+    recorded as run with two failed checks (a, e), every draw undecided, the row traded, and the docs saying so."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_vacuum_two_loop_ambiguity.txt"))
+    assert "4/6 checks pass" in text and text.count("[FAIL]") == 2
+    assert "[FAIL] (a)" in text and "[FAIL] (e)" in text
+    assert "RESULT: the neutrino row is TRADED at two loops" in text
+    assert text.count("every draw passes for 0 of 41 potentials; every draw fails for 0") == 3
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] PS+15's two-loop vacuum re-read with each draw's matching ambiguity" in road
+    assert "every draw of every potential is undecided in all three readings" in road
+    readme = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "README.md")))
+    assert "so every draw is undecided: the neutrino row stays traded." in readme
+
+
 def test_sigma_result_and_roadmap():
     """The light (15,2,2) at M_I (theory/ps15_sigma.py, about thirty-five minutes): recorded as run (5/6, check (c)'s
     miss explained in the roadmap), with the roadmap and README carrying the result."""

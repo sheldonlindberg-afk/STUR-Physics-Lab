@@ -1364,7 +1364,11 @@ Yukawa of 1.06–1.21 times the top's on every fit ([theory/ps15_neutrino_yukawa
 its nine registered checks: the matched coupling is unstable at small field values away from the narrowest quartic
 box, and most neutrino-sector points fail even at one loop. Its verdict line is therefore void, and the neutrino row
 stays traded. The SM side holds: the two-loop λ_eff stays positive (≥ +0.0034) from 1e6 GeV to 0.2 M_I on all 41
-potentials. A repaired method will be registered anew.
+potentials. A first repair re-read the same run with each draw's own matching ambiguity
+([theory/ps15_vacuum_two_loop_ambiguity.py](theory/ps15_vacuum_two_loop_ambiguity.py); 4 of 6 checks pass). The
+ambiguity, which comes from matching the SM's gauge and top couplings at tree level, is as large as the margins the row
+turns on, even for the one-loop band, and the neutrino sector's is far larger, so every draw is undecided: the
+neutrino row stays traded. The next step is the one-loop matching of those couplings at M_I.
 
 **PS+15 in the literature.** ([theory/ps15_literature.py](theory/ps15_literature.py).) PS+15's content above M_I is
 Altarelli and Meloni's (JHEP 08 (2013) 021, arXiv:1305.1001), less a 45's (1,1,3): they put the 126's (15,2,2) at M_I

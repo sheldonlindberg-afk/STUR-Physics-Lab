@@ -127,6 +127,9 @@ The note below is open and signed; anyone may add to it or argue with it.
   A first attempt (`theory/ps15_vacuum_two_loop.py`, December 2026) failed four of its nine checks: the matched
   coupling is unstable at small h outside the narrowest quartic box, and most neutrino points fail even at one
   loop (ROADMAP has the diagnosis). Its verdict line is void; a repaired method must be registered anew.
+  A first repair (`theory/ps15_vacuum_two_loop_ambiguity.py`) carried each draw's matching ambiguity: every draw
+  is undecided (the tree-level SM matching and the neutrino sector's additive model are too uncertain). Next: the
+  one-loop matching of g, g', g3 and y_t at M_I.
 - PS+15 is a known model: Altarelli and Meloni (arXiv:1305.1001) put the same (15,2,2) at M_I for the
   same reason. What is new here is the edge rule, the two-loop and threshold treatment, the inert doublet,
   and the ledger. Credit them where the README describes the chain.

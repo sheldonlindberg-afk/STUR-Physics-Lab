@@ -1,0 +1,61 @@
+==============================================================================================================
+PS+15's VACUUM AT M_I AT TWO LOOPS, RE-READ WITH EACH DRAW'S MATCHING AMBIGUITY (theory/ps15_vacuum_two_loop_ambiguity.py)
+==============================================================================================================
+  The full run of theory/ps15_vacuum_two_loop.py (its cache): 207 heavy-quartic draws, 102 neutrino tasks, 6 full calculations; 41 potentials, 34 fits.
+
+THE MATCHED COUPLING'S AMBIGUITY delta = |L(F3) - L(F4)| + residual, AT EACH DRAW'S CRITICAL POINT (top alone)
+--------------------------------------------------------------------------------------------------------------
+  w = 0.1: 78 draws
+    B1: delta 1/6, 1/2, 5/6 quantiles 5.6e-06 2.4e-04 3.2e-03; |lambda_tree| median 0.016; secant not converged: 0
+    A1: delta 1/6, 1/2, 5/6 quantiles 7.2e-06 2.5e-04 3.4e-03; |lambda_tree| median 0.017; secant not converged: 0
+    A2: delta 1/6, 1/2, 5/6 quantiles 3.5e-04 9.3e-04 3.2e-02; |lambda_tree| median 0.017; secant not converged: 0
+    A2 - A1 quantiles +2.4e-04 +8.0e-04 +2.2e-02
+  w = 0.3: 62 draws
+    B1: delta 1/6, 1/2, 5/6 quantiles 8.0e-05 7.0e-04 8.2e-03; |lambda_tree| median 0.034; secant not converged: 0
+    A1: delta 1/6, 1/2, 5/6 quantiles 8.6e-05 7.5e-04 6.3e-03; |lambda_tree| median 0.037; secant not converged: 0
+    A2: delta 1/6, 1/2, 5/6 quantiles 3.0e-04 1.5e-03 5.2e-02; |lambda_tree| median 0.037; secant not converged: 0
+    A2 - A1 quantiles +3.0e-04 +1.4e-03 +2.7e-02
+  w = 1.0: 67 draws
+    B1: delta 1/6, 1/2, 5/6 quantiles 4.7e-04 6.7e-03 9.4e-02; |lambda_tree| median 0.080; secant not converged: 0
+    A1: delta 1/6, 1/2, 5/6 quantiles 4.9e-04 6.8e-03 6.3e-02; |lambda_tree| median 0.085; secant not converged: 0
+    A2: delta 1/6, 1/2, 5/6 quantiles 8.4e-04 1.1e-02 4.3e-01; |lambda_tree| median 0.103; secant not converged: 1
+    A2 - A1 quantiles +1.7e-04 +7.8e-03 +7.9e-02
+
+THE PATI-SALAM VACUUM'S s-CURVATURE kappa = d^2V/ds^2 at (0, s0)
+--------------------------------------------------------------------------------------------------------------
+  top alone: kappa1 > 0 for 207 of 207 draws, kappa2 > 0 for 207
+  with a fit (one loop): 5977 of 7038 draw-fit pairs keep kappa1 > 0; fits stable at every draw: 17 of 34
+  the 102 neutrino tasks: kappa1 > 0 for 71, kappa2 > 0 for 77, the two agree for 96
+
+THE NEUTRINO SECTOR (additive, where kappa1 > 0): delta_nu(fit) and its ambiguity
+--------------------------------------------------------------------------------------------------------------
+  B1: 34 of 34 fits have delta_nu; delta_nu -7.7e+06 to +6.4e-02 (median +9.3e-03); ambiguity median 1.0e+00, max 2.0e+08
+  A1: 34 of 34 fits have delta_nu; delta_nu -7.1e+13 to -1.1e-03 (median -8.2e-03); ambiguity median 7.1e-01, max 2.2e+14
+  A2: 34 of 34 fits have delta_nu; delta_nu +3.4e+00 to +9.2e+22 (median +3.9e+01); ambiguity median 1.5e+03, max 4.7e+23
+
+REGION S (cached): the SM's two-loop lambda_eff from 1e6 GeV to 0.2 M_I
+--------------------------------------------------------------------------------------------------------------
+  holds for 41 of 41 potentials at two loops, 41 at one loop
+
+THE VERDICT PER POTENTIAL AND DRAW: pass (margin above the ambiguity), fail, or undecided
+--------------------------------------------------------------------------------------------------------------
+  B1: per potential, the fraction of draws passing 0.00-0.00 (median 0.00), failing 0.00-0.00 (median 0.00), undecided 1.00-1.00 (median 1.00)
+      every draw passes for 0 of 41 potentials; every draw fails for 0
+  A1: per potential, the fraction of draws passing 0.00-0.00 (median 0.00), failing 0.00-0.00 (median 0.00), undecided 1.00-1.00 (median 1.00)
+      every draw passes for 0 of 41 potentials; every draw fails for 0
+  A2: per potential, the fraction of draws passing 0.00-0.00 (median 0.00), failing 0.00-0.00 (median 0.00), undecided 1.00-1.00 (median 1.00)
+      every draw passes for 0 of 41 potentials; every draw fails for 0
+  RESULT: the neutrino row is TRADED at two loops (reading A2) once each draw's matching ambiguity is carried: no potential keeps the vacuum at every draw beyond the ambiguity, and not every draw fails; the heavy quartics and the matching ambiguity absorb it.
+
+SELF-CHECKS
+--------------------------------------------------------------------------------------------------------------
+  [FAIL] (a) the run's three-point estimator at each cached lt_c reproduces the cached L (every draw and reading, 1e-9)  (max 5.6e-09)
+  [PASS] (b) the cached min P at lt_c is reproduced (six draws, A1 and A2, 1e-8)  (10 compared, max 0.0e+00)
+  [PASS] (c) the ambiguity covers the h range: L on [h_s/16, h_s/2] within delta + 5e-5 of L on [h_s/8, h_s] (3 draws, A1, A2)  (5.9e-07 vs 2.7e-05; 2.1e-04 vs 7.9e-03; 2.1e-01 vs 4.5e-01; 1.6e+01 vs 6.0e+01; 3.0e-01 vs 6.6e-01; 9.7e+02 vs 3.6e+03)
+  [PASS] (d) the additive neutrino model against the six full calculations (kappa1 > 0), within their ambiguities + 3e-4  (6 compared, 0 without a vacuum or delta_nu; 3.4e+00 vs 1.6e+03; 1.1e+02 vs 3.0e+03; 4.1e+00 vs 1.6e+03; 4.5e+01 vs 3.2e+03; 4.2e+00 vs 1.5e+03; 4.3e+01 vs 3.1e+03)
+  [FAIL] (e) kappa1 with the step halved agrees to 1e-6 (ten draw-fit pairs)  (max 1.9e-02)
+  [PASS] (f) the clean case: on the w = 0.1 test draw, B1's and A1's delta < 1e-5  (5.8e-07, 5.5e-07)
+==============================================================================================================
+  4/6 checks pass
+==============================================================================================================
+Elapsed: 0 s

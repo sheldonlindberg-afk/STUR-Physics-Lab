@@ -506,7 +506,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       decides the row while regions I and II at two loops are unreliable. Left as run, not re-toleranced. The next step is
       a repaired method (registered anew): a Q(h) test per point, extended precision for V(h) - V(0), and the neutrino
       sector's light-state treatment.
-- [ ] PS+15's two-loop vacuum re-read with each draw's matching ambiguity (theory/ps15_vacuum_two_loop_ambiguity.py),
+- [x] PS+15's two-loop vacuum re-read with each draw's matching ambiguity (theory/ps15_vacuum_two_loop_ambiguity.py),
       the first part of the repair. Diagnosis after the failed run (smoke scripts in the session's scratch space, not
       kept): a full s-minimisation reproduces the one-step smin (so smin is not at fault); Q(h) carries a term e ln h^2
       that the fitted form leaves out, because the SM side is matched at tree level (its g, g', g3, y_t, and its light
@@ -523,6 +523,18 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       fails), otherwise TRADED; six checks (a)-(f) in the docstring, tolerances set before the run. Smoke run: three
       draws, two neutrino tasks, one fit's stability (draw at lt_c ~ 0: delta 6e-7 at one loop, 2e-4 at two). The second
       part of the repair, if this leaves most draws undecided, is the one-loop matching of g, g', g3 and y_t at M_I.
+      Result (results/theory/ps15_vacuum_two_loop_ambiguity.txt): 4 of 6 checks pass; (a) failed narrowly (the cached L
+      reproduced to 5.6e-9, against 1e-9) and (e) failed outright (kappa1 moves by 1.9e-2 when its step is halved, so the
+      stability counts are not converged). Left as run, not re-toleranced. The top-alone ambiguity delta has medians
+      2.4e-4, 7.0e-4 and 6.7e-3 at one loop (B1; w = 0.1, 0.3, 1) and 9.3e-4, 1.5e-3 and 1.1e-2 at two loops (A2), with
+      upper sixths of 3e-3 to 4e-1, as large as or larger than the margins (about 2e-3) the neutrino row turns on, so the
+      one-loop band (B1) is itself unresolved on most draws. The neutrino sector's additive model is worse: its per-fit
+      ambiguity has median 1.0 (B1), 0.7 (A1) and 1.5e3 (A2), so every draw of every potential is undecided in all three
+      readings, and checks (c) and (d) pass only because those ambiguities are large. kappa1 > 0 for all 207 draws on the
+      top alone, but only 17 of 34 fits keep it at every draw. The registered reading gives TRADED: the neutrino row
+      stays traded, now with a measured reason (the matching ambiguity, not the margin, decides nothing), and the ledger is
+      unchanged. Next: the one-loop matching of g, g', g3 and y_t at M_I (the source of the log), and a treatment of the
+      neutrino sector that does not add its shift to the top-alone L.
 - [x] T15h solved at two loops per potential, and Part U's neutrino row read from it (sims/so10_flavour.py; the unified,
       final and inverse builds). The leading-log model now only selects the potentials; each chain is solved at two
       loops with its spectrum's shift (3 of 384 have no consistent chain): tau_p = 1.9e33, 7.1e34, 1.6e36 yr (was 1.4e33,
