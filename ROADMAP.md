@@ -590,6 +590,19 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       w = 0.1) screened in 45 s; [2.0, 2] at w = 0.1 stable, L_A2 = -5.95e-4 (u 2.1e-4), the top alone's 5.1e-4; [2.0, 1]
       at the w = 0.3 test draw L_A2 = 1.88 (u 0.47); the cached critical points reproduced (A1 exactly, A2 to 3e-11).
       Smoke fix, disclosed: check (a)'s A2 tolerance was set at 1e-8 (drafted as 1e-5) after the smoke's 3e-11.
+- [ ] Which dark matter PS+15 can carry, every minimal candidate counted (theory/dm_scan.py). Dark matter is known
+      through gravity (Omega_c h^2 = 0.1200); Part AA3 turns that into a particle's mass by freeze-out and tried three
+      candidates, keeping the inert doublet. Whether that match is evidence depends on how many options were tried, so
+      the whole menu the literature defines is tried and counted: Cirelli-Fornengo-Strumia's 13 minimal multiplets
+      (hep-ph/0512090, table 1), each making a share f = 1, 1/2, 1/4, 1/10 of Omega_c (the rest the axion): 52
+      configurations. Per configuration, the sim's own routines: the freeze-out mass, the PS+15 chain at two loops with the
+      multiplet in its SM stage (U: unifies), tau(p -> e+ pi0) above Super-K (P), and the edge rule's m_h within 2 sigma of
+      125.20 with PS+15's 2.64 GeV budget (H); robustness with the mass x 1/2 and x 2 (Sommerfeld). Reading: the inert
+      doublet FORCED if it alone survives at f = 1, NOT UNIQUE if others survive (each a separate prediction), IN DOUBT if
+      it fails. Three checks (a)-(c) in the docstring. Smoke run (the inert doublet and check (b) only): M_I, M_GUT and
+      tau_p = 5.1e35 yr reproduce the sim's PS+15; the 13 masses agree with CFS's table to 3.4 %. Smoke fixes, disclosed:
+      the edge m_h now uses the sim's anchoring of the SM couplings (smdr_offsets; 125.18 -> 125.155 GeV, the sim's
+      125.15), with that added to check (a); check (b)'s tolerance set at 5 % (drafted as 10 %) after the smoke's 3.4 %.
 - [x] T15h solved at two loops per potential, and Part U's neutrino row read from it (sims/so10_flavour.py; the unified,
       final and inverse builds). The leading-log model now only selects the potentials; each chain is solved at two
       loops with its spectrum's shift (3 of 384 have no consistent chain): tau_p = 1.9e33, 7.1e34, 1.6e36 yr (was 1.4e33,
