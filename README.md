@@ -1368,7 +1368,14 @@ potentials. A first repair re-read the same run with each draw's own matching am
 ([theory/ps15_vacuum_two_loop_ambiguity.py](theory/ps15_vacuum_two_loop_ambiguity.py); 4 of 6 checks pass). The
 ambiguity, which comes from matching the SM's gauge and top couplings at tree level, is as large as the margins the row
 turns on, even for the one-loop band, and the neutrino sector's is far larger, so every draw is undecided: the
-neutrino row stays traded. The next step is the one-loop matching of those couplings at M_I.
+neutrino row stays traded. A second repair matched the light theory at one loop at M_I
+([theory/ps15_vacuum_matched.py](theory/ps15_vacuum_matched.py), with Martin's one-loop self-energies in
+[theory/martin_se.py](theory/martin_se.py); 6 of 7 checks pass). It found most of the earlier ambiguity to be
+round-off and an ill-chosen fit form. With those fixed, the top-alone ambiguity's median falls to 7e-5, 2e-4 and 2e-3
+(from 9e-4, 2e-3 and 1e-2), and the matching itself moves the coupling by −2e-4. The neutrino sector's full
+calculations are still pathological at the cached critical points, so every draw stays undecided and the row stays
+traded. Without the neutrino sector most draws fail: a post-hoc diagnostic, not a verdict. The next step is a
+neutrino-sector calculation that is stable at the critical points.
 
 **PS+15 in the literature.** ([theory/ps15_literature.py](theory/ps15_literature.py).) PS+15's content above M_I is
 Altarelli and Meloni's (JHEP 08 (2013) 021, arXiv:1305.1001), less a 45's (1,1,3): they put the 126's (15,2,2) at M_I

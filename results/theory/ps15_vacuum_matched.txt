@@ -1,0 +1,69 @@
+==============================================================================================================
+PS+15's VACUUM AT M_I AT TWO LOOPS WITH THE LIGHT THEORY MATCHED AT ONE LOOP (theory/ps15_vacuum_matched.py)
+==============================================================================================================
+  The full run of theory/ps15_vacuum_two_loop.py (its cache): 207 heavy-quartic draws, 102 neutrino tasks, 6 full calculations; 41 potentials, 34 fits.
+
+THE ONE-LOOP MATCHING AT M_I (top alone, every draw)
+--------------------------------------------------------------------------------------------------------------
+  g  : tree 0.56270; matched/tree - 1 from +0.00e+00 to +0.00e+00 (median +0.00e+00)
+  g' : tree 0.41152; matched/tree - 1 from -1.69e-02 to +6.18e-03 (median -2.93e-03)
+  g3 : tree 0.61827; matched/tree - 1 from -1.28e-02 to +5.33e-03 (median -2.68e-03)
+  y_t: tree 0.50253; matched/tree - 1 from -2.30e-02 to +3.30e-03 (median +3.01e-03)
+  Z_h - 1 from -1.54e-03 to +5.30e-02 (median -9.72e-04)
+  the lightest heavy mass^2 (M_I units) from 5.66e-04; light masses^2 at h = 0 at most 4.9e-15
+
+THE MATCHED COUPLING L AND ITS AMBIGUITY u AT EACH DRAW'S CRITICAL POINT (top alone)
+--------------------------------------------------------------------------------------------------------------
+  w = 0.1: 78 draws
+    A1 : u 1/6, 1/2, 5/6 quantiles 3.4e-06 2.6e-05 8.0e-04
+    A2 : u 1/6, 1/2, 5/6 quantiles 6.2e-06 6.8e-05 5.4e-03
+    A2t: u 1/6, 1/2, 5/6 quantiles 2.5e-05 7.7e-05 5.4e-03
+    the matching's shift A2 - A2t: quantiles -2.3e-04 -1.9e-04 -1.8e-04
+    (the earlier reading's delta, A2: median 9.3e-04)
+  w = 0.3: 62 draws
+    A1 : u 1/6, 1/2, 5/6 quantiles 1.1e-05 2.7e-05 2.1e-03
+    A2 : u 1/6, 1/2, 5/6 quantiles 2.1e-05 1.6e-04 8.8e-03
+    A2t: u 1/6, 1/2, 5/6 quantiles 3.1e-05 1.8e-04 8.8e-03
+    the matching's shift A2 - A2t: quantiles -2.4e-04 -1.8e-04 -1.6e-04
+    (the earlier reading's delta, A2: median 1.5e-03)
+  w = 1.0: 67 draws
+    A1 : u 1/6, 1/2, 5/6 quantiles 6.6e-05 6.8e-04 2.7e-02
+    A2 : u 1/6, 1/2, 5/6 quantiles 1.6e-04 1.9e-03 2.0e-01
+    A2t: u 1/6, 1/2, 5/6 quantiles 1.8e-04 1.9e-03 2.0e-01
+    the matching's shift A2 - A2t: quantiles -8.4e-03 -1.6e-04 -1.3e-04
+    (the earlier reading's delta, A2: median 1.1e-02)
+
+THE NEUTRINO SECTOR (additive, where kappa1 > 0): delta_nu(fit) and its ambiguity
+--------------------------------------------------------------------------------------------------------------
+  A1 : 34 of 34 fits have delta_nu; delta_nu -4.6e+06 to -2.5e-04 (median -1.1e-02); ambiguity median 4.3e-01, max 1.4e+08
+  A2 : 34 of 34 fits have delta_nu; delta_nu -2.1e+13 to -8.0e-01 (median -2.7e+00); ambiguity median 1.0e+01, max 3.0e+13
+  A2t: 34 of 34 fits have delta_nu; delta_nu -2.1e+13 to -8.6e-01 (median -2.8e+00); ambiguity median 1.0e+01, max 3.0e+13
+
+REGION S (cached)
+--------------------------------------------------------------------------------------------------------------
+  holds for 41 of 41 potentials at two loops, 41 at one loop
+
+THE VERDICT PER POTENTIAL AND DRAW: pass (margin above the ambiguity), fail, or undecided
+--------------------------------------------------------------------------------------------------------------
+  A1 : per potential, the fraction of draws passing 0.01-0.01 (median 0.01), failing 0.00-0.06 (median 0.06), undecided 0.93-0.99 (median 0.93)
+      every draw passes for 0 of 41 potentials; every draw fails for 0
+  A2 : per potential, the fraction of draws passing 0.00-0.00 (median 0.00), failing 0.00-0.00 (median 0.00), undecided 1.00-1.00 (median 1.00)
+      every draw passes for 0 of 41 potentials; every draw fails for 0
+  A2t: per potential, the fraction of draws passing 0.00-0.00 (median 0.00), failing 0.00-0.01 (median 0.00), undecided 0.99-1.00 (median 1.00)
+      every draw passes for 0 of 41 potentials; every draw fails for 0
+  RESULT: the neutrino row is TRADED at two loops with the one-loop matching (reading A2): no potential keeps the vacuum at every draw beyond the ambiguity, and not every draw fails; the heavy quartics absorb it.
+  (A1: TRADED; A2t, the matching off: TRADED)
+
+SELF-CHECKS
+--------------------------------------------------------------------------------------------------------------
+  [PASS] (a) martin_se on the SM: Pi(0) = V1'' (1e-5 rel.), Pi''s and the top's scale dependence (1e-9)  (3.6e-07, 8.9e-16, 1.1e-16)
+  [PASS] (b) the loop functions' s-derivatives against Martin's general-s formulas (1e-6 rel.)  (max 6.0e-07)
+  [PASS] (c) the indices: Pati-Salam's b from every state, the SM's from the light ones (every draw and task), T_V = the sim's (1e-9)  (1.2e-14, 8.9e-16, 0.0e+00)
+  [FAIL] (d) y_e at h_b and h_b/2 (1e-6 rel.) and one hard self-energy for the top's six states (1e-5 rel.)  (1.1e-05, 2.0e-06)
+  [PASS] (e) round-off: V2 near h = 5e-3 departs from a quartic in h^2 by < 1e-15 (COND = 1e-2)  (1.2e-16)
+  [PASS] (f) the matching does not worsen the h-independence: A2's window spread <= A2t's + 1e-5 (three test draws)  (1.2e-06 vs 2.4e-05; 9.7e-01 vs 9.9e-01; 4.8e+00 vs 4.9e+00)
+  [PASS] (g) the additive neutrino model against the six full calculations (kappa1 > 0), within their ambiguities + 3e-4  (6 compared, 0 without a vacuum or delta_nu; 8.1e-01 vs 1.0e+01; 1.4e+00 vs 1.9e+01; 1.1e+00 vs 1.0e+01; 2.4e-01 vs 1.9e+01; 1.9e+00 vs 1.0e+01; 1.0e+00 vs 2.0e+01)
+==============================================================================================================
+  6/7 checks pass
+==============================================================================================================
+Elapsed: 0 s

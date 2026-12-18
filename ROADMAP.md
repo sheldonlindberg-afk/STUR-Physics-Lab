@@ -535,7 +535,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       stays traded, now with a measured reason (the matching ambiguity, not the margin, decides nothing), and the ledger is
       unchanged. Next: the one-loop matching of g, g', g3 and y_t at M_I (the source of the log), and a treatment of the
       neutrino sector that does not add its shift to the top-alone L.
-- [ ] PS+15's two-loop vacuum with the light theory matched at one loop (theory/ps15_vacuum_matched.py, with
+- [x] PS+15's two-loop vacuum with the light theory matched at one loop (theory/ps15_vacuum_matched.py, with
       theory/martin_se.py: Martin's one-loop scalar and fermion self-energies of a general theory at zero momentum), the
       second part of the repair. Diagnosis after the ambiguity run (smoke scripts in the session's scratch space, not
       kept), three causes of its large deltas: (1) round-off: martin_v2's V2 is noisy at 1e-12 of its size at small h,
@@ -559,6 +559,19 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       from -2e-3 to +9e-3. Smoke fixes, disclosed: the light-state index total subtracted the heavy vectors' Goldstones
       twice (check (c) failed on rows computed before the fix); check (d)'s top-degeneracy tolerance was set at 1e-5,
       not 1e-8, after the smoke showed a fit's charm-top mixing splits the six states at ~5e-7.
+      Result (results/theory/ps15_vacuum_matched.txt): 6 of 7 checks pass; (d) failed narrowly (y_e at the two
+      background values agree to 1.1e-5 against 1e-6; the top's states to 2e-6 against 1e-5). Left as run, not
+      re-toleranced. The thresholds: g unmoved, g' -1.7e-2 to +6e-3, g3 -1.3e-2 to +5e-3, y_t -2.3e-2 to +3e-3,
+      Z_h - 1 from -1.5e-3 to +5.3e-2. The top-alone ambiguity u (A2) has medians 6.8e-5, 1.6e-4 and 1.9e-3 at
+      w = 0.1, 0.3, 1 (the earlier delta 9.3e-4, 1.5e-3, 1.1e-2), upper sixths 5e-3 to 2e-1; the matching moves A2 by
+      -1.9e-4 (median) at every width. The neutrino tasks remain pathological: at the clean w = 0.1 test draw the fits'
+      A2 L has median -4e11, so delta_nu runs to -2e13 with ambiguity median 10, and every draw of every potential is
+      undecided in A2 (A1: 93-99 % undecided). RESULT: TRADED, unchanged; check (g) passes only because those
+      ambiguities are huge. Post-hoc diagnostic (not part of the registered reading): with the top alone, against
+      the potential with the largest lambda_SM(M_I) (-0.0015), the draws pass/fail/undecided 7/66/5 at w = 0.1,
+      15/46/1 at w = 0.3, 1/64/2 at w = 1, so without a neutrino shift the vacuum condition fails on most draws; the
+      row now turns on the neutrino sector alone. Next: the fits' critical points re-solved with the matched reading,
+      their s-stability (kappa) checked there, and the neutrino sector read only where the vacuum at s0 exists.
 - [x] T15h solved at two loops per potential, and Part U's neutrino row read from it (sims/so10_flavour.py; the unified,
       final and inverse builds). The leading-log model now only selects the potentials; each chain is solved at two
       loops with its spectrum's shift (3 of 384 have no consistent chain): tau_p = 1.9e33, 7.1e34, 1.6e36 yr (was 1.4e33,
