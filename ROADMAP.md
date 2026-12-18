@@ -535,6 +535,30 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       stays traded, now with a measured reason (the matching ambiguity, not the margin, decides nothing), and the ledger is
       unchanged. Next: the one-loop matching of g, g', g3 and y_t at M_I (the source of the log), and a treatment of the
       neutrino sector that does not add its shift to the top-alone L.
+- [ ] PS+15's two-loop vacuum with the light theory matched at one loop (theory/ps15_vacuum_matched.py, with
+      theory/martin_se.py: Martin's one-loop scalar and fermion self-energies of a general theory at zero momentum), the
+      second part of the repair. Diagnosis after the ambiguity run (smoke scripts in the session's scratch space, not
+      kept), three causes of its large deltas: (1) round-off: martin_v2's V2 is noisy at 1e-12 of its size at small h,
+      because its vector functions lose digits where a light W or Z sits beside a heavy state and switch to 50 digits
+      only below a mass ratio of 1e-6; with that switch at 1e-2 (a numerics setting, V2 0.4 s instead of 0.2 s) the noise
+      is at machine precision; (2) the fit form: Q's small-h corrections are powers with logs (h^2, h^2 ln h^2, h^4), not
+      a pure e ln h^2; at one loop, where no log can remain, F4 still found one and moved L by up to 6e-3; (3) the SM
+      side mixed orders (its loops iterated with L) and used tree couplings. Method: the matching per draw at mu = M_I
+      (Z_h from the light Higgs's hard Pi'(0); 1/g^2 thresholds of every heavy eigenstate with its own index and mass,
+      plus the heavy vectors' MS-bar constant; y_t from the top's hard self-energy); A1 with a tree SM side, A2 (the
+      answer) with the SM side's one-loop part at the matched couplings, L1/Z_h^2 and h_e = sqrt(Z_h) h, its two-loop part
+      at tree couplings; L read on three windows of a 17-point grid with a five-term power fit, the ambiguity being
+      the windows' spread plus the residual; the run's critical points and the ambiguity run's stability kept; the
+      neutrino tasks re-read with each fit's own matching; the reading as registered before. Seven checks (a)-(g) in the
+      docstring, tolerances set before the run. Smoke run (five draws, six neutrino tasks, the six full calculations):
+      checks (a) Pi(0) = V1'' to 4e-7 and the anomalous dimensions to 1e-15, (b) 6e-7, (e) 1e-16, (f) and (g) pass;
+      on the w = 0.1 test draw A1's and A2's ambiguities are ~1e-6 (the earlier delta there 2e-4) and the matching moves
+      A2 by -1.9e-4; the w = 0.3 and 1 test draws have L and u of order 1 (as in the earlier runs); in the prototype,
+      draws with |lambda_tree| ~ 0.06-0.08 kept a window spread of 6e-4 to 2e-3 (power corrections). The thresholds:
+      g' and g3 move by -1e-2 to +5e-3, g not at all (no heavy state carries SU(2)_L), y_t by -2e-3 to +3e-3, Z_h - 1
+      from -2e-3 to +9e-3. Smoke fixes, disclosed: the light-state index total subtracted the heavy vectors' Goldstones
+      twice (check (c) failed on rows computed before the fix); check (d)'s top-degeneracy tolerance was set at 1e-5,
+      not 1e-8, after the smoke showed a fit's charm-top mixing splits the six states at ~5e-7.
 - [x] T15h solved at two loops per potential, and Part U's neutrino row read from it (sims/so10_flavour.py; the unified,
       final and inverse builds). The leading-log model now only selects the potentials; each chain is solved at two
       loops with its spectrum's shift (3 of 384 have no consistent chain): tau_p = 1.9e33, 7.1e34, 1.6e36 yr (was 1.4e33,
