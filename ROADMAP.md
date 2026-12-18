@@ -472,6 +472,22 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       Result (3/3): 3, 40 and 60 fits at k = 2, 2.5, 3, as the fine run; M_R rebuilt to 6e-12, M_e within 7e-3 of the
       lepton masses (tolerance 3e-2). M_D's largest singular value is 1.06-1.21 m_t(M_I): the third family's Dirac
       Yukawa is about the top's on every fit, so the right-handed neutrinos' loops at M_I are not small.
+- [ ] PS+15's vacuum at M_I at two loops, with the right-handed neutrinos (theory/ps15_vacuum_two_loop.py, with the
+      general two-loop potential theory/martin_v2.py): the calculation CLAUDE.md names as the most decisive one undone.
+      The theory at M_I (bidoublet, Delta, 21 vectors, three families with the top's and each fit's Yukawas and Delta's
+      Majorana coupling), Martin's two-loop potential in Landau gauge with the light states' infrared terms resummed,
+      L = lambda_SM(M_I) matched against the SM's two-loop potential at mu = M_I, and the vacuum read as 'no deeper
+      point': region S (the SM's lambda_eff >= 0 from 1e6 GeV to 0.2 M_I), region I (h = 0.2 to 2 s0), region II
+      (the earlier flow). Per heavy-quartic draw (5000 per width, the earlier seeds) L_crit in readings A2 (every state,
+      two loops), A1 and B1 (the earlier reading); the neutrino sector added per fit (median of three draws). Reading:
+      over the 41 neutrino potentials, none keeps the vacuum for any draw (or region S fails for all): the neutrino row
+      FAILED; some for every draw: PASSED; otherwise TRADED on the heavy quartics. Nine checks (a)-(i) in the docstring.
+      Before registration: smoke runs of the parts (the stage: 41 potentials, 34 fits, region S; one draw; three
+      neutrino tasks), which found and fixed in theory/martin_v2.py a cancellation in Ihat with two small arguments
+      (u, v rationalised), extended precision for vector functions with a very light vector, a mass-class rule that
+      merged light states with zeros, and the |m^2| convention for tachyonic light states (now m^2 + i0, real part,
+      which removed a kink in V2 at the tree valley); and in the script, a Newton start, the two-loop s-step and the L
+      fit (2a/h^2 + L + c h^2). Check (f)'s tolerance (5e-5) was set from the smoke run's 2.6e-5, before registration.
 - [x] T15h solved at two loops per potential, and Part U's neutrino row read from it (sims/so10_flavour.py; the unified,
       final and inverse builds). The leading-log model now only selects the potentials; each chain is solved at two
       loops with its spectrum's shift (3 of 384 have no consistent chain): tau_p = 1.9e33, 7.1e34, 1.6e36 yr (was 1.4e33,
