@@ -80,7 +80,15 @@ COMPARISONS = {
                                                    " computes, GUT thresholds and the matching at M_I included)"},
 }
 NUMERICS = {"fractions": (1.0, 0.5, 0.25, 0.1), "n_sigma": 2.0, "mass_factors": (0.5, 2.0), "mh_bracket": (90.0, 170.0),
-            "root_iter": 60}
+            "root_iter": 60,
+            # added after registration, before any output (the first full run hung): a two-loop Newton iterate with
+            # ln(mu/GeV) beyond this (mu > 1e40 GeV, 21 decades above the Planck mass) is a solver blow-up, counted as
+            # "does not unify" and reported separately; the sim's RK4 would need ~1e9 steps to run up there
+            "ln_mu_max": math.log(1e40)}
+
+
+class Diverged(Exception):
+    pass
 
 
 def candidates():
@@ -145,7 +153,19 @@ class Judge:
 
     def judge(self, m, b):
         ch = self.chain(m, b)
-        sol = S.solve_chain(ch, self.x, 2)
+        run = S._run_inv
+
+        def guarded(inv, b1, b2, t0, t1, loops):
+            if max(abs(t0), abs(t1)) > NUMERICS["ln_mu_max"]:
+                raise Diverged
+            return run(inv, b1, b2, t0, t1, loops)
+        S._run_inv = guarded
+        try:
+            sol = S.solve_chain(ch, self.x, 2)
+        except Diverged:
+            return {"U": False, "P": False, "H": False, "M_I": None, "M_GUT": None, "diverged": True}
+        finally:
+            S._run_inv = run
         # the sim's filter for a solved chain (chain_thresholds: residual <= 100 unif_tol), and a positive alpha_GUT
         u = bool(sol["consistent"] and sol["residual"] <= S.num("unif_tol") * 100 and 0 < sol["alpha_GUT"] < 1
                  and sol["M_I"] < sol["M_GUT"])
@@ -181,14 +201,15 @@ def main():
             r = J.judge(m, b)
             rob = [J.judge(m * k_, b) for k_ in NUMERICS["mass_factors"]]
             r.update({"cand": c, "f": f_, "M": m, "robust": all(x_["U"] and x_["P"] and x_["H"] for x_ in rob),
-                      "ok": r["U"] and r["P"] and r["H"]})
+                      "ok": r["U"] and r["P"] and r["H"],
+                      "n_div": sum(bool(x_.get("diverged")) for x_ in [r] + rob)})
             rows.append(r)
     w(f"  {'candidate (n, Y)':30s} {'f':>5s} {'M GeV':>8s}  U P H  {'M_I':>9s} {'M_GUT':>9s} {'tau_p yr':>9s} {'m_h':>7s}  robust")
     w("  " + "-" * 105)
     for r in rows:
         mark = lambda k: "+" if r[k] else "-"
         tail = (f"{r['M_I']:9.2e} {r['M_GUT']:9.2e} {r['tau']:9.2e} {r['m_h']:7.2f}" if r["U"]
-                else f"{'no unification':>39s}")
+                else f"{'no unification (solver diverged)' if r.get('diverged') else 'no unification':>39s}")
         w(f"  {r['cand']['name']:30s} {r['f']:5.2f} {r['M']:8.0f}  {mark('U')} {mark('P')} {mark('H')}  {tail}"
           f"  {'yes' if r['robust'] else ('no' if r['ok'] else '')}")
     w("")
@@ -197,6 +218,8 @@ def main():
     n_ok = sum(r["ok"] for r in rows)
     w(f"  {n_ok} of {len(rows)} configurations survive U, P and H ({sum(r['ok'] and r['robust'] for r in rows)} robustly);"
       f" unify: {sum(r['U'] for r in rows)}; unify with the proton: {sum(r['U'] and r['P'] for r in rows)}")
+    w(f"  solver blow-ups (Newton iterate beyond 1e40 GeV, counted as no unification): "
+      f"{sum(r['n_div'] for r in rows)} of {3 * len(rows)} chain solves")
     for f_ in NUMERICS["fractions"]:
         s_ = [r["cand"]["name"] for r in rows if r["f"] == f_ and r["ok"]]
         w(f"  f = {f_:4g}: {len(s_)} of {len(cands)}: " + ("; ".join(s_) if s_ else "none"))
