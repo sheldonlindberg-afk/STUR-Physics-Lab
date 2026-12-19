@@ -117,7 +117,24 @@ def relic_mass(c, omega_h2):
         del S.DM_CANDIDATES[key]
 
 
+def su2_rep(n):
+    """(Dynkin index T, Casimir C2) of SU(2)'s n-plet, spin j = (n-1)/2: C2 = j(j+1) = (n^2-1)/4 and
+    T = n C2 / 3 = n(n^2-1)/12 (e.g. Slansky 1981, table; the sim tabulates n <= 3, check (d))."""
+    return Fr(n * (n * n - 1), 12), Fr(n * n - 1, 4)
+
+
 def running(c):
+    # added after registration, before any output (the first full run stopped at the first 4-plet): the sim's
+    # _rep_info tabulates SU(2) only up to the triplet, so SU(2) reps come from su2_rep during this call
+    rep = S._rep_info
+    S._rep_info = lambda g, d: su2_rep(d) if g == "SU2" and d > 1 else rep(g, d)
+    try:
+        return _running(c)
+    finally:
+        S._rep_info = rep
+
+
+def _running(c):
     return S.chain_b(("U1", "SU2", "SU3"), [((y, d2, d3), "weyl" if k == "weyl" else "scalar", cp)
                                              for _, d3, d2, y, k, cp in S.SM_FIELDS] + c["fields"], S.GUT_NORM)
 
@@ -266,6 +283,12 @@ def main():
         2 * (br[1][i][j] - b0[1][i][j]) == bc[1][i][j] - b0[1][i][j] for i in range(3) for j in range(3))
     res.append(("(c) a real scalar runs half a complex one (one and two loops); a Majorana triplet adds b_2 = 4/3",
                 half and bm[0][1] - b0[0][1] == Fr(4, 3), f"{half}, {bm[0][1] - b0[0][1]}"))
+    # (d) added with su2_rep, after registration and before any output
+    tab = all(su2_rep(n) == S._rep_info("SU2", n) for n in (2, 3))
+    q5 = next(c for c in cands if c["n"] == 5 and c["spin"] == "fermion")
+    db5 = running(q5)[0][1] - b0[0][1]
+    res.append(("(d) SU(2) n-plets: the general T, C2 equal the sim's table at n = 2, 3; a Majorana 5-plet adds "
+                "b_2 = 20/3", tab and db5 == Fr(20, 3), f"{tab}, {db5}"))
     for name, ok, detail in res:
         w(f"  [{'PASS' if ok else 'FAIL'}] {name}  ({detail})")
     w(bar)
