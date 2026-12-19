@@ -594,17 +594,37 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       at both orders (409 A2 critical points solved); of the 384 k = 2.5 pairs 300 stable, 83 unstable, 1 undecided (296
       solved). The [2.0, 1] and [2.0, 2] fits: L_A2 median +1.1e-3 and +1.3e-3, 0.5-0.6e-3 below the top alone's at the
       same draws, ambiguity median 2e-4. Reading A2 per potential: passing 4-33 % of its draws (median 6 %), failing
-      50-92 % (median 86 %), undecided median 8 %; no potential passes every draw (0 of 30 on the full set, 0 of 11 on
+      50-92 % (median 86 %), undecided median 8 %; no potential passes every draw (0 of 29 on the full set, 0 of 12 on
       the subsample) and none fails every draw. RESULT: TRADED (A1 and A2t too), unchanged in word; the heavy quartics
       must lie in a minority of their box. Failed checks, left as run, not re-toleranced: (a) one task of 70 ([2.5, 23]
       at the w = 0.3 test draw, a pair with u = 42) reproduces A2's lt_c to 7.9e-7 against 1e-8 (the drafted 1e-5 would
       have passed; the tightening was disclosed at registration; the next worst is 1.7e-9); immaterial to any verdict.
       (d) own couplings: the six pairs move L_A2 by 9.7e-3, 3.0e-3, 1.2e-2, 1.3e-3, 1.2e-2 and 4.0e-4 against allowed
-      7.2e-4, 4.2e-4, 6.3e-4, 6.5e-4, 3.7e-4, 3.6e-4, in both directions (potential 281's [2.0, 1] at draw 10: -9.9e-3,
-      a pass at its own couplings), so the per-draw verdicts at the reference couplings are not reliable and the
+      7.2e-4, 4.2e-4, 6.3e-4, 6.5e-4, 3.7e-4, 3.6e-4, in both directions (the largest among stable pairs: potentials 133
+      and 97 at draw 10, +1.2e-2; potential 281's [2.0, 1] at draw 10 is unstable at two loops at its own couplings, a
+      fail, so its -9.9e-3 is not a usable value), so the per-draw verdicts at the reference couplings are not reliable and the
       fractions above are indicative; this matters more than any other caveat. Disclosed: after registration the
       thread limits were moved before the NumPy import (ab682b6, speed only); a container restart stopped the run, which
       resumed from its saved rows. Next: each potential at its own couplings, at least on the 12-draw subsample.
+      Correction (made when registering the next step): the registration above counts 30 potentials at k = 2.0 and 11 at
+      k = 2.5; they are 29 and 12 (the script's report counts 41 in all). The tasks were defined by fit, so nothing run
+      changes.
+- [ ] PS+15's two-loop vacuum with the neutrino sector at each potential's own couplings (theory/ps15_vacuum_nu_own.py),
+      the step ps15_vacuum_nu_direct.py's failed check (d) named. Method: that script's per-pair solve (critical points,
+      kappa at both orders and two steps, the one-loop matched reading), with the theory built from the potential's own
+      Pati-Salam couplings, M_I and y_t (the path its check (d) used). Tasks: the 29 potentials whose fits are all at
+      k = 2.0 (lambda_SM(M_I) -0.00151 to -0.00193), every fit they admit, on the 12-draw subsample (first four kept
+      draws of each width): at most 648 pairs. Per potential and draw the fits run in the order of their reference L_A2,
+      stopping at the first pass (a draw passes if some fit passes: no verdict changes, only cost). Reading as before
+      (A2): per draw pass / fail / undecided; FAILED if every draw fails for all 29 (the 12 at k = 2.5 would stay open),
+      else TRADED; every potential passing all 12 draws named as a candidate whose full draw set is next. Reported
+      beside: own against reference per potential, and L_A2(own) - L_A2(ref). Three checks (a)-(c) in the docstring.
+      Cost choices, from the smoke run (one group: 145 s and 420 s per pair): the 12 potentials at k = 2.5 (up to 2484
+      more pairs) and the other 195 draws left for later. Smoke run: potential 281 at the first w = 0.1 draw reproduced
+      the earlier holdout's L_A2 exactly (-9.86e-3); its [2.0, 1] pair is unstable at two loops there, so it fails (the
+      correction to ps15_vacuum_nu_direct.py's Result above). Smoke fix, disclosed: the scope was drafted as all 41
+      potentials and cut to the 29 at k = 2.0 after the smoke's timing; check (a)'s minimum solved set at three (drafted
+      four) to match.
 - [x] Which dark matter PS+15 can carry, every minimal candidate counted (theory/dm_scan.py). Dark matter is known
       through gravity (Omega_c h^2 = 0.1200); Part AA3 turns that into a particle's mass by freeze-out and tried three
       candidates, keeping the inert doublet. Whether that match is evidence depends on how many options were tried, so
