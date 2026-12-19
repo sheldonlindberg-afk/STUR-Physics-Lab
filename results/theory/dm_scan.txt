@@ -1,0 +1,86 @@
+==============================================================================================================
+WHICH DARK MATTER CAN PS+15 CARRY? EVERY MINIMAL CANDIDATE, COUNTED (theory/dm_scan.py)
+==============================================================================================================
+  Omega_c h^2 = 0.12 (measured through gravity); the menu: CFS's 13 minimal candidates; shares f = 1, 0.5, 0.25, 0.1 (the rest: the axion).
+  Conditions: U (unifies, two loops), P (tau_p > 2.4e+34 yr), H (|m_h - 125.2| <= 2 x 2.64 GeV); robust: also at the mass x 1/2 and x 2.
+
+  candidate (n, Y)                   f    M GeV  U P H        M_I     M_GUT  tau_p yr     m_h  robust
+  ---------------------------------------------------------------------------------------------------------
+  complex scalar (2, 1/2)         1.00      573  + + +   5.66e+10  1.51e+16  5.12e+35  125.15  yes
+  complex scalar (2, 1/2)         0.50      402  + + +   5.78e+10  1.48e+16  4.79e+35  125.17  yes
+  complex scalar (2, 1/2)         0.25      282  + + +   5.90e+10  1.45e+16  4.48e+35  125.18  yes
+  complex scalar (2, 1/2)         0.10      177  + + +   6.07e+10  1.42e+16  4.10e+35  125.19  yes
+  Dirac fermion (2, 1/2)          1.00     1183  + - +   2.04e+12  7.38e+14  4.66e+30  126.58  
+  Dirac fermion (2, 1/2)          0.50      831  + - +   2.24e+12  6.82e+14  3.43e+30  126.61  
+  Dirac fermion (2, 1/2)          0.25      584  + - +   2.45e+12  6.30e+14  2.52e+30  126.64  
+  Dirac fermion (2, 1/2)          0.10      366  + - +   2.77e+12  5.67e+14  1.68e+30  126.68  
+  real scalar (3, 0)              1.00     2030  + - +   5.45e+11  5.38e+15  1.07e+34  126.13  
+  real scalar (3, 0)              0.50     1426  + - +   5.84e+11  5.17e+15  9.21e+33  126.16  
+  real scalar (3, 0)              0.25     1001  + - +   6.26e+11  4.97e+15  7.91e+33  126.18  
+  real scalar (3, 0)              0.10      628  + - +   6.87e+11  4.71e+15  6.46e+33  126.22  
+  Majorana fermion (3, 0)         1.00     2476  - - -         no unification (solver diverged)  
+  Majorana fermion (3, 0)         0.50     1739  - - -         no unification (solver diverged)  
+  Majorana fermion (3, 0)         0.25     1222  - - -                           no unification  
+  Majorana fermion (3, 0)         0.10      766  - - -         no unification (solver diverged)  
+  complex scalar (3, 1)           1.00     1700  + - +   5.89e+11  8.55e+14  7.53e+30  126.16  
+  complex scalar (3, 1)           0.50     1194  + - +   6.32e+11  7.90e+14  5.52e+30  126.19  
+  complex scalar (3, 1)           0.25      838  + - +   6.78e+11  7.29e+14  4.06e+30  126.21  
+  complex scalar (3, 1)           0.10      526  + - +   7.44e+11  6.56e+14  2.70e+30  126.24  
+  Dirac fermion (3, 1)            1.00     1894  - - -         no unification (solver diverged)  
+  Dirac fermion (3, 1)            0.50     1330  - - -         no unification (solver diverged)  
+  Dirac fermion (3, 1)            0.25      935  - - -         no unification (solver diverged)  
+  Dirac fermion (3, 1)            0.10      586  - - -         no unification (solver diverged)  
+  complex scalar (4, 1/2)         1.00     2503  - - -         no unification (solver diverged)  
+  complex scalar (4, 1/2)         0.50     1758  - - -         no unification (solver diverged)  
+  complex scalar (4, 1/2)         0.25     1235  - - -         no unification (solver diverged)  
+  complex scalar (4, 1/2)         0.10      775  - - -         no unification (solver diverged)  
+  Dirac fermion (4, 1/2)          1.00     2427  - - -                           no unification  
+  Dirac fermion (4, 1/2)          0.50     1705  - - -                           no unification  
+  Dirac fermion (4, 1/2)          0.25     1198  - - -         no unification (solver diverged)  
+  Dirac fermion (4, 1/2)          0.10      751  - - -                           no unification  
+  complex scalar (4, 3/2)         1.00     2941  - - -                           no unification  
+  complex scalar (4, 3/2)         0.50     2066  - - -                           no unification  
+  complex scalar (4, 3/2)         0.25     1452  - - -                           no unification  
+  complex scalar (4, 3/2)         0.10      910  - - -                           no unification  
+  Dirac fermion (4, 3/2)          1.00     2696  - - -         no unification (solver diverged)  
+  Dirac fermion (4, 3/2)          0.50     1894  - - -                           no unification  
+  Dirac fermion (4, 3/2)          0.25     1331  - - -                           no unification  
+  Dirac fermion (4, 3/2)          0.10      835  - - -         no unification (solver diverged)  
+  real scalar (5, 0)              1.00     5070  - - -         no unification (solver diverged)  
+  real scalar (5, 0)              0.50     3561  - - -         no unification (solver diverged)  
+  real scalar (5, 0)              0.25     2502  - - -         no unification (solver diverged)  
+  real scalar (5, 0)              0.10     1569  - - -         no unification (solver diverged)  
+  Majorana fermion (5, 0)         1.00     4441  - - -                           no unification  
+  Majorana fermion (5, 0)         0.50     3120  + + -   5.54e+03  9.31e+18  1.21e+45     nan  
+  Majorana fermion (5, 0)         0.25     2193  + + -   4.98e+03  8.27e+18  6.16e+44     nan  
+  Majorana fermion (5, 0)         0.10     1375  - - -                           no unification  
+  real scalar (7, 0)              1.00     8618  - - -                           no unification  
+  real scalar (7, 0)              0.50     6056  - - -         no unification (solver diverged)  
+  real scalar (7, 0)              0.25     4255  + + -   6.25e+03  1.03e+19  2.17e+45   90.10  
+  real scalar (7, 0)              0.10     2670  - - -                           no unification  
+
+THE COUNT
+--------------------------------------------------------------------------------------------------------------
+  4 of 52 configurations survive U, P and H (4 robustly); unify: 19; unify with the proton: 7
+  solver blow-ups (Newton iterate beyond 1e40 GeV, counted as no unification): 59 of 156 chain solves
+  f =    1: 1 of 13: complex scalar (2, 1/2)
+  f =  0.5: 1 of 13: complex scalar (2, 1/2)
+  f = 0.25: 1 of 13: complex scalar (2, 1/2)
+  f =  0.1: 1 of 13: complex scalar (2, 1/2)
+
+PREDICTIONS OF THE SURVIVORS AT f = 1 (the mass is tree-level s-wave, gauge interactions only)
+--------------------------------------------------------------------------------------------------------------
+  complex scalar (2, 1/2)        M = 0.57 TeV; M_I = 5.66e+10, M_GUT = 1.51e+16 GeV; tau_p = 5.1e+35 yr (beyond Hyper-K's 7.8e+34); m_h = 125.15 GeV; CFS: splitting 350 MeV, sigma_SI 0.2e-45 cm^2
+
+  RESULT: the inert scalar doublet as PS+15's dark matter is FORCED: it is the only minimal candidate that survives at f = 1.
+
+SELF-CHECKS
+--------------------------------------------------------------------------------------------------------------
+  [PASS] (a) the inert doublet at f = 1 reproduces the sim's PS+15 M_I and M_GUT (1e-9) and m_h = 125.15 (0.005)  (0.0e+00, m_h 125.155)
+  [PASS] (b) CFS's table 1 at Omega h^2 = 0.110: all 13 masses within 5 %  (worst Majorana fermion (5, 0): -0.034; +0.015, +0.029, -0.029, -0.013, +0.016, +0.007, -0.002, -0.033, -0.030, -0.008, -0.030, -0.034, -0.030)
+  [PASS] (c) a real scalar runs half a complex one (one and two loops); a Majorana triplet adds b_2 = 4/3  (True, 4/3)
+  [PASS] (d) SU(2) n-plets: the general T, C2 equal the sim's table at n = 2, 3; a Majorana 5-plet adds b_2 = 20/3  (True, 20/3)
+==============================================================================================================
+  4/4 checks pass
+==============================================================================================================
+Elapsed: 1497 s

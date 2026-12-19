@@ -16,7 +16,8 @@ enters only as bounds (induced gravity, Planck-scale conditions), and the flavou
 gives the work value is its falsifiable claims, chiefly these:
 - m_h from the edge condition (125.15 +/- 2.64 GeV at the threshold, against 125.20 measured);
 - tau(p -> e+ pi0) of a few 1e34 years on the potentials that also give the neutrinos, within Hyper-K's reach;
-- inert-doublet dark matter at 573-676 GeV with a 0.2-5.3 GeV charged partner.
+- inert-doublet dark matter at 573-676 GeV with a 0.2-5.3 GeV charged partner (the only one of 13 minimal candidates
+  that survives in the chain, `theory/dm_scan.py`).
 
 ## Where the evidence lives
 

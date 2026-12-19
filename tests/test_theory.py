@@ -877,6 +877,22 @@ def test_vacuum_matched_result_and_roadmap():
     assert "every draw stays undecided and the row stays traded" in readme
 
 
+def test_dm_scan_result_and_roadmap():
+    """Every minimal dark-matter candidate in the PS+15 chain (theory/dm_scan.py): recorded as run, the inert doublet
+    the only survivor of 52 configurations, the two post-registration fixes disclosed, and the docs saying so."""
+    text = _read(os.path.join(ROOT, "results", "theory", "dm_scan.txt"))
+    assert "4/4 checks pass" in text and "[FAIL]" not in text
+    assert "4 of 52 configurations survive U, P and H (4 robustly)" in text
+    assert "RESULT: the inert scalar doublet as PS+15's dark matter is FORCED" in text
+    for f_ in ("1", "0.5", "0.25", "0.1"):
+        assert f"f = {f_:>4s}: 1 of 13: complex scalar (2, 1/2)" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] Which dark matter PS+15 can carry, every minimal candidate counted" in road
+    assert "Two fixes after registration, before any output, disclosed" in road and "Post-hoc diagnostic" in road
+    readme = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "README.md")))
+    assert "4 of 52 survive, all of them the inert scalar doublet" in readme
+
+
 def test_sigma_result_and_roadmap():
     """The light (15,2,2) at M_I (theory/ps15_sigma.py, about thirty-five minutes): recorded as run (5/6, check (c)'s
     miss explained in the roadmap), with the roadmap and README carrying the result."""

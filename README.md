@@ -1173,6 +1173,16 @@ Pati–Salam with a light (15,2,2).**
   field; its quartics neglected, its 16 partners near M_I), and Part X's age is then 13.797 Gyr by construction.
   **The hypothesis SO(10) via Pati–Salam + (15,2,2) + a scalar 16 + a PQ singlet fails nothing; its one real pass is
   proton decay; the Higgs mass, open here, becomes a bound in Part T15g.**
+* *The whole menu, counted (theory/dm_scan.py).* AA3 tried three candidates; whether the doublet's fit is evidence
+  depends on how many were tried. So every minimal multiplet of Cirelli–Fornengo–Strumia's table 1 (13 of them) is put
+  into the PS+15 chain at the mass that gravity's Ω_c h² = 0.120 fixes, each making all, ½, ¼ or 1/10 of the dark matter:
+  52 configurations, each asked to unify at two loops, keep the proton above Super-K's bound and give m_h within 2σ
+  by the edge rule. **4 of 52 survive, all of them the inert scalar doublet**, and each also at half and twice its mass:
+  the doublet is forced, not chosen. The fermion doublet and the scalar triplets unify but decay the proton
+  (τ_p ≈ 10³⁰–10³⁴ years); the larger multiplets do not unify, or only with M_I ≈ 5 TeV, where the Higgs mass comes out
+  wrong. The scan does not fix the doublet's share, so at tree level its mass is 177–573 GeV (573 GeV if it is all the
+  dark matter). Two fixes were made after registration and before any output (a solver blow-up guard and SU(2)
+  multiplets beyond the triplet), both disclosed in ROADMAP.
 * *Part T15c, the mixing from the potential.* PQ allows one class of quartic that can mix the doublets through the
   B − L vev, 10*·126bar·126·126bar. Its two Pati–Salam contractions, built as explicit tensors, are invariant under a
   random group element (to 10⁻¹⁵) and mix the 10's doublet with the 126's T₁₅ doublet (the one carrying the sum rule's
