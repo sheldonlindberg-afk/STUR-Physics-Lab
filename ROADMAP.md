@@ -572,7 +572,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       15/46/1 at w = 0.3, 1/64/2 at w = 1, so without a neutrino shift the vacuum condition fails on most draws; the
       row now turns on the neutrino sector alone. Next: the fits' critical points re-solved with the matched reading,
       their s-stability (kappa) checked there, and the neutrino sector read only where the vacuum at s0 exists.
-- [ ] PS+15's two-loop vacuum with the neutrino sector solved per draw (theory/ps15_vacuum_nu_direct.py), the step the
+- [x] PS+15's two-loop vacuum with the neutrino sector solved per draw (theory/ps15_vacuum_nu_direct.py), the step the
       matched run named. Diagnosis from the matched run's cached tasks (no new computation): every pathological neutrino
       value (|L| ~ 1e6-1e15) is a fit-draw pair with no Pati-Salam minimum at s0 (kappa1 <= 0 or ~ 0), where V(h) - V(0)
       jumps and Q diverges as 1/h^4: a failure, not a number to average; the other two test draws (w = 0.3, 1) have
@@ -590,6 +590,21 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       w = 0.1) screened in 45 s; [2.0, 2] at w = 0.1 stable, L_A2 = -5.95e-4 (u 2.1e-4), the top alone's 5.1e-4; [2.0, 1]
       at the w = 0.3 test draw L_A2 = 1.88 (u 0.47); the cached critical points reproduced (A1 exactly, A2 to 3e-11).
       Smoke fix, disclosed: check (a)'s A2 tolerance was set at 1e-8 (drafted as 1e-5) after the smoke's 3e-11.
+      Result (results/theory/ps15_vacuum_nu_direct.txt): 3/5 checks pass. Stability: the 414 k = 2.0 pairs all stable
+      at both orders (409 A2 critical points solved); of the 384 k = 2.5 pairs 300 stable, 83 unstable, 1 undecided (296
+      solved). The [2.0, 1] and [2.0, 2] fits: L_A2 median +1.1e-3 and +1.3e-3, 0.5-0.6e-3 below the top alone's at the
+      same draws, ambiguity median 2e-4. Reading A2 per potential: passing 4-33 % of its draws (median 6 %), failing
+      50-92 % (median 86 %), undecided median 8 %; no potential passes every draw (0 of 30 on the full set, 0 of 11 on
+      the subsample) and none fails every draw. RESULT: TRADED (A1 and A2t too), unchanged in word; the heavy quartics
+      must lie in a minority of their box. Failed checks, left as run, not re-toleranced: (a) one task of 70 ([2.5, 23]
+      at the w = 0.3 test draw, a pair with u = 42) reproduces A2's lt_c to 7.9e-7 against 1e-8 (the drafted 1e-5 would
+      have passed; the tightening was disclosed at registration; the next worst is 1.7e-9); immaterial to any verdict.
+      (d) own couplings: the six pairs move L_A2 by 9.7e-3, 3.0e-3, 1.2e-2, 1.3e-3, 1.2e-2 and 4.0e-4 against allowed
+      7.2e-4, 4.2e-4, 6.3e-4, 6.5e-4, 3.7e-4, 3.6e-4, in both directions (potential 281's [2.0, 1] at draw 10: -9.9e-3,
+      a pass at its own couplings), so the per-draw verdicts at the reference couplings are not reliable and the
+      fractions above are indicative; this matters more than any other caveat. Disclosed: after registration the
+      thread limits were moved before the NumPy import (ab682b6, speed only); a container restart stopped the run, which
+      resumed from its saved rows. Next: each potential at its own couplings, at least on the 12-draw subsample.
 - [x] Which dark matter PS+15 can carry, every minimal candidate counted (theory/dm_scan.py). Dark matter is known
       through gravity (Omega_c h^2 = 0.1200); Part AA3 turns that into a particle's mass by freeze-out and tried three
       candidates, keeping the inert doublet. Whether that match is evidence depends on how many options were tried, so

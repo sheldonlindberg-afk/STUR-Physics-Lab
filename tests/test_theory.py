@@ -877,6 +877,21 @@ def test_vacuum_matched_result_and_roadmap():
     assert "every draw stays undecided and the row stays traded" in readme
 
 
+def test_vacuum_nu_direct_result_and_roadmap():
+    """The two-loop vacuum with the neutrino sector solved per draw (theory/ps15_vacuum_nu_direct.py): recorded as run
+    with checks (a) and (d) failed, the row traded, and the docs naming check (d) and the next step."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_vacuum_nu_direct.txt"))
+    assert "3/5 checks pass" in text and text.count("[FAIL]") == 2
+    assert "[FAIL] (a)" in text and "[FAIL] (d)" in text
+    assert "RESULT: the neutrino row is TRADED at two loops with the neutrino sector solved per draw" in text
+    assert "failing 0.50-0.92 (median 0.86)" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] PS+15's two-loop vacuum with the neutrino sector solved per draw" in road
+    assert "left as run, not re-toleranced" in road and "Next: each potential at its own couplings" in road
+    readme = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "README.md")))
+    assert "for every potential most draws fail" in readme
+
+
 def test_dm_scan_result_and_roadmap():
     """Every minimal dark-matter candidate in the PS+15 chain (theory/dm_scan.py): recorded as run, the inert doublet
     the only survivor of 52 configurations, the two post-registration fixes disclosed, and the docs saying so."""

@@ -132,8 +132,11 @@ The note below is open and signed; anyone may add to it or argue with it.
   is undecided (the tree-level SM matching and the neutrino sector's additive model are too uncertain). A second
   repair (`theory/ps15_vacuum_matched.py`) matched g, g', g3, y_t and Z_h at one loop and fixed V2's round-off:
   the top-alone L is now sharp (median ambiguity 7e-5 at w = 0.1), and alone it fails most draws (post-hoc). The
-  neutrino tasks are still pathological (L ~ 1e11 at the clean draw). Next: a neutrino-sector calculation that is
-  stable at the critical points (re-solve the fits' critical points, check kappa there).
+  neutrino tasks were pathological (L ~ 1e11 at the clean draw). A third step (`theory/ps15_vacuum_nu_direct.py`)
+  solved each fit on each draw with kappa checked first: no pathologies left, every potential fails most draws (median
+  86 %) and passes a few (median 6 %), so the row is still traded but on a minority of the quartic box. Its check (d)
+  failed: a potential's own couplings move L by up to 1.2e-2 against the shared reference couplings used. Next: solve
+  each potential at its own couplings (at least on the 12-draw subsample).
 - PS+15 is a known model: Altarelli and Meloni (arXiv:1305.1001) put the same (15,2,2) at M_I for the
   same reason. What is new here is the edge rule, the two-loop and threshold treatment, the inert doublet,
   and the ledger. Credit them where the README describes the chain.

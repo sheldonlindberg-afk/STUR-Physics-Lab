@@ -1,0 +1,111 @@
+==============================================================================================================
+PS+15's VACUUM AT M_I AT TWO LOOPS WITH THE NEUTRINO SECTOR SOLVED PER DRAW (theory/ps15_vacuum_nu_direct.py)
+==============================================================================================================
+  41 potentials, 34 fits; 207 heavy-quartic draws. Pairs solved: 798 (the k = 2.0 fits on every draw, the k = 2.5 fits on the first 4 draws of each width).
+
+STABILITY AND SOLVED CRITICAL POINTS
+--------------------------------------------------------------------------------------------------------------
+  k = 2.0: 414 pairs; stable at one and two loops 414, unstable 0, undecided 0; of the stable, A2's critical point solved for 409
+  k = 2.5: 384 pairs; stable at one and two loops 300, unstable 83, undecided 1; of the stable, A2's critical point solved for 296
+
+THE MATCHED COUPLING L_A2 PER FIT (stable, solved pairs) AND THE TOP ALONE'S AT THE SAME DRAWS
+--------------------------------------------------------------------------------------------------------------
+  [2.0, 1]  : 185 pairs; L_A2 1/6, 1/2, 5/6 quantiles -1.0e-03 +1.1e-03 +7.8e-02; L - L(top) median -5.6e-04 (-2.8e-02 to +5.5e-04); u median 1.7e-04
+  [2.0, 2]  : 184 pairs; L_A2 1/6, 1/2, 5/6 quantiles -9.5e-04 +1.3e-03 +9.4e-02; L - L(top) median -4.6e-04 (-2.1e-02 to +3.0e-04); u median 2.1e-04
+  [2.5, 0]  :   9 pairs; L_A2 1/6, 1/2, 5/6 quantiles +1.7e-03 +2.7e-02 +8.3e+00; L - L(top) median -2.9e-03 (-1.4e+00 to +5.4e-03); u median 2.0e-03
+  [2.5, 1]  :  10 pairs; L_A2 1/6, 1/2, 5/6 quantiles +4.1e-04 +6.2e-03 +6.1e+00; L - L(top) median -2.7e-04 (-1.1e+00 to +5.0e-03); u median 4.4e-04
+  [2.5, 2]  :  10 pairs; L_A2 1/6, 1/2, 5/6 quantiles +6.2e-04 +2.7e-02 +6.6e+00; L - L(top) median -1.6e-03 (-1.0e+00 to +1.6e-03); u median 1.7e-03
+  [2.5, 3]  :  10 pairs; L_A2 1/6, 1/2, 5/6 quantiles +6.6e-04 +2.8e-02 +6.7e+00; L - L(top) median -1.5e-03 (-9.8e-01 to +9.0e-04); u median 1.8e-03
+  [2.5, 4]  :   6 pairs; L_A2 1/6, 1/2, 5/6 quantiles -2.1e-03 +5.3e-02 +1.1e+01; L - L(top) median -1.2e-04 (-6.1e-01 to +4.2e-01); u median 7.1e-04
+  [2.5, 6]  :   9 pairs; L_A2 1/6, 1/2, 5/6 quantiles +7.8e-04 +1.7e-02 +8.0e+00; L - L(top) median +2.5e-04 (-1.4e+00 to +1.1e-02); u median 6.8e-04
+  [2.5, 8]  :   5 pairs; L_A2 1/6, 1/2, 5/6 quantiles +6.9e-04 +1.2e-03 +1.0e+01; L - L(top) median +1.0e-03 (-2.2e+00 to +4.3e-01); u median 1.0e-03
+  [2.5, 10] :  11 pairs; L_A2 1/6, 1/2, 5/6 quantiles +1.2e-05 +3.4e-03 +5.1e+00; L - L(top) median -6.2e-04 (-6.7e-01 to +7.2e-04); u median 1.7e-03
+  [2.5, 11] :  11 pairs; L_A2 1/6, 1/2, 5/6 quantiles +3.4e-05 +3.3e-03 +4.9e+00; L - L(top) median -5.8e-04 (-7.2e-01 to +8.2e-04); u median 1.5e-03
+  [2.5, 12] :  10 pairs; L_A2 1/6, 1/2, 5/6 quantiles +2.6e-04 +5.6e-03 +6.1e+00; L - L(top) median -2.5e-04 (-1.0e+00 to +4.4e-03); u median 4.3e-04
+  [2.5, 13] :   4 pairs; L_A2 1/6, 1/2, 5/6 quantiles -1.2e-04 +4.4e+00 +1.2e+01; L - L(top) median +5.8e-04 (-2.6e+00 to +9.6e-01); u median 1.5e+00
+  [2.5, 14] :  11 pairs; L_A2 1/6, 1/2, 5/6 quantiles +3.5e-05 +3.6e-03 +5.2e+00; L - L(top) median -3.4e-04 (-6.2e-01 to +2.3e-04); u median 1.9e-03
+  [2.5, 15] :   9 pairs; L_A2 1/6, 1/2, 5/6 quantiles +6.7e-04 +1.3e-02 +8.0e+00; L - L(top) median +8.1e-05 (-1.5e+00 to +8.9e-03); u median 5.4e-04
+  [2.5, 16] :   5 pairs; L_A2 1/6, 1/2, 5/6 quantiles +5.5e-04 +1.3e-03 +1.0e+01; L - L(top) median +8.9e-04 (-2.1e+00 to +4.7e-01); u median 1.0e-03
+  [2.5, 17] :   5 pairs; L_A2 1/6, 1/2, 5/6 quantiles -4.9e-04 +1.1e-01 +1.2e+01; L - L(top) median +3.8e-05 (-1.2e+00 to +8.0e-01); u median 1.1e-03
+  [2.5, 18] :   4 pairs; L_A2 1/6, 1/2, 5/6 quantiles +3.7e-05 +3.8e+00 +1.2e+01; L - L(top) median +7.4e-04 (-3.2e+00 to +7.2e-01); u median 1.3e+00
+  [2.5, 20] :   5 pairs; L_A2 1/6, 1/2, 5/6 quantiles -3.1e-04 +3.3e-01 +1.2e+01; L - L(top) median +1.3e-04 (-1.5e+00 to +9.1e-01); u median 3.2e-02
+  [2.5, 22] :   4 pairs; L_A2 1/6, 1/2, 5/6 quantiles -3.0e-04 +4.1e+00 +1.2e+01; L - L(top) median +4.0e-04 (-2.9e+00 to +8.7e-01); u median 1.4e+00
+  [2.5, 23] :   7 pairs; L_A2 1/6, 1/2, 5/6 quantiles +3.3e-04 +2.1e-03 +1.1e+01; L - L(top) median +1.1e-04 (-3.8e-03 to +6.5e-03); u median 2.5e-04
+  [2.5, 24] :   9 pairs; L_A2 1/6, 1/2, 5/6 quantiles +6.2e-04 +9.3e-03 +8.1e+00; L - L(top) median -5.6e-04 (-1.4e+00 to +6.1e-03); u median 7.1e-04
+  [2.5, 25] :   9 pairs; L_A2 1/6, 1/2, 5/6 quantiles +1.0e-03 +4.0e-03 +8.0e+00; L - L(top) median -1.4e-04 (-1.5e+00 to +2.8e-03); u median 7.0e-04
+  [2.5, 26] :   7 pairs; L_A2 1/6, 1/2, 5/6 quantiles +3.7e-04 +1.9e-03 +1.1e+01; L - L(top) median +2.9e-04 (-2.9e-04 to +2.6e-02); u median 3.7e-04
+  [2.5, 27] :   6 pairs; L_A2 1/6, 1/2, 5/6 quantiles +1.3e-04 +4.2e-02 +1.2e+01; L - L(top) median +1.1e-03 (-5.3e-01 to +3.9e-01); u median 2.8e-04
+  [2.5, 29] :   7 pairs; L_A2 1/6, 1/2, 5/6 quantiles +4.1e-04 +1.7e-03 +1.1e+01; L - L(top) median +1.9e-04 (-4.3e-03 to +2.0e-02); u median 3.2e-04
+  [2.5, 30] :   8 pairs; L_A2 1/6, 1/2, 5/6 quantiles -1.6e-03 +1.8e-03 +9.2e+00; L - L(top) median -5.0e-05 (-2.5e+00 to +1.3e-02); u median 9.0e-04
+  [2.5, 31] :   7 pairs; L_A2 1/6, 1/2, 5/6 quantiles +3.2e-04 +1.8e-03 +1.1e+01; L - L(top) median +1.0e-04 (-4.1e-03 to +1.6e-02); u median 1.7e-04
+  [2.5, 32] :   9 pairs; L_A2 1/6, 1/2, 5/6 quantiles +6.1e-04 +7.6e-03 +8.1e+00; L - L(top) median -6.2e-04 (-1.4e+00 to +5.0e-03); u median 7.3e-04
+  [2.5, 33] :  11 pairs; L_A2 1/6, 1/2, 5/6 quantiles +3.0e-04 +7.9e-03 +4.2e+00; L - L(top) median -6.5e-04 (-9.2e-01 to +3.0e-03); u median 6.9e-04
+  [2.5, 35] :  11 pairs; L_A2 1/6, 1/2, 5/6 quantiles -1.1e-03 +2.7e-03 +4.3e+00; L - L(top) median -3.5e-04 (-9.1e-01 to +4.2e-03); u median 8.1e-04
+  [2.5, 36] :   8 pairs; L_A2 1/6, 1/2, 5/6 quantiles +3.4e-04 +1.7e-03 +9.1e+00; L - L(top) median +1.2e-04 (-3.5e-03 to +1.4e-02); u median 2.7e-04
+  [2.5, 37] :   4 pairs; L_A2 1/6, 1/2, 5/6 quantiles -9.1e-06 +3.9e+00 +1.2e+01; L - L(top) median +6.9e-04 (-3.1e+00 to +7.5e-01); u median 1.3e+00
+  [2.5, 38] :   5 pairs; L_A2 1/6, 1/2, 5/6 quantiles +4.5e-04 +1.2e-03 +1.0e+01; L - L(top) median +7.7e-04 (-2.2e+00 to +4.3e-01); u median 1.0e-03
+
+THE VERDICT PER POTENTIAL AND DRAW (region S holds for every potential: cached, results/theory/ps15_vacuum_matched.txt)
+--------------------------------------------------------------------------------------------------------------
+  A1 : per potential, the fraction of draws passing 0.15-0.20 (median 0.17), failing 0.67-0.83 (median 0.80), undecided 0.00-0.17 (median 0.02)
+      every draw passes for 0 potentials on the full draw set and 0 on the subsample; every draw fails for 0 of 41
+  A2 : per potential, the fraction of draws passing 0.04-0.33 (median 0.06), failing 0.50-0.92 (median 0.86), undecided 0.00-0.25 (median 0.08)
+      every draw passes for 0 potentials on the full draw set and 0 on the subsample; every draw fails for 0 of 41
+  A2t: per potential, the fraction of draws passing 0.08-0.33 (median 0.12), failing 0.50-0.92 (median 0.75), undecided 0.00-0.19 (median 0.13)
+      every draw passes for 0 potentials on the full draw set and 0 on the subsample; every draw fails for 0 of 41
+  per potential (A2; lambda_SM(M_I), fits, draws passing / failing / undecided of the set):
+     133  -0.00151   1 fit(s)   15 / 175 /  17 of 207
+     122  -0.00152   1 fit(s)   14 / 175 /  18 of 207
+     362  -0.00152   1 fit(s)   13 / 175 /  19 of 207
+     370  -0.00155   1 fit(s)   13 / 175 /  19 of 207
+     281  -0.00158   2 fit(s)   17 / 172 /  18 of 207
+     194  -0.00158   2 fit(s)   17 / 173 /  17 of 207
+      83  -0.00165   2 fit(s)   15 / 175 /  17 of 207
+     266  -0.00167   2 fit(s)   13 / 176 /  18 of 207
+     238  -0.00169   2 fit(s)   12 / 177 /  18 of 207
+     119  -0.00170   2 fit(s)   12 / 177 /  18 of 207
+     349  -0.00172   2 fit(s)   12 / 177 /  18 of 207
+     139  -0.00176   2 fit(s)   12 / 178 /  17 of 207
+     357  -0.00178   2 fit(s)   12 / 178 /  17 of 207
+      27  -0.00179   2 fit(s)   11 / 178 /  18 of 207
+     360  -0.00180   2 fit(s)   11 / 178 /  18 of 207
+     159  -0.00180   2 fit(s)   10 / 178 /  19 of 207
+      17  -0.00182   2 fit(s)   10 / 178 /  19 of 207
+     342  -0.00183   2 fit(s)   10 / 179 /  18 of 207
+     293  -0.00184   2 fit(s)   10 / 179 /  18 of 207
+     130  -0.00184   2 fit(s)   10 / 179 /  18 of 207
+     212  -0.00186   2 fit(s)   10 / 179 /  18 of 207
+     302  -0.00187   2 fit(s)   10 / 180 /  17 of 207
+      80  -0.00189   2 fit(s)   10 / 180 /  17 of 207
+      49  -0.00189   2 fit(s)   10 / 181 /  16 of 207
+      58  -0.00189   2 fit(s)   10 / 181 /  16 of 207
+     367  -0.00190   2 fit(s)   10 / 183 /  14 of 207
+      45  -0.00191   2 fit(s)    9 / 183 /  15 of 207
+      64  -0.00192   2 fit(s)    9 / 183 /  15 of 207
+      43  -0.00193   2 fit(s)    9 / 183 /  15 of 207
+      97  -0.00196   6 fit(s)    1 /  11 /   0 of  12
+     346  -0.00197   6 fit(s)    1 /  11 /   0 of  12
+     267  -0.00197   6 fit(s)    1 /  11 /   0 of  12
+     176  -0.00201  15 fit(s)    2 /  10 /   0 of  12
+     326  -0.00203  15 fit(s)    2 /  10 /   0 of  12
+     373  -0.00204  15 fit(s)    2 /  10 /   0 of  12
+      23  -0.00205  16 fit(s)    2 /   9 /   1 of  12
+     137  -0.00213  23 fit(s)    4 /   8 /   0 of  12
+     240  -0.00213  24 fit(s)    4 /   8 /   0 of  12
+     244  -0.00216  24 fit(s)    4 /   8 /   0 of  12
+      38  -0.00218  25 fit(s)    4 /   7 /   1 of  12
+     190  -0.00231  32 fit(s)    3 /   6 /   3 of  12
+  RESULT: the neutrino row is TRADED at two loops with the neutrino sector solved per draw (reading A2): no potential keeps the vacuum at every draw beyond the ambiguity, and not every draw fails; the heavy quartics absorb it.
+  (A1: TRADED; A2t, the matching off: TRADED; k = 2.5 potentials passing every subsample draw: 0)
+
+SELF-CHECKS
+--------------------------------------------------------------------------------------------------------------
+  [FAIL] (a) the run's neutrino tasks reproduced: A1's lt_c (1e-12), A2's where stable (1e-8)  (102 tasks, 70 stable; 0.0e+00, 7.9e-07)
+  [PASS] (b) the top alone at the three test draws: A2's L as theory/ps15_vacuum_matched.py's (1e-12)  (max 0.0e+00)
+  [PASS] (c) kappa1's sign unchanged when its step halves (pairs with |kappa1| > 1e-2)  (0 flips)
+  [FAIL] (d) own couplings against the reference (six pairs), within u(own) + u(ref) + 3e-4  (9.7e-03 vs 7.2e-04; 3.0e-03 vs 4.2e-04; 1.2e-02 vs 6.3e-04; 1.3e-03 vs 6.5e-04; 1.2e-02 vs 3.7e-04; 4.0e-04 vs 3.6e-04)
+  [PASS] (e) A2's critical point solved for >= 95 % of the stable pairs  (0.987)
+==============================================================================================================
+  3/5 checks pass
+==============================================================================================================
+Elapsed: 0 s

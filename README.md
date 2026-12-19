@@ -1386,6 +1386,16 @@ round-off and an ill-chosen fit form. With those fixed, the top-alone ambiguity'
 calculations are still pathological at the cached critical points, so every draw stays undecided and the row stays
 traded. Without the neutrino sector most draws fail: a post-hoc diagnostic, not a verdict. The next step is a
 neutrino-sector calculation that is stable at the critical points.
+That calculation is done ([theory/ps15_vacuum_nu_direct.py](theory/ps15_vacuum_nu_direct.py); 3 of 5 checks pass).
+Each neutrino fit is solved directly on each draw of the heavy quartics, with the Pati–Salam minimum's stability
+checked first: 798 fit-draw pairs. The k = 2.0 fits are stable everywhere; 83 of the 384 k = 2.5 pairs have no
+Pati–Salam minimum and fail. The pathologies are gone (the matched coupling's ambiguity is now about 2e-4), and the
+picture is sharper and worse: **for every potential most draws fail** (median 86 %), a few pass (median 6 %), and no
+potential passes every draw. The verdict word is unchanged, traded, but now it means that the heavy quartics must be
+among a minority of their box for the vacuum to hold. One check failed in a way that matters: solving six pairs at
+their potential's own couplings, instead of the shared reference couplings the run used, moves the coupling by up to
+1.2e-2 in either direction, far beyond the 7e-4 allowed. So the per-draw counts are indicative, not decided, and the
+next step is to solve each potential at its own couplings.
 
 **PS+15 in the literature.** ([theory/ps15_literature.py](theory/ps15_literature.py).) PS+15's content above M_I is
 Altarelli and Meloni's (JHEP 08 (2013) 021, arXiv:1305.1001), less a 45's (1,1,3): they put the 126's (15,2,2) at M_I
