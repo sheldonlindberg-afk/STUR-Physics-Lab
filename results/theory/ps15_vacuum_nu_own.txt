@@ -1,0 +1,57 @@
+==============================================================================================================
+PS+15's VACUUM AT M_I AT TWO LOOPS, THE NEUTRINO SECTOR AT EACH POTENTIAL'S OWN COUPLINGS (theory/ps15_vacuum_nu_own.py)
+==============================================================================================================
+  29 potentials (those at k = 2.0) on 12 draws (the subsample); pairs solved: 640 of at most 648 (each potential-draw group stops at its first passing fit).
+
+STABILITY, SOLVED CRITICAL POINTS, AND OWN AGAINST REFERENCE COUPLINGS
+--------------------------------------------------------------------------------------------------------------
+  640 pairs: stable at one and two loops 633, unstable 7, undecided 0; of the stable, A2's critical point solved for 627
+  one-loop stability differing from the reference couplings': 2 pairs
+  L_A2(own) - L_A2(ref) over 638 pairs: 1/6, 1/2, 5/6 quantiles -1.2e-03 +1.1e-05 +1.8e-02; |difference| beyond u(own) + u(ref) for 123
+
+THE VERDICT PER POTENTIAL AND DRAW (A2; region S holds for every potential: cached)
+--------------------------------------------------------------------------------------------------------------
+  own      : per potential, the fraction of draws passing 0.00-0.08 (median 0.00), failing 0.83-1.00 (median 0.92), undecided 0.00-0.17 (median 0.00)
+  reference: per potential, the fraction of draws passing 0.00-0.08 (median 0.00), failing 0.92-1.00 (median 0.92), undecided 0.00-0.08 (median 0.08)
+  per potential (lambda_SM(M_I), fits; draws passing / failing / undecided of 12, own then reference):
+     133  -0.00151   1 fit(s)   own  1 / 11 /  0   ref  0 / 11 /  1
+     122  -0.00152   1 fit(s)   own  0 / 12 /  0   ref  0 / 11 /  1
+     362  -0.00152   1 fit(s)   own  0 / 11 /  1   ref  0 / 11 /  1
+     370  -0.00155   1 fit(s)   own  0 / 12 /  0   ref  0 / 11 /  1
+     281  -0.00158   2 fit(s)   own  1 / 10 /  1   ref  1 / 11 /  0
+     194  -0.00158   2 fit(s)   own  1 / 10 /  1   ref  1 / 11 /  0
+      83  -0.00165   2 fit(s)   own  1 / 11 /  0   ref  1 / 11 /  0
+     266  -0.00167   2 fit(s)   own  1 / 11 /  0   ref  0 / 11 /  1
+     238  -0.00169   2 fit(s)   own  1 / 11 /  0   ref  0 / 11 /  1
+     119  -0.00170   2 fit(s)   own  1 / 11 /  0   ref  0 / 11 /  1
+     349  -0.00172   2 fit(s)   own  1 / 11 /  0   ref  0 / 11 /  1
+     139  -0.00176   2 fit(s)   own  1 / 11 /  0   ref  0 / 11 /  1
+     357  -0.00178   2 fit(s)   own  1 / 11 /  0   ref  0 / 11 /  1
+      27  -0.00179   2 fit(s)   own  1 / 11 /  0   ref  0 / 11 /  1
+     360  -0.00180   2 fit(s)   own  1 / 11 /  0   ref  0 / 11 /  1
+     159  -0.00180   2 fit(s)   own  1 / 11 /  0   ref  0 / 11 /  1
+      17  -0.00182   2 fit(s)   own  0 / 11 /  1   ref  0 / 11 /  1
+     342  -0.00183   2 fit(s)   own  0 / 11 /  1   ref  0 / 11 /  1
+     293  -0.00184   2 fit(s)   own  0 / 10 /  2   ref  0 / 11 /  1
+     130  -0.00184   2 fit(s)   own  0 / 11 /  1   ref  0 / 11 /  1
+     212  -0.00186   2 fit(s)   own  0 / 12 /  0   ref  0 / 11 /  1
+     302  -0.00187   2 fit(s)   own  0 / 12 /  0   ref  0 / 11 /  1
+      80  -0.00189   2 fit(s)   own  0 / 12 /  0   ref  0 / 11 /  1
+      49  -0.00189   2 fit(s)   own  0 / 12 /  0   ref  0 / 11 /  1
+      58  -0.00189   2 fit(s)   own  0 / 12 /  0   ref  0 / 11 /  1
+     367  -0.00190   2 fit(s)   own  0 / 12 /  0   ref  0 / 12 /  0
+      45  -0.00191   2 fit(s)   own  0 / 12 /  0   ref  0 / 12 /  0
+      64  -0.00192   2 fit(s)   own  0 / 12 /  0   ref  0 / 12 /  0
+      43  -0.00193   2 fit(s)   own  0 / 12 /  0   ref  0 / 12 /  0
+  potentials passing all 12 draws: 0; failing all 12: 11 of 29
+  RESULT: the neutrino row is TRADED at two loops with the neutrino sector at each potential's own couplings (A2; the 29 potentials at k = 2.0, the 12-draw subsample): no potential keeps the vacuum at every draw, and not every draw fails; the heavy quartics absorb it.
+
+SELF-CHECKS
+--------------------------------------------------------------------------------------------------------------
+  [PASS] (a) ps15_vacuum_nu_direct.py's six own-coupling pairs reproduced where solved: A2's L to 1e-12, at least 3 solved  (4 solved; max 0.0e+00)
+  [PASS] (b) kappa1's sign unchanged when its step halves (pairs with |kappa1| > 1e-2)  (0 flips)
+  [PASS] (c) A2's critical point solved for >= 95% of the stable pairs  (0.991)
+==============================================================================================================
+  3/3 checks pass
+==============================================================================================================
+Elapsed: 0 s

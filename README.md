@@ -1396,6 +1396,12 @@ among a minority of their box for the vacuum to hold. One check failed in a way 
 their potential's own couplings, instead of the shared reference couplings the run used, moves the coupling by up to
 1.2e-2 in either direction, far beyond the 7e-4 allowed. So the per-draw counts are indicative, not decided, and the
 next step is to solve each potential at its own couplings.
+That step is done too ([theory/ps15_vacuum_nu_own.py](theory/ps15_vacuum_nu_own.py); 3 of 3 checks pass), for the 29
+potentials whose fits are all at k = 2.0, on a 12-draw subsample of the heavy quartics: 640 pairs. Own couplings do
+move the coupling (beyond the ambiguities for 123 of 638 pairs), but the picture holds and tightens: **no potential
+keeps the vacuum on more than one draw in twelve**, 11 of the 29 fail every draw, and the passing draws are almost all
+the same one. The row stays traded, on a thin slice of the quartic box; a full draw set or a sharper prior on the heavy
+quartics would turn it into passed or failed.
 
 **PS+15 in the literature.** ([theory/ps15_literature.py](theory/ps15_literature.py).) PS+15's content above M_I is
 Altarelli and Meloni's (JHEP 08 (2013) 021, arXiv:1305.1001), less a 45's (1,1,3): they put the 126's (15,2,2) at M_I

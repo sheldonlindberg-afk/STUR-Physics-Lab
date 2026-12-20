@@ -609,7 +609,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       Correction (made when registering the next step): the registration above counts 30 potentials at k = 2.0 and 11 at
       k = 2.5; they are 29 and 12 (the script's report counts 41 in all). The tasks were defined by fit, so nothing run
       changes.
-- [ ] PS+15's two-loop vacuum with the neutrino sector at each potential's own couplings (theory/ps15_vacuum_nu_own.py),
+- [x] PS+15's two-loop vacuum with the neutrino sector at each potential's own couplings (theory/ps15_vacuum_nu_own.py),
       the step ps15_vacuum_nu_direct.py's failed check (d) named. Method: that script's per-pair solve (critical points,
       kappa at both orders and two steps, the one-loop matched reading), with the theory built from the potential's own
       Pati-Salam couplings, M_I and y_t (the path its check (d) used). Tasks: the 29 potentials whose fits are all at
@@ -625,6 +625,18 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       correction to ps15_vacuum_nu_direct.py's Result above). Smoke fix, disclosed: the scope was drafted as all 41
       potentials and cut to the 29 at k = 2.0 after the smoke's timing; check (a)'s minimum solved set at three (drafted
       four) to match.
+      Result (results/theory/ps15_vacuum_nu_own.txt): 3/3 checks pass; RESULT TRADED. 640 of at most 648 pairs solved
+      (8 skipped after a first pass); 633 stable at both orders, 7 unstable; A2's critical point solved for 627 (99.1 %).
+      Per potential at its own couplings: passing 0-1 of 12 draws (median 0), failing 10-12 (median 11). No potential
+      passes all 12 draws, so no candidate is named; 11 of 29 fail every draw; 13 pass exactly one draw. The passes sit
+      almost all on one draw (w = 1.0, draw 226; post-hoc tally). Own against reference: L_A2(own) - L_A2(ref) has
+      quantiles -1.2e-3, +1.1e-5, +1.8e-2 (1/6, 1/2, 5/6), beyond the two ambiguities for 123 of 638 pairs, so check (d) of
+      ps15_vacuum_nu_direct.py was right that the shared couplings mattered; the per-potential counts moved by about one
+      draw each and the verdict word did not. The trade is now thinner than before: on this subsample the vacuum holds for
+      at most one draw in twelve at any k = 2.0 potential. The run was stopped once by a container restart and resumed
+      from its saved rows (the in-flight pairs recomputed); wall time about 14.5 h on four workers (the report's
+      "Elapsed" is the report alone). Next, if the row is to be decided: the 12 potentials at k = 2.5 (lower lambda_SM,
+      expected to fare worse) and the full draw set for the k = 2.0 potentials, or a sharper prior on the heavy quartics.
 - [x] Which dark matter PS+15 can carry, every minimal candidate counted (theory/dm_scan.py). Dark matter is known
       through gravity (Omega_c h^2 = 0.1200); Part AA3 turns that into a particle's mass by freeze-out and tried three
       candidates, keeping the inert doublet. Whether that match is evidence depends on how many options were tried, so
