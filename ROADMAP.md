@@ -637,6 +637,17 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       from its saved rows (the in-flight pairs recomputed); wall time about 14.5 h on four workers (the report's
       "Elapsed" is the report alone). Next, if the row is to be decided: the 12 potentials at k = 2.5 (lower lambda_SM,
       expected to fare worse) and the full draw set for the k = 2.0 potentials, or a sharper prior on the heavy quartics.
+- [ ] PS+15's two-loop vacuum with the neutrino sector at own couplings for the 12 potentials at k = 2.5
+      (theory/ps15_vacuum_nu_own25.py), the set ps15_vacuum_nu_own.py left out, so that the 12-draw subsample is covered
+      for all 41 potentials. Method and reading exactly ps15_vacuum_nu_own.py's (imported; only the set differs): 207 fits
+      on 12 draws, at most 2484 pairs, each (potential, draw) stopping at its first pass. FAILED for this set if every draw
+      fails for all 12, else TRADED; every potential passing all 12 draws named as a candidate. The row as a whole cannot
+      become FAILED from this run (the k = 2.0 set had passing draws). Three checks (a)-(c) in the docstring; (a) now has
+      the two k = 2.5 holdout pairs of potential 97 and asks at least one solved. Smoke run (timing only, potential 190 at
+      the w = 0.3 draw 418): two pairs, 389 s and 437 s, both stable and failing at own couplings, one of them unstable at
+      the reference couplings. About three days on four workers. Correction, disclosed: when proposing this step I quoted
+      about 200 pairs and 4-5 hours, confusing the 207 fits with pairs; the user chose the full set after the corrected
+      estimate.
 - [x] Which dark matter PS+15 can carry, every minimal candidate counted (theory/dm_scan.py). Dark matter is known
       through gravity (Omega_c h^2 = 0.1200); Part AA3 turns that into a particle's mass by freeze-out and tried three
       candidates, keeping the inert doublet. Whether that match is evidence depends on how many options were tried, so
