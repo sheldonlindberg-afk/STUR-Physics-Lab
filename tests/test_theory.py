@@ -906,6 +906,21 @@ def test_vacuum_nu_own_result_and_roadmap():
     assert "no potential keeps the vacuum on more than one draw in twelve" in readme
 
 
+def test_vacuum_nu_own25_result_and_roadmap():
+    """The k = 2.5 potentials at their own couplings (theory/ps15_vacuum_nu_own25.py): recorded as run, all checks
+    passed, the set traded with no potential passing or failing every draw, the restarts disclosed, the docs saying so."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_vacuum_nu_own25.txt"))
+    assert "3/3 checks pass" in text and "[FAIL]" not in text
+    assert "pairs solved: 2303 of at most 2484" in text
+    assert "potentials passing all 12 draws: 0; failing all 12: 0 of 12" in text
+    assert "RESULT: the neutrino row is TRADED at two loops with the neutrino sector at each potential's own couplings" in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] PS+15's two-loop vacuum with the neutrino sector at own couplings for the 12 potentials at k = 2.5" in road
+    assert "stopped twice by container restarts" in road
+    readme = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "README.md")))
+    assert "every k = 2.5 potential keeps the vacuum on 1 to 3 draws in twelve" in readme
+
+
 def test_dm_scan_result_and_roadmap():
     """Every minimal dark-matter candidate in the PS+15 chain (theory/dm_scan.py): recorded as run, the inert doublet
     the only survivor of 52 configurations, the two post-registration fixes disclosed, and the docs saying so."""

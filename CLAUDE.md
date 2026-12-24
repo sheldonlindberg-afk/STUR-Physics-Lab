@@ -137,8 +137,11 @@ The note below is open and signed; anyone may add to it or argue with it.
   86 %) and passes a few (median 6 %), so the row is still traded but on a minority of the quartic box. Its check (d)
   failed: a potential's own couplings move L by up to 1.2e-2 against the shared reference couplings used. A fourth step
   (`theory/ps15_vacuum_nu_own.py`) solved the 29 k = 2.0 potentials at their own couplings on that subsample (3/3
-  checks): no potential passes more than 1 of 12 draws, 11 fail all 12; still traded, on a thin slice. Next: the 12
-  k = 2.5 potentials and the full draw set, or a principled prior on the heavy quartics.
+  checks): no potential passes more than 1 of 12 draws, 11 fail all 12; still traded, on a thin slice. A fifth step
+  (`theory/ps15_vacuum_nu_own25.py`) did the 12 k = 2.5 potentials the same way (3/3 checks): each passes 1-3 of 12
+  draws (median 2), none fails all 12, and the passes sit on three draws (post-hoc). All 41 potentials are now on the
+  subsample; the row is traded and turns on which heavy-quartic draws are allowed. Next: a principled prior on the heavy
+  quartics, or the full draw set.
 - PS+15 is a known model: Altarelli and Meloni (arXiv:1305.1001) put the same (15,2,2) at M_I for the
   same reason. What is new here is the edge rule, the two-loop and threshold treatment, the inert doublet,
   and the ledger. Credit them where the README describes the chain.

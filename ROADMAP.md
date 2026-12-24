@@ -637,7 +637,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       from its saved rows (the in-flight pairs recomputed); wall time about 14.5 h on four workers (the report's
       "Elapsed" is the report alone). Next, if the row is to be decided: the 12 potentials at k = 2.5 (lower lambda_SM,
       expected to fare worse) and the full draw set for the k = 2.0 potentials, or a sharper prior on the heavy quartics.
-- [ ] PS+15's two-loop vacuum with the neutrino sector at own couplings for the 12 potentials at k = 2.5
+- [x] PS+15's two-loop vacuum with the neutrino sector at own couplings for the 12 potentials at k = 2.5
       (theory/ps15_vacuum_nu_own25.py), the set ps15_vacuum_nu_own.py left out, so that the 12-draw subsample is covered
       for all 41 potentials. Method and reading exactly ps15_vacuum_nu_own.py's (imported; only the set differs): 207 fits
       on 12 draws, at most 2484 pairs, each (potential, draw) stopping at its first pass. FAILED for this set if every draw
@@ -648,6 +648,19 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       the reference couplings. About three days on four workers. Correction, disclosed: when proposing this step I quoted
       about 200 pairs and 4-5 hours, confusing the 207 fits with pairs; the user chose the full set after the corrected
       estimate.
+      Result (results/theory/ps15_vacuum_nu_own25.txt): 3/3 checks pass; 2303 of at most 2484 pairs solved (2223 stable at
+      one and two loops, 80 unstable). TRADED for this set: no potential passes all 12 draws and none fails all 12. Own
+      fractions per potential: passing 0.08-0.25 (median 0.17), failing 0.58-0.83 (median 0.75), undecided up to 0.33
+      (potential 190: 1 / 7 / 4). Own couplings move L_A2 more than at k = 2.0 (quantiles -8.6e-3, -2.4e-6, +7.8e-2;
+      beyond the ambiguities for 767 of 2113 pairs), but the per-potential fractions barely change from the reference
+      couplings' (median passing 0.17 both). Against the registration's expectation, these lower-lambda_SM potentials
+      fare better than the k = 2.0 set (median 2 passing draws of 12, against at most 1). Post-hoc, not a check: the
+      passes sit on three draws only, w = 1.0 draw 226 (11 of 12 potentials), w = 0.1 draw 219 (7) and w = 0.1 draw 10
+      (4); the other nine draws fail or are undecided for every potential. The run was stopped twice by container
+      restarts (at 919 and 1712 pairs) and resumed from its saved rows each time (the in-flight pairs recomputed); wall
+      time about 3 days on four workers (the report's "Elapsed" is the report alone). With all 41 potentials now on the
+      12-draw subsample, the row stays traded, and what decides it is which heavy-quartic draws are allowed: a principled
+      prior on the heavy quartics, or the full draw set.
 - [x] Which dark matter PS+15 can carry, every minimal candidate counted (theory/dm_scan.py). Dark matter is known
       through gravity (Omega_c h^2 = 0.1200); Part AA3 turns that into a particle's mass by freeze-out and tried three
       candidates, keeping the inert doublet. Whether that match is evidence depends on how many options were tried, so

@@ -1402,6 +1402,12 @@ move the coupling (beyond the ambiguities for 123 of 638 pairs), but the picture
 keeps the vacuum on more than one draw in twelve**, 11 of the 29 fail every draw, and the passing draws are almost all
 the same one. The row stays traded, on a thin slice of the quartic box; a full draw set or a sharper prior on the heavy
 quartics would turn it into passed or failed.
+The 12 remaining potentials, whose fits are at k = 2.5, were then run the same way
+([theory/ps15_vacuum_nu_own25.py](theory/ps15_vacuum_nu_own25.py); 3 of 3 checks pass; 2303 pairs over about three
+days). Against expectation they fare slightly better: **every k = 2.5 potential keeps the vacuum on 1 to 3 draws in
+twelve** (median 2) and fails 7 to 10, none passes all twelve and none fails all twelve. The passes fall on the same few
+draws for nearly every potential (one draw carries 11 of the 12). So with all 41 potentials on the subsample the row is
+still traded, and the question is now a question about the heavy quartics: which of their values are allowed.
 
 **PS+15 in the literature.** ([theory/ps15_literature.py](theory/ps15_literature.py).) PS+15's content above M_I is
 Altarelli and Meloni's (JHEP 08 (2013) 021, arXiv:1305.1001), less a 45's (1,1,3): they put the 126's (15,2,2) at M_I
