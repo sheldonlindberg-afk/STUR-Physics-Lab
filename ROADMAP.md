@@ -661,6 +661,22 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       time about 3 days on four workers (the report's "Elapsed" is the report alone). With all 41 potentials now on the
       12-draw subsample, the row stays traded, and what decides it is which heavy-quartic draws are allowed: a principled
       prior on the heavy quartics, or the full draw set.
+- [ ] PS+15's two-loop vacuum at own couplings on the full draw set screened by a physics prior
+      (theory/ps15_vacuum_nu_prior.py). The subsample runs left the row traded on which heavy-quartic draws are allowed;
+      more draws from the same boxes cannot decide that, a prior can. The prior is the repository's own, set in T15g (Q0)
+      and published by theory/ps15_mi_matching.py: the heavy sector bounded below and perturbative from M_I to M_GUT (one-loop
+      flow, threshold-free scales, sample columns, |lambda| <= 4 pi), applied unchanged to all 207 draws. Every admitted draw
+      outside the subsample is solved for all 41 potentials exactly as ps15_vacuum_nu_own.py; admitted subsample draws reuse
+      its and ps15_vacuum_nu_own25.py's rows. Reading over the admitted set: PASSED if some potential passes every admitted
+      draw, FAILED if every potential fails every one, VOID if none is admitted, else TRADED. Four checks (a)-(d) in the
+      docstring; (a) asks the screen to reproduce ps15_mi_matching.py's published counts (725 of 796, 141 of 776, 0 of 822)
+      on that script's own sampling. Known before registering, disclosed: those counts (so w = 1 was expected to be
+      excluded) and the subsample's passing draws (w = 0.1 draws 10 and 219, w = 1.0 draw 226, which carried most passes);
+      the prior was not chosen for that and is applied unchanged, and no draw of the 207 was screened before this entry.
+      Smoke run (timing and code only): the flow takes about 10 ms a draw (a synthetic point, another seed); the report run
+      on a fake screen admitting just the subsample reproduces the two subsample runs' counts. Expected about 80 admitted
+      draws, about 265 pairs each at about 400 s: about three weeks on four workers. The stronger prior, SO(10)'s relations
+      among the quartics at M_GUT, is the next step, to be registered on its own.
 - [x] Which dark matter PS+15 can carry, every minimal candidate counted (theory/dm_scan.py). Dark matter is known
       through gravity (Omega_c h^2 = 0.1200); Part AA3 turns that into a particle's mass by freeze-out and tried three
       candidates, keeping the inert doublet. Whether that match is evidence depends on how many options were tried, so
