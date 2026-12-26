@@ -38,8 +38,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "resistance"))
 import resistance_principle as R  # noqa: E402
 
-NUMERICS = {"s2_bracket": (0.215, 0.245),   # the root search (a window ~ 1000 measured sigmas wide)
-            "s2_tol": 1e-7,                  # root tolerance in s2
+NUMERICS = {"s2_scan_step": 0.0025,         # the root search: outward from the measured s2 until m_R - target changes
+            "s2_scan_max": 20,               # sign, stopping where the chain is no longer consistent (M_Z < M_I < M_GUT)
+            "s2_tol": 1e-7,                  # root tolerance in s2 (relative)
             "slope_step": 2e-4,              # central difference for dm_R/ds2
             "linear_tol": 0.15}              # check (c): the direct band against the linear carry (relative)
 COMPARISONS = {"s2_hat_Z": "the INPUTS value (PDG 2024 global fit), judged against, never solved with"}
@@ -98,8 +99,21 @@ class Edge:
                                  R.num("crit_tol"), int(R.num("crit_iterations")))
 
     def solve(self, mh, **kw):
-        lo, hi = NUMERICS["s2_bracket"]
-        return R._bracketed_root(lambda s_: self.m_r(s_, **kw) - mh, lo, hi, NUMERICS["s2_tol"], 200)
+        """s2 with m_R(s2) = mh: scan outward from the measured s2 in both directions for a sign change, only over
+        s2 where the chain is consistent; None if the root lies beyond the consistent range (an open band end)."""
+        s0, h = R.inp("s2_hat_Z"), NUMERICS["s2_scan_step"]
+        f0 = self.m_r(s0, **kw) - mh
+        for k in range(1, int(NUMERICS["s2_scan_max"]) + 1):
+            for sg in (-1, 1):
+                a, b = s0 + sg * (k - 1) * h, s0 + sg * k * h
+                if not self.m_i(b)[1]:
+                    continue
+                fa = f0 if k == 1 else self.m_r(a, **kw) - mh
+                fb = self.m_r(b, **kw) - mh
+                if (fa > 0) != (fb > 0):
+                    return R._bracketed_root(lambda s_: self.m_r(s_, **kw) - mh, min(a, b), max(a, b),
+                                             NUMERICS["s2_tol"], 200)
+        return None
 
 
 def budget(e, s2):
@@ -142,8 +156,8 @@ def main(smoke=False):
     out["budget"] = b
     out["budget_meas"] = budget(e, s2_meas)["total"] if not smoke else math.nan
     out["sigma_lin"] = b["total"] / abs(out["slope"])
-    out["band"] = sorted(e.solve(mh + k * b["total"]) for k in (-1, 1))
-    out["consistent_band"] = all(e.m_i(s_)[1] for s_ in [s2c] + out["band"])
+    out["band"] = [e.solve(mh + k * b["total"]) for k in (-1, 1)]
+    out["consistent_band"] = all(e.m_i(s_)[1] for s_ in [s2c] + out["band"] if s_ is not None)
     out["elapsed"] = time.perf_counter() - t0
     return out
 
@@ -165,8 +179,9 @@ def report(o):
     w.append(f"    measured m_h {b['mh_err']:.3f}; together {b['total']:.3f} GeV (F1 at the measured s2: "
              f"{o['budget_meas']:.3f}; the final sim's F1: {f1_ref():.2f})")
     sig = o["sigma_lin"]
-    w.append(f"  RESULT: sin^2 theta_W(M_Z) = {o['s2']:.5f} +/- {sig:.5f} (linear carry); direct band "
-             f"{o['band'][0]:.5f}-{o['band'][1]:.5f}.")
+    bd = ["open (beyond the chain's consistent range)" if s_ is None else f"{s_:.5f}" for s_ in o["band"]]
+    w.append(f"  RESULT: sin^2 theta_W(M_Z) = {o['s2']:.5f} +/- {sig:.5f} (linear carry); direct band, m_R = m_h - sigma"
+             f" at {bd[0]}, m_h + sigma at {bd[1]}.")
     pull = (o["s2_meas"] - o["s2"]) / math.hypot(sig, o["s2_sig"])
     ratio = sig / o["s2_sig"]
     w.append(f"  Measured {o['s2_meas']:.5f} +/- {o['s2_sig']:.5f}: {pull:+.2f} sigma; R's error is {ratio:.0f} times the"
@@ -174,12 +189,13 @@ def report(o):
     word = "CONSISTENT" if abs(pull) < TARGET_SIGMA else "INCONSISTENT"
     sharp = "SHARPER than the measurement" if ratio < 1 else "NOT SHARPER than the measurement"
     w.append(f"  READING: {word} (|pull| < {TARGET_SIGMA}), {sharp}.")
-    half = (o["band"][1] - o["band"][0]) / 2
+    closed = None not in o["band"]
+    half = abs(o["band"][1] - o["band"][0]) / 2 if closed else math.nan
     checks = [("(a) at the measured s2, R reproduces R1's PS+15 m_h (to its printed 0.01 GeV)",
                abs(o["m_R_meas"] - rr["m_h"]) <= 0.005 + 1e-9),
               ("(b) s2 + 1 sigma moves m_R as R1 prints (to 0.005 GeV)", abs(o["d_s2_1sig"] - rr["d_s2"]) <= 0.005 + 1e-9),
-              ("(c) the direct band's half-width matches the linear carry (within linear_tol)",
-               abs(half / sig - 1) < NUMERICS["linear_tol"]),
+              ("(c) the direct band closes and its half-width matches the linear carry (within linear_tol)",
+               closed and abs(half / sig - 1) < NUMERICS["linear_tol"]),
               ("(d) the chain solves consistently at the solved s2 and at both band ends", o["consistent_band"]),
               ("(e) the recomputed budget at the measured s2 matches F1's total (to 0.1 GeV)",
                abs(o["budget_meas"] - f1_ref()) < 0.1)]

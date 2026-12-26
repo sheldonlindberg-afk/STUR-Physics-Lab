@@ -690,7 +690,11 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       s2 + 1 sigma (-0.01 GeV, rounded), which puts the answer near 0.2311 +/- 0.01, so NOT SHARPER is expected; and a
       crash check at the measured s2 only (m_R = 125.155 GeV, R1's 125.15), which caught one error before this entry: the
       threshold's position scaled M_I by the quantiles' median instead of by the threshold-free M_I as F1 does (fixed).
-      Run alongside the neutrino run above on one core: about half an hour.
+      Run alongside the neutrino run above on one core: about half an hour. First run stopped after 2 h with no output:
+      the registered root window (0.215-0.245) reached s2 where the chain has no consistent solution (at 0.245, M_I =
+      7e-8 GeV), and the Higgs solve stalled there. Fixed without seeing any result: the root is now found by scanning
+      outward from the measured s2 in steps of 0.0025 over consistent chains only, a band end beyond that range is
+      reported as open, and check (c) then fails (it now also asks the band to close).
 - [x] Which dark matter PS+15 can carry, every minimal candidate counted (theory/dm_scan.py). Dark matter is known
       through gravity (Omega_c h^2 = 0.1200); Part AA3 turns that into a particle's mass by freeze-out and tried three
       candidates, keeping the inert doublet. Whether that match is evidence depends on how many options were tried, so
