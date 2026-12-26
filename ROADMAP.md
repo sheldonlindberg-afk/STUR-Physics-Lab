@@ -677,6 +677,20 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       on a fake screen admitting just the subsample reproduces the two subsample runs' counts. Expected about 80 admitted
       draws, about 265 pairs each at about 400 s: about three weeks on four workers. The stronger prior, SO(10)'s relations
       among the quartics at M_GUT, is the next step, to be registered on its own.
+- [ ] The weak mixing angle from R (theory/ps15_edge_weak_angle.py). PS+15 trades its three gauge couplings for M_I,
+      M_GUT and alpha_GUT, so alone it predicts none of them at low energy; R is one condition more, so far spent on m_h.
+      Read the other way, with m_h measured and alpha_em(M_Z), alpha_s(M_Z) kept, it fixes sin^2 theta_W(M_Z): solve
+      lambda_SM(M_I(s2)) = 0 at m_h = 125.20 for s2 (PS+15's two-loop chain; R1's three-loop SMDR-anchored routine, imported
+      unchanged). The same constraint as the Higgs prediction, not a second one: the question is how sharply R plus
+      unification fixes the angle. Errors: every term of F1's budget recomputed at the solved s2 (inputs other than s2,
+      R1's theory errors, the threshold's position over the potential's spectrum, the order of the solve, the matching at
+      M_I, the measured m_h), carried through dm_R/ds2, and the band also solved directly. Reading: CONSISTENT if the
+      measured 0.23129 +/- 0.00004 lies within 3 sigma, else INCONSISTENT; SHARPER or NOT SHARPER than the measurement.
+      Five checks (a)-(e) in the script. Known before registering, disclosed: the resistance sim prints R1's m_h shift for
+      s2 + 1 sigma (-0.01 GeV, rounded), which puts the answer near 0.2311 +/- 0.01, so NOT SHARPER is expected; and a
+      crash check at the measured s2 only (m_R = 125.155 GeV, R1's 125.15), which caught one error before this entry: the
+      threshold's position scaled M_I by the quantiles' median instead of by the threshold-free M_I as F1 does (fixed).
+      Run alongside the neutrino run above on one core: about half an hour.
 - [x] Which dark matter PS+15 can carry, every minimal candidate counted (theory/dm_scan.py). Dark matter is known
       through gravity (Omega_c h^2 = 0.1200); Part AA3 turns that into a particle's mass by freeze-out and tried three
       candidates, keeping the inert doublet. Whether that match is evidence depends on how many options were tried, so
