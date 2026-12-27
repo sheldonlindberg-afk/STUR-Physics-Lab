@@ -695,6 +695,15 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       7e-8 GeV), and the Higgs solve stalled there. Fixed without seeing any result: the root is now found by scanning
       outward from the measured s2 in steps of 0.0025 over consistent chains only, a band end beyond that range is
       reported as open, and check (c) then fails (it now also asks the band to close).
+      Second fix, after intermediate values were seen (disclosed): the container restarted twice during the rerun (about
+      3 h and 1.7 h of CPU lost), so it was resumed through a scratch driver that memoises the script's m_r and m_i calls
+      on disk (pure functions; the output equals a straight run's, but its Elapsed counts only the last stretch). That
+      memo showed the run hung again: the solved s2 (0.23108), its budget (2.62 GeV) and the lower band end (0.23844)
+      were found, but m_R peaks near 126.37 GeV at s2 = 0.217-0.219, below m_h + sigma = 127.8, so the upper end has no
+      root. The scan skipped inconsistent chains (0.2138 and below; 0.2463-0.2538) and went on past them, then met an
+      isolated consistent chain at 0.25629 (M_I = 1.4e5 GeV) and solved m_h at its inconsistent neighbour (M_I = 10 GeV),
+      which stalled. Fixed: each direction now stops at its first inconsistent chain, as the docstring already said;
+      the open end's label now says why it is open. No check, tolerance or reading changed; check (c) will fail.
 - [x] Which dark matter PS+15 can carry, every minimal candidate counted (theory/dm_scan.py). Dark matter is known
       through gravity (Omega_c h^2 = 0.1200); Part AA3 turns that into a particle's mass by freeze-out and tried three
       candidates, keeping the inert doublet. Whether that match is evidence depends on how many options were tried, so

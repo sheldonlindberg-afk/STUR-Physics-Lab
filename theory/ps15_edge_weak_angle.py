@@ -103,10 +103,12 @@ class Edge:
         s2 where the chain is consistent; None if the root lies beyond the consistent range (an open band end)."""
         s0, h = R.inp("s2_hat_Z"), NUMERICS["s2_scan_step"]
         f0 = self.m_r(s0, **kw) - mh
+        alive = {-1: True, 1: True}                  # a direction stops at its first inconsistent chain
         for k in range(1, int(NUMERICS["s2_scan_max"]) + 1):
             for sg in (-1, 1):
                 a, b = s0 + sg * (k - 1) * h, s0 + sg * k * h
-                if not self.m_i(b)[1]:
+                if not alive[sg] or not self.m_i(b)[1]:
+                    alive[sg] = False
                     continue
                 fa = f0 if k == 1 else self.m_r(a, **kw) - mh
                 fb = self.m_r(b, **kw) - mh
@@ -179,7 +181,7 @@ def report(o):
     w.append(f"    measured m_h {b['mh_err']:.3f}; together {b['total']:.3f} GeV (F1 at the measured s2: "
              f"{o['budget_meas']:.3f}; the final sim's F1: {f1_ref():.2f})")
     sig = o["sigma_lin"]
-    bd = ["open (beyond the chain's consistent range)" if s_ is None else f"{s_:.5f}" for s_ in o["band"]]
+    bd = ["open (m_R does not reach it before the chain turns inconsistent)" if s_ is None else f"{s_:.5f}" for s_ in o["band"]]
     w.append(f"  RESULT: sin^2 theta_W(M_Z) = {o['s2']:.5f} +/- {sig:.5f} (linear carry); direct band, m_R = m_h - sigma"
              f" at {bd[0]}, m_h + sigma at {bd[1]}.")
     pull = (o["s2_meas"] - o["s2"]) / math.hypot(sig, o["s2_sig"])
