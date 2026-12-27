@@ -677,7 +677,7 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       on a fake screen admitting just the subsample reproduces the two subsample runs' counts. Expected about 80 admitted
       draws, about 265 pairs each at about 400 s: about three weeks on four workers. The stronger prior, SO(10)'s relations
       among the quartics at M_GUT, is the next step, to be registered on its own.
-- [ ] The weak mixing angle from R (theory/ps15_edge_weak_angle.py). PS+15 trades its three gauge couplings for M_I,
+- [x] The weak mixing angle from R (theory/ps15_edge_weak_angle.py). PS+15 trades its three gauge couplings for M_I,
       M_GUT and alpha_GUT, so alone it predicts none of them at low energy; R is one condition more, so far spent on m_h.
       Read the other way, with m_h measured and alpha_em(M_Z), alpha_s(M_Z) kept, it fixes sin^2 theta_W(M_Z): solve
       lambda_SM(M_I(s2)) = 0 at m_h = 125.20 for s2 (PS+15's two-loop chain; R1's three-loop SMDR-anchored routine, imported
@@ -704,6 +704,15 @@ the new result, and the tests fail if a page value, the scorecard, the ledger or
       isolated consistent chain at 0.25629 (M_I = 1.4e5 GeV) and solved m_h at its inconsistent neighbour (M_I = 10 GeV),
       which stalled. Fixed: each direction now stops at its first inconsistent chain, as the docstring already said;
       the open end's label now says why it is open. No check, tolerance or reading changed; check (c) will fail.
+      Result (4/5 checks): sin^2 theta_W(M_Z) = 0.23108 +/- 0.01243 (linear carry; dm_R/ds2 = -210.6 GeV, budget 2.617
+      GeV at the solved s2, F1's terms recomputed: 2.639 at the measured s2 against F1's 2.64), measured 0.23129: +0.02
+      sigma, CONSISTENT, NOT SHARPER (311 times the measured error). Direct band: m_h - sigma at 0.23844; m_h + sigma
+      open, since m_R peaks near 126.37 GeV where the chain is consistent; check (c) FAILS on that open end, as the
+      second fix said it would. The angle is bounded above only (s2 < 0.2384 at 1 sigma). The same constraint as the Higgs
+      prediction, so no new evidence; what it shows is how far R plus unification is from predicting the angle: its
+      error is the Higgs budget over dm_R/ds2, and the GUT position and the matching at M_I dominate it. Wall time over half a day
+      across three container restarts (two full runs lost, one resumed from the memo); the printed Elapsed (143 s) is
+      the last resumed stretch only.
 - [x] Which dark matter PS+15 can carry, every minimal candidate counted (theory/dm_scan.py). Dark matter is known
       through gravity (Omega_c h^2 = 0.1200); Part AA3 turns that into a particle's mass by freeze-out and tried three
       candidates, keeping the inert doublet. Whether that match is evidence depends on how many options were tried, so

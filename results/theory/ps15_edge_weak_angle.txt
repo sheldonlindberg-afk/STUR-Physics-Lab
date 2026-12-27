@@ -1,0 +1,21 @@
+==============================================================================
+THE WEAK MIXING ANGLE FROM R AT PS+15's M_I (lambda_SM(M_I) = 0 at the measured m_h)
+==============================================================================
+  At the measured s2 = 0.23129: M_I = 5.659e+10 GeV, R gives m_h = 125.155 GeV (the resistance sim's R1: 125.15); s2 + 1 sigma moves it by -0.0087 GeV (R1: -0.01).
+  Solved: m_R(s2) = 125.20 GeV at s2 = 0.23108 (M_I = 6.366e+10 GeV); dm_R/ds2 = -210.6 GeV.
+  F1's terms at the solved s2 (GeV on m_R):
+    inputs: M_t +0.524, alpha_s_MZ -0.635, M_W +0.000, alpha_em_inv_MZ +0.002
+    theory: running -0.188, matching -0.028, QCD -0.350
+    GUT: position 1.207 (M_I at the 1/6, 5/6 quantiles: m_R = 124.73, 126.41), order -0.957, matching at M_I 1.905
+    measured m_h 0.110; together 2.617 GeV (F1 at the measured s2: 2.639; the final sim's F1: 2.64)
+  RESULT: sin^2 theta_W(M_Z) = 0.23108 +/- 0.01243 (linear carry); direct band, m_R = m_h - sigma at 0.23844, m_h + sigma at open (m_R does not reach it before the chain turns inconsistent).
+  Measured 0.23129 +/- 0.00004: +0.02 sigma; R's error is 311 times the measured one.
+  READING: CONSISTENT (|pull| < 3), NOT SHARPER than the measurement.
+
+  [PASS] (a) at the measured s2, R reproduces R1's PS+15 m_h (to its printed 0.01 GeV)
+  [PASS] (b) s2 + 1 sigma moves m_R as R1 prints (to 0.005 GeV)
+  [FAIL] (c) the direct band closes and its half-width matches the linear carry (within linear_tol)
+  [PASS] (d) the chain solves consistently at the solved s2 and at both band ends
+  [PASS] (e) the recomputed budget at the measured s2 matches F1's total (to 0.1 GeV)
+  4/5 checks pass
+Elapsed: 142.8 s

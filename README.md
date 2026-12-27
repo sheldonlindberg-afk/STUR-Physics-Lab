@@ -1448,6 +1448,13 @@ Built like the unified sim, by [`tools/build_resistance.py`](tools/build_resista
 * *R4.* The other chains R accepts fail elsewhere in Part U; PS+15, which fails nothing else, passes R with its doublet.
   **PS+15 passes R and every other condition**, and R turns its Higgs row into a prediction (a ceiling, since the
   doublet's couplings are free); given R3's look-elsewhere numbers, a coincidence to watch rather than evidence.
+* *R read backwards: the weak mixing angle* ([theory/ps15_edge_weak_angle.py](theory/ps15_edge_weak_angle.py); 4 of 5
+  checks pass). With the measured m_h, α_em(M_Z) and α_s(M_Z) kept, R plus PS+15's two-loop chain fixes sin²θ_W(M_Z):
+  **0.23108 ± 0.0124, against 0.23129 ± 0.00004 measured (+0.02σ)**. Consistent, but 311 times less sharp than the
+  measurement, and it is the Higgs prediction read the other way, not a second test. The band is also one-sided: R
+  cannot give more than about 126.4 GeV for any angle at which the chain is consistent, so m_h + 1σ is never reached and
+  only the upper limit closes (sin²θ_W < 0.2384 at 1σ); the failed check is this open end. A prediction of the angle
+  sharper than its measurement would need the GUT threshold and the matching at M_I known to a few hundredths of a GeV.
 
 13 self-checks. Expected output: [results/resistance/resistance_principle.txt](results/resistance/resistance_principle.txt).
 

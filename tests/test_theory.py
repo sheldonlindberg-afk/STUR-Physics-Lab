@@ -921,6 +921,22 @@ def test_vacuum_nu_own25_result_and_roadmap():
     assert "every k = 2.5 potential keeps the vacuum on 1 to 3 draws in twelve" in readme
 
 
+def test_edge_weak_angle_result_and_roadmap():
+    """sin^2 theta_W from R at PS+15's M_I (theory/ps15_edge_weak_angle.py): recorded as run, check (c) failed on the
+    open upper band end and kept as failed, the fixes and restarts disclosed, and the docs saying so."""
+    text = _read(os.path.join(ROOT, "results", "theory", "ps15_edge_weak_angle.txt"))
+    assert "4/5 checks pass" in text
+    assert "[FAIL] (c) the direct band closes" in text
+    assert "RESULT: sin^2 theta_W(M_Z) = 0.23108 +/- 0.01243 (linear carry)" in text
+    assert "READING: CONSISTENT (|pull| < 3), NOT SHARPER than the measurement." in text
+    road = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "ROADMAP.md")))
+    assert "- [x] The weak mixing angle from R (theory/ps15_edge_weak_angle.py)." in road
+    assert "Second fix, after intermediate values were seen (disclosed)" in road
+    assert "check (c) FAILS on that open end" in road
+    readme = re.sub(r"\s+", " ", _read(os.path.join(ROOT, "README.md")))
+    assert "0.23108 ± 0.0124, against 0.23129 ± 0.00004 measured (+0.02σ)" in readme
+
+
 def test_dm_scan_result_and_roadmap():
     """Every minimal dark-matter candidate in the PS+15 chain (theory/dm_scan.py): recorded as run, the inert doublet
     the only survivor of 52 configurations, the two post-registration fixes disclosed, and the docs saying so."""
